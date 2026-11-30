@@ -11,7 +11,8 @@ import {
 import { commitCountry, commitBlockedCountry } from "@/lib/country-cookie";
 import { OverlayCountrySelect } from "@/components/overlay-country-select";
 
-export function CountryDetector() {
+/** `hiddenCountries`: switched off in the back office — treated like a country we don't serve. */
+export function CountryDetector({ hiddenCountries = [] }: { hiddenCountries?: string[] }) {
   const router = useRouter();
   const [showPicker, setShowPicker] = useState(false);
   const [detectedCountry, setDetectedCountry] = useState<string | undefined>(undefined);
@@ -28,7 +29,7 @@ export function CountryDetector() {
       .then((data: { country?: string }) => {
         clearTimeout(timeout);
         const code = data?.country?.toUpperCase() ?? "";
-        if (isAllowedCountry(code)) {
+        if (isAllowedCountry(code) && !hiddenCountries.includes(code)) {
           // Allowed country — commit and refresh into the app
           commitCountry(code);
           // TODO(API): When auth is integrated, also POST country to backend session:
@@ -54,11 +55,12 @@ export function CountryDetector() {
       clearTimeout(timeout);
       controller.abort();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- detect once per mount
   }, [router]);
 
   // Picker — passes detectedCountry to show contextual banner when available
   if (showPicker) {
-    return <OverlayCountrySelect detectedCountry={detectedCountry} />;
+    return <OverlayCountrySelect detectedCountry={detectedCountry} hiddenCountries={hiddenCountries} />;
   }
 
   // Loading state while IP detection is in progress

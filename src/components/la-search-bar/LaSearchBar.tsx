@@ -33,7 +33,8 @@ import { cn } from "@/lib/utils";
 import { useRecentSearches, type RecentSearch } from "@/lib/hooks/use-recent-searches";
 import { usePopularSearches, type PopularSearchItem } from "@/lib/hooks/use-popular-searches";
 import { suggestCategory, type CategorySuggestion } from "@/lib/search-keywords";
-import { CATEGORY_LABELS, SUBCATEGORY_LABELS } from "@/lib/category-map";
+import { CATEGORY_LABELS } from "@/lib/category-map";
+import { useVisibleCategories } from "@/components/country/VisibleCategoriesProvider";
 import type { LocationValue } from "@/components/location-picker";
 
 /** Popular-search item → the same shape RecentRow/selectRecent already
@@ -162,6 +163,7 @@ function ScopeChip({
 }) {
   const [catOpen, setCatOpen] = useState(false);
   const catRef = useRef<HTMLDivElement>(null);
+  const visibleCategories = useVisibleCategories();
 
   // Close on outside click
   useEffect(() => {
@@ -173,7 +175,8 @@ function ScopeChip({
     return () => document.removeEventListener("mousedown", h);
   }, [catOpen]);
 
-  // Shared category dropdown panel — main + subcategories inline.
+  // Shared category dropdown panel — main + subcategories inline, only those
+  // shown in this country (config + back-office ticks).
   // Anchored to the trigger's RIGHT edge (not left): this chip sits near the
   // right end of the search bar (after the keyword input, before the arrow
   // button), so a left-anchored w-64 panel opened further rightward from
@@ -196,7 +199,7 @@ function ScopeChip({
         >All Categories</button>
 
         {/* Main + subcategories */}
-        {Object.entries(CATEGORY_LABELS).map(([cat, label]) => (
+        {visibleCategories.map(({ id: cat, label, subcategories }) => (
           <div key={cat}>
             {/* Main category row */}
             <button
@@ -214,7 +217,7 @@ function ScopeChip({
               )}
             >{label as string}</button>
             {/* Subcategory rows */}
-            {Object.entries(SUBCATEGORY_LABELS[cat] ?? {}).map(([subKey, subLabel]) => (
+            {subcategories.map(({ id: subKey, label: subLabel }) => (
               <button
                 key={subKey}
                 type="button"

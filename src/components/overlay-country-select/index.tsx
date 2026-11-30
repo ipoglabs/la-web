@@ -8,8 +8,10 @@ import { ALLOWED_COUNTRY_CODES, isAllowedCountry, COUNTRY_COOKIE } from "@/lib/c
 import { GLOBAL_CONFIG, COUNTRY_CONFIGS } from "@/config";
 import { commitCountry } from "@/lib/country-cookie";
 import { COUNTRIES } from "@/lib/data/countries";
+import { useHiddenCountries } from "@/components/country/VisibleCategoriesProvider";
 
-// Grid is always filtered to allowed countries only (UK · India · Singapore)
+// Grid is filtered to allowed countries (UK · India · Singapore), minus any the
+// back office switched off (see render).
 const allowedCountries = COUNTRIES.filter(c => ALLOWED_COUNTRY_CODES.includes(c.code));
 
 // Use displayName from COUNTRY_CONFIGS when available (e.g. "United Kingdom" instead of "UK")
@@ -54,17 +56,24 @@ interface Props {
    * user away from the demo page.
    */
   navigateOnSelect?: boolean;
+  /** Countries the back office switched off. Defaults to the root layout's
+   *  provider; pass it where the overlay renders outside that provider. */
+  hiddenCountries?: string[];
 }
 
-export function OverlayCountrySelect({ currentCode, detectedCountry, onSelect, onClose, navigateOnSelect = true }: Props) {
+export function OverlayCountrySelect({ currentCode, detectedCountry, onSelect, onClose, navigateOnSelect = true, hiddenCountries }: Props) {
   const router = useRouter();
+  const providedHidden = useHiddenCountries();
+  const hidden = hiddenCountries ?? providedHidden;
+  const openCountries = allowedCountries.filter(c => !hidden.includes(c.code));
   // Seed from explicit prop first, then from the active cookie (switch-country flow)
-  const [selected, setSelected] = useState<string | null>(
-    currentCode ?? readActiveCookie()
-  );
+  const [selected, setSelected] = useState<string | null>(() => {
+    const code = currentCode ?? readActiveCookie();
+    return code && !hidden.includes(code) ? code : null;
+  });
 
   function handleSelect(code: string) {
-    if (!isAllowedCountry(code)) return;
+    if (!isAllowedCountry(code) || hidden.includes(code)) return;
     setSelected(code);
     commitCountry(code);
 
@@ -96,7 +105,7 @@ export function OverlayCountrySelect({ currentCode, detectedCountry, onSelect, o
   }
 
   const detected = detectedCountry ? getCountryDisplay(detectedCountry) : null;
-  const supportedList = allowedCountries.map(c => `${c.flag} ${getDisplayName(c.code, c.name)}`).join(" · ");
+  const supportedList = openCountries.map(c => `${c.flag} ${getDisplayName(c.code, c.name)}`).join(" · ");
 
   const overlay = (
     <div
@@ -150,7 +159,7 @@ export function OverlayCountrySelect({ currentCode, detectedCountry, onSelect, o
 
         {/* ── Country grid — 3 allowed countries ── */}
         <div className="p-5 grid grid-cols-3 gap-3">
-          {allowedCountries.map((c) => {
+          {openCountries.map((c) => {
             const isSelected = selected === c.code;
             return (
               <button

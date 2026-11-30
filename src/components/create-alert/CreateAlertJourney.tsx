@@ -18,7 +18,7 @@ import { useSavedLocations } from "@/lib/hooks/useSavedLocations";
 import { LaButton, LaTagInput, LaSwitch } from "@/components/la";
 import { cn } from "@/lib/utils";
 import { ALERT_CONFIG } from "./alert-config";
-import { CATEGORIES } from "@/config/categories";
+import { useVisibleCategories } from "@/components/country/VisibleCategoriesProvider";
 import RangeFilterRow from "@/components/la-blocks/RangeFilterRow";
 import FilterOptionChips from "@/components/la-blocks/FilterOptionChips";
 import { useOptionalCountry } from "@/components/country/CountryProvider";
@@ -149,8 +149,11 @@ function StepCategory({
 }: StepCategoryProps) {
   const canProceed = mainCategory !== null && subCategory !== null;
   const [showAllCats, setShowAllCats] = useState(false);
-  const visibleCats = showAllCats ? CATEGORIES : CATEGORIES.slice(0, INITIAL_CATS);
-  const hiddenCatCount = CATEGORIES.length - INITIAL_CATS;
+  // Only the categories shown in this country (config + back-office ticks).
+  const shownCats = useVisibleCategories();
+  const shownSubIds = new Set(shownCats.find((c) => c.id === mainCategory?.id)?.subcategories.map((s) => s.id) ?? []);
+  const visibleCats = showAllCats ? shownCats : shownCats.slice(0, INITIAL_CATS);
+  const hiddenCatCount = Math.max(0, shownCats.length - INITIAL_CATS);
 
   return (
     <>
@@ -168,7 +171,7 @@ function StepCategory({
                     key={cat.id}
                     type="button"
                     onClick={() => {
-                      // Source of truth for display: CATEGORIES
+                      // Source of truth for display: useVisibleCategories()
                       // Source of truth for filters:  ALERT_CONFIG (joined by id)
                       const alertEntry = ALERT_CONFIG.find((a) => a.id === cat.id);
                       if (alertEntry) onMainChange(alertEntry);
@@ -239,7 +242,7 @@ function StepCategory({
                 className="gap-0"
               >
                 <div className="w-full flex flex-wrap justify-center gap-2.5">
-                  {mainCategory.subcategories.map((sub) => (
+                  {mainCategory.subcategories.filter((sub) => shownSubIds.has(sub.id)).map((sub) => (
                     <ToggleGroupButton key={sub.id} value={sub.id} size="default">
                       {sub.label}
                     </ToggleGroupButton>

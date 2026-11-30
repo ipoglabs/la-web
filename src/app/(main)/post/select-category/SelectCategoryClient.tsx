@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import PageHeader from "../components/PageHeader";
 import PostFooter from "../components/PostFooter";
 import { usePostFormStore } from "../store/postFormStore";
 import { reviewEditRoute } from "../wizard/steps";
 
-import { CATEGORIES, type CategoryItem } from "@/config/categories";
+import type { CategoryItem } from "@/config/categories";
 import { resolveCardColor, resolveCardIcon } from "@/config/categories/visuals";
 
 import { LaButton } from "@/components/la/la-button";
@@ -15,7 +15,8 @@ import { ToggleButtonGroup, ToggleGroupButton } from "@/components/toggle-group/
 import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export default function SelectCategoryClient() {
+/** `categories`: only those open for new ads in the seller's country (see page.tsx). */
+export default function SelectCategoryClient({ categories }: { categories: CategoryItem[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -29,18 +30,18 @@ export default function SelectCategoryClient() {
   const setField = usePostFormStore((s) => s.setField);
   const reset = usePostFormStore((s) => s.reset);
 
-  const categories = useMemo(() => CATEGORIES, []);
-
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(() => {
     if (isFreshEntry) return null;
     const { category } = usePostFormStore.getState();
     if (!category) return null;
-    return CATEGORIES.find((c) => c.label === category)?.id ?? null;
+    return categories.find((c) => c.label === category)?.id ?? null;
   });
   const [selectedSubCategory, setSelectedSubCategory] = useState<string | null>(() => {
     if (isFreshEntry) return null;
-    const { subcategory } = usePostFormStore.getState();
-    return subcategory || null;
+    const { category, subcategory } = usePostFormStore.getState();
+    // A draft's subcategory may since have been switched off for new ads.
+    const open = categories.find((c) => c.label === category)?.subcategories.some((s) => s.label === subcategory);
+    return open ? subcategory : null;
   });
 
   // Clear the leftover draft in the store to match — keeps sellerInfo.

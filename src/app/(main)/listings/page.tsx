@@ -20,6 +20,7 @@ import MobileFilterSheet from "./MobileFilterSheet";
 import ListingGrid from "./ListingGrid";
 import { useListingSearch } from "@/lib/hooks/useListingSearch";
 import { useCountryConfig } from "@/lib/hooks/useCountryConfig";
+import { useVisibleCategories } from "@/components/country/VisibleCategoriesProvider";
 
 // ── Left filter panel ─────────────────────────────────────────────────────────
 // UC2 (lg–xl):  inline card, bounded max-height, own internal scroll
@@ -355,8 +356,10 @@ export default function ListingsPage() {
   // Passing an empty array when sub is already set ensures FilterContent falls through
   // to either the filter sections or the "No filters available" empty state.
   const router = useRouter();
+  // Only the subcategories shown in this country (config + back-office ticks).
+  const visibleCategories = useVisibleCategories();
   const subcategoryList = (cat && !sub)
-    ? Object.entries(SUBCATEGORY_LABELS[cat] ?? {}).map(([key, label]) => ({ key, label }))
+    ? (visibleCategories.find((c) => c.id === cat)?.subcategories ?? []).map((s) => ({ key: s.id, label: s.label }))
     : [];
   function handleSubSelect(subKey: string) {
     // Navigate fresh — no filter params carried over (sub change always starts clean)
