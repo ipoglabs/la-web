@@ -6,12 +6,12 @@ import { History, TrendingUp } from "lucide-react";
 import WhyLokalads from "@/components/la-blocks/WhyLokalads";
 import CategoryGrid from "@/components/la-blocks/CategoryGrid";
 import { CreateAlertBanner, CreateAlertDialog, useSubmitAlert } from "@/components/create-alert";
-import { CATEGORIES } from "@/config/categories";
 import { CATEGORY_LABELS } from "@/lib/category-map";
 import FeaturedListings, { type FeaturedListingItem } from "@/components/la-blocks/FeaturedListings";
 import RecentSearches, { type RecentSearchItem } from "@/components/la-blocks/RecentSearches";
 import { getFeaturedListings } from "@/app/actions/getFeaturedListings";
 import { useCountryConfig } from "@/lib/hooks/useCountryConfig";
+import { useVisibleCategories } from "@/components/country/VisibleCategoriesProvider";
 import { LaSearchBar, type SearchQuery } from "@/components/la-search-bar";
 import { LocationPicker, type LocationValue } from "@/components/location-picker";
 import { useSavedLocations } from "@/lib/hooks/useSavedLocations";
@@ -68,12 +68,9 @@ export default function LandingPage() {
   const { recents } = useRecentSearches();
   const popularSearches = usePopularSearches(countryConfig.isoCode, pickedLocation?.city);
 
-  const visibleCategories = countryConfig.enabledCategories
-    .map((id) => CATEGORIES.find((c) => c.id === id))
-    .filter((c) => c !== undefined);
-  // TODO [INTEGRATION]: Replace above derived list with a server-fetched category order.
-  // API shape expected: GET /api/categories?country={countryCode} → CategoryItem[]
-  // The API can also drive featured/trending ordering per country dynamically.
+  // The categories shown in this country: config + back-office ticks
+  // (lib/visibleCategories.ts, provided by the root layout).
+  const visibleCategories = useVisibleCategories();
 
   // Homepage "Featured Listings" — real Post documents, scoped to the active
   // market (see getFeaturedListings.ts). Client Component, so this is a

@@ -7,6 +7,7 @@ import mongoose from "mongoose";
 import { cookies } from "next/headers";
 import { getSession } from "@/lib/auth";
 import { COUNTRY_COOKIE, isAllowedCountry } from "@/lib/country-context";
+import { isCategoryOpen } from "@/lib/visibleCategories";
 import { sendListingStatusEmail } from "@/lib/listings/sendListingStatusEmail";
 import { isEmailMutedUser } from "@/lib/emailMutedUsers";
 import { getVerificationStatus } from "@/lib/verification";
@@ -369,6 +370,13 @@ export async function addPost(
     const market = (pullString(formData.get("market")) ?? "").toUpperCase();
     const rawCountry = isAllowedCountry(market) ? market : (cookieStore.get(COUNTRY_COOKIE)?.value ?? "");
     const country = isAllowedCountry(rawCountry) ? rawCountry.toLowerCase() : undefined;
+
+    // The back office can hide a category / subcategory per country
+    // (lib/visibleCategories.ts); the post flow doesn't offer it, this stops a
+    // stale draft or a hand-made request getting round that.
+    if (country && !(await isCategoryOpen(country, postData.category!, postData.subcategory!))) {
+      return { ok: false, error: `${postData.category} › ${postData.subcategory} isn't open for new ads in your country.` };
+    }
 
     // DB-driven form: read exactly the fields the rendered schema defines
     // (overriding the hand-written mapping above for those keys) and

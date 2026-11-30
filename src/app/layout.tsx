@@ -5,7 +5,6 @@ import "./globals.css";
 import { COUNTRY_COOKIE, BLOCKED_COOKIE, isAllowedCountry } from "@/lib/country-context";
 import { getConfigByIso, COUNTRY_CONFIGS } from "@/config";
 import type { CountryCode } from "@/config/types";
-import { CATEGORY_LABELS } from "@/lib/category-map";
 import { TOP_LOCATIONS_BY_COUNTRY } from "@/lib/mock/footer-locations";
 import type { NavLink } from "@/components/la-blocks/AppFooter";
 import { SITE_URL } from "@/lib/constants";
@@ -17,19 +16,22 @@ import AppHeader from "@/components/la-blocks/AppHeader";
 import AppFooter from "@/components/la-blocks/AppFooter";
 import { getAuthUser } from "@/lib/session";
 import { BrowserGuard } from "@/components/browser-guard/BrowserGuard";
+import { VisibleCategoriesProvider } from "@/components/country/VisibleCategoriesProvider";
+import { getAllVisibleCategories, getHiddenCountries, type VisibleCategoriesByCountry } from "@/lib/visibleCategories";
 
 /**
- * Footer nav content is derived per-country from real config (enabledCategories)
+ * Footer nav content is derived per-country from the categories shown there
+ * (lib/visibleCategories.ts: config enabledCategories + back-office ticks)
  * and mock data (footer-locations.ts) — no hardcoded India-only lists.
  * TODO [INTEGRATION]: once a real "top categories/locations by traffic" API
  * exists, replace these derivations with a server-fetched call; the shape
  * (NavLink[]) is designed to stay the same either way.
  */
-function getPopularCategories(countryCode: CountryCode): NavLink[] {
-  const enabled = COUNTRY_CONFIGS[countryCode].enabledCategories;
-  return enabled.slice(0, 5).map((id) => ({
-    label: CATEGORY_LABELS[id] ?? id,
-    href: `/${countryCode}/listings?cat=${id}`,
+function getPopularCategories(countryCode: CountryCode, visible: VisibleCategoriesByCountry): NavLink[] {
+  const shown = visible[COUNTRY_CONFIGS[countryCode].isoCode] ?? [];
+  return shown.slice(0, 5).map((c) => ({
+    label: c.label,
+    href: `/${countryCode}/listings?cat=${c.id}`,
   }));
 }
 
@@ -135,14 +137,22 @@ export default async function RootLayout({
   const urlCountryIso = reqHeaders.get("x-url-country") ?? "";
   const raw         = urlCountryIso || (jar.get(COUNTRY_COOKIE)?.value ?? "");
   const blockedCode = jar.get(BLOCKED_COOKIE)?.value ?? "";
-  const allowed     = isAllowedCountry(raw);
+  // Countries the back office switched off are closed like ones we don't
+  // serve: the visitor gets the picker, offering only countries still open.
+  const hiddenCountries = await getHiddenCountries();
+  const closedCode  = isAllowedCountry(raw) && hiddenCountries.includes(raw) ? raw : "";
+  const allowed     = isAllowedCountry(raw) && !closedCode;
   const countryEntry = allowed ? getConfigByIso(raw) : null;
   const countryCode  = countryEntry?.code ?? "in";
   const countryLabel = countryEntry?.config.displayName ?? "";
   const user = await getAuthUser();
 
+  // Categories shown in each country (config + back-office ticks), for the
+  // footer here and every client component via VisibleCategoriesProvider.
+  const visibleCategories = await getAllVisibleCategories();
+
   // Footer nav content — resolved per the active country, not hardcoded.
-  const popularCategories = getPopularCategories(countryCode);
+  const popularCategories = getPopularCategories(countryCode, visibleCategories);
   const topLocations = getTopLocations(countryCode);
 
   return (
@@ -154,6 +164,7 @@ export default async function RootLayout({
         <BrowserGuard>
           {allowed ? (
             <CountryProvider country={raw}>
+            <VisibleCategoriesProvider categories={visibleCategories} hiddenCountries={hiddenCountries}>
 
               <div className="min-h-screen flex flex-col">
                 {/* No variant prop — both self-derive it from the live
@@ -171,18 +182,20 @@ export default async function RootLayout({
               </div>
 
               <Toaster />
+            </VisibleCategoriesProvider>
             </CountryProvider>
-          ) : blockedCode ? (
-            // Country was positively detected but is not one we serve.
-            // Show contextual picker overlay with a banner explaining which countries are available.
+          ) : closedCode || blockedCode ? (
+            // Country was positively detected but is not one we serve (or the
+            // back office switched it off). Show contextual picker overlay with
+            // a banner explaining which countries are available.
             <>
-              <OverlayCountrySelect detectedCountry={blockedCode} />
+              <OverlayCountrySelect detectedCountry={closedCode || blockedCode} hiddenCountries={hiddenCountries} />
               <Toaster />
             </>
           ) : (
             // No country signal yet — client will run IP detection (CountryDetector).
             <>
-              <CountryDetector />
+              <CountryDetector hiddenCountries={hiddenCountries} />
               <Toaster />
             </>
           )}
