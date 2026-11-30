@@ -1,7 +1,7 @@
 /**
  * app/api/country-config/route.ts
  *
- * What the back office (lokalads-bo → Post forms) needs to let Super Admins
+ * What the back office (lokalads-bo → Countries & Categories) needs to let Super Admins
  * and Admins choose, per country, which categories and subcategories are open
  * for new ads: the countries la-web runs in (COUNTRY_CONFIGS), each with its
  * `enabledCategories` as the starting point, and every category with its

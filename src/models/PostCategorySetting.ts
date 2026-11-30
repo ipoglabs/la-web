@@ -3,7 +3,7 @@
  *
  * Per country: whether la-web is open there at all, and which categories and
  * subcategories it shows. Set by Super Admins / Admins in the back office
- * (lokalads-bo → Post forms), read through lib/visibleCategories.ts.
+ * (lokalads-bo → Countries & Categories), read through lib/visibleCategories.ts.
  *
  * One document per country (ISO code, upper case: "IN", "GB", "SG").
  *   hidden            true = la-web is closed in this country: visitors get the

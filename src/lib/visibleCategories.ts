@@ -2,7 +2,7 @@
  * lib/visibleCategories.ts
  *
  * Whether la-web is open in each country, and the categories and
- * subcategories it shows there, as the back office set them (lokalads-bo → Post forms; models/PostCategorySetting.ts).
+ * subcategories it shows there, as the back office set them (lokalads-bo → Countries & Categories; models/PostCategorySetting.ts).
  * Before the back office saves a country, its `enabledCategories`
  * (config/countries) with every subcategory. In the config's order, then
  * CATEGORIES order; a category with no subcategory left is dropped.
