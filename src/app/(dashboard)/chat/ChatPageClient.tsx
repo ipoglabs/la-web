@@ -7,12 +7,10 @@ import { LaTabs, LaTabsList, LaTabsTrigger } from "@/components/la/la-tabs";
 import { toast } from "sonner";
 import { getSocket, disconnectSocket } from "@/lib/wsClient";
 import type { Socket } from "socket.io-client";
-import {
-  LaAlertDialog, LaAlertDialogContent, LaAlertDialogHeader, LaAlertDialogFooter,
-  LaAlertDialogTitle, LaAlertDialogDescription, LaAlertDialogCancel, LaAlertDialogAction,
-} from "@/components/la/la-alert-dialog";
-import { filterChatChars, hasContactInfo } from "@/lib/chatValidation";
+import { filterChatChars, hasContactInfo, CONTACT_WARNING_SENT, CONTACT_WARNING_RECEIVED } from "@/lib/chatValidation";
 import { LaSkeleton } from "@/components/la";
+import { TriangleAlert } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // TYPES
@@ -360,19 +358,27 @@ function ChatHeader({ conv, otherOnline, isTyping, onBack }: {
 
 function MessageBubble({ msg, showTimestamp, isGrouped }: { msg: Message; showTimestamp: boolean; isGrouped: boolean }) {
   const isMe = msg.from === "me";
+  const hasContact = hasContactInfo(msg.text);
   return (
-    <div className={`flex flex-col ${isMe ? "items-end" : "items-start"} ${isGrouped ? "mb-0.5" : "mb-3"}`}>
-      <div className={`max-w-[72%] px-4 py-2.5 text-sm leading-relaxed ${
+    <div className={cn("flex flex-col", isMe ? "items-end" : "items-start", isGrouped && !hasContact ? "mb-0.5" : "mb-3")}>
+      <div className={cn(
+        "max-w-[72%] px-4 py-2.5 text-sm leading-relaxed",
         isMe
-          ? `bg-slate-900 text-white rounded-2xl rounded-tr-sm ${msg.status === "pending" ? "opacity-50" : ""}`
-          : "bg-slate-100 text-slate-800 rounded-2xl rounded-tl-sm"
-      }`}>
+          ? cn("bg-slate-900 text-white rounded-2xl rounded-tr-sm", msg.status === "pending" && "opacity-50")
+          : "bg-slate-100 text-slate-800 rounded-2xl rounded-tl-sm",
+      )}>
         {msg.text}
       </div>
       {showTimestamp && (
-        <div className={`flex items-center gap-1.5 mt-1 px-1 ${isMe ? "flex-row-reverse" : ""}`}>
-          <span className="text-[11px] text-slate-400">{msg.time}</span>
-          {isMe && msg.status === "failed" && <span className="text-[10px] text-rose-500 font-medium">⚠ Failed</span>}
+        <div className={cn("flex items-center gap-1.5 mt-1 px-1", isMe && "flex-row-reverse")}>
+          <span className="text-sm text-slate-500">{msg.time}</span>
+          {isMe && msg.status === "failed" && <span className="text-sm text-rose-600 font-medium">⚠ Failed</span>}
+        </div>
+      )}
+      {hasContact && (
+        <div className={cn("flex items-start gap-1.5 mt-1.5 max-w-[72%] px-1", isMe ? "text-right flex-row-reverse" : "text-left")}>
+          <TriangleAlert className="size-4 shrink-0 mt-0.5 text-amber-600" aria-hidden />
+          <p className="text-sm text-amber-800">{isMe ? CONTACT_WARNING_SENT : CONTACT_WARNING_RECEIVED}</p>
         </div>
       )}
     </div>
@@ -393,8 +399,6 @@ function ChatInput({ onSend, blocked, otherDeleted, onUnblock, onTyping }: {
 }) {
   const [text,        setText]        = useState("");
   const [error,       setError]       = useState<string | null>(null);
-  const [showAlert,   setShowAlert]   = useState(false);
-  const [pendingText, setPendingText] = useState("");
   const textareaRef                   = useRef<HTMLTextAreaElement>(null);
   const typingTimer                   = useRef<ReturnType<typeof setTimeout> | null>(null);
   const MAX_CHARS = 1000;
@@ -414,13 +418,7 @@ function ChatInput({ onSend, blocked, otherDeleted, onUnblock, onTyping }: {
     const r = sanitizeMessage(text);
     if (!r.ok) { setError(r.reason); return; }
 
-    // Contact info detected — ask before sending
-    if (hasContactInfo(r.text)) {
-      setPendingText(r.text);
-      setShowAlert(true);
-      return;
-    }
-
+    // Contact info is allowed — MessageBubble shows a scam warning under it.
     doSend(r.text);
   };
 
@@ -499,34 +497,6 @@ function ChatInput({ onSend, blocked, otherDeleted, onUnblock, onTyping }: {
         </div>
       </div>
 
-      {/* Contact info warning dialog */}
-      <LaAlertDialog open={showAlert} onOpenChange={setShowAlert}>
-        <LaAlertDialogContent>
-          <LaAlertDialogHeader>
-            <LaAlertDialogTitle>Share contact information?</LaAlertDialogTitle>
-            <LaAlertDialogDescription>
-              Your message appears to contain a phone number or email address.
-              Sharing personal contact details in chat may go against our community
-              guidelines and could put you at risk. Are you sure you want to send this?
-            </LaAlertDialogDescription>
-          </LaAlertDialogHeader>
-          <LaAlertDialogFooter>
-            <LaAlertDialogCancel onClick={() => { setShowAlert(false); setPendingText(""); }}>
-              Cancel
-            </LaAlertDialogCancel>
-            <LaAlertDialogAction
-              intent="danger"
-              onClick={() => {
-                doSend(pendingText);
-                setPendingText("");
-                setShowAlert(false);
-              }}
-            >
-              Yes, send anyway
-            </LaAlertDialogAction>
-          </LaAlertDialogFooter>
-        </LaAlertDialogContent>
-      </LaAlertDialog>
     </>
   );
 }

@@ -3,8 +3,9 @@
 import * as React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { filterChatChars, hasContactInfo } from "@/lib/chatValidation";
+import { filterChatChars, hasContactInfo, CONTACT_WARNING_SENT, CONTACT_WARNING_RECEIVED } from "@/lib/chatValidation";
 import { LaSkeleton } from "@/components/la";
+import { TriangleAlert } from "lucide-react";
 
 /**
  * ChitChat — inline "message the seller" widget on the listing-detail page.
@@ -136,10 +137,6 @@ export default function ChitChat({ className, listingId, sellerId, sellerName, a
     const trimmed = message.trim();
     if (!trimmed) return;
     if (trimmed.length > 1000) { setSendError("Message is too long (max 1000 characters)."); return; }
-    if (hasContactInfo(trimmed)) {
-      setSendError("Please don't share phone numbers or emails here — keep contact details inside the platform.");
-      return;
-    }
     if (!conversationId) return;
 
     const optimisticId = `temp-${Date.now()}`;
@@ -236,7 +233,7 @@ export default function ChitChat({ className, listingId, sellerId, sellerName, a
                 <p className="text-sm text-slate-400 text-center">Say hello to {sellerName}.</p>
               ) : (
                 messages.map((msg) => (
-                  <div key={msg.id} className={cn("flex", msg.from === "me" ? "justify-end" : "justify-start")}>
+                  <div key={msg.id} className={cn("flex flex-col", msg.from === "me" ? "items-end" : "items-start")}>
                     <div
                       className={cn(
                         "rounded-2xl px-4 py-2.5 max-w-[80%]",
@@ -247,6 +244,14 @@ export default function ChitChat({ className, listingId, sellerId, sellerName, a
                     >
                       <p className="text-sm leading-relaxed">{msg.text}</p>
                     </div>
+                    {hasContactInfo(msg.text) && (
+                      <div className={cn("flex items-start gap-1.5 mt-1.5 max-w-[80%] px-1", msg.from === "me" && "flex-row-reverse text-right")}>
+                        <TriangleAlert className="size-4 shrink-0 mt-0.5 text-amber-600" aria-hidden />
+                        <p className="text-sm text-amber-800">
+                          {msg.from === "me" ? CONTACT_WARNING_SENT : CONTACT_WARNING_RECEIVED}
+                        </p>
+                      </div>
+                    )}
                   </div>
                 ))
               )}
