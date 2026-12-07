@@ -5,11 +5,6 @@ import { useRouter } from "next/navigation";
 import {
   // UI chrome + step icons
   ArrowRight, ChevronLeft, ChevronRight, Mail, MessageCircle, MapPin, Sparkles, LayoutGrid,
-  // Category icons
-  Building2, Car, Briefcase, Wrench, PawPrint,
-  TrendingUp, Users, Tag,
-  GraduationCap, HeartPulse, UtensilsCrossed, Plane, Baby, Dumbbell, Smartphone, Home, Shirt,
-  Music, BookOpen, Ticket, Gift,
 } from "lucide-react";
 import { ToggleButtonGroup, ToggleGroupButton } from "@/components/toggle-group/CompoundToggleGroup";
 import { LocationPicker } from "@/components/location-picker";
@@ -18,6 +13,8 @@ import { useSavedLocations } from "@/lib/hooks/useSavedLocations";
 import { LaButton, LaTagInput, LaSwitch } from "@/components/la";
 import { cn } from "@/lib/utils";
 import { ALERT_CONFIG } from "./alert-config";
+// Category icons + circle colours, shared with post/select-category so both grids match.
+import { CATEGORY_ICON_MAP, CATEGORY_BG } from "./categoryVisuals";
 import { useVisibleCategories } from "@/components/country/VisibleCategoriesProvider";
 import RangeFilterRow from "@/components/la-blocks/RangeFilterRow";
 import FilterOptionChips from "@/components/la-blocks/FilterOptionChips";
@@ -33,62 +30,6 @@ import type {
   NotifyChannel,
   AlertPayload,
 } from "./types";
-
-// ── Icon map ──────────────────────────────────────────────────────────────────
-// TODO [INTEGRATION]: CATEGORY_ICON_MAP and CATEGORY_BG duplicate data that
-// already exists in ALERT_CONFIG (icon, iconBg, iconColor fields on MainCategory).
-// Once integrated, drive both the icon component and the background colour directly
-// from ALERT_CONFIG — remove these two maps and the static CATEGORIES import.
-
-const CATEGORY_ICON_MAP: Record<string, React.ElementType> = {
-  property:                Building2,
-  vehicles:                Car,
-  jobs:                    Briefcase,
-  services:                Wrench,
-  pets:                    PawPrint,
-  business:                TrendingUp,
-  community:               Users,
-  special_offers:          Tag,
-  education:               GraduationCap,
-  health_beauty:           HeartPulse,
-  food_dining:             UtensilsCrossed,
-  travel_stays:            Plane,
-  baby_kids:               Baby,
-  sports_outdoors:         Dumbbell,
-  electronics_tech:        Smartphone,
-  home_furniture:          Home,
-  fashion_clothing:        Shirt,
-  musical_instruments:     Music,
-  books_media_collectibles: BookOpen,
-  tickets_vouchers:        Ticket,
-  free_giveaway:           Gift,
-};
-
-// Toned-down mid-soft colors — readable with white text, not overpowering
-// NOTE: Only approved palette families used (see components/la/COLOR_PALETTE.md)
-const CATEGORY_BG: Record<string, string> = {
-  property:                 "bg-blue-400",
-  vehicles:                 "bg-amber-400",
-  jobs:                     "bg-purple-400",
-  services:                 "bg-sky-500",
-  pets:                     "bg-rose-400",
-  business:                 "bg-emerald-500",
-  community:                "bg-yellow-500",
-  special_offers:           "bg-rose-500",
-  education:                "bg-indigo-400",
-  health_beauty:            "bg-pink-400",
-  food_dining:              "bg-orange-400",
-  travel_stays:             "bg-cyan-500",
-  baby_kids:                "bg-pink-300",
-  sports_outdoors:          "bg-green-500",
-  electronics_tech:         "bg-slate-500",
-  home_furniture:           "bg-teal-500",
-  fashion_clothing:         "bg-fuchsia-400",
-  musical_instruments:      "bg-violet-400",
-  books_media_collectibles: "bg-amber-600",
-  tickets_vouchers:         "bg-teal-400",
-  free_giveaway:            "bg-emerald-400",
-};
 
 const DEFAULT_NOTIFY: NotifyChannel[] = ["email", "whatsapp"];
 const ALL_NOTIFY_CHANNELS: NotifyChannel[] = ["email", "whatsapp"];

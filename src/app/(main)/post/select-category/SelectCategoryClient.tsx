@@ -8,12 +8,16 @@ import { usePostFormStore } from "../store/postFormStore";
 import { reviewEditRoute } from "../wizard/steps";
 
 import type { CategoryItem } from "@/config/categories";
-import { resolveCardColor, resolveCardIcon } from "@/config/categories/visuals";
+import { CATEGORY_ICON_MAP, CATEGORY_BG } from "@/components/create-alert/categoryVisuals";
 
 import { LaButton } from "@/components/la/la-button";
 import { ToggleButtonGroup, ToggleGroupButton } from "@/components/toggle-group/CompoundToggleGroup";
-import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+// Shown before "Show N more": 3 × 3 on mobile, 4 columns × 4 rows on tablet/desktop.
+const INITIAL_CATS_MOBILE = 9;
+const INITIAL_CATS_DESKTOP = 16;
 
 /** `categories`: only those open for new ads in the seller's country (see page.tsx). */
 export default function SelectCategoryClient({ categories }: { categories: CategoryItem[] }) {
@@ -51,6 +55,13 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
   }, []);
 
   const currentCategory = categories.find((c) => c.id === selectedCategoryId) ?? null;
+
+  // First 9 (mobile) / 16 (md+) categories, the rest behind "Show N more" —
+  // as in Create Alert. Cards past the limit are hidden with CSS so the
+  // count follows the breakpoint without measuring the screen.
+  const [showAllCats, setShowAllCats] = useState(false);
+  const hiddenMobile = Math.max(0, categories.length - INITIAL_CATS_MOBILE);
+  const hiddenDesktop = Math.max(0, categories.length - INITIAL_CATS_DESKTOP);
   const canContinue = Boolean(currentCategory && selectedSubCategory);
 
   /* ---------------- CATEGORY CHANGE (KEY FIX) ---------------- */
@@ -120,30 +131,60 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
 
         <div className="w-full max-w-xl mt-4">
           {/* ── Phase A: no selection yet — icon card grid ── */}
+          {/* Same grid as the Create Alert journey: icons + colours from
+              create-alert/categoryVisuals, first 9 then "Show N more". */}
           {!currentCategory && (
-            <div className="flex flex-col items-center gap-4">
-              <div className="grid grid-cols-3 gap-3 w-full">
-                {categories.map((cat) => {
-                  const CatIcon = resolveCardIcon(cat.cardIcon) ?? LayoutGrid;
-                  const style = resolveCardColor(cat.color);
+            <div className="mx-auto w-full max-w-md md:max-w-xl flex flex-col items-center gap-3">
+              <div className="grid grid-cols-3 md:grid-cols-4 gap-2 w-full">
+                {categories.map((cat, i) => {
+                  const CatIcon = CATEGORY_ICON_MAP[cat.id] ?? LayoutGrid;
                   return (
                     <button
                       key={cat.id}
                       type="button"
                       onClick={() => handleCategorySelect(cat)}
-                      className="relative bg-white rounded-2xl border border-slate-300 px-2 pt-4 pb-3 flex flex-col items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-1 active:scale-[0.97] transition-transform"
+                      className={cn(
+                        "relative bg-white rounded-2xl border border-slate-300 px-2 pt-3 pb-2.5 flex flex-col items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-1 active:scale-[0.97] transition-transform",
+                        // Last, so they win over `flex` above.
+                        !showAllCats && i >= INITIAL_CATS_DESKTOP && "hidden",
+                        !showAllCats && i >= INITIAL_CATS_MOBILE && i < INITIAL_CATS_DESKTOP && "max-md:hidden",
+                      )}
                     >
                       <ChevronRight className="absolute top-2 right-2 w-3 h-3 text-slate-400" />
 
-                      <div className={cn("w-12 h-12 rounded-full flex items-center justify-center shrink-0", style.header)}>
-                        <CatIcon className="w-6 h-6 text-white" />
+                      <div className={cn("w-10 h-10 rounded-full flex items-center justify-center shrink-0", CATEGORY_BG[cat.id] ?? "bg-slate-400")}>
+                        <CatIcon className="w-5 h-5 text-white" />
                       </div>
 
-                      <p className="w-full text-center text-sm font-bold text-slate-900 leading-tight">{cat.label}</p>
+                      <p className="w-full text-center text-sm font-bold text-slate-900 leading-tight truncate px-1">{cat.label}</p>
                     </button>
                   );
                 })}
               </div>
+
+              {hiddenMobile > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllCats((v) => !v)}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:border-slate-400 transition-colors",
+                    // Nothing extra to show on md+ → only the mobile pill.
+                    hiddenDesktop === 0 && "md:hidden",
+                  )}
+                >
+                  <ChevronDown className={cn("size-4 transition-transform duration-200", showAllCats && "rotate-180")} />
+                  {showAllCats ? (
+                    "Show less"
+                  ) : (
+                    <>
+                      <span className="md:hidden">Show {hiddenMobile} more categories</span>
+                      <span className="max-md:hidden">
+                        Show {hiddenDesktop} more {hiddenDesktop === 1 ? "category" : "categories"}
+                      </span>
+                    </>
+                  )}
+                </button>
+              )}
             </div>
           )}
 
