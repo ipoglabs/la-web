@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/pagination";
 import { LocationPicker, type LocationValue } from "@/components/location-picker";
 import { useSavedLocations } from "@/lib/hooks/useSavedLocations";
+import { useCurrentLocationStore } from "@/lib/stores/currentLocationStore";
 import { cn } from "@/lib/utils";
 import { CATEGORY_LABELS, SUBCATEGORY_LABELS } from "@/lib/category-map";
 import FilterContent from "./FilterContent";
@@ -356,6 +357,7 @@ export default function ListingsPage() {
   // Passing an empty array when sub is already set ensures FilterContent falls through
   // to either the filter sections or the "No filters available" empty state.
   const router = useRouter();
+  const setStoredLocation = useCurrentLocationStore((s) => s.setLocation);
   // Only the subcategories shown in this country (config + back-office ticks).
   const visibleCategories = useVisibleCategories();
   const subcategoryList = (cat && !sub)
@@ -405,6 +407,7 @@ export default function ListingsPage() {
   // ── Location change — writes to URL, resets page ───────────────────────────────
   // TODO [INTEGRATION]: persist selected location to user cookie/session for cross-visit memory
   function handleLocationChange(loc: LocationValue | null) {
+    setStoredLocation(loc); // keeps the AppHeader's "Beta | <city>" in step
     const params = new URLSearchParams(searchParams.toString());
     (["lat", "lng", "radius", "unit", "loc"] as const).forEach(k => params.delete(k));
     if (loc) {

@@ -43,6 +43,7 @@ import { cn } from "@/lib/utils";
 import type { AuthUser } from "@/types/auth";
 import { getAllRolesLabel } from "@/config/roles";
 import { useFavouritesStore } from "@/lib/stores/favouritesStore";
+import { useCurrentLocationStore, shortLocationName } from "@/lib/stores/currentLocationStore";
 import { getMyFavourites } from "@/app/actions/favourites/getMyFavourites";
 import { addFavourite } from "@/app/actions/favourites/addFavourite";
 import { useCountryConfig } from "@/lib/hooks/useCountryConfig";
@@ -68,6 +69,22 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
   const { config } = useCountryConfig();
   const pathname = usePathname();
   const isLanding = pathname === "/";
+
+  // Last location picked in a LocationPicker (landing hero / listings bar),
+  // shown after the Beta badge as "Beta | Thanjavur".
+  const pickedLocation = useCurrentLocationStore((s) => s.location);
+  const locationName = shortLocationName(pickedLocation);
+  useEffect(() => {
+    useCurrentLocationStore.persist.rehydrate();
+  }, []);
+  const locationTag = locationName ? (
+    <span className="flex items-center gap-2 min-w-0" title={pickedLocation?.label}>
+      <span aria-hidden="true" className="h-5 w-px bg-slate-300" />
+      <span className="truncate max-w-32 sm:max-w-48 text-sm font-medium text-slate-700">
+        {locationName}
+      </span>
+    </span>
+  ) : null;
 
   // The root layout no longer passes `variant` — a server-computed prop is
   // frozen after first paint, so next/link soft nav in or out of /login,
@@ -215,6 +232,7 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
               )}
             </div>
             <LaBadge intent="info" variant="outline" size="sm">Beta</LaBadge>
+            {locationTag}
           </span>
         ) : (
           <Link className="flex gap-2 items-center" href="/">
@@ -228,6 +246,7 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
               )}
             </div>
             <LaBadge intent="info" variant="outline" size="sm">Beta</LaBadge>
+            {locationTag}
           </Link>
         )}
 

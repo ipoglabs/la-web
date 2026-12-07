@@ -13,8 +13,9 @@ import { getFeaturedListings } from "@/app/actions/getFeaturedListings";
 import { useCountryConfig } from "@/lib/hooks/useCountryConfig";
 import { useVisibleCategories } from "@/components/country/VisibleCategoriesProvider";
 import { LaSearchBar, type SearchQuery } from "@/components/la-search-bar";
-import { LocationPicker, type LocationValue } from "@/components/location-picker";
+import { LocationPicker } from "@/components/location-picker";
 import { useSavedLocations } from "@/lib/hooks/useSavedLocations";
+import { useCurrentLocationStore } from "@/lib/stores/currentLocationStore";
 import { useRecentSearches, type RecentSearch } from "@/lib/hooks/use-recent-searches";
 import { usePopularSearches, type PopularSearchItem } from "@/lib/hooks/use-popular-searches";
 import { LaSkeleton } from "@/components/la";
@@ -62,7 +63,10 @@ export default function LandingPage() {
   const router = useRouter();
   const submitAlert = useSubmitAlert();
   const [alertOpen, setAlertOpen] = React.useState(false);
-  const [pickedLocation, setPickedLocation] = React.useState<LocationValue | null>(null);
+  // Shared store (not local state) so the AppHeader can show the picked
+  // location next to the Beta badge, and it survives a reload.
+  const pickedLocation = useCurrentLocationStore((s) => s.location);
+  const setPickedLocation = useCurrentLocationStore((s) => s.setLocation);
   const { config: countryConfig, countryCode } = useCountryConfig();
   const { savedLocations, saveLocation, saveSuggestion, removeSavedLocationById } = useSavedLocations();
   const { recents } = useRecentSearches();
