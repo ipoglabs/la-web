@@ -42,6 +42,8 @@ export interface ListingImage {
 export interface KeyValueRow {
   key: string;
   value: string;
+  /** One-line seller point shown with ❌ instead of ✅. */
+  cross?: boolean;
 }
 
 /**

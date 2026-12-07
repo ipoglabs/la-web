@@ -10,6 +10,7 @@
 
 import { CATEGORIES } from "@/config/categories";
 import type { FormSection, PostFormSchemaData } from "../types";
+import { goodToKnowFieldFor } from "../goodToKnow";
 import { getDefaultPropertySchema } from "./property";
 import { vehiclesSections } from "./vehicles";
 import { jobsSections } from "./jobs";
@@ -62,6 +63,19 @@ const BUILDERS: Record<string, SectionsBuilder> = {
 };
 
 export function getDefaultSchema(category: string, subcategory: string, country: string): PostFormSchemaData | null {
+  const schema = buildDefaultSchema(category, subcategory, country);
+  if (!schema) return null;
+  // Good To Know carries its category's examples, hint and limits.
+  return {
+    ...schema,
+    sections: schema.sections.map((section) => ({
+      ...section,
+      fields: section.fields.map((f) => (f.type === "goodToKnow" ? goodToKnowFieldFor(category, f) : f)),
+    })),
+  };
+}
+
+function buildDefaultSchema(category: string, subcategory: string, country: string): PostFormSchemaData | null {
   // Property predates this registry and keeps its own limits/version.
   if (category === "Property") return getDefaultPropertySchema(subcategory, country);
 

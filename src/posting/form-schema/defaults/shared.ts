@@ -23,7 +23,8 @@ export const GOOD_TO_KNOW_FIELD: FormFieldDef = {
   key: "goodToKnow",
   type: "goodToKnow",
   label: "Good To Know",
-  hint: "Add any extra detail buyers should know, e.g. Parking → Available.",
+  // Hint, examples and limits are filled in per category by getDefaultSchema
+  // (posting/form-schema/goodToKnow.ts → goodToKnowFieldFor).
 };
 
 export const basics: FormSection = {

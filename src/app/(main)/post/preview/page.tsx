@@ -23,7 +23,7 @@ import { getSpecs } from "@/posting/config/getSpecs";
 import type { FieldSpec } from "@/posting/config/types";
 import { isDynamicFormCategory } from "@/posting/form-schema/rollout";
 import { schemaToSpecs } from "@/posting/form-schema/schemaToSpecs";
-import { normalizeGoodToKnow } from "@/posting/form-schema/goodToKnow";
+import { goodToKnowPointText, normalizeGoodToKnow } from "@/posting/form-schema/goodToKnow";
 import { singaporeShortLetError } from "@/posting/form-schema/singaporeShortLets";
 import { usePostFormSchema } from "@/lib/hooks/usePostFormSchema";
 import { useCountryConfig } from "@/lib/hooks/useCountryConfig";
@@ -237,10 +237,16 @@ export default function PreviewPage() {
       });
     }
 
-    // Seller's own Good To Know points, as their own label/value rows.
-    for (const point of normalizeGoodToKnow((data as unknown as Record<string, unknown>).goodToKnow)?.points ?? []) {
-      groups.categorySpecific.push({ title: point.label, value: point.value });
-    }
+    // Seller's own Good To Know points: older label/value pairs as their own
+    // rows, one-line points as ✅ lines under the section title they picked.
+    const gtk = normalizeGoodToKnow((data as unknown as Record<string, unknown>).goodToKnow);
+    gtk?.points.forEach((point, i) => {
+      if (point.label && point.value) {
+        groups.categorySpecific.push({ title: point.label, value: point.value });
+      } else {
+        groups.categorySpecific.push({ title: i === 0 ? gtk.title : "", value: `${point.cross ? "❌" : "✅"} ${goodToKnowPointText(point)}` });
+      }
+    });
 
     return groups;
   }, [data, specs, optionLabels, countryConfig]);

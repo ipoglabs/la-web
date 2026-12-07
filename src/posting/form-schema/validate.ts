@@ -92,7 +92,7 @@ function validateField(
   if (field.type === "goodToKnow") {
     const gtk = normalizeGoodToKnow(data[field.key]);
     if (!gtk) return field.required ? `Please add at least one ${field.label} point.` : null;
-    return goodToKnowError(gtk);
+    return goodToKnowError(gtk, field);
   }
 
   const value = data[field.key];

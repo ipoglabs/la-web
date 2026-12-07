@@ -8,12 +8,13 @@
 import React from "react";
 import { LaInput, LaSearchTextbar, LaSkeleton, LaTagInput, LaTextarea } from "@/components/la";
 import { RichTextEditor } from "@/components/rich-text-editor/RichTextEditor";
-import { GoodToKnowEditor, type GoodToKnowPoint } from "@/components/good-to-know/GoodToKnow";
+import { GoodToKnowSingle, type GoodToKnowLine } from "@/components/good-to-know/goodtoknow-single";
 import { DateInput } from "@/components/date-input";
 import { ToggleButtonGroup, ToggleGroupButton } from "@/components/toggle-group/CompoundToggleGroup";
 import { usePostFormStore } from "../store/postFormStore";
 import { sanitizeAdTitle } from "@/posting/validation/sanitizeAdTitle";
 import { normalizeWebLink } from "@/posting/form-schema/validate";
+import { goodToKnowExamples, goodToKnowHint, goodToKnowLimits, goodToKnowPointText } from "@/posting/form-schema/goodToKnow";
 import { CUSTOM_OPTION, GOOD_TO_KNOW, PLACE_TAG, acceptsCustomOption, isFieldVisible, type FormFieldDef, type GoodToKnowValue, type PostFormSchemaData } from "@/posting/form-schema/types";
 import { cn } from "@/lib/utils";
 
@@ -113,7 +114,11 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
 
   const errorId = `${field.key}-error`;
   const hintId = `${field.key}-hint`;
-  const describedBy = error ? errorId : field.hint || titleStripped ? hintId : undefined;
+  // Good To Know falls back to its category's examples only when the DB
+  // form has no hint of its own (a form not yet synced).
+  const category = usePostFormStore((s) => s.category);
+  const hint = field.type === "goodToKnow" ? field.hint ?? goodToKnowHint(category) : field.hint;
+  const describedBy = error ? errorId : hint || titleStripped ? hintId : undefined;
 
   const footer = error ? (
     <p id={errorId} role="alert" className="text-sm font-medium text-rose-600">
@@ -123,9 +128,9 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
     <p id={hintId} role="status" className="text-sm font-medium text-amber-700">
       Titles can only use letters, numbers, spaces and . , - & ' ( ) / + (other characters were removed).
     </p>
-  ) : field.hint ? (
+  ) : hint ? (
     <p id={hintId} className="text-sm text-slate-500">
-      {field.hint}
+      {hint}
     </p>
   ) : null;
 
@@ -133,7 +138,7 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
   if (field.type === "goodToKnow") {
     return (
       <div data-field={field.key} className="flex flex-col gap-2">
-        <GoodToKnowField value={value as GoodToKnowValue | undefined} onChange={set} />
+        <GoodToKnowField field={field} value={value as GoodToKnowValue | undefined} onChange={set} category={category} />
         {footer}
       </div>
     );
@@ -364,22 +369,33 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
 }
 
 // ── Good To Know ─────────────────────────────────────────────────────────────
-// GoodToKnowEditor keeps its own row state and only reads its initial props,
-// so it's seeded once from the store (edit mode brings saved points back)
-// and every change is written back as { title, points }.
+// One line per point (GoodToKnowSingle, shown as a ✅ checklist), seeded once
+// from the store — edit mode brings saved points back, older label + value
+// points as "Label - value" — and every change is written back as
+// { title, points } with each line in `label` and an empty `value`.
+
+const toPoint = (l: GoodToKnowLine) => ({ label: l.text, value: "", ...(l.cross ? { cross: true } : {}) });
 
 function GoodToKnowField({
+  field,
   value,
   onChange,
+  category,
 }: {
+  field: FormFieldDef;
   value: GoodToKnowValue | undefined;
   onChange: (next: GoodToKnowValue) => void;
+  category?: string;
 }) {
   const [initial] = React.useState(() => ({
     title: value?.title ?? GOOD_TO_KNOW.titles[0],
-    points: value?.points?.length ? value.points : [{ label: "", value: "" }],
+    lines: (value?.points ?? [])
+      .map((p) => ({ text: goodToKnowPointText(p), cross: p.cross }))
+      .filter((l) => l.text),
   }));
-  const latest = React.useRef(initial);
+  const latest = React.useRef({ title: initial.title, points: initial.lines.map(toPoint) });
+
+  const limits = goodToKnowLimits(field);
 
   const emit = (patch: Partial<GoodToKnowValue>) => {
     latest.current = { ...latest.current, ...patch };
@@ -387,13 +403,19 @@ function GoodToKnowField({
   };
 
   return (
-    <GoodToKnowEditor
-      maxPoints={GOOD_TO_KNOW.maxPoints}
+    <GoodToKnowSingle
+      // Limits, examples and the character rule come from the DB form field.
+      maxLines={limits.maxPoints}
+      lineMax={limits.textMax}
       titleOptions={[...GOOD_TO_KNOW.titles]}
       defaultTitle={initial.title}
-      initialPoints={initial.points}
+      initialLines={initial.lines}
+      examples={field.examples?.length ? field.examples : goodToKnowExamples(category)}
       onTitleChange={(title) => emit({ title })}
-      onChange={(points: GoodToKnowPoint[]) => emit({ points: points.map(({ label, value: v }) => ({ label, value: v })) })}
+      onChange={(lines) => emit({ points: lines.map(toPoint) })}
+      // "adTitle" = same characters as Adv Title — no emoji or other symbols.
+      sanitize={limits.adTitleChars ? sanitizeAdTitle : undefined}
+      sanitizeNote="Points can only use letters, numbers, spaces and . , - & ' ( ) / + (other characters were removed)."
     />
   );
 }

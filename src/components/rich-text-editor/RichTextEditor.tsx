@@ -1,9 +1,6 @@
 "use client";
 
 import { useRef, useState, useCallback, useEffect } from "react";
-import {
-  Heading2,
-} from "lucide-react";
 import { TE_BoldIcon, TE_ItalicIcon, TE_UnderlineIcon, TE_StrikethroughIcon } from "@/components/icons/la-icons";
 import { TE_BulletListIcon, TE_NumberListIcon } from "@/components/icons/la-icons";
 import { TE_QuoteIcon } from "@/components/icons/la-icons";
@@ -33,7 +30,6 @@ const TOOLBAR = [
   { key: "insertOrderedList",      command: "insertOrderedList",   icon: TE_NumberListIcon, label: "Number List",   type: "toggle" },
   { divider: true },
   // Group 3 — block (command is always "formatBlock"; value is the block tag)
-  { key: "block-h2",               command: "formatBlock",         icon: Heading2,         label: "Title",         type: "block",  value: "h2" },
   { key: "block-blockquote",       command: "formatBlock",         icon: TE_QuoteIcon,      label: "Quote",         type: "block",  value: "blockquote" },
 ] as const;
 
@@ -185,7 +181,7 @@ export function RichTextEditor({
                       : "text-slate-700 hover:bg-slate-200 hover:text-slate-900 active:bg-slate-200"
                   )}
                 >
-                  <item.icon className="h-4 w-4" strokeWidth={active ? 2.5 : 2} />
+                  <item.icon className="h-4 w-4" />
                   <span className="sr-only">{item.label}</span>
                 </button>
               );

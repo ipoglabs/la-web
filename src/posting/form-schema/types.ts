@@ -23,15 +23,16 @@ export type FormFieldType =
  *  picked plus their label/value points (empty rows dropped). */
 export interface GoodToKnowValue {
   title: string;
-  points: { label: string; value: string }[];
+  /** `cross`: a one-line point shown with ❌ instead of ✅ (e.g. "No smoking"). */
+  points: { label: string; value: string; cross?: boolean }[];
 }
 
 /** Title choices and limits shared by the editor, validation and the listing page. */
 export const GOOD_TO_KNOW = {
   titles: ["Good To Know", "Key Details", "At a Glance", "Highlights", "Quick Facts"],
-  maxPoints: 10,
-  labelMax: 40,
-  valueMax: 60,
+  maxPoints: 7,
+  /** Each point is one short line, e.g. "Water supply 24 hrs". */
+  textMax: 80,
 } as const;
 
 /** Allowed characters and length for a "place" tag — shared by the form and the server. */
@@ -72,16 +73,21 @@ export interface FormFieldDef {
   /** Numeric: value must be strictly < this other field's value (e.g. a deal
    *  price below the Was price — an equal price isn't a deal). */
   ltField?: string;
-  /** Text / textarea / richtext: max characters of visible text (HTML tags not counted). */
+  /** Text / textarea / richtext: max characters of visible text (HTML tags not counted).
+   *  Good To Know: max characters per point. */
   maxLength?: number;
-  /** Text rules: "adTitle" = letters, digits, spaces and . , - only
+  /** Text rules: "adTitle" = letters, digits, spaces and . , - & ' ( ) / + only
+   *  (Good To Know: the same rule for each point)
    *  (stripped while typing, rejected by the server).
    *  Tags rules: "place" = each tag is a place name — letters, digits,
    *  spaces and . ' & - (e.g. "Stoke-on-Trent", "St. John's Wood").
    *  Text rules: "url" = a web link starting with http:// or https://. */
   format?: "adTitle" | "place" | "url";
-  /** Tags / multiselect: most entries allowed (shows an "n/max" counter on tags). */
+  /** Tags / multiselect: most entries allowed (shows an "n/max" counter on tags).
+   *  Good To Know: most points. */
   maxItems?: number;
+  /** Good To Know: example points shown as the empty rows' placeholders. */
+  examples?: string[];
   /** Select: "dropdown" shows a type-to-search box (LaSearchTextbar) instead
    *  of chips — for long lists (car makes, states) that would be a wall of
    *  chips. Default chips. */

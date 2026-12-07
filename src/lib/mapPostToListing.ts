@@ -3,7 +3,7 @@ import type { IPost } from "@/models/post";
 import { type LeanPost, resolvePostId, resolvePrice, resolveDetailsLabel, mapStatus, currencySymbolFor, localeFor } from "@/lib/mapPostToFeaturedItem";
 import { sanitizeDescriptionToHtml } from "@/lib/sanitizeDescription";
 import type { FormFieldDef, PostFormSchemaData } from "@/posting/form-schema/types";
-import { normalizeGoodToKnow } from "@/posting/form-schema/goodToKnow";
+import { goodToKnowPointText, normalizeGoodToKnow } from "@/posting/form-schema/goodToKnow";
 
 /** Subset of the real User doc this mapper needs — pass a `.populate("ownerId", ...)` result. */
 export type LeanOwner = {
@@ -132,9 +132,11 @@ function buildGoodToKnow(post: LeanPost, sellerName: string, hasForm: boolean): 
 
 function buildSellerFacts(post: LeanPost): Listing["sellerFacts"] {
   const gtk = normalizeGoodToKnow((post.attributes as Record<string, unknown> | undefined)?.goodToKnow);
+  // Older points are label + value pairs; newer ones are one line (in
+  // `label`, empty `value`) and show as a ✅ line in ListingUserFacts.
   const rows = (gtk?.points ?? [])
-    .filter((p) => p.label && p.value)
-    .map((p) => ({ key: p.label, value: p.value }));
+    .filter((p) => goodToKnowPointText(p))
+    .map((p) => (p.label && p.value ? { key: p.label, value: p.value } : { key: goodToKnowPointText(p), value: "", ...(p.cross ? { cross: true } : {}) }));
   return gtk && rows.length ? { title: gtk.title, rows } : undefined;
 }
 

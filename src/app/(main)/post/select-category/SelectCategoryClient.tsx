@@ -112,7 +112,7 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
 
   return (
     <main className="min-h-[calc(100vh-70px)] flex flex-col bg-gray-50">
-      <div className="flex-1 flex flex-col items-center px-4 pt-8 pb-6">
+      <div className="flex flex-col items-center px-4 pt-8 pb-16">
         <PageHeader
           title="Select a Category"
           description="Pick the category that matches your advertisement."
@@ -122,7 +122,6 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
           {/* ── Phase A: no selection yet — icon card grid ── */}
           {!currentCategory && (
             <div className="flex flex-col items-center gap-4">
-              <p className="text-base font-semibold text-slate-700 text-center">Select a category</p>
               <div className="grid grid-cols-3 gap-3 w-full">
                 {categories.map((cat) => {
                   const CatIcon = resolveCardIcon(cat.cardIcon) ?? LayoutGrid;
