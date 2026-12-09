@@ -12,6 +12,7 @@ import { recordOptionRequests } from "@/posting/form-schema/optionRequests";
 import connectDB from "@/lib/db";
 import Post from "@/models/post";
 import { getSession } from "@/lib/auth";
+import { AD_PHONE_ERROR, isAllowedAdPhone } from "@/lib/adPhone";
 import { deleteImageVariants } from "@/lib/media/imageVariants";
 import { sendListingStatusEmail } from "@/lib/listings/sendListingStatusEmail";
 import { isEmailMutedUser } from "@/lib/emailMutedUsers";
@@ -351,6 +352,12 @@ export async function updatePost(
 
     if (errors.length) {
       return { ok: false, error: errors.join(" • ") };
+    }
+
+    // The ad's phone must be the seller's own verified number, or the one it
+    // already had (lib/adPhone.ts).
+    if (!(await isAllowedAdPhone(session.userId, effective.seller_info.phone, current.seller_info?.phone))) {
+      return { ok: false, error: AD_PHONE_ERROR };
     }
 
     // ----- DB-driven form schema -----

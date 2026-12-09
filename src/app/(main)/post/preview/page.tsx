@@ -27,6 +27,7 @@ import { goodToKnowPointText, normalizeGoodToKnow } from "@/posting/form-schema/
 import { singaporeShortLetError } from "@/posting/form-schema/singaporeShortLets";
 import { usePostFormSchema } from "@/lib/hooks/usePostFormSchema";
 import { useCountryConfig } from "@/lib/hooks/useCountryConfig";
+import { AdPhonePicker } from "./AdPhonePicker";
 import SubmitProgressModal, {
   SUBMIT_STEPS,
   type SubmitStepStatus,
@@ -517,7 +518,8 @@ export default function PreviewPage() {
 />
           )}
 
-          {/* CONTACT (NO CHANGE) */}
+          {/* CONTACT — name and email from the profile; the phone can be
+              any of the account's numbers or another one verified by SMS code */}
           <ReviewDetailsSection
             title="Contact"
             hideChange
@@ -525,10 +527,19 @@ export default function PreviewPage() {
             dataProvider={[
               { title: "Name", value: sellerInfo.name || "—" },
               { title: "Email", value: sellerInfo.email || "—" },
-              { title: "Phone", value: sellerInfo.phone || "—" },
             ]}
             isLastItem
-          />
+          >
+            <AdPhonePicker
+              accountNumbers={[user?.primaryNumber, user?.secondaryNumber1, user?.secondaryNumber2].filter(
+                (n): n is string => !!n,
+              )}
+              value={sellerInfo.phone}
+              onChange={(phone) =>
+                usePostFormStore.setState((s) => ({ sellerInfo: { ...s.sellerInfo, phone } }))
+              }
+            />
+          </ReviewDetailsSection>
 
           <PostFooter
             showBack

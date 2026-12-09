@@ -11,6 +11,7 @@ import { isCategoryOpen } from "@/lib/visibleCategories";
 import { sendListingStatusEmail } from "@/lib/listings/sendListingStatusEmail";
 import { isEmailMutedUser } from "@/lib/emailMutedUsers";
 import { getVerificationStatus } from "@/lib/verification";
+import { AD_PHONE_ERROR, isAllowedAdPhone } from "@/lib/adPhone";
 import { logActivity } from "@/lib/activityLog";
 import {
   getSubmissionSchema,
@@ -354,6 +355,11 @@ export async function addPost(
 
     if (errors.length) {
       return { ok: false, error: errors.join(" • ") };
+    }
+
+    // The ad's phone must be the seller's own verified number (lib/adPhone.ts).
+    if (!(await isAllowedAdPhone(session.userId, postData.seller_info.phone))) {
+      return { ok: false, error: AD_PHONE_ERROR };
     }
 
     // Market this post belongs to, from the same country cookie the rest of

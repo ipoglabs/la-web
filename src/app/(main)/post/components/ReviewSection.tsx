@@ -1,5 +1,6 @@
 "use client";
 
+import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ReviewFields from "./ReviewFields";
@@ -24,6 +25,9 @@ interface ReviewSectionProps {
 
   // ✅ NEW: callback from parent
   onChange?: (route: string) => void;
+
+  /** Extra content under the fields (e.g. the Contact section's phone picker). */
+  children?: React.ReactNode;
 }
 
 function ReviewDetailsSection({
@@ -37,6 +41,7 @@ function ReviewDetailsSection({
   hideChange = false,
   showAutoFillHint = false,
   onChange,
+  children,
 }: ReviewSectionProps) {
   const router = useRouter();
 
@@ -131,6 +136,8 @@ function ReviewDetailsSection({
           />
         </div>
       )}
+
+      {children}
 
       {/* Autofill hint */}
       {hideChange && showAutoFillHint && (
