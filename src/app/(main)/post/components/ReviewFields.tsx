@@ -35,7 +35,8 @@ const ReviewFields: React.FC<ReviewFieldsProps> = ({
 
   return (
     <div className="mb-3.5">
-      <div className="font-semibold text-sm text-gray-700 mb-1">{title}</div>
+      {/* No label when the section heading already says it (e.g. Category) */}
+      {title && <div className="font-semibold text-sm text-gray-700 mb-1">{title}</div>}
       <div className="font-normal text-sm text-gray-600">{content}</div>
     </div>
   );

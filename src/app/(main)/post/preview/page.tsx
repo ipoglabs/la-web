@@ -460,7 +460,7 @@ export default function PreviewPage() {
   onChange={handleChangeNavigation}
   dataProvider={[
     {
-      title: "Category",
+      title: "",
       value: `${data.category} ➝ ${data.subcategory}`,
     },
   ]}
