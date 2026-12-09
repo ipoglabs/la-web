@@ -88,6 +88,7 @@ interface SubFilterMap {
 const LISTED_BY: Record<string, string> = {
   owner: "Owner",
   agent: "Agent",
+  middleman: "Middleman",
   builder: "Builder",
   developer: "Builder",
   tenant: "Tenant",

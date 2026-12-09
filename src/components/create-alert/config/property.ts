@@ -38,6 +38,7 @@ export const property: MainCategory = {
           options: [
             { label: "Owner", value: "owner" },
             { label: "Agent", value: "agent" },
+            { label: "Middleman", value: "middleman" },
           ],
         },
         // India only (lib/listing-filters.ts): owners' listings and agents charging none.
@@ -94,6 +95,7 @@ export const property: MainCategory = {
           options: [
             { label: "Owner",   value: "owner"   },
             { label: "Agent",   value: "agent"   },
+            { label: "Middleman", value: "middleman" },
             { label: "Builder", value: "builder" },
           ],
         },
@@ -126,6 +128,7 @@ export const property: MainCategory = {
             { label: "Owner / Live-in landlord", value: "owner"  },
             { label: "Current tenant",           value: "tenant" },
             { label: "Agent",                    value: "agent"  },
+            { label: "Middleman",                value: "middleman" },
           ],
         },
       ],
@@ -154,6 +157,7 @@ export const property: MainCategory = {
           options: [
             { label: "Owner",                value: "owner"      },
             { label: "Agent",                value: "agent"      },
+            { label: "Middleman",            value: "middleman"  },
             { label: "Hostel / PG Operator", value: "operator"   },
             { label: "University",           value: "university" },
           ],
@@ -174,6 +178,7 @@ export const property: MainCategory = {
           options: [
             { label: "Owner",   value: "owner"   },
             { label: "Agent",   value: "agent"   },
+            { label: "Middleman", value: "middleman" },
             { label: "Builder", value: "builder" },
           ],
         },
@@ -217,6 +222,7 @@ export const property: MainCategory = {
           options: [
             { label: "Owner",             value: "owner"   },
             { label: "Agent",              value: "agent"   },
+            { label: "Middleman",          value: "middleman" },
             { label: "Property Manager",   value: "manager" },
           ],
         },
@@ -276,6 +282,7 @@ export const property: MainCategory = {
           options: [
             { label: "Owner",   value: "owner"   },
             { label: "Agent",   value: "agent"   },
+            { label: "Middleman", value: "middleman" },
             { label: "Builder", value: "builder" },
           ],
         },

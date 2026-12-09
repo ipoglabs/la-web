@@ -32,6 +32,7 @@ const FACING = opts(["North", "South", "East", "West", "North-East", "North-West
 const listedByOptions = (country: string, { builder = true } = {}): FormFieldOption[] => [
   { value: "Owner", label: "Owner" },
   { value: "Agent", label: "Agent" },
+  { value: "Middleman", label: "Middleman" },
   ...(builder ? [{ value: "Builder", label: country === "IN" ? "Builder" : "Developer" }] : []),
 ];
 /** UK listings show the council tax band and EPC rating (Rightmove, Zoopla). */
@@ -93,6 +94,7 @@ const COMMERCIAL_RENT_PERIODS: Record<string, (area: string) => FormFieldOption[
 const studentListedByOptions = (country: string): FormFieldOption[] => [
   { value: "Owner", label: "Owner" },
   { value: "Agent", label: "Agent" },
+  { value: "Middleman", label: "Middleman" },
   {
     value: "Operator",
     label: country === "IN" ? "PG / Hostel Operator" : country === "GB" ? "Accommodation Provider" : "Hostel Operator",
@@ -145,6 +147,7 @@ const ROOM_LISTED_BY: FormFieldOption[] = [
   { value: "Owner", label: "Owner / Live-in landlord" },
   { value: "Tenant", label: "Current tenant" },
   { value: "Agent", label: "Agent" },
+  { value: "Middleman", label: "Middleman" },
 ];
 /** Day counts, like Holiday Rental's Minimum Stay. */
 const ROOM_MIN_STAYS: FormFieldOption[] = [
@@ -266,6 +269,7 @@ const wantedFurnishing = (country: string): FormFieldOption[] => [
 const HOLIDAY_LISTED_BY: FormFieldOption[] = [
   { value: "Owner", label: "Owner" },
   { value: "Agent", label: "Agent" },
+  { value: "Middleman", label: "Middleman" },
   { value: "Manager", label: "Property Manager" },
 ];
 const MIN_STAYS: FormFieldOption[] = [
@@ -354,11 +358,12 @@ const FLOOR_FIELDS: FormFieldDef[] = [
 ];
 
 // ── Listed By ───────────────────────────────────────────────────────────────
-// Who is posting: the owner, or a middle-man listing on the owner's behalf
-// (agent, builder, operator…). Shown as the last section of every form that
-// has it; Brokerage (agents only) moves with it.
+// Who is posting: the owner, or someone listing on the owner's behalf — an
+// agent, builder or operator, or a Middleman (family, a friend, a caretaker).
+// Shown as the last section of every form that has it; Brokerage (agents
+// only) moves with it.
 const LISTED_BY_KEYS = new Set(["listedBy", "brokerage"]);
-const LISTED_BY_HINT = "Are you the owner, or listing on the owner's behalf?";
+const LISTED_BY_HINT = "Middleman: you're listing for the owner but aren't an agent — e.g. family, a friend or a caretaker.";
 
 function moveListedByLast(sections: FormSection[]): FormSection[] {
   const moved = sections.flatMap((s) => s.fields.filter((f) => LISTED_BY_KEYS.has(f.key)));
