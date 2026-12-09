@@ -2,6 +2,7 @@
 
 import React, { useMemo } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 interface PostFooterProps {
   showCancel?: boolean;
@@ -27,6 +28,11 @@ interface PostFooterProps {
 
   showProgress?: boolean;
 }
+
+/** The "Step X / 5 · <step>" bar above Back / Next. Hidden for now — set to
+ *  true to bring it back on every post step (a page can still pass
+ *  showProgress={false} to hide it on its own). */
+const STEP_PROGRESS_ENABLED = false;
 
 const REAL_STEPS = [
   "select-category",
@@ -119,9 +125,12 @@ export default function PostFooter(props: PostFooterProps) {
       ? ((currentStepIndex + 1) / totalSteps) * 100
       : 0;
 
+  const progressVisible = STEP_PROGRESS_ENABLED && showProgress && currentStepIndex >= 0;
+
   return (
-    <div className="w-full">
-      {showProgress && currentStepIndex >= 0 && (
+    // Without the progress bar, keep a gap between the page content and the buttons.
+    <div className={cn("w-full", !progressVisible && "mt-4")}>
+      {progressVisible && (
         <div className="mb-4">
           <div className="flex justify-between text-xs text-gray-500 mb-1">
             <span>

@@ -16,6 +16,9 @@ export type DateInputProps = {
   defaultValue?: string;
   /** Emits ISO string "YYYY-MM-DD" when complete and valid, null otherwise */
   onChange?: (iso: string | null) => void;
+  /** Fires with how many digits are typed — lets a form tell an empty box
+   *  from a half-typed one (onChange sends null for both). */
+  onDigitsChange?: (count: number) => void;
   /** Field order — DMY (default) | MDY | YMD */
   inputFormat?: DateInputFormat;
   /** Separator character between parts */
@@ -153,6 +156,7 @@ export const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
       value,
       defaultValue,
       onChange,
+      onDigitsChange,
       inputFormat = "DMY",
       separator = "/",
       blurDisplay = "none",
@@ -200,6 +204,7 @@ export const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
     const applyAndEmit = React.useCallback((digits: string) => {
       const next = applyMask(digits, inputFormat, separator);
       setMasked(next);
+      onDigitsChange?.(digits.length);
       const parsed = parseDigits(digits, inputFormat);
       if (parsed && isValidDate(parsed.d, parsed.m, parsed.y)) {
         setValid(true);
@@ -211,7 +216,7 @@ export const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
         lastEmittedRef.current = "";
         onChange?.(null);
       }
-    }, [inputFormat, separator, onChange]);
+    }, [inputFormat, separator, onChange, onDigitsChange]);
 
     const derivedPlaceholder = placeholder ?? buildPlaceholder(inputFormat, separator);
 

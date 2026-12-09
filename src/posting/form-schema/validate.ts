@@ -78,10 +78,14 @@ function dateLimitError(field: FormFieldDef, value: unknown, opts: ValidateOptio
   if (opts.saved && isoDay(opts.saved[field.key]) === day) return null;
   const today = opts.today ?? localToday();
   const slack = opts.slackDays ?? 0;
-  if (field.dateLimit === "notPast" && day < addDays(today, -slack)) return `${field.label} can't be in the past.`;
-  if (field.dateLimit === "notFuture" && day > addDays(today, slack)) return `${field.label} can't be in the future.`;
+  // Shown right under the date box, so "Date" is enough.
+  if (field.dateLimit === "notPast" && day < addDays(today, -slack)) return "Date can't be in the past.";
+  if (field.dateLimit === "notFuture" && day > addDays(today, slack)) return "Date can't be in the future.";
   return null;
 }
+
+/** A typed date that isn't a whole, real day (the form's date box is DD/MM/YYYY). */
+export const DATE_FORMAT_ERROR = "Enter a valid date (DD/MM/YYYY).";
 
 function validateField(
   field: FormFieldDef,
@@ -99,6 +103,8 @@ function validateField(
 
   if (isEmpty(value)) {
     if (!field.required) return null;
+    // A date with an "Immediately"-style chip: say both ways to answer it.
+    if (field.type === "date" && field.immediateOption) return `Choose a date or select ${field.immediateOption}.`;
     return field.type === "select" || field.type === "multiselect"
       ? `Please select ${field.label.toLowerCase()}.`
       : `${field.label} is required.`;
@@ -149,7 +155,7 @@ function validateField(
   }
 
   if (field.type === "date" && value !== field.immediateOption) {
-    if (Number.isNaN(Date.parse(String(value)))) return `${field.label} must be a valid date.`;
+    if (Number.isNaN(Date.parse(String(value)))) return DATE_FORMAT_ERROR;
     const limitError = dateLimitError(field, value, opts);
     if (limitError) return limitError;
   }

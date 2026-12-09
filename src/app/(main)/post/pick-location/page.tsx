@@ -198,6 +198,16 @@ export default function SelectLocationPage() {
     );
   };
 
+  /* ---------- profile location ---------- */
+
+  const handleUseProfileLocation = async () => {
+    if (!userLocality) return;
+    setDetecting(true);
+    const ok = await forwardGeocode(userLocality);
+    setDetecting(false);
+    if (!ok) toast.info("Couldn't find your profile location on the map. Search for it instead.");
+  };
+
   /* ---------- map pin drag ---------- */
 
   const forcedPosition =
@@ -239,10 +249,11 @@ export default function SelectLocationPage() {
 
       {/* Map Section */}
       <div className="relative w-full flex-1 mt-4">
-        {/* Search Bar */}
-        <div className="absolute top-4 left-4 right-4 z-20">
+        {/* Search bar and Use Current Location on one line */}
+        <div className="absolute top-4 left-4 right-4 z-20 flex items-center gap-2">
           {isLoaded ? (
             <Autocomplete
+              className="min-w-0 flex-1"
               onLoad={(ac) => (acRef.current = ac)}
               onPlaceChanged={handlePlaceChanged}
               options={{
@@ -254,6 +265,7 @@ export default function SelectLocationPage() {
               <input
                 type="text"
                 placeholder="Search location"
+                aria-label="Search location"
                 className="w-full bg-white border border-gray-300 px-4 py-3 rounded-xl shadow-md text-base focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -266,25 +278,48 @@ export default function SelectLocationPage() {
             <input
               type="text"
               placeholder="Search location"
-              className="w-full bg-white border border-gray-300 px-4 py-3 rounded-xl shadow-md text-base focus:outline-none"
+              aria-label="Search location"
+              className="min-w-0 flex-1 bg-white border border-gray-300 px-4 py-3 rounded-xl shadow-md text-base focus:outline-none"
               disabled
             />
           )}
-        </div>
 
-        {/* GPS button */}
-        <div className="absolute top-20 left-4 right-4 z-20 flex justify-end">
           <button
+            type="button"
             onClick={handleUseCurrentLocation}
             disabled={detecting}
+            aria-label="Use current location"
             className={cn(
-              "bg-white px-4 py-2 rounded-xl shadow-md border text-sm transition",
+              "shrink-0 whitespace-nowrap bg-white px-4 py-3 rounded-xl shadow-md border border-gray-300 text-sm font-medium text-slate-800 transition",
               detecting ? "opacity-60 cursor-not-allowed" : "hover:bg-gray-50"
             )}
           >
-            {detecting ? "Detecting…" : "📍 Use Current Location"}
+            {detecting ? (
+              "Detecting…"
+            ) : (
+              <>
+                📍<span className="hidden sm:inline"> Use Current Location</span>
+              </>
+            )}
           </button>
         </div>
+
+        {/* The seller's profile location — one tap to use it */}
+        {userLocality && (
+          <div className="absolute top-20 left-4 right-4 z-20 flex">
+            <button
+              type="button"
+              onClick={handleUseProfileLocation}
+              disabled={detecting}
+              className={cn(
+                "max-w-full truncate bg-white px-4 py-2 rounded-xl shadow-md border border-gray-300 text-sm text-slate-800 transition",
+                detecting ? "opacity-60 cursor-not-allowed" : "hover:bg-gray-50"
+              )}
+            >
+              🏠 <span className="font-medium">Profile location:</span> {userLocality}
+            </button>
+          </div>
+        )}
 
         {/* Map */}
         <div className="w-full h-[400px]">

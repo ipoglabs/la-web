@@ -153,13 +153,15 @@ export default function UploadPhotoPage() {
 
   return (
     <>
-      <main className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-8">
+      {/* Starts at the top instead of centring in a full-height screen, which
+          left a big empty gap above and below the drop zone. */}
+      <main className="flex flex-col items-center bg-gray-50 p-8">
         <PageHeader
           title="Upload Photos"
-          description="Add photos to make your advertisement stand out (JPG, PNG, WebP, GIF, HEIC / HEIF)."
+          description="Add photos to make your advertisement stand out."
         />
 
-        <div className="w-full max-w-xl mt-6">
+        <div className="w-full max-w-xl">
 
           {/* Processing indicator */}
           {processing && (
@@ -192,11 +194,16 @@ export default function UploadPhotoPage() {
             tabIndex={0}
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && inputRef.current?.click()}
           >
-            <p className="text-gray-500 mb-2 text-center">
+            <p className="text-slate-700 mb-1 text-center">
               Drag &amp; drop photos here, or click to browse
             </p>
-            <p className="text-xs text-gray-400 mb-2">
-              {images?.length || 0} / {maxImages} photos
+            {/* The formats the picker accepts (ALLOWED_EXTENSIONS). There's no
+                size cap: every photo is resized and compressed before upload. */}
+            <p className="text-sm text-slate-500 mb-1 text-center">
+              JPG, PNG, WEBP, GIF or HEIC · up to {maxImages} photos
+            </p>
+            <p className="text-sm text-slate-500 mb-2">
+              {images?.length || 0} / {maxImages} added
             </p>
             <input
               ref={inputRef}

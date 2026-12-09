@@ -13,7 +13,7 @@ import { DateInput } from "@/components/date-input";
 import { ToggleButtonGroup, ToggleGroupButton } from "@/components/toggle-group/CompoundToggleGroup";
 import { usePostFormStore } from "../store/postFormStore";
 import { sanitizeAdTitle } from "@/posting/validation/sanitizeAdTitle";
-import { normalizeWebLink } from "@/posting/form-schema/validate";
+import { DATE_FORMAT_ERROR, normalizeWebLink } from "@/posting/form-schema/validate";
 import { goodToKnowExamples, goodToKnowHint, goodToKnowLimits, goodToKnowPointText } from "@/posting/form-schema/goodToKnow";
 import { CUSTOM_OPTION, GOOD_TO_KNOW, PLACE_TAG, acceptsCustomOption, isFieldVisible, type FormFieldDef, type GoodToKnowValue, type PostFormSchemaData } from "@/posting/form-schema/types";
 import { cn } from "@/lib/utils";
@@ -106,6 +106,8 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
   // Ad titles drop disallowed characters as they're typed — say so, rather
   // than letting "(", "&" or "/" vanish without a word.
   const [titleStripped, setTitleStripped] = React.useState(false);
+  // Date fields: digits typed in the box, so a half-typed date gets its own error.
+  const [dateDigits, setDateDigits] = React.useState(0);
 
   const set = (v: unknown) => {
     (setField as (k: string, v: unknown) => void)(field.key, v);
@@ -299,6 +301,9 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
     // date; typing a date unselects it.
     case "date": {
       const immediate = field.immediateOption !== undefined && value === field.immediateOption;
+      // A half-typed date (e.g. 20/08/26) saves nothing, so the check sees an
+      // empty field — tell the seller to finish the date, not that it's required.
+      const dateError = error && dateDigits > 0 && !value ? DATE_FORMAT_ERROR : error;
       const dateInput = (
         <DateInput
           // Remount when "Immediately" toggles so half-typed digits are cleared
@@ -307,9 +312,10 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
           label={field.label}
           value={typeof value === "string" && !immediate ? value : ""}
           onChange={(iso) => set(iso ?? "")}
+          onDigitsChange={setDateDigits}
           inputFormat="DMY"
           blurDisplay="long"
-          error={error}
+          error={dateError}
         />
       );
       control = field.immediateOption ? (
@@ -319,7 +325,10 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
             singleSelect
             className="sm:w-auto sm:shrink-0"
             value={immediate ? [field.immediateOption] : []}
-            onChange={(v) => set(v[0] ?? "")}
+            onChange={(v) => {
+              setDateDigits(0); // the box remounts empty
+              set(v[0] ?? "");
+            }}
           >
             <ToggleGroupButton value={field.immediateOption}>{field.immediateOption}</ToggleGroupButton>
           </ToggleButtonGroup>

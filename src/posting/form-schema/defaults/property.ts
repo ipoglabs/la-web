@@ -332,20 +332,29 @@ const BATHS: FormFieldDef = { key: "baths", type: "select", label: "Baths", opti
 const BEDS_WITH_STUDIO: FormFieldDef = { ...BEDS, options: counts(0, 5, "Studio") };
 const bedsBaths = (opts: { studio?: boolean } = {}): FormFieldDef[] => [opts.studio ? BEDS_WITH_STUDIO : BEDS, BATHS];
 
+// The exact floor the seller types (0 = ground). Search's Ground / Low / Mid /
+// High floor-level buckets (lib/postFilterQuery FLOOR_LEVEL_TO_FLOOR) read this
+// number alone. Total Floors was dropped from the form; older posts keep theirs.
 const FLOOR_FIELDS: FormFieldDef[] = [
-  { key: "floor", type: "select", label: "Floor", options: counts(0, 10, "Ground"), lteField: "totalFloors" },
-  { key: "totalFloors", type: "select", label: "Total Floors", options: counts(1, 10) },
+  { key: "floor", type: "number", label: "Floor Level", min: 0, max: 200, hint: "Enter 0 for the ground floor.", width: "half" },
 ];
 
-/** Lease lengths in months; 11 months is the standard Indian rental agreement. */
-function leaseTermOptions(country: string): FormFieldOption[] {
-  const months = country === "IN" ? [1, 3, 6, 11, 12, 24] : [1, 3, 6, 12, 24];
+// ── Listed By ───────────────────────────────────────────────────────────────
+// Who is posting: the owner, or a middle-man listing on the owner's behalf
+// (agent, builder, operator…). Shown as the last section of every form that
+// has it; Brokerage (agents only) moves with it.
+const LISTED_BY_KEYS = new Set(["listedBy", "brokerage"]);
+const LISTED_BY_HINT = "Are you the owner, or listing on the owner's behalf?";
+
+function moveListedByLast(sections: FormSection[]): FormSection[] {
+  const moved = sections.flatMap((s) => s.fields.filter((f) => LISTED_BY_KEYS.has(f.key)));
+  if (!moved.some((f) => f.key === "listedBy")) return sections;
   return [
-    ...months.map((m) => ({
-      value: String(m),
-      label: m === 12 ? "1 year" : m === 24 ? "2 years" : `${m} ${m === 1 ? "month" : "months"}`,
-    })),
-    { value: "36", label: "3+ years" },
+    ...sections.map((s) => ({ ...s, fields: s.fields.filter((f) => !LISTED_BY_KEYS.has(f.key)) })),
+    {
+      title: "Listed By",
+      fields: moved.map((f) => (f.key === "listedBy" ? { ...f, hint: f.hint ?? LISTED_BY_HINT } : f)),
+    },
   ];
 }
 
@@ -437,7 +446,6 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
             ...FLOOR_FIELDS,
             { key: "parkingSpaces", type: "select", label: "Parking Spaces", options: counts(0, 3, "None") },
             { key: "available_from", type: "date", label: "Available From", required: true, immediateOption: "Immediately", dateLimit: "notPast" },
-            { key: "leaseTerm", type: "select", label: "Lease Term", options: leaseTermOptions(country) },
             ...(country === "GB"
               ? []
               : ([
@@ -545,7 +553,6 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
                 ] satisfies FormFieldDef[])
               : []),
             { key: "available_from", type: "date", label: "Available From", width: "half", dateLimit: "notPast" },
-            { key: "leaseTerm", type: "select", label: "Lease Term", options: leaseTermOptions(country), showWhen: forRent },
           ],
         },
         {
@@ -1018,8 +1025,9 @@ function applyLimits(field: FormFieldDef): FormFieldDef {
 }
 
 export function getDefaultPropertySchema(subcategory: string, country: string): PostFormSchemaData | null {
-  const sections = buildSections(subcategory, country);
-  if (!sections) return null;
+  const built = buildSections(subcategory, country);
+  if (!built) return null;
+  const sections = moveListedByLast(built);
   return {
     category: CATEGORY,
     subcategory,
