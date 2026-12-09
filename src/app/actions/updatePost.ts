@@ -152,6 +152,8 @@ export async function updatePost(
         pullString(formData.get("sellerInfo.phone")) ||
         pullString(formData.get("contactPhone")) ||
         pullString(formData.get("contactNumber")),
+      // Sent by the post form on every save; absent (older clients) keeps the saved choice.
+      showPhone: formData.has("seller_info.showPhone") ? formData.get("seller_info.showPhone") === "true" : undefined,
     };
 
     // ----- Images: R2 URLs already uploaded client-side -----
@@ -189,6 +191,7 @@ export async function updatePost(
         name: seller_info.name ?? current.seller_info?.name,
         email: seller_info.email ?? current.seller_info?.email,
         phone: seller_info.phone ?? current.seller_info?.phone,
+        showPhone: seller_info.showPhone ?? current.seller_info?.showPhone ?? false,
       },
 
       // Always ensure ownerId is set to session user for this edit

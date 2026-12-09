@@ -26,6 +26,7 @@ export function buildPostFormData(data: StoreState, schema?: PostFormSchemaData 
   fd.append("seller_info.name", data.sellerInfo?.name || "");
   fd.append("seller_info.email", data.sellerInfo?.email || "");
   fd.append("seller_info.phone", data.sellerInfo?.phone || "");
+  fd.append("seller_info.showPhone", data.sellerInfo?.showPhone ? "true" : "false");
 
   (data.images || []).forEach((img: any) => {
     if (img instanceof File) {

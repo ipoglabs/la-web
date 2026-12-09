@@ -9,11 +9,16 @@
  * adding a number on /profile (sendOtp / verifyOtp, channel "phone"). Only a
  * verified number is handed to `onChange`; addPost / updatePost check it
  * again on the server (lib/adPhone.ts).
+ *
+ * Under it, the same "Visible to buyers / Hidden — reachable via Chat only"
+ * switch as each number on /profile, saved on the ad as seller_info.showPhone
+ * (off by default).
  */
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { LaButton } from "@/components/la";
+import { Eye, EyeOff } from "lucide-react";
+import { LaButton, LaSwitch } from "@/components/la";
 import { PhoneNumberInput } from "@/components/phone-number-input/PhoneNumberInput";
 import { COUNTRIES, type Country } from "@/components/phone-number-input/countries";
 import { useCountry } from "@/components/country/CountryProvider";
@@ -36,12 +41,17 @@ export function AdPhonePicker({
   accountNumbers,
   value,
   onChange,
+  showPhone,
+  onShowPhoneChange,
 }: {
   /** The account's own verified numbers (primary first). */
   accountNumbers: string[];
   /** The phone currently on this ad. */
   value: string;
   onChange: (phone: string) => void;
+  /** Show the number to buyers on this ad (off = hidden). */
+  showPhone: boolean;
+  onShowPhoneChange: (show: boolean) => void;
 }) {
   const market = useCountry();
   const [stage, setStage] = useState<Stage>("closed");
@@ -133,6 +143,24 @@ export function AdPhonePicker({
           ))}
         </ToggleButtonGroup>
       )}
+
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-300 bg-white px-3 py-2.5">
+        <div className="flex min-w-0 items-center gap-2 text-sm text-slate-700">
+          {showPhone ? (
+            <Eye className="size-4 shrink-0 text-slate-600" strokeWidth={1.75} />
+          ) : (
+            <EyeOff className="size-4 shrink-0 text-slate-600" strokeWidth={1.75} />
+          )}
+          <span>{showPhone ? "Visible to buyers" : "Hidden — reachable via Chat only"}</span>
+        </div>
+        <LaSwitch
+          size="default"
+          checked={showPhone}
+          onCheckedChange={onShowPhoneChange}
+          aria-label="Show my number to buyers on this ad"
+          className="shrink-0"
+        />
+      </div>
 
       {stage === "closed" ? (
         <button

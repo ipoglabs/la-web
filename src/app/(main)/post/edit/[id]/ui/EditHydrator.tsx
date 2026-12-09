@@ -14,7 +14,7 @@ type AnyPost = {
   category: string;
   subcategory: string;
   location?: { address?: string; lat?: number; lng?: number };
-  seller_info?: { name: string; email: string; phone: string };
+  seller_info?: { name: string; email: string; phone: string; showPhone?: boolean };
   // plus many optional fields (property/jobs/vehicles/pets/services etc.)
   [k: string]: any;
 };
@@ -44,6 +44,7 @@ function toStoreShape(post: AnyPost): Partial<PostFormState> {
       name: post.seller_info?.name || "",
       email: post.seller_info?.email || "",
       phone: post.seller_info?.phone || "",
+      showPhone: post.seller_info?.showPhone === true,
     },
     facilities: toArray<string>(post.facilities),
   };

@@ -154,6 +154,7 @@ export default function PreviewPage() {
         user?.primaryNumber ||
         user?.secondaryNumber1 ||
         "",
+      showPhone: data.sellerInfo?.showPhone === true,
     }),
     [data.sellerInfo, user]
   );
@@ -537,6 +538,10 @@ export default function PreviewPage() {
               value={sellerInfo.phone}
               onChange={(phone) =>
                 usePostFormStore.setState((s) => ({ sellerInfo: { ...s.sellerInfo, phone } }))
+              }
+              showPhone={data.sellerInfo?.showPhone === true}
+              onShowPhoneChange={(showPhone) =>
+                usePostFormStore.setState((s) => ({ sellerInfo: { ...s.sellerInfo, showPhone } }))
               }
             />
           </ReviewDetailsSection>

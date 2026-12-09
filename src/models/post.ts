@@ -60,6 +60,8 @@ export interface IPost {
     name: string;
     phone: string;
     email: string;
+    /** Seller chose to show the number to buyers. Off (missing) = hidden — buyers reach them via Chat. */
+    showPhone?: boolean;
   };
 
   /** ===== Property / Rental / Commercial ===== */
@@ -275,6 +277,8 @@ const PostSchema = new Schema<IPost>(
       name: { type: String, required: true },
       phone: { type: String, required: true },
       email: { type: String, required: true, lowercase: true, trim: true, index: true },
+      // Off by default, like the profile's per-number "Visible to buyers" switch.
+      showPhone: { type: Boolean, default: false },
     },
 
     /** ===== Property ===== */

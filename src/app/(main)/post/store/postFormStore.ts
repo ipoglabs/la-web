@@ -14,7 +14,13 @@ import {
 } from "../wizard/imagePersistence";
 import { processImage } from "@/lib/media/processImage";
 
-export type SellerInfo = { name: string; email: string; phone: string };
+export type SellerInfo = {
+  name: string;
+  email: string;
+  phone: string;
+  /** Show the number to buyers on this ad (off = hidden, Chat only). */
+  showPhone?: boolean;
+};
 export type Location = { address: string; lat?: number; lng?: number };
 
 export type PostFormState = {
@@ -122,6 +128,7 @@ export const usePostFormStore = create<PostFormState>()(
                 user.primaryNumber ||
                 user.secondaryNumber1 ||
                 "",
+              showPhone: existing?.showPhone ?? false,
             },
           });
         },

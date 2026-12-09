@@ -179,6 +179,8 @@ export async function addPost(
         pullString(formData.get("seller_info.phone")) ||
         pullString(formData.get("sellerInfo.phone")) ||
         "",
+      // Hidden unless the seller switched it on (Review page → Contact).
+      showPhone: formData.get("seller_info.showPhone") === "true",
     };
 
     const images = getImages(formData);
