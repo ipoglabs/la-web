@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import LocationPickerMap from "@/components/LocationPickerMap";
 import PostFooter from "../components/PostFooter";
 import { useFromReview } from "../wizard/useFromReview";
-import PageHeader from "../components/PageHeader";
 import { usePostFormStore } from "../store/postFormStore";
 import { useWizardGuard } from "../wizard/guard";
 import { useAuthStore } from "@/store/authStore";
@@ -240,89 +239,90 @@ export default function SelectLocationPage() {
   return (
     <main className="min-h-screen flex flex-col bg-gray-50">
 
-      <div className="flex flex-col items-center p-8 pb-0">
-        <PageHeader
-          title="Select Location"
-          description="Select the location most relevant to your post."
-        />
-      </div>
+      {/* Map Section — the title, search and location buttons sit on the map
+          itself, so there's no blank header above it. The overlay lets map
+          drags through; only its own controls take clicks. */}
+      <div className="relative w-full flex-1">
+        <div className="pointer-events-none absolute top-4 left-4 right-4 z-20 flex flex-col items-start gap-2">
+          <h1 className="pointer-events-auto rounded-xl bg-white/95 px-4 py-2 font-display text-lg font-semibold text-slate-900 shadow-md">
+            Select Location
+          </h1>
 
-      {/* Map Section */}
-      <div className="relative w-full flex-1 mt-4">
-        {/* Search bar and Use Current Location on one line */}
-        <div className="absolute top-4 left-4 right-4 z-20 flex items-center gap-2">
-          {isLoaded ? (
-            <Autocomplete
-              className="min-w-0 flex-1"
-              onLoad={(ac) => (acRef.current = ac)}
-              onPlaceChanged={handlePlaceChanged}
-              options={{
-                fields: ["geometry", "formatted_address"],
-                types: ["geocode"],
-                componentRestrictions: { country: searchCountries },
-              }}
-            >
+          {/* Search bar and Use Current Location on one line */}
+          <div className="pointer-events-auto flex w-full items-center gap-2">
+            {isLoaded ? (
+              <Autocomplete
+                className="min-w-0 flex-1"
+                onLoad={(ac) => (acRef.current = ac)}
+                onPlaceChanged={handlePlaceChanged}
+                options={{
+                  fields: ["geometry", "formatted_address"],
+                  types: ["geocode"],
+                  componentRestrictions: { country: searchCountries },
+                }}
+              >
+                <input
+                  type="text"
+                  placeholder="Search location"
+                  aria-label="Search location"
+                  className="w-full bg-white border border-gray-300 px-4 py-3 rounded-xl shadow-md text-base focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onMouseDown={noteFocusingClick}
+                  onFocus={selectAllOnFocus}
+                  onMouseUp={keepSelectionOnMouseUp}
+                />
+              </Autocomplete>
+            ) : (
               <input
                 type="text"
                 placeholder="Search location"
                 aria-label="Search location"
-                className="w-full bg-white border border-gray-300 px-4 py-3 rounded-xl shadow-md text-base focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onMouseDown={noteFocusingClick}
-                onFocus={selectAllOnFocus}
-                onMouseUp={keepSelectionOnMouseUp}
+                className="min-w-0 flex-1 bg-white border border-gray-300 px-4 py-3 rounded-xl shadow-md text-base focus:outline-none"
+                disabled
               />
-            </Autocomplete>
-          ) : (
-            <input
-              type="text"
-              placeholder="Search location"
-              aria-label="Search location"
-              className="min-w-0 flex-1 bg-white border border-gray-300 px-4 py-3 rounded-xl shadow-md text-base focus:outline-none"
-              disabled
-            />
-          )}
-
-          <button
-            type="button"
-            onClick={handleUseCurrentLocation}
-            disabled={detecting}
-            aria-label="Use current location"
-            className={cn(
-              "shrink-0 whitespace-nowrap bg-white px-4 py-3 rounded-xl shadow-md border border-gray-300 text-sm font-medium text-slate-800 transition",
-              detecting ? "opacity-60 cursor-not-allowed" : "hover:bg-gray-50"
             )}
-          >
-            {detecting ? (
-              "Detecting…"
-            ) : (
-              <>
-                📍<span className="hidden sm:inline"> Use Current Location</span>
-              </>
-            )}
-          </button>
-        </div>
 
-        {/* The seller's profile location — one tap to use it */}
-        {userLocality && (
-          <div className="absolute top-20 left-4 right-4 z-20 flex">
             <button
               type="button"
-              onClick={handleUseProfileLocation}
+              onClick={handleUseCurrentLocation}
               disabled={detecting}
+              aria-label="Use current location"
               className={cn(
-                "max-w-full truncate bg-white px-4 py-2 rounded-xl shadow-md border border-gray-300 text-sm text-slate-800 transition",
+                "shrink-0 whitespace-nowrap bg-white px-4 py-3 rounded-xl shadow-md border border-gray-300 text-sm font-medium text-slate-800 transition",
                 detecting ? "opacity-60 cursor-not-allowed" : "hover:bg-gray-50"
               )}
             >
-              🏠 <span className="font-medium">Profile location:</span> {userLocality}
+              {detecting ? (
+                "Detecting…"
+              ) : (
+                <>
+                  📍<span className="hidden sm:inline"> Use Current Location</span>
+                </>
+              )}
             </button>
           </div>
-        )}
 
-        {/* Map */}
-        <div className="w-full h-[400px]">
+          {/* The seller's profile location — one tap to use it */}
+          {userLocality && (
+            <div className="pointer-events-auto flex max-w-full">
+              <button
+                type="button"
+                onClick={handleUseProfileLocation}
+                disabled={detecting}
+                className={cn(
+                  "max-w-full truncate bg-white px-4 py-2 rounded-xl shadow-md border border-gray-300 text-sm text-slate-800 transition",
+                  detecting ? "opacity-60 cursor-not-allowed" : "hover:bg-gray-50"
+                )}
+              >
+                🏠 <span className="font-medium">Profile location:</span> {userLocality}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Map — taller now that the controls sit on it */}
+        <div className="w-full h-120">
           {isLoaded ? (
             <LocationPickerMap
               hideSearch
