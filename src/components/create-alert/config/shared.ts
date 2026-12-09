@@ -125,6 +125,7 @@ export const floorLevel: FilterConfig = {
     { label: "Low",    value: "low"    },
     { label: "Mid",    value: "mid"    },
     { label: "High",   value: "high"   },
+    { label: "Top",    value: "top"    },
   ],
 };
 

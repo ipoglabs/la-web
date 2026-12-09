@@ -112,6 +112,10 @@ function buildSchemaKeyDetails(post: LeanPost, schema: PostFormSchemaData): KeyV
     const value = (post as unknown as Record<string, unknown>)[field.key] ?? attributes[field.key];
     const shown = formatSchemaValue(field, value, market);
     if (shown) rows.push({ key: field.label, value: shown });
+    // Older posts saved an exact floor number instead of a Floor Level band.
+    else if (field.key === "floorLevel" && typeof post.floor === "number") {
+      rows.push({ key: "Floor", value: post.floor === 0 ? "Ground" : String(post.floor) });
+    }
   }
   return rows;
 }

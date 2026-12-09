@@ -27,14 +27,27 @@ const BEDROOM_TO_BEDS: Record<string, unknown> = {
   "5br": { $gte: 5 },
 };
 
-// No canonical floor-band definition exists elsewhere in the app — these
-// boundaries are a reasonable default, not a confirmed product spec.
-const FLOOR_LEVEL_TO_FLOOR: Record<string, unknown> = {
+// Floor Level: the post form saves the band the seller picked
+// (`attributes.floorLevel`: ground / low / mid / high / top). Older posts
+// saved an exact `floor` number instead and are bucketed by it — Low 1–3,
+// Mid 4–8, High 9+ (the bands the form's hint shows). "Top" only matches a
+// seller's own pick: a floor number can't say it's the top floor.
+const FLOOR_BAND_TO_FLOOR: Record<string, unknown> = {
   ground: 0,
   low: { $gte: 1, $lte: 3 },
   mid: { $gte: 4, $lte: 8 },
   high: { $gte: 9 },
 };
+const floorBand = (band: string) => () => {
+  const picked = { "attributes.floorLevel": band };
+  const legacy = FLOOR_BAND_TO_FLOOR[band];
+  return legacy === undefined
+    ? picked
+    : { $or: [picked, { "attributes.floorLevel": { $exists: false }, floor: legacy }] };
+};
+const FLOOR_LEVEL: Record<string, () => Record<string, unknown>> = Object.fromEntries(
+  ["ground", "low", "mid", "high", "top"].map((band) => [band, floorBand(band)]),
+);
 
 // Bucket labels are the ranges themselves ("1-2", "3-4", ...), so these are
 // direct, not guessed.
@@ -166,21 +179,15 @@ const NO_BROKERAGE = { none: () => ({ $or: [{ "attributes.listedBy": "Owner" }, 
 const PROPERTY_SUB_FILTERS: Record<string, SubFilterMap> = {
   to_rent: {
     exact: { prop_type: "propertyType" },
-    bucket: {
-      bedrooms: { field: "beds", table: BEDROOM_TO_BEDS },
-      floor_level: { field: "floor", table: FLOOR_LEVEL_TO_FLOOR },
-    },
-    choice: { furnishing: FURNISHING, brokerage: NO_BROKERAGE },
+    bucket: { bedrooms: { field: "beds", table: BEDROOM_TO_BEDS } },
+    choice: { furnishing: FURNISHING, brokerage: NO_BROKERAGE, floor_level: FLOOR_LEVEL },
     priceField: "rentPrice",
     listedBy: true,
   },
   to_buy: {
     exact: { prop_type: "propertyType" },
-    bucket: {
-      bedrooms: { field: "beds", table: BEDROOM_TO_BEDS },
-      floor_level: { field: "floor", table: FLOOR_LEVEL_TO_FLOOR },
-    },
-    choice: { tenure: TENURE, sale_type: SALE_TYPE, chain_free: CHAIN_FREE },
+    bucket: { bedrooms: { field: "beds", table: BEDROOM_TO_BEDS } },
+    choice: { tenure: TENURE, sale_type: SALE_TYPE, chain_free: CHAIN_FREE, floor_level: FLOOR_LEVEL },
     priceField: "salePrice",
     listedBy: true,
   },

@@ -332,11 +332,25 @@ const BATHS: FormFieldDef = { key: "baths", type: "select", label: "Baths", opti
 const BEDS_WITH_STUDIO: FormFieldDef = { ...BEDS, options: counts(0, 5, "Studio") };
 const bedsBaths = (opts: { studio?: boolean } = {}): FormFieldDef[] => [opts.studio ? BEDS_WITH_STUDIO : BEDS, BATHS];
 
-// The exact floor the seller types (0 = ground). Search's Ground / Low / Mid /
-// High floor-level buckets (lib/postFilterQuery FLOOR_LEVEL_TO_FLOOR) read this
-// number alone. Total Floors was dropped from the form; older posts keep theirs.
+// The seller picks a floor band, saved as `attributes.floorLevel` — the same
+// values as search's Floor Level filter (lib/postFilterQuery FLOOR_LEVEL).
+// "Top" can't be worked out from a floor number, so the seller says it.
+// Older posts kept an exact `floor` number (and Total Floors); search still
+// buckets those by number.
 const FLOOR_FIELDS: FormFieldDef[] = [
-  { key: "floor", type: "number", label: "Floor Level", min: 0, max: 200, hint: "Enter 0 for the ground floor.", width: "half" },
+  {
+    key: "floorLevel",
+    type: "select",
+    label: "Floor Level",
+    options: [
+      { value: "ground", label: "Ground" },
+      { value: "low", label: "Low" },
+      { value: "mid", label: "Mid" },
+      { value: "high", label: "High" },
+      { value: "top", label: "Top" },
+    ],
+    hint: "Low: floors 1–3 · Mid: 4–8 · High: 9 and up · Top: the top floor",
+  },
 ];
 
 // ── Listed By ───────────────────────────────────────────────────────────────
