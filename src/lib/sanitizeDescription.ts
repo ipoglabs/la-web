@@ -36,6 +36,8 @@ const ALLOWED: Record<string, string> = {
 };
 const BLOCK = new Set(["p", "ul", "ol", "li", "h2", "h3", "blockquote"]);
 const DROP_WITH_CONTENT = /<(script|style|template|iframe|object|noscript)\b[\s\S]*?<\/\1\s*>/gi;
+// HTML comments, <!DOCTYPE> and <?xml?> (clipboard HTML carries <!--StartFragment-->).
+const DECLARATIONS = /<!--[\s\S]*?-->|<![^>]*>|<\?[^>]*>/g;
 
 const NAMED: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", "#39": "'" };
 
@@ -67,7 +69,7 @@ function plainToHtml(text: string): string {
 }
 
 export function sanitizeDescriptionToHtml(raw: string): string {
-  const src = raw.replace(DROP_WITH_CONTENT, "");
+  const src = raw.replace(DECLARATIONS, "").replace(DROP_WITH_CONTENT, "");
   // No markup at all → a plain-text description (older/seeded posts).
   if (!/<\/?[a-z][^>]*>/i.test(src)) return plainToHtml(decodeEntities(src));
 
@@ -116,6 +118,7 @@ export function sanitizeDescriptionToHtml(raw: string): string {
 export function descriptionToPlainText(raw: string): string {
   return decodeEntities(
     raw
+      .replace(DECLARATIONS, "")
       .replace(DROP_WITH_CONTENT, "")
       .replace(/<\s*(br|\/p|\/div|\/li|\/h[1-6])\b[^>]*>/gi, " ")
       .replace(/<[^>]*>/g, ""),

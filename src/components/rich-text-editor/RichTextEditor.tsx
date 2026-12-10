@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState, useCallback, useEffect } from "react";
+import { useRef, useState, useCallback, useEffect, type ClipboardEvent as ReactClipboardEvent } from "react";
 import { TE_BoldIcon, TE_ItalicIcon, TE_UnderlineIcon, TE_StrikethroughIcon } from "@/components/icons/la-icons";
 import { TE_BulletListIcon, TE_NumberListIcon } from "@/components/icons/la-icons";
 import { TE_QuoteIcon } from "@/components/icons/la-icons";
 import { cn } from "@/lib/utils";
+import { sanitizeDescriptionToHtml } from "@/lib/sanitizeDescription";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -43,6 +44,18 @@ type ButtonItem = Exclude<ToolbarItem, DividerItem>;
 // Uses textContent (layout-independent; <br> = "") instead of innerText.
 const getEditorText = (el: HTMLElement): string =>
   (el.textContent ?? "").replace(/[\u200B\u200C\u200D\uFEFF\u00AD]/g, "").trim();
+
+// Pasted HTML (from GitHub, Word, Google Docs…) brings its own layout, styles,
+// images and buttons. Keep only what the toolbar itself can make: bold, italic,
+// underline, strike, lists, quotes and paragraphs. Controls and graphics are
+// dropped with their text; other block tags become paragraphs so lines stay apart.
+const PASTE_DROP_WITH_CONTENT = /<(head|title|svg|button|select|textarea|canvas|video|audio|picture)\b[\s\S]*?<\/\1\s*>/gi;
+const PASTE_BLOCK_TAGS = /<(\/?)\s*(h1|h4|h5|h6|section|article|header|footer|nav|main|aside|figure|figcaption|table|thead|tbody|tr|dl|dt|dd|pre|address|details|summary)\b[^>]*>/gi;
+
+const cleanPastedHtml = (html: string): string =>
+  sanitizeDescriptionToHtml(
+    html.replace(PASTE_DROP_WITH_CONTENT, "").replace(PASTE_BLOCK_TAGS, "<$1div>")
+  );
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
@@ -120,6 +133,24 @@ export function RichTextEditor({
       onChange?.(editorRef.current?.innerHTML ?? "");
     },
     [syncStateInner, onChange]
+  );
+
+  // ── Paste: clean formatting instead of the source page's layout ──────────
+  const handlePaste = useCallback(
+    (e: ReactClipboardEvent<HTMLDivElement>) => {
+      const html = e.clipboardData.getData("text/html");
+      const text = e.clipboardData.getData("text/plain");
+      e.preventDefault(); // never let the source page's markup (or images) in
+      if (!html && !text) return;
+      const clean = html ? cleanPastedHtml(html) : "";
+      if (clean) {
+        document.execCommand("insertHTML", false, clean);
+      } else {
+        document.execCommand("insertText", false, text);
+      }
+      // execCommand fires onInput, which updates count + onChange.
+    },
+    []
   );
 
   const handleInput = useCallback(() => {
@@ -225,6 +256,7 @@ export function RichTextEditor({
               }
             }}
             onInput={handleInput}
+            onPaste={handlePaste}
             onMouseUp={syncState}
             onTouchEnd={syncState}
             spellCheck
