@@ -162,11 +162,14 @@ export async function updatePost(
       (v) => typeof v === "string" && v.startsWith("http") && (!base || v.startsWith(base))
     );
 
+    // Photos are optional: a form that sent its photo list ("imagesSent") is
+    // taken as is, even empty. Older clients without the marker keep the saved photos.
+    const imagesSent = formData.get("imagesSent") === "1";
     const images =
-      imageUrlEntries.length > 0 ? imageUrlEntries : ((current.images ?? []) as string[]);
+      imagesSent || imageUrlEntries.length > 0 ? imageUrlEntries : ((current.images ?? []) as string[]);
 
     // Delete orphaned R2 variants when the user replaced or removed images
-    if (imageUrlEntries.length > 0) {
+    if (imagesSent || imageUrlEntries.length > 0) {
       const previousImages = (current.images ?? []) as string[];
       const removedImages = previousImages.filter((url) => !imageUrlEntries.includes(url));
       if (removedImages.length > 0) {

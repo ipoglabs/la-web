@@ -509,14 +509,22 @@ export default function PreviewPage() {
   ]}
 />
 
-          {/* PHOTOS */}
-          {imgUrls.length > 0 && (
+          {/* PHOTOS — optional; with none, Change still leads back to add some */}
+          {imgUrls.length > 0 ? (
             <ReviewDetailsSection
   title="Photos"
   routeBackTo={reviewEditRoute("upload-photo")}
   onChange={handleChangeNavigation}
   imageProvider={imgUrls.map((u) => ({ imageUrl: u }))}
 />
+          ) : (
+            <ReviewDetailsSection
+              title="Photos"
+              routeBackTo={reviewEditRoute("upload-photo")}
+              onChange={handleChangeNavigation}
+            >
+              <p className="text-sm text-slate-700">No photos added</p>
+            </ReviewDetailsSection>
           )}
 
           {/* CONTACT — name and email from the profile; the phone can be

@@ -28,6 +28,9 @@ export function buildPostFormData(data: StoreState, schema?: PostFormSchemaData 
   fd.append("seller_info.phone", data.sellerInfo?.phone || "");
   fd.append("seller_info.showPhone", data.sellerInfo?.showPhone ? "true" : "false");
 
+  // Photos are optional. This marker tells updatePost the photo list was sent,
+  // so an edit that removes every photo clears them instead of keeping the old ones.
+  fd.append("imagesSent", "1");
   (data.images || []).forEach((img: any) => {
     if (img instanceof File) {
       fd.append("images", img);

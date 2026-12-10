@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import PageHeader from "../components/PageHeader";
@@ -71,8 +71,8 @@ export default function UploadPhotoPage() {
     };
   }, [images]);
 
-  const hasAtLeastOne = useMemo(() => Array.isArray(images) && images.length > 0, [images]);
-  const isNextDisabled = !hasAtLeastOne || processing;
+  // Photos are optional — Next only waits for photos still being processed.
+  const isNextDisabled = processing;
 
   function filterAndWarn(files: File[]): File[] {
     const valid: File[] = [];
@@ -158,7 +158,7 @@ export default function UploadPhotoPage() {
       <main className="flex flex-col items-center bg-gray-50 p-8">
         <PageHeader
           title="Upload Photos"
-          description="Add photos to make your advertisement stand out."
+          description="Optional — but ads with photos stand out and get more replies."
         />
 
         <div className="w-full max-w-xl">
