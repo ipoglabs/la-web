@@ -62,6 +62,8 @@ export interface IPost {
     email: string;
     /** Seller chose to show the number to buyers. Off (missing) = hidden — buyers reach them via Chat. */
     showPhone?: boolean;
+    /** Up to 2 more people buyers can reach (lib/adContacts.ts). */
+    extraContacts?: { name: string; phone: string; showPhone?: boolean }[];
   };
 
   /** ===== Property / Rental / Commercial ===== */
@@ -279,6 +281,18 @@ const PostSchema = new Schema<IPost>(
       email: { type: String, required: true, lowercase: true, trim: true, index: true },
       // Off by default, like the profile's per-number "Visible to buyers" switch.
       showPhone: { type: Boolean, default: false },
+      // More contacts for this ad (name + verified phone), max 2 — lib/adContacts.ts.
+      extraContacts: {
+        type: [
+          {
+            _id: false,
+            name: { type: String, trim: true },
+            phone: { type: String, trim: true },
+            showPhone: { type: Boolean, default: false },
+          },
+        ],
+        default: undefined,
+      },
     },
 
     /** ===== Property ===== */

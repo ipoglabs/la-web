@@ -13,6 +13,8 @@ import connectDB from "@/lib/db";
 import Post from "@/models/post";
 import { getSession } from "@/lib/auth";
 import { AD_PHONE_ERROR, isAllowedAdPhone } from "@/lib/adPhone";
+import type { AdContact } from "@/lib/adContacts";
+import { extraContactsError, readExtraContacts } from "@/lib/adContactsServer";
 import { deleteImageVariants } from "@/lib/media/imageVariants";
 import { sendListingStatusEmail } from "@/lib/listings/sendListingStatusEmail";
 import { isEmailMutedUser } from "@/lib/emailMutedUsers";
@@ -154,7 +156,10 @@ export async function updatePost(
         pullString(formData.get("contactNumber")),
       // Sent by the post form on every save; absent (older clients) keeps the saved choice.
       showPhone: formData.has("seller_info.showPhone") ? formData.get("seller_info.showPhone") === "true" : undefined,
+      // Absent (older clients) keeps the saved extra contacts.
+      extraContacts: readExtraContacts(formData),
     };
+    const previousContacts = (current.seller_info?.extraContacts ?? []) as AdContact[];
 
     // ----- Images: R2 URLs already uploaded client-side -----
     const base = process.env.R2_PUBLIC_URL || "";
@@ -195,6 +200,7 @@ export async function updatePost(
         email: seller_info.email ?? current.seller_info?.email,
         phone: seller_info.phone ?? current.seller_info?.phone,
         showPhone: seller_info.showPhone ?? current.seller_info?.showPhone ?? false,
+        extraContacts: seller_info.extraContacts ?? previousContacts,
       },
 
       // Always ensure ownerId is set to session user for this edit
@@ -365,6 +371,12 @@ export async function updatePost(
     if (!(await isAllowedAdPhone(session.userId, effective.seller_info.phone, current.seller_info?.phone))) {
       return { ok: false, error: AD_PHONE_ERROR };
     }
+    const contactsError = await extraContactsError(
+      session.userId,
+      updateRaw.seller_info.extraContacts as AdContact[],
+      previousContacts,
+    );
+    if (contactsError) return { ok: false, error: contactsError };
 
     // ----- DB-driven form schema -----
     // The form submits every schema field it shows, so the schema's fields

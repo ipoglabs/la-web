@@ -31,6 +31,9 @@ const WIDTH_CLASS: Record<NonNullable<FormFieldDef["width"]>, string> = {
   third: "col-span-6 md:col-span-2",
 };
 
+/** Chip value for "Pick a date" on an "Immediately or a date" field (never saved). */
+const PICK_DATE = "__pick-date__";
+
 export default function DynamicPostForm({ schema, currencySymbol, errors, onFieldChange }: DynamicPostFormProps) {
   // A new post starts with each field's defaultValue (e.g. Negotiable = No).
   // Only unanswered fields — a value the seller already chose, or cleared, stays.
@@ -108,6 +111,9 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
   const [titleStripped, setTitleStripped] = React.useState(false);
   // Date fields: digits typed in the box, so a half-typed date gets its own error.
   const [dateDigits, setDateDigits] = React.useState(0);
+  // "Immediately or a date" fields: the seller tapped "Pick a date", so the
+  // date box shows (an already-saved date shows it too).
+  const [pickDate, setPickDate] = React.useState(false);
 
   const set = (v: unknown) => {
     (setField as (k: string, v: unknown) => void)(field.key, v);
@@ -297,8 +303,8 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
 
     // Same DD/MM/YYYY input as registration's Date of Birth; stores ISO
     // (YYYY-MM-DD) like before and shows its own error message.
-    // With `immediateOption`, a chip beside it saves that text instead of a
-    // date; typing a date unselects it.
+    // With `immediateOption`, two chips: that text (saved instead of a date)
+    // or "Pick a date", which opens the date box.
     case "date": {
       const immediate = field.immediateOption !== undefined && value === field.immediateOption;
       // A half-typed date (e.g. 20/08/26) saves nothing, so the check sees an
@@ -318,22 +324,34 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
           error={dateError}
         />
       );
-      control = field.immediateOption ? (
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-          <div className="sm:w-48">{dateInput}</div>
-          <ToggleButtonGroup
-            singleSelect
-            className="sm:w-auto sm:shrink-0"
-            value={immediate ? [field.immediateOption] : []}
-            onChange={(v) => {
-              setDateDigits(0); // the box remounts empty
-              set(v[0] ?? "");
-            }}
-          >
-            <ToggleGroupButton value={field.immediateOption}>{field.immediateOption}</ToggleGroupButton>
-          </ToggleButtonGroup>
-        </div>
-      ) : (
+      control = field.immediateOption ? (() => {
+        // Two chips, like every other choice on the form: "Immediately", or
+        // "Pick a date" which opens the date box underneath.
+        const hasDate = typeof value === "string" && value !== "" && !immediate;
+        const showDate = !immediate && (pickDate || hasDate);
+        return (
+          <div className="flex flex-col gap-2">
+            <ToggleButtonGroup
+              singleSelect
+              value={immediate ? [field.immediateOption] : showDate ? [PICK_DATE] : []}
+              onChange={(v) => {
+                setDateDigits(0); // the box remounts empty
+                if (v[0] === PICK_DATE) {
+                  setPickDate(true);
+                  if (immediate) set("");
+                } else {
+                  setPickDate(false);
+                  set(v[0] ?? "");
+                }
+              }}
+            >
+              <ToggleGroupButton value={field.immediateOption}>{field.immediateOption}</ToggleGroupButton>
+              <ToggleGroupButton value={PICK_DATE}>Pick a date</ToggleGroupButton>
+            </ToggleButtonGroup>
+            {showDate ? <div className="sm:w-48">{dateInput}</div> : error && footer}
+          </div>
+        );
+      })() : (
         dateInput
       );
       break;

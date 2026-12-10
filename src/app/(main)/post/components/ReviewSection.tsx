@@ -4,6 +4,7 @@ import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ReviewFields from "./ReviewFields";
+import ReviewLocationMap from "./ReviewLocationMap";
 import { useRouter } from "next/navigation";
 
 interface ReviewSectionProps {
@@ -28,6 +29,8 @@ interface ReviewSectionProps {
 
   /** Extra content under the fields (e.g. the Contact section's phone picker). */
   children?: React.ReactNode;
+  /** Content right under the title, before photos/fields/map (e.g. the address line). */
+  lead?: React.ReactNode;
 }
 
 function ReviewDetailsSection({
@@ -42,6 +45,7 @@ function ReviewDetailsSection({
   showAutoFillHint = false,
   onChange,
   children,
+  lead,
 }: ReviewSectionProps) {
   const router = useRouter();
 
@@ -78,6 +82,8 @@ function ReviewDetailsSection({
           )}
         </div>
       )}
+
+      {lead}
 
       {/* Images */}
       {imageProvider && imageProvider.length > 0 && (
@@ -126,14 +132,7 @@ function ReviewDetailsSection({
       {/* Map */}
       {mapData && (
         <div className="w-full h-64 mb-6 rounded overflow-hidden border border-gray-300">
-          <iframe
-            width="100%"
-            height="100%"
-            loading="lazy"
-            style={{ border: 0 }}
-            referrerPolicy="no-referrer-when-downgrade"
-            src={`https://maps.google.com/maps?q=${mapData.lat},${mapData.lng}&z=15&output=embed`}
-          />
+          <ReviewLocationMap lat={mapData.lat} lng={mapData.lng} />
         </div>
       )}
 

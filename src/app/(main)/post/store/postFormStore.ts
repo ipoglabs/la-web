@@ -14,12 +14,15 @@ import {
 } from "../wizard/imagePersistence";
 import { processImage } from "@/lib/media/processImage";
 
+import type { AdContact } from "@/lib/adContacts";
 export type SellerInfo = {
   name: string;
   email: string;
   phone: string;
   /** Show the number to buyers on this ad (off = hidden, Chat only). */
   showPhone?: boolean;
+  /** Up to 2 more contacts (name + verified phone) — lib/adContacts.ts. */
+  extraContacts?: AdContact[];
 };
 export type Location = { address: string; lat?: number; lng?: number };
 
@@ -129,6 +132,7 @@ export const usePostFormStore = create<PostFormState>()(
                 user.secondaryNumber1 ||
                 "",
               showPhone: existing?.showPhone ?? false,
+              extraContacts: existing?.extraContacts ?? [],
             },
           });
         },

@@ -11,8 +11,19 @@ import type { CategoryItem } from "@/config/categories";
 import { CATEGORY_ICON_MAP, CATEGORY_BG } from "@/components/create-alert/categoryVisuals";
 
 import { LaButton } from "@/components/la/la-button";
+import {
+  LaAlertDialog,
+  LaAlertDialogAction,
+  LaAlertDialogCancel,
+  LaAlertDialogContent,
+  LaAlertDialogDescription,
+  LaAlertDialogFooter,
+  LaAlertDialogHeader,
+  LaAlertDialogMedia,
+  LaAlertDialogTitle,
+} from "@/components/la/la-alert-dialog";
 import { ToggleButtonGroup, ToggleGroupButton } from "@/components/toggle-group/CompoundToggleGroup";
-import { ChevronDown, ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, TriangleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Shown before "Show N more": 3 × 3 on mobile, 4 columns × 4 rows on tablet/desktop.
@@ -66,25 +77,41 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
 
   /* ---------------- CATEGORY CHANGE (KEY FIX) ---------------- */
 
+  // A category the seller picked while details were already filled in,
+  // waiting for them to confirm that those details will be cleared.
+  const [pendingCategory, setPendingCategory] = useState<CategoryItem | null>(null);
+
   const handleCategorySelect = async (cat: CategoryItem) => {
     // 🧠 Skip if same category
     if (selectedCategoryId === cat.id) return;
 
     // 🔥 Only ask confirm if data already exists
     const store = usePostFormStore.getState();
+
+    // Back to the grid and picking the draft's own category again isn't a
+    // change — keep everything (and its subcategory) instead of asking to clear.
+    if (!isFreshEntry && store.category === cat.label) {
+      setSelectedCategoryId(cat.id);
+      const subStillOpen = cat.subcategories.some((s) => s.label === store.subcategory);
+      setSelectedSubCategory(subStillOpen ? store.subcategory : null);
+      return;
+    }
     const hasData =
       store.name ||
       store.description ||
       store.imageRefs.length > 0 ||
       store.location?.address;
 
+    // Ask first (in our own dialog, not the browser's) — see applyCategory
     if (hasData) {
-      const confirmReset = confirm(
-        "Changing category will clear all entered details. Continue?"
-      );
-      if (!confirmReset) return;
+      setPendingCategory(cat);
+      return;
     }
 
+    await applyCategory(cat);
+  };
+
+  const applyCategory = async (cat: CategoryItem) => {
     // 🔥 RESET STORE (keeps sellerInfo)
     await reset();
 
@@ -243,6 +270,46 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
           }
         />
       </div>
+
+      {/* Changing category clears the details already entered — confirm first */}
+      <LaAlertDialog
+        open={pendingCategory !== null}
+        onOpenChange={(open) => {
+          if (!open) setPendingCategory(null);
+        }}
+      >
+        <LaAlertDialogContent>
+          <LaAlertDialogHeader className="items-center text-center">
+            <LaAlertDialogMedia className="bg-amber-100 text-amber-600">
+              <TriangleAlert className="size-5" aria-hidden />
+            </LaAlertDialogMedia>
+            <LaAlertDialogTitle>Change category?</LaAlertDialogTitle>
+            <LaAlertDialogDescription>
+              Changing to {pendingCategory?.label ?? "another category"} will clear all the
+              details you have entered for this ad.
+            </LaAlertDialogDescription>
+          </LaAlertDialogHeader>
+          <LaAlertDialogFooter className="grid grid-cols-2 gap-2 sm:grid">
+            <LaAlertDialogCancel
+              onClick={() => {
+                // Came here from Review → keeping the category means going back there
+                if (fromReview) router.push("/post/preview");
+              }}
+            >
+              Keep current
+            </LaAlertDialogCancel>
+            <LaAlertDialogAction
+              onClick={() => {
+                const cat = pendingCategory;
+                setPendingCategory(null);
+                if (cat) void applyCategory(cat);
+              }}
+            >
+              Change category
+            </LaAlertDialogAction>
+          </LaAlertDialogFooter>
+        </LaAlertDialogContent>
+      </LaAlertDialog>
     </main>
   );
 }

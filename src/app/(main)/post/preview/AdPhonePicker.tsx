@@ -43,6 +43,8 @@ export function AdPhonePicker({
   onChange,
   showPhone,
   onShowPhoneChange,
+  showVisibility = true,
+  addLabel = "Use another number for this ad",
 }: {
   /** The account's own verified numbers (primary first). */
   accountNumbers: string[];
@@ -52,6 +54,10 @@ export function AdPhonePicker({
   /** Show the number to buyers on this ad (off = hidden). */
   showPhone: boolean;
   onShowPhoneChange: (show: boolean) => void;
+  /** Render the "Visible to buyers / Hidden" switch here (off when the parent shows its own choice). */
+  showVisibility?: boolean;
+  /** Text of the link that opens "enter a number + code". */
+  addLabel?: string;
 }) {
   const market = useCountry();
   const [stage, setStage] = useState<Stage>("closed");
@@ -144,6 +150,7 @@ export function AdPhonePicker({
         </ToggleButtonGroup>
       )}
 
+      {showVisibility && (
       <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-300 bg-white px-3 py-2.5">
         <div className="flex min-w-0 items-center gap-2 text-sm text-slate-700">
           {showPhone ? (
@@ -161,6 +168,7 @@ export function AdPhonePicker({
           className="shrink-0"
         />
       </div>
+      )}
 
       {stage === "closed" ? (
         <button
@@ -172,13 +180,13 @@ export function AdPhonePicker({
           }}
           className="self-start text-sm font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800"
         >
-          Use another number for this ad
+          {addLabel}
         </button>
       ) : (
         <div className="flex flex-col gap-3 rounded-xl border border-slate-300 bg-white p-4">
           {stage === "enter" ? (
             <>
-              <p className="text-sm text-slate-700">We&apos;ll text a 6-digit code to check the number is yours.</p>
+              <p className="text-sm text-slate-700">We&apos;ll text a 6-digit code to this number to check it.</p>
               <PhoneNumberInput
                 value={digits}
                 onChange={(d) => {

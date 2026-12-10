@@ -12,6 +12,7 @@ import { sendListingStatusEmail } from "@/lib/listings/sendListingStatusEmail";
 import { isEmailMutedUser } from "@/lib/emailMutedUsers";
 import { getVerificationStatus } from "@/lib/verification";
 import { AD_PHONE_ERROR, isAllowedAdPhone } from "@/lib/adPhone";
+import { extraContactsError, readExtraContacts } from "@/lib/adContactsServer";
 import { logActivity } from "@/lib/activityLog";
 import {
   getSubmissionSchema,
@@ -181,6 +182,7 @@ export async function addPost(
         "",
       // Hidden unless the seller switched it on (Review page → Contact).
       showPhone: formData.get("seller_info.showPhone") === "true",
+      extraContacts: readExtraContacts(formData) ?? [],
     };
 
     const images = getImages(formData);
@@ -363,6 +365,8 @@ export async function addPost(
     if (!(await isAllowedAdPhone(session.userId, postData.seller_info.phone))) {
       return { ok: false, error: AD_PHONE_ERROR };
     }
+    const contactsError = await extraContactsError(session.userId, postData.seller_info.extraContacts);
+    if (contactsError) return { ok: false, error: contactsError };
 
     // Market this post belongs to, from the same country cookie the rest of
     // the app reads (see lib/country-context.ts) — public listings read

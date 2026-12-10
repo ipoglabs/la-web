@@ -27,7 +27,7 @@ import { goodToKnowPointText, normalizeGoodToKnow } from "@/posting/form-schema/
 import { singaporeShortLetError } from "@/posting/form-schema/singaporeShortLets";
 import { usePostFormSchema } from "@/lib/hooks/usePostFormSchema";
 import { useCountryConfig } from "@/lib/hooks/useCountryConfig";
-import { AdPhonePicker } from "./AdPhonePicker";
+import { ContactDetails } from "./ContactDetails";
 import SubmitProgressModal, {
   SUBMIT_STEPS,
   type SubmitStepStatus,
@@ -155,6 +155,7 @@ export default function PreviewPage() {
         user?.secondaryNumber1 ||
         "",
       showPhone: data.sellerInfo?.showPhone === true,
+      extraContacts: data.sellerInfo?.extraContacts ?? [],
     }),
     [data.sellerInfo, user]
   );
@@ -171,6 +172,10 @@ export default function PreviewPage() {
     if (!data.location?.address?.trim()) m.push("Location");
     if (!sellerInfo.name?.trim()) m.push("Contact Name");
     if (!sellerInfo.phone?.trim()) m.push("Phone");
+    sellerInfo.extraContacts.forEach((c, i) => {
+      if (!c.name.trim()) m.push(`Contact ${i + 2} name`);
+      if (!c.phone.trim()) m.push(`Contact ${i + 2} phone (verify it with the code we text)`);
+    });
 
     return m;
   }, [data, sellerInfo]);
@@ -252,19 +257,6 @@ export default function PreviewPage() {
 
     return groups;
   }, [data, specs, optionLabels, countryConfig]);
-
-  /* ---------------- NAVIGATION GUARD ---------------- */
-
-  const confirmNavigation = (path: string) => {
-    if (
-      confirm(
-        "If you change category, some entered details may be lost. Continue?"
-      )
-    ) {
-      window.scrollTo(0, 0);
-      router.push(path);
-    }
-  };
 
   /* ---------------- SUBMIT ---------------- */
 
@@ -493,7 +485,7 @@ export default function PreviewPage() {
 
           {/* LOCATION */}
           <ReviewDetailsSection
-  title="Location"
+  title="Selected Map Location"
   routeBackTo={reviewEditRoute("pick-location")}
   onChange={handleChangeNavigation}
   mapData={
@@ -501,12 +493,21 @@ export default function PreviewPage() {
       ? { lat: data.location.lat, lng: data.location.lng }
       : null
   }
-  dataProvider={[
-    {
-      title: "Address",
-      value: data.location?.address || "—",
-    },
-  ]}
+  lead={
+    <div className="mb-4 space-y-1">
+      <p className="text-sm text-slate-700">
+        <span className="font-semibold text-slate-800">Address:</span>{" "}
+        {data.location?.address || "—"}
+      </p>
+      {typeof data.location?.lat === "number" && typeof data.location?.lng === "number" && (
+        <p className="text-sm text-slate-700">
+          <span className="font-semibold text-slate-800">Lat:</span> {data.location.lat.toFixed(6)}
+          {" | "}
+          <span className="font-semibold text-slate-800">Lng:</span> {data.location.lng.toFixed(6)}
+        </p>
+      )}
+    </div>
+  }
 />
 
           {/* PHOTOS — optional; with none, Change still leads back to add some */}
@@ -527,29 +528,28 @@ export default function PreviewPage() {
             </ReviewDetailsSection>
           )}
 
-          {/* CONTACT — name and email from the profile; the phone can be
-              any of the account's numbers or another one verified by SMS code */}
-          <ReviewDetailsSection
-            title="Contact"
-            hideChange
-            showAutoFillHint
-            dataProvider={[
-              { title: "Name", value: sellerInfo.name || "—" },
-              { title: "Email", value: sellerInfo.email || "—" },
-            ]}
-            isLastItem
-          >
-            <AdPhonePicker
+          {/* CONTACT DETAILS — the seller (name/email from the profile, phone
+              picked or verified by SMS code) plus up to 2 more contacts */}
+          <ReviewDetailsSection title="Contact Details" hideChange showAutoFillHint isLastItem>
+            <ContactDetails
+              main={{
+                name: sellerInfo.name,
+                email: sellerInfo.email,
+                phone: sellerInfo.phone,
+                showPhone: data.sellerInfo?.showPhone === true,
+              }}
               accountNumbers={[user?.primaryNumber, user?.secondaryNumber1, user?.secondaryNumber2].filter(
                 (n): n is string => !!n,
               )}
-              value={sellerInfo.phone}
-              onChange={(phone) =>
+              onMainPhoneChange={(phone) =>
                 usePostFormStore.setState((s) => ({ sellerInfo: { ...s.sellerInfo, phone } }))
               }
-              showPhone={data.sellerInfo?.showPhone === true}
-              onShowPhoneChange={(showPhone) =>
+              onMainShowChange={(showPhone) =>
                 usePostFormStore.setState((s) => ({ sellerInfo: { ...s.sellerInfo, showPhone } }))
+              }
+              extras={data.sellerInfo?.extraContacts ?? []}
+              onExtrasChange={(extraContacts) =>
+                usePostFormStore.setState((s) => ({ sellerInfo: { ...s.sellerInfo, extraContacts } }))
               }
             />
           </ReviewDetailsSection>
