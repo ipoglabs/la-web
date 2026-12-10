@@ -21,6 +21,9 @@ type LocationAccuracy = "precise" | "approximate" | "default";
 
 const libraries: ("places")[] = ["places"];
 
+/** "Use Current Location" zooms to street level. */
+const CURRENT_LOCATION_ZOOM = 17;
+
 export default function SelectLocationPage() {
   useWizardGuard("pick-location");
 
@@ -44,6 +47,34 @@ export default function SelectLocationPage() {
   );
 
   const [query, setQuery] = useState(location?.address ?? "");
+  // True only while the text in the box is the user's own typing (not an
+  // address we filled in), so "couldn't find" never shows for our own text.
+  const [typedSearch, setTypedSearch] = useState(false);
+  // The search text Google had no suggestions for (null = none / found some)
+  const [notFoundFor, setNotFoundFor] = useState<string | null>(null);
+  const noResults = typedSearch && notFoundFor !== null && notFoundFor === query;
+
+  // "Couldn't find" — read Google's own suggestion list (.pac-container) rather
+  // than running a second, billed search. Checked shortly after typing stops,
+  // and cleared as soon as suggestions show up.
+  useEffect(() => {
+    if (!typedSearch || query.trim().length < 3) return;
+
+    const suggestionCount = () =>
+      Array.from(document.querySelectorAll(".pac-container")).reduce(
+        (n, c) => n + c.querySelectorAll(".pac-item").length,
+        0
+      );
+    const timer = setTimeout(() => setNotFoundFor(suggestionCount() === 0 ? query : null), 900);
+    const observer = new MutationObserver(() => {
+      if (suggestionCount() > 0) setNotFoundFor(null);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [query, typedSearch]);
   const [accuracy, setAccuracy] = useState<LocationAccuracy | null>(null);
   const [detecting, setDetecting] = useState(false);
 
@@ -153,6 +184,7 @@ export default function SelectLocationPage() {
   /* ---------- autocomplete ---------- */
 
   const handlePlaceChanged = () => {
+    setTypedSearch(false);
     const ac = acRef.current;
     if (!ac) return;
     const place = ac.getPlace();
@@ -169,12 +201,15 @@ export default function SelectLocationPage() {
 
   /* ---------- GPS ---------- */
 
+  const [zoomRequest, setZoomRequest] = useState<{ zoom: number; key: number }>();
+
   const handleUseCurrentLocation = () => {
     if (!navigator.geolocation) {
       toast.info("Geolocation is not supported by your browser");
       return;
     }
 
+    setTypedSearch(false);
     setDetecting(true);
 
     navigator.geolocation.getCurrentPosition(
@@ -186,6 +221,8 @@ export default function SelectLocationPage() {
         setQuery(address);
         setAccuracy("precise");
         setDetecting(false);
+        // Street level, so the pin can be fine-tuned without zooming in by hand
+        setZoomRequest((r) => ({ zoom: CURRENT_LOCATION_ZOOM, key: (r?.key ?? 0) + 1 }));
       },
       async () => {
         // Permission denied or unavailable — fall back silently
@@ -201,6 +238,7 @@ export default function SelectLocationPage() {
 
   const handleUseProfileLocation = async () => {
     if (!userLocality) return;
+    setTypedSearch(false);
     setDetecting(true);
     const ok = await forwardGeocode(userLocality);
     setDetecting(false);
@@ -244,12 +282,12 @@ export default function SelectLocationPage() {
           drags through; only its own controls take clicks. */}
       <div className="relative w-full flex-1">
         <div className="pointer-events-none absolute top-4 left-4 right-4 z-20 flex flex-col items-start gap-2">
-          <h1 className="pointer-events-auto rounded-xl bg-white/95 px-4 py-2 font-display text-lg font-semibold text-slate-900 shadow-md">
-            Select Location
+          <h1 className="pointer-events-auto self-center -mt-4 max-w-full rounded-b-xl bg-white/95 px-4 py-2 text-center font-display text-lg font-semibold md:px-6 md:py-3 md:text-xl text-slate-900 shadow-md">
+            Select Relevant Location
           </h1>
 
           {/* Search bar and Use Current Location on one line */}
-          <div className="pointer-events-auto flex w-full items-center gap-2">
+          <div className="pointer-events-auto flex w-9/10 md:w-17/20 lg:w-4/5 self-center items-center gap-2">
             {isLoaded ? (
               <Autocomplete
                 className="min-w-0 flex-1"
@@ -265,9 +303,12 @@ export default function SelectLocationPage() {
                   type="text"
                   placeholder="Search location"
                   aria-label="Search location"
-                  className="w-full bg-white border border-gray-300 px-4 py-3 rounded-xl shadow-md text-base focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition"
+                  className="w-full bg-white border border-gray-300 px-4 py-3 rounded-xl shadow-md text-base font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-black/20 focus:border-black transition"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setTypedSearch(true);
+                  }}
                   onMouseDown={noteFocusingClick}
                   onFocus={selectAllOnFocus}
                   onMouseUp={keepSelectionOnMouseUp}
@@ -303,6 +344,15 @@ export default function SelectLocationPage() {
             </button>
           </div>
 
+          {noResults && (
+            <p
+              role="status"
+              className="pointer-events-auto w-9/10 md:w-17/20 lg:w-4/5 self-center rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-900 shadow-md"
+            >
+              Sorry, we couldn&apos;t find that location. Try a nearby area, street or postcode.
+            </p>
+          )}
+
           {/* The seller's profile location — one tap to use it */}
           {userLocality && (
             <div className="pointer-events-auto flex max-w-full">
@@ -327,6 +377,7 @@ export default function SelectLocationPage() {
             <LocationPickerMap
               hideSearch
               position={forcedPosition}
+              zoomRequest={zoomRequest}
               onLocationSelect={(loc) => {
                 setField("location", loc);
                 if (loc?.address) setQuery(loc.address);
@@ -346,7 +397,7 @@ export default function SelectLocationPage() {
         <div className="w-full flex justify-center mt-4">
           <div className="max-w-md w-full bg-green-50 border border-green-200 rounded-md p-4 text-sm shadow-sm">
             <div className="flex items-center justify-between mb-2">
-              <strong>Selected Location</strong>
+              <strong>Selected Map Location</strong>
               {accuracyBadge}
             </div>
             <div className="text-gray-700">{location.address}</div>
@@ -365,12 +416,16 @@ export default function SelectLocationPage() {
                 Could not detect your location. Search or tap the map to set it.
               </p>
             )}
+            <p className="text-xs italic text-slate-600 mt-3">
+              The map location may differ from your actual address. You can add the correct
+              address in the Adv Details section.
+            </p>
           </div>
         </div>
       )}
 
       {/* Footer */}
-      <div className="w-full flex justify-center mt-6 mb-8">
+      <div className="w-full flex justify-center mb-8">
         <div className="w-full max-w-xl px-6">
           <PostFooter
             showBack

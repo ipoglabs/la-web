@@ -22,12 +22,19 @@ interface LocationPickerMapProps {
   hideSearch?: boolean;
   /** If provided, the map recenters and marker updates to this position */
   position?: { lat: number; lng: number; address?: string };
+  /**
+   * Zoom the map to `zoom` each time `key` changes, e.g. after "Use Current
+   * Location". A key (not just a zoom level) so it re-applies even when the
+   * user has zoomed out by hand since the last time.
+   */
+  zoomRequest?: { zoom: number; key: number };
 }
 
 const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
   onLocationSelect,
   hideSearch = false,
   position,
+  zoomRequest,
 }) => {
   const { isLoaded } = useLoadScript({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY as string,
@@ -42,6 +49,15 @@ const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
   const [address, setAddress] = useState('');
   const [searchInputValue, setSearchInputValue] = useState('');
   const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
+  const mapRef = useRef<google.maps.Map | null>(null);
+
+  // Zoom on request (runs after the position effect above has re-centered)
+  useEffect(() => {
+    if (!zoomRequest || !mapRef.current) return;
+    mapRef.current.setZoom(zoomRequest.zoom);
+    if (position) mapRef.current.panTo({ lat: position.lat, lng: position.lng });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on a new request
+  }, [zoomRequest?.key]);
 
   // Apply external position (if provided)
   useEffect(() => {
@@ -118,11 +134,14 @@ const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
       <GoogleMap
   center={center}
   zoom={14}
+  onLoad={(map) => { mapRef.current = map; }}
   mapContainerStyle={{ width: '100%', height: '100%' }}
   options={{
     mapTypeControl: false,      // ⛔ disables Map/Satellite toggle
     streetViewControl: false,   // optional: hides street view pegman
     fullscreenControl: false,   // optional: hides fullscreen button
+    cameraControl: false,       // no pan arrows — only the +/- zoom buttons
+    zoomControl: true,
   }}
   onClick={(e) => {
     if (!e.latLng) return;
