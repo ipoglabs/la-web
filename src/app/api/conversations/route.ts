@@ -128,13 +128,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid otherUserId" }, { status: 400 });
     }
 
-    // Starting a conversation requires a fully-verified account (email +
-    // phone) — same rule as posting an ad (see addPost.ts / post/page.tsx) —
-    // buyers/sellers need a reachable email AND phone before they can chat.
+    // Starting a conversation needs a verified email OR phone — same rule as
+    // posting an ad (see addPost.ts / post/page.tsx).
     const verification = await getVerificationStatus(session.userId);
-    if (!verification?.isFullyVerified) {
+    if (!verification?.hasVerifiedContact) {
       return NextResponse.json(
-        { error: "Please verify your email and phone number before messaging.", code: "NOT_VERIFIED" },
+        { error: "Please verify your email or phone number before messaging.", code: "NOT_VERIFIED" },
         { status: 403 }
       );
     }

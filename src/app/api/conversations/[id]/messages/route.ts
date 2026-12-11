@@ -136,9 +136,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     // /api/conversations) — an account that has since lost its verified
     // status shouldn't be able to keep sending messages either.
     const verification = await getVerificationStatus(session.userId);
-    if (!verification?.isFullyVerified) {
+    if (!verification?.hasVerifiedContact) {
       return NextResponse.json(
-        { error: "Please verify your email and phone number before messaging.", code: "NOT_VERIFIED" },
+        { error: "Please verify your email or phone number before messaging.", code: "NOT_VERIFIED" },
         { status: 403 }
       );
     }

@@ -359,16 +359,20 @@ export async function updatePost(
     if (!effective.category) errors.push("Category is required");
     if (!effective.subcategory) errors.push("Subcategory is required");
     if (!effective.seller_info?.name) errors.push("Contact name is required");
-    if (!effective.seller_info?.email) errors.push("Contact email is required");
-    if (!effective.seller_info?.phone) errors.push("Contact phone is required");
+    if (!effective.seller_info?.email && !effective.seller_info?.phone) {
+      errors.push("Add an email or phone number to your contact details");
+    }
 
     if (errors.length) {
       return { ok: false, error: errors.join(" • ") };
     }
 
-    // The ad's phone must be the seller's own verified number, or the one it
-    // already had (lib/adPhone.ts).
-    if (!(await isAllowedAdPhone(session.userId, effective.seller_info.phone, current.seller_info?.phone))) {
+    // The ad's phone, when it has one, must be the seller's own verified
+    // number, or the one it already had (lib/adPhone.ts).
+    // No phone = buyers reach the seller by Chat.
+    if (!effective.seller_info.phone) {
+      updateRaw.seller_info.showPhone = false;
+    } else if (!(await isAllowedAdPhone(session.userId, effective.seller_info.phone, current.seller_info?.phone))) {
       return { ok: false, error: AD_PHONE_ERROR };
     }
     const contactsError = await extraContactsError(

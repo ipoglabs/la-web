@@ -16,7 +16,7 @@ import {
   sanitizeFullNameInput,
 } from "@/lib/validation";
 import { DateInput } from "@/components/date-input";
-import { ResponsiveEditor } from "./ResponsiveEditor";
+import { ResponsiveEditor } from "@/components/contact-editors";
 import type { BasicInfoValues } from "./types";
 
 export function formatDobLabel(iso: string): string {

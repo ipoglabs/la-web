@@ -52,16 +52,23 @@ export function ChangeEmailEditor({
   open,
   onOpenChange,
   currentEmail,
+  currentVerified = true,
   primaryPhone,
   onVerified,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   currentEmail: string;
+  /** False when the account's email was never verified (or there is none):
+   *  the dialog then reads "Add Email Address", starts with that email filled
+   *  in, and lets the user verify the same address. */
+  currentVerified?: boolean;
   /** The account's primary phone, used as the second-factor destination in Stage 3. Always present per the primary-phone-mandatory rule. */
   primaryPhone: string;
   onVerified: (newEmail: string) => void;
 }) {
+  // Adding a first (or first verified) email rather than changing one.
+  const adding = !currentEmail || !currentVerified;
   const [stage, setStage] = useState<Stage>("enter-email");
   const [newEmail, setNewEmail] = useState("");
   const [emailError, setEmailError] = useState("");
@@ -75,7 +82,7 @@ export function ChangeEmailEditor({
   useEffect(() => {
     if (open) {
       setStage("enter-email");
-      setNewEmail("");
+      setNewEmail(adding ? currentEmail : "");
       setEmailError("");
       setCheckingAvailability(false);
       setOtpError(false);
@@ -83,6 +90,7 @@ export function ChangeEmailEditor({
       setSaving(false);
       setDevCode(null);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   async function handleSendCode() {
@@ -95,13 +103,20 @@ export function ChangeEmailEditor({
       setEmailError("Please enter a valid email address.");
       return;
     }
-    if (trimmed.toLowerCase() === currentEmail.toLowerCase()) {
+    const isCurrent = trimmed.toLowerCase() === currentEmail.toLowerCase();
+    if (isCurrent && !adding) {
       setEmailError("This is already your current email address.");
       return;
     }
     setEmailError("");
     setCheckingAvailability(true);
     try {
+      // The account's own unverified email: no availability check, it's theirs.
+      if (isCurrent) {
+        await sendOtp({ channel: "email", value: trimmed });
+        setStage("verify-new-email");
+        return;
+      }
       const res = await fetch("/api/check-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -200,13 +215,19 @@ export function ChangeEmailEditor({
     <ResponsiveEditor
       open={open}
       onOpenChange={onOpenChange}
-      title={STAGE_TITLES[stage]}
+      title={
+        adding && stage === "enter-email"
+          ? "Add Email Address"
+          : adding && stage === "confirm"
+            ? "Confirm Email Address"
+            : STAGE_TITLES[stage]
+      }
       onSave={stage === "confirm" ? handleConfirm : handleSendCode}
       saveLabel={
         stage === "confirm"
           ? saving
             ? "Saving..."
-            : "Confirm Change"
+            : adding ? "Save Email" : "Confirm Change"
           : checkingAvailability
             ? "Checking..."
             : "Send code"
@@ -217,11 +238,12 @@ export function ChangeEmailEditor({
       {stage === "enter-email" && (
         <div className="space-y-4 px-6 py-5">
           <p className="text-sm leading-snug text-slate-500">
-            Enter the new email address you&apos;d like to use. We&apos;ll send a code to confirm
-            it&apos;s yours.
+            {adding
+              ? "Enter your email address. We'll send a code to confirm it's yours."
+              : "Enter the new email address you'd like to use. We'll send a code to confirm it's yours."}
           </p>
           <div className="space-y-2">
-            <p className="text-sm font-medium text-slate-700">New Email Address</p>
+            <p className="text-sm font-medium text-slate-700">{adding ? "Email Address" : "New Email Address"}</p>
             <LaInput
               type="email"
               value={newEmail}
@@ -276,12 +298,16 @@ export function ChangeEmailEditor({
 
       {stage === "confirm" && (
         <div className="space-y-3 px-6 py-5">
-          <p className="text-sm text-slate-700">You&apos;re changing your account email to:</p>
-          <p className="text-lg font-semibold text-slate-900">{trimmedNewEmail}</p>
-          <p className="text-sm text-slate-500">
-            We&apos;ll send a security alert to your old email ({currentEmail}) letting you know
-            this change was made.
+          <p className="text-sm text-slate-700">
+            {adding ? "Your account email will be:" : "You\u2019re changing your account email to:"}
           </p>
+          <p className="text-lg font-semibold text-slate-900">{trimmedNewEmail}</p>
+          {!adding && (
+            <p className="text-sm text-slate-500">
+              We&apos;ll send a security alert to your old email ({currentEmail}) letting you know
+              this change was made.
+            </p>
+          )}
         </div>
       )}
     </ResponsiveEditor>

@@ -151,7 +151,7 @@ export default function PreviewPage() {
       email: data.sellerInfo?.email || user?.email || "",
       phone:
         data.sellerInfo?.phone ||
-        user?.primaryNumber ||
+        (user?.isPrimaryNumberVerified === false ? "" : user?.primaryNumber) ||
         user?.secondaryNumber1 ||
         "",
       showPhone: data.sellerInfo?.showPhone === true,
@@ -171,14 +171,16 @@ export default function PreviewPage() {
     if (!data.subcategory) m.push("Subcategory");
     if (!data.location?.address?.trim()) m.push("Location");
     if (!sellerInfo.name?.trim()) m.push("Contact Name");
-    if (!sellerInfo.phone?.trim()) m.push("Phone");
+    // Email or phone may be missing (the Contact notice asks for it), but
+    // not both — buyers and LokalAds need some way to reach the seller.
+    if (!sellerInfo.phone?.trim() && !user?.isEmailVerified) m.push("Email or phone number");
     sellerInfo.extraContacts.forEach((c, i) => {
       if (!c.name.trim()) m.push(`Contact ${i + 2} name`);
       if (!c.phone.trim()) m.push(`Contact ${i + 2} phone (verify it with the code we text)`);
     });
 
     return m;
-  }, [data, sellerInfo]);
+  }, [data, sellerInfo, user?.isEmailVerified]);
 
   /* ---------------- IMAGES ---------------- */
 
@@ -529,7 +531,8 @@ export default function PreviewPage() {
           )}
 
           {/* CONTACT DETAILS — the seller (name/email from the profile, phone
-              picked or verified by SMS code) plus up to 2 more contacts */}
+              from the account's numbers) plus up to 2 more contacts; a
+              missing email / phone can be added here in a popup */}
           <ReviewDetailsSection title="Contact Details" hideChange showAutoFillHint isLastItem>
             <ContactDetails
               main={{
@@ -538,9 +541,18 @@ export default function PreviewPage() {
                 phone: sellerInfo.phone,
                 showPhone: data.sellerInfo?.showPhone === true,
               }}
-              accountNumbers={[user?.primaryNumber, user?.secondaryNumber1, user?.secondaryNumber2].filter(
-                (n): n is string => !!n,
-              )}
+              account={{
+                email: user?.email,
+                isEmailVerified: user?.isEmailVerified,
+                primaryNumber: user?.primaryNumber,
+                // Older saved sessions lack the flag; /api/auth/me above refills it.
+                isPrimaryNumberVerified: user?.isPrimaryNumberVerified ?? !!user?.primaryNumber,
+                secondaryNumber1: user?.secondaryNumber1,
+                secondaryNumber2: user?.secondaryNumber2,
+              }}
+              onEmailAdded={(email) =>
+                usePostFormStore.setState((s) => ({ sellerInfo: { ...s.sellerInfo, email } }))
+              }
               onMainPhoneChange={(phone) =>
                 usePostFormStore.setState((s) => ({ sellerInfo: { ...s.sellerInfo, phone } }))
               }

@@ -5,12 +5,15 @@ export type VerificationStatus = {
   isEmailVerified: boolean;
   isPrimaryNumberVerified: boolean;
   isFullyVerified: boolean;
+  /** At least one of email / primary phone verified — enough to post an ad or chat. */
+  hasVerifiedContact: boolean;
 };
 
 /**
  * Reads verification flags fresh from the DB — the session JWT doesn't
  * carry them and can be stale. Gates any action that needs a reachable,
- * verified email + phone on both sides (posting ads, chat).
+ * verified way to reach the user (posting ads, chat): one verified email OR
+ * phone is enough — `hasVerifiedContact`.
  */
 export async function getVerificationStatus(userId: string): Promise<VerificationStatus | null> {
   await connectDB();
@@ -23,5 +26,6 @@ export async function getVerificationStatus(userId: string): Promise<Verificatio
     isEmailVerified,
     isPrimaryNumberVerified,
     isFullyVerified: isEmailVerified && isPrimaryNumberVerified,
+    hasVerifiedContact: isEmailVerified || isPrimaryNumberVerified,
   };
 }

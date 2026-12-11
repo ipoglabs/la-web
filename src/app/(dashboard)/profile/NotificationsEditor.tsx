@@ -11,7 +11,7 @@
 
 import { useEffect, useState } from "react";
 import { LaSwitch } from "@/components/la";
-import { ResponsiveEditor } from "./ResponsiveEditor";
+import { ResponsiveEditor } from "@/components/contact-editors";
 
 export interface NotificationPrefs {
   newMessages: boolean;

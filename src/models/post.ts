@@ -277,8 +277,10 @@ const PostSchema = new Schema<IPost>(
 
     seller_info: {
       name: { type: String, required: true },
-      phone: { type: String, required: true },
-      email: { type: String, required: true, lowercase: true, trim: true, index: true },
+      // Either may be empty (a seller who registered with only one of them),
+      // but addPost / updatePost require at least one.
+      phone: { type: String, default: "" },
+      email: { type: String, default: "", lowercase: true, trim: true, index: true },
       // Off by default, like the profile's per-number "Visible to buyers" switch.
       showPhone: { type: Boolean, default: false },
       // More contacts for this ad (name + verified phone), max 2 — lib/adContacts.ts.

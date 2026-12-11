@@ -4,17 +4,30 @@
  * ContactDetails — the Review page's contact block (up to 3 contacts).
  *
  * Contact 1 is the seller: name and email from the profile, the phone picked
- * from their verified numbers or verified by SMS code (AdPhonePicker).
- * "Add another contact" adds up to 2 more people — a name and a phone number,
- * verified by SMS code the same way. Every contact has its own
- * "Show publicly?" Yes / No; buyers only ever see name + phone, never email.
+ * from the account's verified numbers. Contacts 2 and 3 ("Add another
+ * contact") are a name and one of the account's numbers too. Every contact
+ * has its own "Show publicly?" Yes / No; buyers only ever see name + phone,
+ * never email.
+ *
+ * Sellers who registered with only an email or only a phone can still post.
+ * A notice at the top asks them to add what's missing, and "Add email" /
+ * "Add a phone number" open the same popups as Account Settings
+ * (AddContactDialogs) — the email / number is verified by code and saved on
+ * the account (up to 3 numbers), without leaving this page.
  *
  * Saved on the ad as seller_info (contact 1) and seller_info.extraContacts
- * (the others) — lib/adContacts.ts checks them again on the server.
+ * (the others) — lib/adContactsServer.ts checks them again on the server.
  */
 
-import { Plus, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { Mail, Phone, Plus, Trash2 } from "lucide-react";
 import { LaButton, LaInput } from "@/components/la";
+import {
+  AddContactDialogs,
+  nextFreePhoneField,
+  verifiedAccountNumbers,
+  type AccountContact,
+} from "@/components/contact-editors";
 import { ToggleButtonGroup, ToggleGroupButton } from "@/components/toggle-group/CompoundToggleGroup";
 import { sanitizeFullNameInput } from "@/lib/validation";
 import { MAX_EXTRA_CONTACTS, type AdContact } from "@/lib/adContacts";
@@ -23,32 +36,81 @@ import { AdPhonePicker } from "./AdPhonePicker";
 
 type MainContact = { name: string; email: string; phone: string; showPhone: boolean };
 
+/** Which popup is open, and for which contact a new number is meant ("main" or an extra's index). */
+type Dialog = { kind: "email" } | { kind: "phone"; target: "main" | number } | null;
+
 export function ContactDetails({
   main,
-  accountNumbers,
+  account,
   onMainPhoneChange,
   onMainShowChange,
+  onEmailAdded,
   extras,
   onExtrasChange,
 }: {
   main: MainContact;
-  /** The account's own verified numbers (primary first). */
-  accountNumbers: string[];
+  /** The signed-in account's email / numbers and whether they're verified. */
+  account: AccountContact;
   onMainPhoneChange: (phone: string) => void;
   onMainShowChange: (show: boolean) => void;
+  onEmailAdded: (email: string) => void;
   extras: AdContact[];
   onExtrasChange: (extras: AdContact[]) => void;
 }) {
+  const [dialog, setDialog] = useState<Dialog>(null);
+
+  const accountNumbers = verifiedAccountNumbers(account);
+  const canAddNumber = nextFreePhoneField(account) !== null;
+  const needsEmail = !account.email || !account.isEmailVerified;
+  const needsPhone = accountNumbers.length === 0;
+
   const updateExtra = (i: number, patch: Partial<AdContact>) =>
     onExtrasChange(extras.map((c, j) => (j === i ? { ...c, ...patch } : c)));
 
+  const addNumberFor = (target: "main" | number) =>
+    canAddNumber ? () => setDialog({ kind: "phone", target }) : undefined;
+
   return (
     <div className="flex flex-col gap-4">
+      {/* Missing email / phone — posting still works, but ask them to add it */}
+      {(needsEmail || needsPhone) && (
+        <div role="status" className="flex flex-col gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
+          <p className="text-sm font-semibold text-amber-900">
+            {needsEmail && needsPhone
+              ? "Add your email and phone number"
+              : needsEmail
+                ? "Add your email address"
+                : "Add a phone number"}
+          </p>
+          <p className="text-sm text-amber-900">
+            You can post this ad now
+            {needsPhone ? " — without a phone number buyers can only reach you by Chat" : ""}.
+            {needsEmail ? " Add an email so we can tell you about messages and your ad." : ""} It&apos;s
+            saved to your account too.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {needsEmail && (
+              <LaButton type="button" intent="outline" onClick={() => setDialog({ kind: "email" })}>
+                <Mail className="size-4" aria-hidden />
+                Add email
+              </LaButton>
+            )}
+            {needsPhone && (
+              <LaButton type="button" intent="outline" onClick={() => setDialog({ kind: "phone", target: "main" })}>
+                <Phone className="size-4" aria-hidden />
+                Add phone number
+              </LaButton>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Contact 1 — the seller */}
       <ContactCard
         heading="Contact 1 (you)"
         show={main.showPhone}
         onShowChange={onMainShowChange}
+        hasPhone={!!main.phone}
       >
         <dl className="flex flex-col gap-1 text-sm">
           <div>
@@ -57,16 +119,16 @@ export function ContactDetails({
           </div>
           <div>
             <dt className="sr-only">Email</dt>
-            <dd className="text-slate-700">{main.email || "—"}</dd>
+            <dd className="text-slate-700">
+              {main.email && !needsEmail ? main.email : "No email yet"}
+            </dd>
           </div>
         </dl>
         <AdPhonePicker
           accountNumbers={accountNumbers}
           value={main.phone}
           onChange={onMainPhoneChange}
-          showPhone={main.showPhone}
-          onShowPhoneChange={onMainShowChange}
-          showVisibility={false}
+          onAddNumber={addNumberFor("main")}
         />
       </ContactCard>
 
@@ -78,6 +140,7 @@ export function ContactDetails({
           show={c.showPhone}
           onShowChange={(showPhone) => updateExtra(i, { showPhone })}
           onRemove={() => onExtrasChange(extras.filter((_, j) => j !== i))}
+          hasPhone={!!c.phone}
         >
           <div className="flex flex-col gap-1.5">
             <label htmlFor={`extra-contact-${i}-name`} className="text-sm font-semibold text-slate-800">
@@ -91,18 +154,13 @@ export function ContactDetails({
               onChange={(e) => updateExtra(i, { name: sanitizeFullNameInput(e.target.value) })}
             />
           </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold text-slate-800">Phone</span>
-            <AdPhonePicker
-              accountNumbers={[]}
-              value={c.phone}
-              onChange={(phone) => updateExtra(i, { phone })}
-              showPhone={c.showPhone}
-              onShowPhoneChange={(showPhone) => updateExtra(i, { showPhone })}
-              showVisibility={false}
-              addLabel={c.phone ? "Use a different number" : "Add and verify a phone number"}
-            />
-          </div>
+          <AdPhonePicker
+            title="Phone"
+            accountNumbers={accountNumbers}
+            value={c.phone}
+            onChange={(phone) => updateExtra(i, { phone })}
+            onAddNumber={addNumberFor(i)}
+          />
         </ContactCard>
       ))}
 
@@ -121,6 +179,22 @@ export function ContactDetails({
           </LaButton>
         </div>
       )}
+
+      <AddContactDialogs
+        open={dialog?.kind ?? null}
+        onClose={() => setDialog(null)}
+        account={account}
+        onSaved={(kind, value) => {
+          if (kind === "email") {
+            onEmailAdded(value);
+            return;
+          }
+          // The new number goes on the contact that asked for it.
+          const target = dialog?.kind === "phone" ? dialog.target : "main";
+          if (target === "main") onMainPhoneChange(value);
+          else updateExtra(target, { phone: value });
+        }}
+      />
     </div>
   );
 }
@@ -131,12 +205,14 @@ function ContactCard({
   show,
   onShowChange,
   onRemove,
+  hasPhone,
   children,
 }: {
   heading: string;
   show: boolean;
   onShowChange: (show: boolean) => void;
   onRemove?: () => void;
+  hasPhone: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -162,19 +238,25 @@ function ContactCard({
             "sm:w-44 sm:shrink-0 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4",
           )}
         >
-          <ToggleButtonGroup
-            title="Show publicly?"
-            singleSelect
-            requireSelection
-            value={[show ? "yes" : "no"]}
-            onChange={(v) => v[0] && onShowChange(v[0] === "yes")}
-          >
-            <ToggleGroupButton value="yes">Yes</ToggleGroupButton>
-            <ToggleGroupButton value="no">No</ToggleGroupButton>
-          </ToggleButtonGroup>
-          <p className="text-sm text-slate-600">
-            {show ? "Buyers see the name and number." : "Hidden — buyers use Chat."}
-          </p>
+          {hasPhone ? (
+            <>
+              <ToggleButtonGroup
+                title="Show publicly?"
+                singleSelect
+                requireSelection
+                value={[show ? "yes" : "no"]}
+                onChange={(v) => v[0] && onShowChange(v[0] === "yes")}
+              >
+                <ToggleGroupButton value="yes">Yes</ToggleGroupButton>
+                <ToggleGroupButton value="no">No</ToggleGroupButton>
+              </ToggleButtonGroup>
+              <p className="text-sm text-slate-600">
+                {show ? "Buyers see the name and number." : "Hidden — buyers use Chat."}
+              </p>
+            </>
+          ) : (
+            <p className="text-sm text-slate-600">No phone number — buyers use Chat.</p>
+          )}
         </div>
       </div>
     </div>

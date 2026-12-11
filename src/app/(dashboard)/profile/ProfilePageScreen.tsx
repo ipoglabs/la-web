@@ -40,8 +40,7 @@ import { toast } from "sonner";
 import { useDeleteAccountStore } from "@/lib/stores/deleteAccountStore";
 import { Avatar } from "@/components/avatar/Avatar";
 import { LaBadge, LaButton, LaCard, LaSwitch, LaSkeleton } from "@/components/la";
-import { AddPhoneEditor } from "./AddPhoneEditor";
-import { ChangeEmailEditor } from "./ChangeEmailEditor";
+import { AddPhoneEditor, ChangeEmailEditor } from "@/components/contact-editors";
 import { updateProfile } from "@/app/actions/updateProfile";
 import { updateContact } from "@/app/actions/profile/updateContact";
 import { updateLocation } from "@/app/actions/profile/updateLocation";
@@ -241,7 +240,7 @@ export function ProfilePageScreen({
     if (verifyToastShown.current) return;
     if (new URLSearchParams(window.location.search).get("verify") !== "1") return;
     verifyToastShown.current = true;
-    toast.info("Verify your email and phone number to post ads or message other users.");
+    toast.info("Verify your email or phone number to post ads or message other users.");
     router.replace("/account-settings");
   }, [mode, router]);
 

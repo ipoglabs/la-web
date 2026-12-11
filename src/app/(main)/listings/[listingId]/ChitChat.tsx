@@ -52,7 +52,7 @@ function SendIcon() {
 
 export default function ChitChat({ className, listingId, sellerId, sellerName, adTitle, adPrice, adImage }: ChitChatProps) {
   const [myId, setMyId] = React.useState<string | null>(null);
-  const [isFullyVerified, setIsFullyVerified] = React.useState(false);
+  const [canChat, setCanChat] = React.useState(false);
   const [authChecked, setAuthChecked] = React.useState(false);
   const [conversationId, setConversationId] = React.useState<string | null>(null);
   const [messages, setMessages] = React.useState<ChitMessage[]>([]);
@@ -78,7 +78,8 @@ export default function ChitChat({ className, listingId, sellerId, sellerName, a
       .then(({ user }) => {
         if (cancelled) return;
         setMyId(user?.id ?? null);
-        setIsFullyVerified(Boolean(user?.isEmailVerified && user?.isPrimaryNumberVerified));
+        // One verified email OR phone is enough to chat (lib/verification.ts).
+        setCanChat(Boolean(user?.isEmailVerified || user?.isPrimaryNumberVerified));
       })
       .catch(() => { if (!cancelled) setMyId(null); })
       .finally(() => { if (!cancelled) setAuthChecked(true); });
@@ -89,7 +90,7 @@ export default function ChitChat({ className, listingId, sellerId, sellerName, a
   // `loading` is only ever read from the myId+sellerId-gated render branch
   // below, so there's nothing to reset when this bails out early.
   React.useEffect(() => {
-    if (!authChecked || !myId || !hasRealSeller || !isFullyVerified) return;
+    if (!authChecked || !myId || !hasRealSeller || !canChat) return;
     let cancelled = false;
 
     (async () => {
@@ -124,7 +125,7 @@ export default function ChitChat({ className, listingId, sellerId, sellerName, a
     })();
 
     return () => { cancelled = true; };
-  }, [authChecked, myId, hasRealSeller, isFullyVerified, sellerId, listingId, adTitle, adPrice, adImage]);
+  }, [authChecked, myId, hasRealSeller, canChat, sellerId, listingId, adTitle, adPrice, adImage]);
 
   React.useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
@@ -195,12 +196,12 @@ export default function ChitChat({ className, listingId, sellerId, sellerName, a
         </div>
       )}
 
-      {/* Signed in, but not fully verified yet */}
-      {authChecked && myId && !isFullyVerified && (
+      {/* Signed in, but neither email nor phone verified yet */}
+      {authChecked && myId && !canChat && (
         <div className="rounded-xl bg-slate-100 px-4 py-4 text-center">
           <p className="text-sm text-slate-600">
             <Link href="/account-settings?verify=1" className="font-semibold text-blue-600 hover:underline">
-              Verify your email and phone number
+              Verify your email or phone number
             </Link>{" "}
             to message {sellerName}.
           </p>
@@ -208,14 +209,14 @@ export default function ChitChat({ className, listingId, sellerId, sellerName, a
       )}
 
       {/* Signed in and verified, but this seller has no real account to message yet */}
-      {authChecked && myId && isFullyVerified && !hasRealSeller && (
+      {authChecked && myId && canChat && !hasRealSeller && (
         <div className="rounded-xl bg-slate-100 px-4 py-4 text-center">
           <p className="text-sm text-slate-500">Messaging isn&apos;t set up for this seller yet.</p>
         </div>
       )}
 
       {/* Real conversation */}
-      {authChecked && myId && isFullyVerified && hasRealSeller && (
+      {authChecked && myId && canChat && hasRealSeller && (
         <>
           {setupError ? (
             <p className="text-sm text-rose-600">{setupError}</p>

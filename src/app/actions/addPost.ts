@@ -132,10 +132,12 @@ export async function addPost(
     if (!verification) {
       return { ok: false, error: "Unauthorized user" };
     }
-    if (!verification.isFullyVerified) {
+    // One verified channel is enough (email OR phone) — the Review page
+    // asks for the other one but doesn't block on it.
+    if (!verification.hasVerifiedContact) {
       return {
         ok: false,
-        error: "Please verify your email and phone number before posting an ad.",
+        error: "Please verify your email or phone number before posting an ad.",
       };
     }
 
@@ -354,15 +356,21 @@ export async function addPost(
     if (!postData.category) errors.push("Category is required");
     if (!postData.subcategory) errors.push("Subcategory is required");
     if (!postData.seller_info?.name) errors.push("Contact name is required");
-    if (!postData.seller_info?.email) errors.push("Contact email is required");
-    if (!postData.seller_info?.phone) errors.push("Contact phone is required");
+    // An unverified email isn't a way to reach the seller.
+    if (!verification.isEmailVerified) postData.seller_info.email = "";
+    if (!postData.seller_info?.email && !postData.seller_info?.phone) {
+      errors.push("Add an email or phone number to your contact details");
+    }
 
     if (errors.length) {
       return { ok: false, error: errors.join(" • ") };
     }
 
-    // The ad's phone must be the seller's own verified number (lib/adPhone.ts).
-    if (!(await isAllowedAdPhone(session.userId, postData.seller_info.phone))) {
+    // The ad's phone, when it has one, must be the seller's own verified
+    // number (lib/adPhone.ts). No phone = buyers reach the seller by Chat.
+    if (!postData.seller_info.phone) {
+      postData.seller_info.showPhone = false;
+    } else if (!(await isAllowedAdPhone(session.userId, postData.seller_info.phone))) {
       return { ok: false, error: AD_PHONE_ERROR };
     }
     const contactsError = await extraContactsError(session.userId, postData.seller_info.extraContacts);

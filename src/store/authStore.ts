@@ -23,6 +23,8 @@ export type AuthUser = {
   secondaryNumber1?: string;
   secondaryNumber2?: string;
   isPhoneVerified?: boolean;
+  /** Primary number passed its SMS code (from /api/auth/me). */
+  isPrimaryNumberVerified?: boolean;
 
   locality?: string;
 

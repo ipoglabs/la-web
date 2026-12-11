@@ -16,7 +16,7 @@ import { toast } from "sonner";
 import { LaButton, LaInput } from "@/components/la";
 import { isMeaningfulText, sanitizeFreeTextInput } from "@/lib/validation";
 import { cn } from "@/lib/utils";
-import { ResponsiveEditor } from "./ResponsiveEditor";
+import { ResponsiveEditor } from "@/components/contact-editors";
 import {
   ROLES,
   BASE_ROLE,

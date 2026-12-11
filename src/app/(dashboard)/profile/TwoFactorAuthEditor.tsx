@@ -25,7 +25,7 @@ import {
   LaAlertDialogMedia,
   LaAlertDialogTitle,
 } from "@/components/la/la-alert-dialog";
-import { ResponsiveEditor } from "./ResponsiveEditor";
+import { ResponsiveEditor } from "@/components/contact-editors";
 
 const MOCK_2FA_SECRET = "JBSW Y3DP EHPK 3PXP";
 const MOCK_BACKUP_CODES = [

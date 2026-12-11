@@ -4,7 +4,7 @@ import { normalizeTarget } from "@/lib/otpUtils";
 
 /**
  * Whether `phone` may be the contact number on this user's ad. Allowed:
- * one of the account's own numbers (all verified when added), the number
+ * one of the account's own verified numbers, the number
  * the ad already had (editing), or a number that passed an SMS code in the
  * last few minutes — the Review page's "Use another number for this ad"
  * (post/preview/AdPhonePicker.tsx), checked against the same verified Otp
@@ -22,9 +22,18 @@ export async function isAllowedAdPhone(
   if (same(previousPhone)) return true;
 
   const user = await User.findById(userId)
-    .select("primaryNumber secondaryNumber1 secondaryNumber2")
-    .lean<{ primaryNumber?: string; secondaryNumber1?: string; secondaryNumber2?: string }>();
-  if (user && [user.primaryNumber, user.secondaryNumber1, user.secondaryNumber2].some(same)) return true;
+    .select("primaryNumber isPrimaryNumberVerified secondaryNumber1 secondaryNumber2")
+    .lean<{
+      primaryNumber?: string;
+      isPrimaryNumberVerified?: boolean;
+      secondaryNumber1?: string;
+      secondaryNumber2?: string;
+    }>();
+  // A primary number that never passed its SMS code doesn't count.
+  const own = user
+    ? [user.isPrimaryNumberVerified ? user.primaryNumber : "", user.secondaryNumber1, user.secondaryNumber2]
+    : [];
+  if (own.some(same)) return true;
 
   const verified = await Otp.exists({ target, channel: "phone", verified: true, expiresAt: { $gt: new Date() } });
   return !!verified;

@@ -128,7 +128,8 @@ export const usePostFormStore = create<PostFormState>()(
               email: existing?.email || user.email || "",
               phone:
                 existing?.phone ||
-                user.primaryNumber ||
+                // Never a primary number that hasn't passed its SMS code.
+                (user.isPrimaryNumberVerified === false ? "" : user.primaryNumber) ||
                 user.secondaryNumber1 ||
                 "",
               showPhone: existing?.showPhone ?? false,

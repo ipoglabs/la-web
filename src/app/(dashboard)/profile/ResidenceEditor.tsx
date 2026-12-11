@@ -10,7 +10,7 @@ import { MapPin } from "lucide-react";
 import { laButtonVariants } from "@/components/la/la-button";
 import { LocationPicker, type LocationValue } from "@/components/location-picker";
 import { cn } from "@/lib/utils";
-import { ResponsiveEditor } from "./ResponsiveEditor";
+import { ResponsiveEditor } from "@/components/contact-editors";
 import { countryFromToken, fetchPlaceDetails } from "@/lib/locationUtils";
 import { useSavedLocations } from "@/lib/hooks/useSavedLocations";
 import type { ResidenceValues, SavedLocation } from "./types";
