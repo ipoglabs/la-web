@@ -2,7 +2,6 @@
 
 import type React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import ReviewFields from "./ReviewFields";
 import ReviewLocationMap from "./ReviewLocationMap";
 import { useRouter } from "next/navigation";
@@ -161,13 +160,8 @@ function ReviewDetailsSection({
       {/* Autofill hint */}
       {hideChange && showAutoFillHint && (
         <p className="text-sm text-slate-500 mt-2">
-          Auto-filled from your profile.{" "}
-          <Link
-            href="/account-settings"
-            className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800"
-          >
-            Change in Account Settings
-          </Link>
+          Note: You can change your contact details anytime in Account
+          Settings.
         </p>
       )}
 
