@@ -10,7 +10,7 @@ import { MapPin } from "lucide-react";
 import { laButtonVariants } from "@/components/la/la-button";
 import { LocationPicker, type LocationValue } from "@/components/location-picker";
 import { cn } from "@/lib/utils";
-import { ResponsiveEditor } from "@/components/contact-editors";
+import { LaResponsiveEditor } from "@/components/la";
 import { countryFromToken, fetchPlaceDetails } from "@/lib/locationUtils";
 import { useSavedLocations } from "@/lib/hooks/useSavedLocations";
 import type { ResidenceValues, SavedLocation } from "./types";
@@ -129,7 +129,7 @@ export function ResidenceEditor({
   const isSet = Boolean(current?.city);
 
   return (
-    <ResponsiveEditor
+    <LaResponsiveEditor
       open={open}
       onOpenChange={onOpenChange}
       title="Edit My Residence"
@@ -204,6 +204,6 @@ export function ResidenceEditor({
           </div>
         )}
       </div>
-    </ResponsiveEditor>
+    </LaResponsiveEditor>
   );
 }

@@ -37,7 +37,7 @@ import { OtpVerify } from "@/components/otp-verify";
 import { isValidEmail } from "@/lib/validation";
 import { sendOtp } from "@/app/actions/profile/sendOtp";
 import { verifyOtp } from "@/app/actions/profile/verifyOtp";
-import { ResponsiveEditor } from "./ResponsiveEditor";
+import { LaResponsiveEditor } from "@/components/la";
 
 type Stage = "enter-email" | "verify-new-email" | "verify-phone" | "confirm";
 
@@ -212,7 +212,7 @@ export function ChangeEmailEditor({
   const trimmedNewEmail = newEmail.trim();
 
   return (
-    <ResponsiveEditor
+    <LaResponsiveEditor
       open={open}
       onOpenChange={onOpenChange}
       title={
@@ -310,6 +310,6 @@ export function ChangeEmailEditor({
           )}
         </div>
       )}
-    </ResponsiveEditor>
+    </LaResponsiveEditor>
   );
 }

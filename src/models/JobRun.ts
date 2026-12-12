@@ -14,7 +14,8 @@ export type JobName =
   | "alert-digest-weekly"
   | "alert-no-match"
   | "popular-search"
-  | "dormant-nudge";
+  | "dormant-nudge"
+  | "draft-cleanup";
 
 export type JobRunStatus = "running" | "completed" | "failed";
 
@@ -46,7 +47,7 @@ const JobRunSchema = new Schema<IJobRun>(
     jobName: {
       type: String,
       required: true,
-      enum: ["alert-match", "alert-digest-daily", "alert-digest-weekly", "alert-no-match", "popular-search", "dormant-nudge"],
+      enum: ["alert-match", "alert-digest-daily", "alert-digest-weekly", "alert-no-match", "popular-search", "dormant-nudge", "draft-cleanup"],
       index: true,
     },
     startedAt: { type: Date, required: true },

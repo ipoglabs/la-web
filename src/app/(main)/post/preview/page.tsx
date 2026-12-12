@@ -14,6 +14,9 @@ import { useWizardGuard } from "../wizard/guard";
 import { reviewEditRoute } from "../wizard/steps";
 
 import { addPost } from "@/app/actions/addPost";
+import { discardDraftRecord, getDraftAllowance, saveDraft } from "@/app/actions/drafts";
+import { DRAFT_TTL_DAYS, draftSnapshot } from "@/lib/drafts";
+import { decodeIdbRef, idbDel } from "../wizard/imagePersistence";
 import { buildPostFormData } from "@/lib/buildPostFormData";
 import { uploadFileToR2 } from "@/lib/media/uploadToR2";
 import { deleteImageVariants } from "@/lib/media/imageVariants";
@@ -27,7 +30,7 @@ import { goodToKnowPointText, normalizeGoodToKnow } from "@/posting/form-schema/
 import { singaporeShortLetError } from "@/posting/form-schema/singaporeShortLets";
 import { usePostFormSchema } from "@/lib/hooks/usePostFormSchema";
 import { useCountryConfig } from "@/lib/hooks/useCountryConfig";
-import { ContactDetails } from "./ContactDetails";
+import { ContactDetails, type ContactErrors } from "./ContactDetails";
 import SubmitProgressModal, {
   SUBMIT_STEPS,
   type SubmitStepStatus,
@@ -102,6 +105,11 @@ export default function PreviewPage() {
 
   const [loading, setLoading] = useState(false);
   const [clientError, setClientError] = useState<string | null>(null);
+  const [savingDraft, setSavingDraft] = useState(false);
+  /** After a failed Submit, problems show in red where they are (and clear as they are fixed). */
+  const [showErrors, setShowErrors] = useState(false);
+  /** Drafts this seller may keep in the market (set in the back office) and how many they hold. */
+  const [allowance, setAllowance] = useState<{ limit: number; used: number } | null>(null);
   const [showDebug, setShowDebug] = useState(false);
 
   const [stepStatus, setStepStatus] = useState<Record<string, SubmitStepStatus>>(
@@ -154,7 +162,8 @@ export default function PreviewPage() {
         (user?.isPrimaryNumberVerified === false ? "" : user?.primaryNumber) ||
         user?.secondaryNumber1 ||
         "",
-      showPhone: data.sellerInfo?.showPhone === true,
+      // undefined = the seller hasn't answered Yes / No yet.
+      showPhone: data.sellerInfo?.showPhone,
       extraContacts: data.sellerInfo?.extraContacts ?? [],
     }),
     [data.sellerInfo, user]
@@ -174,13 +183,42 @@ export default function PreviewPage() {
     // Email or phone may be missing (the Contact notice asks for it), but
     // not both — buyers and LokalAds need some way to reach the seller.
     if (!sellerInfo.phone?.trim() && !user?.isEmailVerified) m.push("Email or phone number");
+    // With a phone on the account the seller must answer Yes or No.
+    if (sellerInfo.phone?.trim() && sellerInfo.showPhone === undefined) {
+      m.push("Show phone number to the public? (Yes or No)");
+    }
     sellerInfo.extraContacts.forEach((c, i) => {
-      if (!c.name.trim()) m.push(`Contact ${i + 2} name`);
-      if (!c.phone.trim()) m.push(`Contact ${i + 2} phone (verify it with the code we text)`);
+      if (!c.name.trim()) m.push(`Additional contact ${i + 1} name`);
+      if (!c.phone.trim()) m.push(`Additional contact ${i + 1} phone (verify it with the code we text)`);
     });
 
     return m;
   }, [data, sellerInfo, user?.isEmailVerified]);
+
+  /** Same checks as `missing`, but per place, so each can be shown where it belongs. */
+  const fieldErrors = useMemo(() => {
+    const contact: ContactErrors = {};
+    if (!sellerInfo.name?.trim()) contact.name = "Your name is missing. Add it in Account Settings.";
+    if (!sellerInfo.phone?.trim() && !user?.isEmailVerified) {
+      contact.reach = "Add a phone number or verify your email so buyers can reach you.";
+    }
+    if (sellerInfo.phone?.trim() && sellerInfo.showPhone === undefined) {
+      contact.showPhone = "Please choose Yes or No.";
+    }
+    const extras = sellerInfo.extraContacts.map((c) => ({
+      name: c.name.trim() ? undefined : "Enter this contact's name.",
+      phone: c.phone.trim() ? undefined : "Verify a phone number for this contact.",
+    }));
+    if (extras.some((x) => x.name || x.phone)) contact.extras = extras;
+    return {
+      category: !data.category || !data.subcategory ? "Choose a category." : "",
+      basic: [!data.name?.trim() && "Title is required.", !data.description?.trim() && "Description is required."]
+        .filter(Boolean)
+        .join(" "),
+      location: data.location?.address?.trim() ? "" : "Pick a location.",
+      contact,
+    };
+  }, [data.category, data.subcategory, data.name, data.description, data.location?.address, sellerInfo, user?.isEmailVerified]);
 
   /* ---------------- IMAGES ---------------- */
 
@@ -260,16 +298,85 @@ export default function PreviewPage() {
     return groups;
   }, [data, specs, optionLabels, countryConfig]);
 
+  /* ---------------- SAVE AS DRAFT ---------------- */
+
+  const refreshAllowance = () => {
+    const id = usePostFormStore.getState().postId ?? "";
+    getDraftAllowance(countryCode, id)
+      .then((a) => setAllowance({ limit: a.limit, used: a.used }))
+      .catch(() => setAllowance(null));
+  };
+
+  useEffect(() => {
+    if (user) refreshAllowance();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id, countryCode]);
+
+  const handleSaveDraft = async () => {
+    if (savingDraft || loading) return;
+    setSavingDraft(true);
+    const uploaded: string[] = [];
+    try {
+      const store = usePostFormStore.getState();
+      const postId = store.postId;
+      if (!postId) throw new Error("Nothing to save yet.");
+
+      // Photos still on this device go to R2 now, so the draft opens anywhere.
+      const images: string[] = [];
+      const all = store.images || [];
+      for (let i = 0; i < all.length; i++) {
+        const img = all[i];
+        if (img instanceof File) {
+          const url = await uploadFileToR2(img, postId, i + 1);
+          uploaded.push(url);
+          images.push(url);
+        } else if (typeof img === "string" && !img.startsWith("blob:")) {
+          images.push(img);
+        }
+      }
+
+      const res = await saveDraft({
+        postId,
+        data: draftSnapshot(store as unknown as Record<string, unknown>),
+        images,
+        country: countryCode.toUpperCase(),
+      });
+      if (!res.ok) {
+        if (uploaded.length) deleteImageVariants(uploaded).catch(() => undefined);
+        toast.error(res.error);
+        return;
+      }
+
+      // The photos are online now: keep the URLs, drop the local copies.
+      for (const ref of store.imageRefs ?? []) {
+        const parsed = decodeIdbRef(ref);
+        if (parsed) await idbDel(parsed.key).catch(() => undefined);
+      }
+      usePostFormStore.setState({ images, imageRefs: images });
+      refreshAllowance();
+      toast.success(`Draft saved — we'll keep it for ${DRAFT_TTL_DAYS} days.`, {
+        action: { label: "View drafts", onClick: () => router.push("/drafts") },
+      });
+    } catch (err) {
+      if (uploaded.length) deleteImageVariants(uploaded).catch(() => undefined);
+      toast.error(err instanceof Error ? err.message : "Couldn't save the draft.");
+    } finally {
+      setSavingDraft(false);
+    }
+  };
+
   /* ---------------- SUBMIT ---------------- */
 
   const handleSubmit = async () => {
     setClientError(null);
 
     if (missing.length) {
-      const message = `Please fill: ${missing.join(", ")}`;
-      setClientError(message);
-      toast.error(message);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // Same as the post form: one short toast, the details in red where each one is.
+      setShowErrors(true);
+      toast.error("Please fix the highlighted fields.");
+      setTimeout(() => {
+        document.querySelector("[data-review-error]")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 80);
       return;
     }
 
@@ -382,6 +489,8 @@ export default function PreviewPage() {
 
       setStep("finalize", "active");
       const savedId = (res as any).id as string | undefined;
+      // Published — a draft of this ad (if it was saved or resumed) is done.
+      if (!store.editMode) discardDraftRecord(postId).catch(() => undefined);
       await usePostFormStore.getState().reset();
       setStep("finalize", "done");
 
@@ -452,6 +561,7 @@ export default function PreviewPage() {
           {/* CATEGORY */}
          <ReviewDetailsSection
   title="Category"
+  error={showErrors ? fieldErrors.category : undefined}
   routeBackTo={reviewEditRoute("select-category")}
   onChange={handleChangeNavigation}
   dataProvider={[
@@ -465,6 +575,7 @@ export default function PreviewPage() {
           {/* BASIC */}
          <ReviewDetailsSection
   title="Basic Details"
+  error={showErrors ? fieldErrors.basic : undefined}
   routeBackTo={reviewEditRoute("details")}
   onChange={handleChangeNavigation}
   dataProvider={groupedFields.basic}
@@ -488,6 +599,7 @@ export default function PreviewPage() {
           {/* LOCATION */}
           <ReviewDetailsSection
   title="Selected Map Location"
+  error={showErrors ? fieldErrors.location : undefined}
   routeBackTo={reviewEditRoute("pick-location")}
   onChange={handleChangeNavigation}
   mapData={
@@ -533,13 +645,14 @@ export default function PreviewPage() {
           {/* CONTACT DETAILS — the seller (name/email from the profile, phone
               from the account's numbers) plus up to 2 more contacts; a
               missing email / phone can be added here in a popup */}
-          <ReviewDetailsSection title="Contact Details" hideChange showAutoFillHint isLastItem>
+          <ReviewDetailsSection title="Contact Details" required hideChange showAutoFillHint isLastItem>
             <ContactDetails
+              errors={showErrors ? fieldErrors.contact : undefined}
               main={{
                 name: sellerInfo.name,
                 email: sellerInfo.email,
                 phone: sellerInfo.phone,
-                showPhone: data.sellerInfo?.showPhone === true,
+                showPhone: data.sellerInfo?.showPhone,
               }}
               account={{
                 email: user?.email,
@@ -573,6 +686,10 @@ export default function PreviewPage() {
             isSubmitDisabled={formLoading}
             onBack={() => router.push("/post/pick-location")}
             onSubmit={handleSubmit}
+            // Drafts are for new ads, and off in a country whose limit is 0.
+            showSaveDraft={!data.editMode && allowance !== null && allowance.limit > 0}
+            onSaveDraft={handleSaveDraft}
+            savingDraft={savingDraft}
           />
         </div>
       </main>

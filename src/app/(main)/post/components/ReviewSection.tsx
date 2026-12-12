@@ -31,6 +31,10 @@ interface ReviewSectionProps {
   children?: React.ReactNode;
   /** Content right under the title, before photos/fields/map (e.g. the address line). */
   lead?: React.ReactNode;
+  /** A problem with this section, shown in red under the title (after a failed Submit). */
+  error?: string;
+  /** Marks the section as mandatory with a red * after the title. */
+  required?: boolean;
 }
 
 function ReviewDetailsSection({
@@ -46,6 +50,8 @@ function ReviewDetailsSection({
   onChange,
   children,
   lead,
+  error,
+  required = false,
 }: ReviewSectionProps) {
   const router = useRouter();
 
@@ -70,7 +76,15 @@ function ReviewDetailsSection({
       {/* Header */}
       {title && (
         <div className="flex justify-between items-center mb-4">
-          <div className="font-bold text-base text-gray-800">{title}</div>
+          <div className="font-bold text-base text-gray-800">
+            {title}
+            {required && (
+              <span className="ml-1 text-rose-600" aria-hidden="true">
+                *
+              </span>
+            )}
+            {required && <span className="sr-only"> (required)</span>}
+          </div>
 
           {routeBackTo && !hideChange && (
             <button
@@ -81,6 +95,12 @@ function ReviewDetailsSection({
             </button>
           )}
         </div>
+      )}
+
+      {error && (
+        <p role="alert" data-review-error className="mb-3 text-sm font-medium text-rose-700">
+          {error}
+        </p>
       )}
 
       {lead}

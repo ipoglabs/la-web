@@ -7,6 +7,9 @@
 export { LaButton }          from "./la-button";
 export type { LaButtonProps } from "./la-button";
 
+// Responsive Editor (Dialog on tablet+, Drawer on mobile)
+export { LaResponsiveEditor } from "./la-responsive-editor";
+
 // Alert Dialog
 export {
   LaAlertDialog,

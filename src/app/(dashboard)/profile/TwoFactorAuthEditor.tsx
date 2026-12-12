@@ -25,7 +25,7 @@ import {
   LaAlertDialogMedia,
   LaAlertDialogTitle,
 } from "@/components/la/la-alert-dialog";
-import { ResponsiveEditor } from "@/components/contact-editors";
+import { LaResponsiveEditor } from "@/components/la";
 
 const MOCK_2FA_SECRET = "JBSW Y3DP EHPK 3PXP";
 const MOCK_BACKUP_CODES = [
@@ -132,7 +132,7 @@ export function TwoFactorAuthEditor({
 
   return (
     <>
-      <ResponsiveEditor
+      <LaResponsiveEditor
         open={open}
         onOpenChange={onOpenChange}
         title={TWO_FACTOR_TITLES[step]}
@@ -237,7 +237,7 @@ export function TwoFactorAuthEditor({
             </p>
           </div>
         )}
-      </ResponsiveEditor>
+      </LaResponsiveEditor>
 
       <LaAlertDialog open={confirmDisableOpen} onOpenChange={(open) => !disabling && setConfirmDisableOpen(open)}>
         <LaAlertDialogContent size="sm">

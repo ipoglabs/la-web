@@ -35,6 +35,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   LayoutGrid,
+  FileText,
   MessageCircle,
   User,
   History,
@@ -72,6 +73,7 @@ import { useAuthStore } from "@/store/authStore";
 /* ─── menu config ────────────────────────────────────────────── */
 const NAV_ITEMS = [
   { label: "My Ads",           icon: LayoutGrid,    href: "/my-ads" },
+  { label: "Drafts",           icon: FileText,      href: "/drafts" },
   { label: "My Alerts",        icon: Bell,          href: "/my-alerts" },
   { label: "Chat",             icon: MessageCircle, href: "/chat" },
   { label: "Profile",          icon: User,          href: "/profile" },

@@ -16,7 +16,7 @@ import {
   sanitizeFullNameInput,
 } from "@/lib/validation";
 import { DateInput } from "@/components/date-input";
-import { ResponsiveEditor } from "@/components/contact-editors";
+import { LaResponsiveEditor } from "@/components/la";
 import type { BasicInfoValues } from "./types";
 
 export function formatDobLabel(iso: string): string {
@@ -82,7 +82,7 @@ export function BasicInfoEditor({
   };
 
   return (
-    <ResponsiveEditor
+    <LaResponsiveEditor
       open={open}
       onOpenChange={onOpenChange}
       title="Edit Basic Info"
@@ -138,6 +138,6 @@ export function BasicInfoEditor({
           </div>
         </div>
       </div>
-    </ResponsiveEditor>
+    </LaResponsiveEditor>
   );
 }

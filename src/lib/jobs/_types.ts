@@ -20,4 +20,6 @@ export interface JobResult {
   locationsUpdated?: number;
   /** dormant-nudge job only — users evaluated as dormancy candidates this run */
   usersProcessed?: number;
+  /** draft-cleanup job only — expired post drafts (and their photos) deleted this run */
+  draftsDeleted?: number;
 }

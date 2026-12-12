@@ -236,9 +236,9 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
           </span>
         ) : (
           <Link className="flex gap-2 items-center" href="/">
-            <Image src="/assets/la-logo-symbol-color.svg" alt="lokalads logo" width={40} height={40} />
+            <Image src="/assets/la-logo-symbol-color.svg" alt="lokalads logo" width={46} height={46} />
             <div className="relative max-sm:hidden">
-              <Image src="/assets/la-text-black.svg" alt="lokalads" width={96} height={24} />
+              <Image src="/assets/la-text-black.svg" alt="lokalads" width={120} height={32}/>
               {config.displayName && (
                 <span className="absolute right-0 -bottom-3.5 text-[10px] font-normal text-slate-900 whitespace-nowrap subpixel-antialiased">
                   {config.displayName}

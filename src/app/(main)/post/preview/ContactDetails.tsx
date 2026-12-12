@@ -20,8 +20,8 @@
  */
 
 import { useState } from "react";
-import { Mail, Phone, Plus, Trash2 } from "lucide-react";
-import { LaButton, LaInput } from "@/components/la";
+import { Plus, Trash2 } from "lucide-react";
+import { LaInput } from "@/components/la";
 import {
   AddContactDialogs,
   nextFreePhoneField,
@@ -29,12 +29,29 @@ import {
   type AccountContact,
 } from "@/components/contact-editors";
 import { ToggleButtonGroup, ToggleGroupButton } from "@/components/toggle-group/CompoundToggleGroup";
-import { sanitizeFullNameInput } from "@/lib/validation";
-import { MAX_EXTRA_CONTACTS, type AdContact } from "@/lib/adContacts";
+import { normalizePhoneDigits, sanitizeFullNameInput } from "@/lib/validation";
+import type { AdContact } from "@/lib/adContacts";
 import { cn } from "@/lib/utils";
-import { AdPhonePicker } from "./AdPhonePicker";
+import { AdPhonePicker, PhoneSlots } from "./AdPhonePicker";
 
-type MainContact = { name: string; email: string; phone: string; showPhone: boolean };
+/** What is wrong with the contact block (shown in red where it happens). */
+export type ContactErrors = {
+  name?: string;
+  reach?: string;
+  showPhone?: string;
+  extras?: { name?: string; phone?: string }[];
+};
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return (
+    <p role="alert" data-review-error className="text-sm font-medium text-rose-700">
+      {message}
+    </p>
+  );
+}
+
+type MainContact = { name: string; email: string; phone: string; showPhone: boolean | undefined };
 
 /** Which popup is open, and for which contact a new number is meant ("main" or an extra's index). */
 type Dialog = { kind: "email" } | { kind: "phone"; target: "main" | number } | null;
@@ -47,6 +64,7 @@ export function ContactDetails({
   onEmailAdded,
   extras,
   onExtrasChange,
+  errors = {},
 }: {
   main: MainContact;
   /** The signed-in account's email / numbers and whether they're verified. */
@@ -56,6 +74,7 @@ export function ContactDetails({
   onEmailAdded: (email: string) => void;
   extras: AdContact[];
   onExtrasChange: (extras: AdContact[]) => void;
+  errors?: ContactErrors;
 }) {
   const [dialog, setDialog] = useState<Dialog>(null);
 
@@ -63,6 +82,14 @@ export function ContactDetails({
   const canAddNumber = nextFreePhoneField(account) !== null;
   const needsEmail = !account.email || !account.isEmailVerified;
   const needsPhone = accountNumbers.length === 0;
+
+  /** "Contact 1 (Primary number)" … — the account's numbers in order, as in the Review design. */
+  const describeNumber = (phone: string) => {
+    const i = accountNumbers.findIndex((n) => normalizePhoneDigits(n) === normalizePhoneDigits(phone));
+    if (i < 0) return "";
+    const isPrimary = account.isPrimaryNumberVerified && i === 0;
+    return `Contact ${i + 1} (${isPrimary ? "Primary" : "Secondary"})`;
+  };
 
   const updateExtra = (i: number, patch: Partial<AdContact>) =>
     onExtrasChange(extras.map((c, j) => (j === i ? { ...c, ...patch } : c)));
@@ -72,113 +99,110 @@ export function ContactDetails({
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Missing email / phone — posting still works, but ask them to add it */}
-      {(needsEmail || needsPhone) && (
-        <div role="status" className="flex flex-col gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4">
-          <p className="text-sm font-semibold text-amber-900">
-            {needsEmail && needsPhone
-              ? "Add your email and phone number"
-              : needsEmail
-                ? "Add your email address"
-                : "Add a phone number"}
-          </p>
-          <p className="text-sm text-amber-900">
-            You can post this ad now
-            {needsPhone ? " — without a phone number buyers can only reach you by Chat" : ""}.
-            {needsEmail ? " Add an email so we can tell you about messages and your ad." : ""} It&apos;s
-            saved to your account too.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {needsEmail && (
-              <LaButton type="button" intent="outline" onClick={() => setDialog({ kind: "email" })}>
-                <Mail className="size-4" aria-hidden />
-                Add email
-              </LaButton>
-            )}
-            {needsPhone && (
-              <LaButton type="button" intent="outline" onClick={() => setDialog({ kind: "phone", target: "main" })}>
-                <Phone className="size-4" aria-hidden />
-                Add phone number
-              </LaButton>
-            )}
-          </div>
-        </div>
-      )}
+      {/* Contact 1 — the seller: name, then either "add a phone number" or the
+          show-the-number question with the numbers table */}
+      <div className="flex flex-col gap-4">
+        <p className="text-sm text-slate-700">
+          <span className="font-semibold text-slate-800">Name: </span>
+          {main.name || "—"}
+        </p>
+        <FieldError message={errors.name} />
 
-      {/* Contact 1 — the seller */}
-      <ContactCard
-        heading="Contact 1 (you)"
-        show={main.showPhone}
-        onShowChange={onMainShowChange}
-        hasPhone={!!main.phone}
-      >
-        <dl className="flex flex-col gap-1 text-sm">
-          <div>
-            <dt className="sr-only">Name</dt>
-            <dd className="font-semibold text-slate-900">{main.name || "—"}</dd>
+        {needsEmail && (
+          <div className="flex flex-col items-start gap-1.5">
+            <p className="text-sm text-slate-700">
+              Add an email so we can tell you about messages and your ad.
+            </p>
+            <button
+              type="button"
+              onClick={() => setDialog({ kind: "email" })}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800"
+            >
+              <Plus className="size-4" aria-hidden />
+              Add email
+            </button>
           </div>
-          <div>
-            <dt className="sr-only">Email</dt>
-            <dd className="text-slate-700">
-              {main.email && !needsEmail ? main.email : "No email yet"}
-            </dd>
+        )}
+
+        <FieldError message={errors.reach} />
+
+        {needsPhone ? (
+          <div className="flex flex-col items-start gap-1.5">
+            <p className="text-sm text-slate-700">
+              No phone number yet — add one so buyers can call you. Without it they can only reach you by Chat.
+            </p>
+            <button
+              type="button"
+              onClick={() => setDialog({ kind: "phone", target: "main" })}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800"
+            >
+              <Plus className="size-4" aria-hidden />
+              Add phone number
+            </button>
           </div>
-        </dl>
-        <AdPhonePicker
-          accountNumbers={accountNumbers}
-          value={main.phone}
-          onChange={onMainPhoneChange}
-          onAddNumber={addNumberFor("main")}
-        />
-      </ContactCard>
+        ) : (
+          <>
+            <ToggleButtonGroup
+              title="Do you want to show the below phone number to the public for this ad?"
+              singleSelect
+              requireSelection
+              value={main.showPhone === undefined ? [] : [main.showPhone ? "yes" : "no"]}
+              onChange={(v) => v[0] && onMainShowChange(v[0] === "yes")}
+            >
+              <ToggleGroupButton value="yes">Yes</ToggleGroupButton>
+              <ToggleGroupButton value="no">No</ToggleGroupButton>
+            </ToggleButtonGroup>
+            <FieldError message={errors.showPhone} />
+            {/* The numbers always show; only an explicit No hides them. */}
+            {main.showPhone === false ? (
+              <p className="text-sm text-slate-700">Hidden — buyers use Chat.</p>
+            ) : (
+              <PhoneSlots
+                account={account}
+                value={main.phone}
+                onChange={onMainPhoneChange}
+                onAddNumber={addNumberFor("main")}
+              />
+            )}
+          </>
+        )}
+      </div>
 
       {/* Contacts 2 and 3 */}
       {extras.map((c, i) => (
         <ContactCard
           key={i}
-          heading={`Contact ${i + 2}`}
+          heading={`Additional contact ${i + 1}`}
           show={c.showPhone}
           onShowChange={(showPhone) => updateExtra(i, { showPhone })}
           onRemove={() => onExtrasChange(extras.filter((_, j) => j !== i))}
           hasPhone={!!c.phone}
+          errors={errors.extras?.[i]}
+          details={
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor={`extra-contact-${i}-name`} className="text-sm font-semibold text-slate-800">
+                Name
+              </label>
+              <LaInput
+                id={`extra-contact-${i}-name`}
+                value={c.name}
+                maxLength={60}
+                placeholder="e.g. Priya Raman"
+                onChange={(e) => updateExtra(i, { name: sanitizeFullNameInput(e.target.value) })}
+              />
+            </div>
+          }
         >
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor={`extra-contact-${i}-name`} className="text-sm font-semibold text-slate-800">
-              Name
-            </label>
-            <LaInput
-              id={`extra-contact-${i}-name`}
-              value={c.name}
-              maxLength={60}
-              placeholder="e.g. Priya Raman"
-              onChange={(e) => updateExtra(i, { name: sanitizeFullNameInput(e.target.value) })}
-            />
-          </div>
           <AdPhonePicker
             title="Phone"
             accountNumbers={accountNumbers}
             value={c.phone}
             onChange={(phone) => updateExtra(i, { phone })}
             onAddNumber={addNumberFor(i)}
+            describe={describeNumber}
           />
         </ContactCard>
       ))}
-
-      {/* Add another — up to 3 contacts in all */}
-      {extras.length < MAX_EXTRA_CONTACTS && (
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-          <p className="text-sm font-medium text-slate-700">Add another contact?</p>
-          <LaButton
-            type="button"
-            intent="outline"
-            className="self-start"
-            onClick={() => onExtrasChange([...extras, { name: "", phone: "", showPhone: true }])}
-          >
-            <Plus className="size-4" aria-hidden />
-            Add
-          </LaButton>
-        </div>
-      )}
 
       <AddContactDialogs
         open={dialog?.kind ?? null}
@@ -199,26 +223,36 @@ export function ContactDetails({
   );
 }
 
-/** One contact: details on the left, "Show publicly?" Yes / No on the right (stacked on phones). */
+/**
+ * One contact, laid out like the other Review sections (no box): a bold
+ * heading, the name, "Do you want to show the phone number?" Yes / No, then
+ * the numbers one per line. Extra contacts are set off by a divider.
+ */
 function ContactCard({
   heading,
   show,
   onShowChange,
   onRemove,
   hasPhone,
+  details,
   children,
+  className,
+  errors,
 }: {
   heading: string;
   show: boolean;
   onShowChange: (show: boolean) => void;
   onRemove?: () => void;
   hasPhone: boolean;
+  details: React.ReactNode;
   children: React.ReactNode;
+  className?: string;
+  errors?: { name?: string; phone?: string };
 }) {
   return (
-    <div className="rounded-xl border border-slate-300 bg-white p-4">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-sm font-semibold text-slate-900">{heading}</p>
+    <div className={cn("flex flex-col gap-4", onRemove && "border-t border-slate-200 pt-5", className)}>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-sm font-bold text-slate-800">{heading}</p>
         {onRemove && (
           <button
             type="button"
@@ -230,35 +264,33 @@ function ContactCard({
           </button>
         )}
       </div>
-      <div className="flex flex-col gap-4 sm:flex-row">
-        <div className="flex min-w-0 flex-1 flex-col gap-3">{children}</div>
-        <div
-          className={cn(
-            "flex flex-col gap-2 border-t border-slate-200 pt-3",
-            "sm:w-44 sm:shrink-0 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-4",
-          )}
-        >
-          {hasPhone ? (
-            <>
-              <ToggleButtonGroup
-                title="Show publicly?"
-                singleSelect
-                requireSelection
-                value={[show ? "yes" : "no"]}
-                onChange={(v) => v[0] && onShowChange(v[0] === "yes")}
-              >
-                <ToggleGroupButton value="yes">Yes</ToggleGroupButton>
-                <ToggleGroupButton value="no">No</ToggleGroupButton>
-              </ToggleButtonGroup>
-              <p className="text-sm text-slate-600">
-                {show ? "Buyers see the name and number." : "Hidden — buyers use Chat."}
-              </p>
-            </>
-          ) : (
-            <p className="text-sm text-slate-600">No phone number — buyers use Chat.</p>
-          )}
+
+      {details}
+      <FieldError message={errors?.name} />
+
+      {hasPhone ? (
+        <div className="flex flex-col gap-2">
+          <ToggleButtonGroup
+            title="Do you want to show the phone number?"
+            singleSelect
+            requireSelection
+            value={[show ? "yes" : "no"]}
+            onChange={(v) => v[0] && onShowChange(v[0] === "yes")}
+          >
+            <ToggleGroupButton value="yes">Yes</ToggleGroupButton>
+            <ToggleGroupButton value="no">No</ToggleGroupButton>
+          </ToggleButtonGroup>
+          <p className="text-sm text-slate-700">
+            {show ? "Buyers see the name and number." : "Hidden — buyers use Chat."}
+          </p>
         </div>
-      </div>
+      ) : (
+        <p className="text-sm text-slate-700">No phone number — buyers use Chat.</p>
+      )}
+
+      <FieldError message={errors?.phone} />
+
+      {children}
     </div>
   );
 }

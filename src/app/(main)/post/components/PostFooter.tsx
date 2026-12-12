@@ -20,6 +20,10 @@ interface PostFooterProps {
   onNext?: () => void;
   onCancel?: () => void;
   onSubmit?: () => void;
+  /** Review page only: "Save as draft" before Submit. */
+  showSaveDraft?: boolean;
+  onSaveDraft?: () => void;
+  savingDraft?: boolean;
 
   isNextDisabled?: boolean;
   /** Submit can't be used yet (e.g. the form is still loading) — shows "Loading…". */
@@ -58,6 +62,9 @@ export default function PostFooter(props: PostFooterProps) {
     onNext,
     onCancel,
     onSubmit,
+    showSaveDraft = false,
+    onSaveDraft,
+    savingDraft = false,
 
     isNextDisabled = false,
     isSubmitDisabled = false,
@@ -71,6 +78,8 @@ export default function PostFooter(props: PostFooterProps) {
   const baseBtn =
     "rounded-full px-8 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black transition-colors cursor-pointer";
   const mutedBtn = `${baseBtn} bg-slate-200/80 text-foreground hover:bg-slate-300/80`;
+  const draftBtn =
+    "rounded-full border border-slate-300 bg-background px-5 py-2 text-sm font-medium text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-black transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60";
   const darkBtn = `${baseBtn} bg-slate-950 text-white hover:bg-slate-800`;
 
   // Robust step detection
@@ -162,7 +171,17 @@ export default function PostFooter(props: PostFooterProps) {
           )}
         </div>
 
-        <div className="flex-1 flex justify-end">
+        <div className="flex-1 flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+          {showSubmit && showSaveDraft && (
+            <button
+              type="button"
+              onClick={onSaveDraft}
+              className={draftBtn}
+              disabled={savingDraft || submitting}
+            >
+              {savingDraft ? "Saving…" : "Save as draft"}
+            </button>
+          )}
           {(showSubmit || showNext) && (
             <button
               type="button"

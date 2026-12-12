@@ -1,16 +1,15 @@
 "use client";
 
 /**
- * ResponsiveEditor — shared Dialog (tablet+) / Drawer (mobile) wrapper used
- * by every editor on the /profile page, plus AddPhoneEditor.tsx (a sibling
- * feature file for the phone-add/edit OTP flow). Split out of page.tsx
- * (Golden Rule file-size split, 2026-07-14) so it no longer lives inside a
- * route file — AddPhoneEditor.tsx previously imported it from "./page".
+ * LaResponsiveEditor — shared Dialog (tablet+, 768px and up) / Drawer (mobile)
+ * wrapper for edit-and-save popups: title, body, Cancel + primary action.
+ * Used by every editor on /profile, and by AddPhoneEditor / ChangeEmailEditor
+ * (also reached from the post Review page). Demo: /design-system/core/responsive-editor.
  */
 
 import type { ReactNode } from "react";
 import { XIcon } from "lucide-react";
-import { LaButton } from "@/components/la";
+import { LaButton } from "./la-button";
 import {
   Dialog,
   DialogContent,
@@ -29,7 +28,7 @@ import {
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { cn } from "@/lib/utils";
 
-export function ResponsiveEditor({
+export function LaResponsiveEditor({
   open,
   onOpenChange,
   title,

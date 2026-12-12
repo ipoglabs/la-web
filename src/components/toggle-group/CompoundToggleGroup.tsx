@@ -15,6 +15,8 @@ interface ToggleButtonGroupProps {
   disabledItems?: string[];
   onChange?: (selected: string[]) => void;
   title?: string;
+  /** Accessible name when there's no visible title (e.g. a heading above already names the group). */
+  ariaLabel?: string;
   isMandatory?: boolean;
   errorMessage?: string;
   showError?: boolean;
@@ -49,6 +51,7 @@ export function ToggleButtonGroup({
   disabledItems = [],
   onChange,
   title,
+  ariaLabel,
   isMandatory,
   errorMessage,
   showError = false,
@@ -106,7 +109,7 @@ export function ToggleButtonGroup({
         <div
           role="group"
           aria-labelledby={title ? titleId : undefined}
-          aria-label={title ? undefined : "toggle group"}
+          aria-label={title ? undefined : ariaLabel ?? "toggle group"}
           className={cn(
             "flex gap-2",
             scrollable

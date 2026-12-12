@@ -25,7 +25,7 @@ name: Batch jobs (cron)
 # skipped by a WAF rule. The Vercel alias is behind Vercel's SSO deployment
 # protection instead, which the x-vercel-protection-bypass header clears.
 #
-# All cron times are UTC. Keep the five expressions below in sync with
+# All cron times are UTC. Keep the six expressions below in sync with
 # SCHEDULE_TO_JOB in src/app/api/jobs/trigger/route.ts and the node-cron
 # schedules in src/lib/jobs/index.ts (the local-dev scheduler).
 #
@@ -41,6 +41,7 @@ on:
     - cron: "0 9 * * *"     # alert-no-match       14-day zero-match nudge
     - cron: "0 0 * * *"     # popular-search       search aggregation
     - cron: "30 9 * * *"    # dormant-nudge        180-day no-login nudge
+    - cron: "15 2 * * *"    # draft-cleanup        post drafts older than 30 days
   workflow_dispatch:
     inputs:
       job:
@@ -53,6 +54,7 @@ on:
           - alert-no-match
           - popular-search
           - dormant-nudge
+          - draft-cleanup
 
 # Queue a second run of the same job rather than overlapping DB writes.
 concurrency:
@@ -73,6 +75,7 @@ jobs:
             "0 9 * * *")   job=alert-no-match ;;
             "0 0 * * *")   job=popular-search ;;
             "30 9 * * *")  job=dormant-nudge ;;
+            "15 2 * * *")  job=draft-cleanup ;;
             *)             job="${{ github.event.inputs.job }}" ;;
           esac
           if [ -z "$job" ]; then

@@ -25,10 +25,19 @@ interface DynamicPostFormProps {
   onFieldChange: (key: string) => void;
 }
 
+// The section grid is 10 columns on phones (so 60/40 splits work) and 6 from
+// sm up. Width applies from sm/md up; on phones every field is full width
+// unless its phoneWidth says otherwise.
 const WIDTH_CLASS: Record<NonNullable<FormFieldDef["width"]>, string> = {
-  full: "col-span-6",
-  half: "col-span-6 md:col-span-3",
-  third: "col-span-6 md:col-span-2",
+  full: "sm:col-span-6",
+  half: "sm:col-span-6 md:col-span-3",
+  third: "sm:col-span-2",
+};
+const PHONE_WIDTH_CLASS: Record<NonNullable<FormFieldDef["phoneWidth"]>, string> = {
+  full: "col-span-10",
+  half: "col-span-5",
+  wide: "col-span-6",
+  narrow: "col-span-4",
 };
 
 /** Chip value for "Pick a date" on an "Immediately or a date" field (never saved). */
@@ -55,31 +64,43 @@ export default function DynamicPostForm({ schema, currencySymbol, errors, onFiel
       onSubmit={(e) => e.preventDefault()}
       className="flex w-full flex-col gap-6"
     >
-      {schema.sections.map((section, i) => (
-        <section
-          key={section.title ?? i}
-          aria-labelledby={section.title ? `section-${i}` : undefined}
-          className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-        >
-          {section.title && (
-            <h2 id={`section-${i}`} className="mb-4 font-display text-lg font-semibold text-slate-900">
-              {section.title}
-            </h2>
-          )}
-          <div className="grid grid-cols-6 gap-x-4 gap-y-5">
-            {section.fields.map((field) => (
-              <FieldSlot key={field.key} field={field}>
-                <DynamicField
-                  field={field}
-                  currencySymbol={currencySymbol}
-                  error={errors[field.key]}
-                  onFieldChange={onFieldChange}
-                />
-              </FieldSlot>
-            ))}
-          </div>
-        </section>
-      ))}
+      {schema.sections.map((section, i) => {
+        // A section named after its first field (Listed By) doesn't repeat
+        // the name: the heading carries the field's required star instead.
+        const titleField = section.title && section.fields[0]?.label === section.title ? section.fields[0] : undefined;
+        return (
+          <section
+            key={section.title ?? i}
+            aria-labelledby={section.title ? `section-${i}` : undefined}
+            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+          >
+            {section.title && (
+              <h2
+                id={`section-${i}`}
+                className={cn("font-display text-lg font-semibold text-slate-900", titleField ? "mb-3" : "mb-4")}
+              >
+                {section.title}
+                {titleField?.required && <span className="ml-0.5 text-rose-600">*</span>}
+              </h2>
+            )}
+            {/* Dense on phones only: a phoneWidth "half" field moves up into the
+                free half beside an earlier one (Rent | Maintenance, then Deposit). */}
+            <div className="grid grid-flow-row-dense grid-cols-10 gap-x-4 gap-y-5 sm:grid-flow-row sm:grid-cols-6">
+              {section.fields.map((field) => (
+                <FieldSlot key={field.key} field={field}>
+                  <DynamicField
+                    field={field}
+                    currencySymbol={currencySymbol}
+                    error={errors[field.key]}
+                    onFieldChange={onFieldChange}
+                    hideLabel={field === titleField}
+                  />
+                </FieldSlot>
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </form>
   );
 }
@@ -91,7 +112,9 @@ function FieldSlot({ field, children }: { field: FormFieldDef; children: React.R
     dependsOn ? isFieldVisible(field, s as unknown as Record<string, unknown>) : true,
   );
   if (!visible) return null;
-  return <div className={WIDTH_CLASS[field.width ?? "full"]}>{children}</div>;
+  return (
+    <div className={cn(PHONE_WIDTH_CLASS[field.phoneWidth ?? "full"], WIDTH_CLASS[field.width ?? "full"])}>{children}</div>
+  );
 }
 
 // ── Single field ─────────────────────────────────────────────────────────────
@@ -101,9 +124,11 @@ interface DynamicFieldProps {
   currencySymbol: string;
   error?: string;
   onFieldChange: (key: string) => void;
+  /** The section heading already names this field: don't show its label again. */
+  hideLabel?: boolean;
 }
 
-function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFieldProps) {
+function DynamicField({ field, currencySymbol, error, onFieldChange, hideLabel }: DynamicFieldProps) {
   const value = usePostFormStore((s) => (s as unknown as Record<string, unknown>)[field.key]);
   const setField = usePostFormStore((s) => s.setField);
   // Ad titles drop disallowed characters as they're typed — say so, rather
@@ -126,7 +151,18 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
   // form has no hint of its own (a form not yet synced).
   const category = usePostFormStore((s) => s.category);
   const hint = field.type === "goodToKnow" ? field.hint ?? goodToKnowHint(category) : field.hint;
-  const describedBy = error ? errorId : hint || titleStripped ? hintId : undefined;
+  // Under a section-heading field (Listed By) the hint is one "Term: meaning"
+  // line per option; only the picked option's line shows (none until one is picked).
+  const picked = value != null && value !== "" ? String(value) : undefined;
+  const pickedLabel = field.options?.find((o) => o.value === picked)?.label;
+  const definitions = hideLabel
+    ? (hint ?? "").split("\n").filter((line) => {
+        const term = line.slice(0, Math.max(line.indexOf(":"), 0));
+        return picked !== undefined && term !== "" && (term === picked || term === pickedLabel);
+      })
+    : [];
+  const shownHint = hideLabel ? definitions.length > 0 : Boolean(hint);
+  const describedBy = error ? errorId : shownHint || titleStripped ? hintId : undefined;
 
   const footer = error ? (
     <p id={errorId} role="alert" className="text-sm font-medium text-rose-600">
@@ -136,8 +172,23 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
     <p id={hintId} role="status" className="text-sm font-medium text-amber-700">
       Titles can only use letters, numbers, spaces and . , - & ' ( ) / + (other characters were removed).
     </p>
-  ) : hint ? (
-    <p id={hintId} className="text-sm text-slate-500">
+  ) : hideLabel && shownHint ? (
+    // The picked option's definition: the term ("Owner:") in slate-700, its
+    // meaning a muted italic note, at 13px (text-xs-plus) by the owner's
+    // choice (under the 14px floor).
+    <span id={hintId} className="mt-1.5 flex flex-col text-xs-plus font-medium italic text-slate-500">
+      {definitions.map((line) => {
+        const colon = line.indexOf(":");
+        return (
+          <span key={line}>
+            {colon > 0 && <span className="text-slate-700">{line.slice(0, colon + 1)}</span>}
+            {colon > 0 ? line.slice(colon + 1) : line}
+          </span>
+        );
+      })}
+    </span>
+  ) : hint && !hideLabel ? (
+    <p id={hintId} className="whitespace-pre-line text-sm text-slate-500">
       {hint}
     </p>
   ) : null;
@@ -163,7 +214,8 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
     return (
       <div data-field={field.key} className="flex flex-col gap-1">
         <ToggleButtonGroup
-          title={field.label}
+          title={hideLabel ? undefined : field.label}
+          ariaLabel={field.label}
           isMandatory={field.required}
           singleSelect={single}
           value={selected}
@@ -184,7 +236,9 @@ function DynamicField({ field, currencySymbol, error, onFieldChange }: DynamicFi
     <label
       htmlFor={field.type === "richtext" ? undefined : field.key}
       id={`${field.key}-label`}
-      className="text-sm font-semibold text-slate-800"
+      // A field sharing a phone row cuts a label that doesn't fit with "…" (full text on hover).
+      title={field.phoneWidth && field.phoneWidth !== "full" ? field.label : undefined}
+      className={cn("text-sm font-semibold text-slate-800", field.phoneWidth && field.phoneWidth !== "full" && "truncate")}
     >
       {field.label}
       {field.required && <span className="ml-0.5 text-rose-600">*</span>}

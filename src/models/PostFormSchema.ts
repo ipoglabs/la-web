@@ -65,6 +65,7 @@ const FieldSchema = new Schema<FormFieldDef>(
     display: { type: String, enum: ["chips", "dropdown"] },
     allowCustom: Boolean,
     width: { type: String, enum: ["full", "half", "third"] },
+    phoneWidth: { type: String, enum: ["full", "half", "wide", "narrow"] },
     immediateOption: String,
     dateLimit: { type: String, enum: ["notPast", "notFuture"] },
     defaultValue: String,

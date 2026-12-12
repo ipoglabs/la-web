@@ -6,7 +6,7 @@
  * Split out of page.tsx (Golden Rule file-size split, 2026-07-14).
  *
  * Has custom save-disabled logic tied to availability state, so it renders
- * its own Dialog/Drawer rather than using ResponsiveEditor.
+ * its own Dialog/Drawer rather than using LaResponsiveEditor.
  */
 
 import { useEffect, useState } from "react";
@@ -150,7 +150,7 @@ export function HandleEditor({
     </div>
   );
 
-  // Handle editor has custom save-disabled logic, so it doesn't use ResponsiveEditor.
+  // Handle editor has custom save-disabled logic, so it doesn't use LaResponsiveEditor.
   if (isTablet) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>

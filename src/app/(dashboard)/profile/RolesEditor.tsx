@@ -16,7 +16,7 @@ import { toast } from "sonner";
 import { LaButton, LaInput } from "@/components/la";
 import { isMeaningfulText, sanitizeFreeTextInput } from "@/lib/validation";
 import { cn } from "@/lib/utils";
-import { ResponsiveEditor } from "@/components/contact-editors";
+import { LaResponsiveEditor } from "@/components/la";
 import {
   ROLES,
   BASE_ROLE,
@@ -142,7 +142,7 @@ export function RolesEditor({
   };
 
   return (
-    <ResponsiveEditor
+    <LaResponsiveEditor
       open={open}
       onOpenChange={onOpenChange}
       title="Edit Your Roles"
@@ -332,6 +332,6 @@ export function RolesEditor({
           )}
         </div>
       </div>
-    </ResponsiveEditor>
+    </LaResponsiveEditor>
   );
 }

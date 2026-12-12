@@ -132,7 +132,8 @@ export const usePostFormStore = create<PostFormState>()(
                 (user.isPrimaryNumberVerified === false ? "" : user.primaryNumber) ||
                 user.secondaryNumber1 ||
                 "",
-              showPhone: existing?.showPhone ?? false,
+              // Blank until the seller answers Yes / No on the Review page.
+              showPhone: existing?.showPhone,
               extraContacts: existing?.extraContacts ?? [],
             },
           });
@@ -142,7 +143,9 @@ export const usePostFormStore = create<PostFormState>()(
 
         reset: async () => {
           const refs = get().imageRefs || [];
-          const seller = get().sellerInfo;
+          // Contact details carry over to the next post, but the Yes / No on
+          // "show the phone number" does not — every new ad starts unanswered.
+          const seller = { ...get().sellerInfo, showPhone: undefined };
           const sellerUserId = get().sellerInfoUserId ?? null;
 
           for (const ref of refs) {

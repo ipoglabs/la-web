@@ -11,7 +11,7 @@
 
 import { useEffect, useState } from "react";
 import { LaSwitch } from "@/components/la";
-import { ResponsiveEditor } from "@/components/contact-editors";
+import { LaResponsiveEditor } from "@/components/la";
 
 export interface NotificationPrefs {
   newMessages: boolean;
@@ -52,7 +52,7 @@ export function NotificationsEditor({
   };
 
   return (
-    <ResponsiveEditor
+    <LaResponsiveEditor
       open={open}
       onOpenChange={onOpenChange}
       title="Notification Preferences"
@@ -96,6 +96,6 @@ export function NotificationsEditor({
           />
         </div>
       </div>
-    </ResponsiveEditor>
+    </LaResponsiveEditor>
   );
 }

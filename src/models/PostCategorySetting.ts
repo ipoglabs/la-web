@@ -14,6 +14,9 @@
  *                     that country until someone ticks it.
  *   offSubcategories  subcategories switched off inside a shown category, so a
  *                     new subcategory is open until someone unticks it.
+ *   maxDrafts         how many unfinished-ad drafts one account may keep in this
+ *                     country (Review page → "Save as draft"); 0 turns drafts off.
+ *                     Unset = the default in lib/drafts.ts (SG 1, IN 2, GB 3).
  * No document = the country's `enabledCategories` (config/countries), all
  * subcategories open: the starting point until the back office saves.
  *
@@ -29,6 +32,8 @@ export interface IPostCategorySetting {
   categories: string[];
   /** "<categoryId>/<subcategoryId>", e.g. "property/to_buy". */
   offSubcategories: string[];
+  /** Post drafts one account may keep in this country (0 = drafts off). Unset = lib/drafts.ts default. */
+  maxDrafts?: number;
   updatedBy?: string;
   updatedAt?: Date;
 }
@@ -39,6 +44,7 @@ const PostCategorySettingSchema = new Schema<IPostCategorySetting>(
     hidden: { type: Boolean, default: false },
     categories: { type: [String], default: [] },
     offSubcategories: { type: [String], default: [] },
+    maxDrafts: { type: Number, min: 0 },
     updatedBy: String,
   },
   { timestamps: true, collection: "postcategorysettings" },

@@ -32,6 +32,7 @@ import { runAlertDigestJob } from "@/lib/jobs/alert-digest.job";
 import { runAlertNoMatchJob } from "@/lib/jobs/alert-no-match.job";
 import { runPopularSearchJob } from "@/lib/jobs/popular-search.job";
 import { runDormantNudgeJob } from "@/lib/jobs/dormant-nudge.job";
+import { runDraftCleanupJob } from "@/lib/jobs/draft-cleanup.job";
 import type { JobName, JobResult } from "@/lib/jobs/_types";
 
 // The route runs as long as its slowest job — give it headroom over the
@@ -45,6 +46,7 @@ const JOB_MAP: Record<JobName, () => Promise<JobResult>> = {
   "alert-no-match": runAlertNoMatchJob,
   "popular-search": runPopularSearchJob,
   "dormant-nudge": runDormantNudgeJob,
+  "draft-cleanup": runDraftCleanupJob,
 };
 
 const VALID_JOB_NAMES = Object.keys(JOB_MAP) as JobName[];
@@ -61,6 +63,7 @@ const SCHEDULE_TO_JOB: Record<string, JobName> = {
   "0 9 * * *": "alert-no-match",
   "0 0 * * *": "popular-search",
   "30 9 * * *": "dormant-nudge",
+  "15 2 * * *": "draft-cleanup",
 };
 
 function secretsMatch(a: string, b: string): boolean {

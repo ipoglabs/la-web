@@ -69,9 +69,8 @@ const BROKERAGE: FormFieldDef = {
     { value: "none", label: "No brokerage" },
     { value: "15days", label: "15 days' rent" },
     { value: "1month", label: "1 month's rent" },
-    { value: "other", label: "Other / negotiable" },
+    { value: "other", label: "Negotiable" },
   ],
-  width: "half",
   showWhen: { field: "listedBy", in: ["Agent"] },
 };
 const RENT_PERIODS: FormFieldOption[] = [
@@ -330,7 +329,7 @@ const COUNT_1_TO_5 = counts(1, 5);
 const COUNT_0_TO_5 = counts(0, 5, "None");
 
 const BEDS: FormFieldDef = { key: "beds", type: "select", label: "Beds", options: COUNT_1_TO_5 };
-const BATHS: FormFieldDef = { key: "baths", type: "select", label: "Baths", options: COUNT_1_TO_5 };
+const BATHS: FormFieldDef = { key: "baths", type: "select", label: "Baths", options: counts(1, 3) }; // 1 · 2 · 3+
 // Whole flats to rent/buy can be studios — saved as 0 beds, which is what
 // search's "Studio" bedrooms filter matches.
 const BEDS_WITH_STUDIO: FormFieldDef = { ...BEDS, options: counts(0, 5, "Studio") };
@@ -353,7 +352,6 @@ const FLOOR_FIELDS: FormFieldDef[] = [
       { value: "high", label: "High" },
       { value: "top", label: "Top" },
     ],
-    hint: "Low: floors 1–3 · Mid: 4–8 · High: 9 and up · Top: the top floor",
   },
 ];
 
@@ -363,7 +361,11 @@ const FLOOR_FIELDS: FormFieldDef[] = [
 // Shown as the last section of every form that has it; Brokerage (agents
 // only) moves with it.
 const LISTED_BY_KEYS = new Set(["listedBy", "brokerage"]);
-const LISTED_BY_HINT = "Middleman: you're listing for the owner but aren't an agent — e.g. family, a friend or a caretaker.";
+const LISTED_BY_HINT = [
+  "Owner: you own this property.",
+  "Agent: you're a property agent or broker listing it for the owner.",
+  "Middleman: you're listing for the owner but aren't an agent — e.g. family, a friend or a caretaker.",
+].join("\n");
 
 function moveListedByLast(sections: FormSection[]): FormSection[] {
   const moved = sections.flatMap((s) => s.fields.filter((f) => LISTED_BY_KEYS.has(f.key)));
@@ -453,12 +455,12 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
                   { key: "deposit", type: "currency", label: "Deposit", min: 0, width: "half" },
                 ] satisfies FormFieldDef[])
               : ([
-                  { key: "rentPrice", type: "currency", label: "Rent", unit: "per month", required: true, min: 1, width: "half" },
-                  { key: "deposit", type: "currency", label: "Deposit", min: 0, width: "half" },
+                  { key: "rentPrice", type: "currency", label: "Rent/mo", required: true, min: 1, width: "third", phoneWidth: "wide" },
+                  { key: "deposit", type: "currency", label: "Deposit", min: 0, width: "third" },
                 ] satisfies FormFieldDef[])),
             // Maintenance charges are an Indian concept; GB and SG renters ask about bills.
             ...(country === "IN"
-              ? ([{ key: "maintenance", type: "currency", label: "Maintenance", min: 0, width: "half" }, BROKERAGE] satisfies FormFieldDef[])
+              ? ([{ key: "maintenance", type: "currency", label: "Maintenance", min: 0, width: "third", phoneWidth: "narrow" }, BROKERAGE] satisfies FormFieldDef[])
               : ([{ key: "billsIncluded", type: "select", label: "Bills Included", options: opts(["Yes", "No", "Some"]) }] satisfies FormFieldDef[])),
             ...bedsBaths({ studio: true }),
             { key: "furnishing", type: "select", label: "Furnishing", options: c.rent.furnishingOptions },
@@ -514,21 +516,21 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
                   },
                 ] satisfies FormFieldDef[])
               : ([
-                  { key: "rentPrice", type: "currency", label: "Rent", unit: "per month", required: true, min: 1, width: "half", showWhen: forRent },
+                  { key: "rentPrice", type: "currency", label: "Rent/mo", required: true, min: 1, width: "third", phoneWidth: "wide", showWhen: forRent },
                 ] satisfies FormFieldDef[])),
-            { key: "deposit", type: "currency", label: "Deposit", min: 0, width: "half", showWhen: forRent },
+            { key: "deposit", type: "currency", label: "Deposit", min: 0, width: "third", showWhen: forRent },
             // Sale
             { key: "salePrice", type: "currency", label: "Sale Price", required: true, min: 1, width: "half", showWhen: forSale },
             { key: "negotiable", type: "select", label: "Negotiable", options: YES_NO, defaultValue: "No", width: "half", showWhen: forSale },
             // Running costs — each market names them differently.
             ...(country === "IN"
-              ? ([{ key: "maintenance", type: "currency", label: "Maintenance", unit: "per month", min: 0, width: "half" }] satisfies FormFieldDef[])
+              ? ([{ key: "maintenance", type: "currency", label: "Maintenance/mo", min: 0, width: "third", phoneWidth: "narrow" }] satisfies FormFieldDef[])
               : country === "GB"
                 ? ([
                     { key: "serviceCharge", type: "currency", label: "Service Charge", unit: "per year", min: 0, width: "half" },
                     { key: "businessRates", type: "currency", label: "Business Rates", unit: "per year", min: 0, width: "half" },
                   ] satisfies FormFieldDef[])
-                : ([{ key: "serviceCharge", type: "currency", label: "Service Charge", unit: "per month", min: 0, width: "half" }] satisfies FormFieldDef[])),
+                : ([{ key: "serviceCharge", type: "currency", label: "Service Charge/mo", min: 0, width: "third", phoneWidth: "narrow" }] satisfies FormFieldDef[])),
             // "Carpet area" is an Indian term; GB and SG listings show one floor area.
             ...(country === "IN"
               ? ([
@@ -601,7 +603,7 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
                   { key: "deposit", type: "currency", label: "Deposit", min: 0, width: "half" },
                 ] satisfies FormFieldDef[])
               : ([
-                  { key: "rentPrice", type: "currency", label: "Rent", unit: "per month", required: true, min: 1, width: "half" },
+                  { key: "rentPrice", type: "currency", label: "Rent/mo", required: true, min: 1, width: "half" },
                   { key: "deposit", type: "currency", label: "Deposit", min: 0, width: "half" },
                 ] satisfies FormFieldDef[])),
             { key: "billsIncluded", type: "select", label: "Bills Included", options: STUDENT_BILLS },
@@ -745,7 +747,7 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
                   { key: "deposit", type: "currency", label: "Deposit", min: 0, width: "half" },
                 ] satisfies FormFieldDef[])
               : ([
-                  { key: "rentPrice", type: "currency", label: "Rent", unit: "per month", required: true, min: 1, width: "half" },
+                  { key: "rentPrice", type: "currency", label: "Rent/mo", required: true, min: 1, width: "half" },
                   { key: "deposit", type: "currency", label: "Deposit", min: 0, width: "half" },
                 ] satisfies FormFieldDef[])),
             { key: "billsIncluded", type: "select", label: "Bills Included", options: STUDENT_BILLS },

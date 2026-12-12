@@ -19,6 +19,7 @@
  *   0 9 * * *     alert-no-match        (14-day check)
  *   0 0 * * *     popular-search        (popular-searches aggregation)
  *   30 9 * * *    dormant-nudge         (180-day no-login check)
+ *   15 2 * * *    draft-cleanup         (post drafts older than 30 days)
  */
 
 import cron from "node-cron";
@@ -28,6 +29,7 @@ import { runAlertDigestJob } from "@/lib/jobs/alert-digest.job";
 import { runAlertNoMatchJob } from "@/lib/jobs/alert-no-match.job";
 import { runPopularSearchJob } from "@/lib/jobs/popular-search.job";
 import { runDormantNudgeJob } from "@/lib/jobs/dormant-nudge.job";
+import { runDraftCleanupJob } from "@/lib/jobs/draft-cleanup.job";
 
 export function initJobRunner(): void {
   // Instant alert match — every 5 minutes
@@ -72,5 +74,12 @@ export function initJobRunner(): void {
     );
   });
 
-  console.log("[jobs] scheduler started — 6 jobs registered");
+  // Expired post drafts + their photos — every day at 02:15
+  cron.schedule("15 2 * * *", () => {
+    runJob("draft-cleanup", runDraftCleanupJob).catch((err) =>
+      console.error("[jobs] unhandled error in draft-cleanup:", err),
+    );
+  });
+
+  console.log("[jobs] scheduler started — 7 jobs registered");
 }

@@ -96,8 +96,13 @@ export interface FormFieldDef {
    *  CUSTOM_OPTION) — for open-ended lists like makes and brands, not for
    *  fixed ones that search filters match on (job category, deal type). */
   allowCustom?: boolean;
-  /** Grid width on md+ screens; always full width on mobile. */
+  /** Grid width from sm/md up (half from md, third from sm); full width on phones. */
   width?: "full" | "half" | "third";
+  /** Width on phones only, overriding full: half 50%, wide 60%, narrow 40%.
+   *  A part-width field fills the first gap in the rows above, so
+   *  "Rent (wide) · Deposit · Maintenance (narrow)" shows on phones as
+   *  Rent | Maintenance, then Deposit. Its label is cut with "…" if too long. */
+  phoneWidth?: "full" | "half" | "wide" | "narrow";
   /** Date: also offer a chip that saves this text instead of a date (e.g. "Immediately"). */
   immediateOption?: string;
   /** Date: "notPast" = today or later (deadlines, event dates, expiries);

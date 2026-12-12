@@ -34,8 +34,9 @@ import { useResendTimer } from "@/lib/hooks/useResendTimer";
 import { isValidPhone, normalizePhoneDigits } from "@/lib/validation";
 import { sendOtp } from "@/app/actions/profile/sendOtp";
 import { verifyOtp } from "@/app/actions/profile/verifyOtp";
+import { checkPhoneAvailable } from "@/app/actions/profile/checkPhoneAvailable";
 import { cn } from "@/lib/utils";
-import { ResponsiveEditor } from "./ResponsiveEditor";
+import { LaResponsiveEditor, LaSkeleton } from "@/components/la";
 
 // Countries shown in the picker — same 3 active markets as everywhere else
 export const ALLOWED_COUNTRIES = ["SG", "IN", "GB"];
@@ -161,6 +162,12 @@ export function AddPhoneEditor({
     setPhoneError("");
     setSending(true);
     try {
+      // Before any SMS goes out: is this number already on another account?
+      const { available } = await checkPhoneAvailable(fullNumber);
+      if (!available) {
+        setPhoneError("This phone number is already in use by another account.");
+        return;
+      }
       const res = await sendOtp({ channel: "phone", value: fullNumber });
       if (res.devCode) {
         setDevCode(res.devCode);
@@ -208,7 +215,7 @@ export function AddPhoneEditor({
   }
 
   return (
-    <ResponsiveEditor
+    <LaResponsiveEditor
       open={open}
       onOpenChange={onOpenChange}
       title={
@@ -219,11 +226,18 @@ export function AddPhoneEditor({
           : "Verify Your Phone"
       }
       onSave={handleSend}
-      saveLabel={sending ? "Sending..." : "Send code"}
+      saveLabel={sending ? "Checking..." : "Send code"}
       saveDisabled={sending}
       hideSaveButton={stage === "verify-otp"}
     >
-      {stage === "enter-phone" ? (
+      {stage === "enter-phone" && sending ? (
+        <div className="space-y-4 px-6 py-5" role="status" aria-label="Checking phone number">
+          <LaSkeleton shape="text" className="w-3/4" />
+          <LaSkeleton shape="text" className="w-1/3" />
+          <LaSkeleton className="h-11 w-full" />
+          <p className="text-sm text-slate-500">Checking your number&hellip;</p>
+        </div>
+      ) : stage === "enter-phone" ? (
         <div className="space-y-4 px-6 py-5">
           <p className="text-sm leading-snug text-slate-500">
             {isEditing
@@ -259,7 +273,10 @@ export function AddPhoneEditor({
             onErrorCleared={handleOtpErrorCleared}
           />
           {verifying ? (
-            <p className="text-center text-sm text-slate-500">Checking your code&hellip;</p>
+            <div className="space-y-2" role="status" aria-label="Checking your code">
+              <LaSkeleton shape="text" className="mx-auto w-2/3" />
+              <p className="text-center text-sm text-slate-500">Checking your code&hellip;</p>
+            </div>
           ) : otpError ? (
             <p className="text-center text-sm font-medium text-red-600">That code didn't match — give it another try.</p>
           ) : devCode ? (
@@ -289,6 +306,6 @@ export function AddPhoneEditor({
           </div>
         </div>
       )}
-    </ResponsiveEditor>
+    </LaResponsiveEditor>
   );
 }
