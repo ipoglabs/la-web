@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LokalAds — Registration Flow</title>
-<meta name="description" content="Sequence diagram of all four sign-up methods (Google, Apple, Email, Phone) converging on the shared Details → Role → complete-profile flow.">
+<meta name="description" content="Sequence diagram of all four sign-up methods (Google, Apple, Email, Phone) converging on the shared Details → complete-profile flow.">
 <style>
   :root {
     --bg: #f3f5f9;
@@ -332,7 +332,7 @@
     <p class="lede">
       Four sign-up methods, one shared ending. Google and Apple prove identity
       via OAuth, Email and Phone via a 6-digit code — all four then converge on
-      the same Details → Role → <code>complete-profile</code> tail that actually creates the account.
+      the same Details → <code>complete-profile</code> tail that actually creates the account.
     </p>
     <div class="legend">
       <span class="chip"><span class="dot google"></span>Google</span>
@@ -450,10 +450,8 @@ sequenceDiagram
     rect rgb(28, 74, 115)
     Note over B,DB: Shared tail — every method converges here
     B-->>U: /register/details
-    U->>B: Full name, DOB, gender
-    B-->>U: /register/role
-    U->>B: Skip or pick roles
-    B->>S: POST /api/auth/complete-profile<br/>{ method, identifier, proof, fullName, dob, roleIds }
+    U->>B: Full name, DOB (18+), gender<br/>then "Create Account"
+    B->>S: POST /api/auth/complete-profile<br/>{ method, identifier, proof, fullName, gender, dateOfBirthIso }
     S->>S: Verify identity<br/>(pending cookie for Google/Apple,<br/>proof for Email/Phone/Apple-email)
     S->>DB: Duplicate check
     S->>DB: User.create({ ...fields, appleEmailId if Apple })
@@ -526,10 +524,10 @@ sequenceDiagram
     </div>
     <div class="shared-tail">
       <ol>
-        <li><code>/register/details</code> — Full Name, Date of Birth, Gender</li>
-        <li><code>/register/role</code> — optional role picker, Skip or Continue</li>
-        <li><code>POST /api/auth/complete-profile</code> — re-verifies identity server-side, checks for a duplicate email/phone, creates the <code>User</code> document, sets the session cookie</li>
+        <li><code>/register/details</code> — Full Name, Date of Birth (18+), Gender, then <strong>Create Account</strong></li>
+        <li><code>POST /api/auth/complete-profile</code> — rate-limits (10 sign-ups per IP per hour), re-checks the name, date of birth (18+) and gender, re-verifies identity server-side, checks for a duplicate email/phone, creates the <code>User</code> document (<code>publicRole: "individual"</code>, no roles), sets the session cookie</li>
       </ol>
+      <p class="section-note">Roles are no longer asked at sign-up. Every account starts as Individual and adds roles later in Profile. The old <code>/register/role</code> URL redirects to <code>/register</code>.</p>
     </div>
   </section>
 
