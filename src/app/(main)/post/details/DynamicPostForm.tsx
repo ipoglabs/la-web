@@ -170,7 +170,7 @@ function DynamicField({ field, currencySymbol, error, onFieldChange, hideLabel }
     </p>
   ) : titleStripped ? (
     <p id={hintId} role="status" className="text-sm font-medium text-amber-700">
-      Titles can only use letters, numbers, spaces and . , - & ' ( ) / + (other characters were removed).
+      Titles can only use letters, numbers, spaces and . , - &amp; &apos; ( ) / + (other characters were removed).
     </p>
   ) : hideLabel && shownHint ? (
     // The picked option's definition: the term ("Owner:") in slate-700, its

@@ -5,6 +5,14 @@ import { sanitizeDescriptionToHtml } from "@/lib/sanitizeDescription";
 import type { FormFieldDef, PostFormSchemaData } from "@/posting/form-schema/types";
 import { goodToKnowPointText, normalizeGoodToKnow } from "@/posting/form-schema/goodToKnow";
 
+/** Did the seller switch on at least one phone number for buyers (main or extra contact)? */
+function hasShownPhone(post: LeanPost): boolean {
+  const info = post.seller_info;
+  if (!info) return false;
+  if (info.phone && info.showPhone) return true;
+  return (info.extraContacts ?? []).some((c) => c.phone && c.showPhone);
+}
+
 /** Subset of the real User doc this mapper needs — pass a `.populate("ownerId", ...)` result. */
 export type LeanOwner = {
   _id: unknown;
@@ -207,6 +215,7 @@ export function mapPostToListing(
       verified: Boolean(ownerUser?.isEmailVerified || ownerUser?.isPrimaryNumberVerified),
       cover: post.images?.[0] ?? "/img/img1.jpg",
       avatar: ownerUser?.image || post.images?.[0] || "/img/img1.jpg",
+      hasPhone: hasShownPhone(post),
     },
   };
 }

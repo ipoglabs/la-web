@@ -187,6 +187,11 @@ export interface Seller {
   // badge. Defaults to "individual" wherever unset (rendered the same as
   // today — no visual change for existing mock data that omits this field).
   accountType?: "individual" | "business";
+  // Optional — true when the seller chose to show at least one phone number on
+  // this ad (the number itself is never here; GET /api/ads/{id}/phone returns
+  // it to signed-in buyers). Real posts always set it; false hides the Call
+  // button. Unset (mock sellers) keeps the button.
+  hasPhone?: boolean;
 }
 
 /**

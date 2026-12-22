@@ -37,6 +37,7 @@ export function LaResponsiveEditor({
   saveLabel = "Save Changes",
   saveDisabled = false,
   hideSaveButton = false,
+  cancelLabel = "Cancel",
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -47,6 +48,8 @@ export function LaResponsiveEditor({
   saveDisabled?: boolean;
   /** Hide the primary action button — for steps where the body itself drives progress (e.g. an auto-submitting OTP field). Cancel remains available. */
   hideSaveButton?: boolean;
+  /** Text of the dismiss button — e.g. "Close" for a read-only popup. */
+  cancelLabel?: string;
 }) {
   const isTablet = useMediaQuery("(min-width: 768px)");
 
@@ -60,7 +63,7 @@ export function LaResponsiveEditor({
           <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
           <DialogFooter className="mx-0 mb-0 rounded-b-xl border-t border-slate-100 px-6 py-4">
             <LaButton type="button" intent="outline" onClick={() => onOpenChange(false)}>
-              Cancel
+              {cancelLabel}
             </LaButton>
             {!hideSaveButton && (
               <LaButton type="button" onClick={onSave} disabled={saveDisabled}>
@@ -92,7 +95,7 @@ export function LaResponsiveEditor({
         <DrawerFooter className={cn("grid gap-3", hideSaveButton ? "grid-cols-1" : "grid-cols-2")}>
           <DrawerClose asChild>
             <LaButton type="button" intent="outline" className="w-full">
-              Cancel
+              {cancelLabel}
             </LaButton>
           </DrawerClose>
           {!hideSaveButton && (

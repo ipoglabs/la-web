@@ -153,10 +153,12 @@ function SellerCardMobile({ seller, onEmail, onCall }: SellerCardInternalProps) 
           <Mail className="size-5" />
           Email
         </LaButton>
-        <LaButton intent="primary-rose" size="big" className="flex-1 rounded-xl" onClick={onCall}>
-          <Phone className="size-5" />
-          Call
-        </LaButton>
+        {seller.hasPhone !== false && (
+          <LaButton intent="primary-rose" size="big" className="flex-1 rounded-xl" onClick={onCall}>
+            <Phone className="size-5" />
+            Call
+          </LaButton>
+        )}
       </section>
     </>
   );
@@ -253,10 +255,12 @@ function SellerCardDesktop({ seller, onEmail, onCall }: SellerCardInternalProps)
           <Mail className="size-5" />
           Email
         </LaButton>
-        <LaButton intent="primary-rose" size="big" className="w-full rounded-lg" onClick={onCall}>
-          <Phone className="size-5" />
-          Call
-        </LaButton>
+        {seller.hasPhone !== false && (
+          <LaButton intent="primary-rose" size="big" className="w-full rounded-lg" onClick={onCall}>
+            <Phone className="size-5" />
+            Call
+          </LaButton>
+        )}
       </div>
 
     </section>

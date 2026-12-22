@@ -278,7 +278,7 @@ export function AddPhoneEditor({
               <p className="text-center text-sm text-slate-500">Checking your code&hellip;</p>
             </div>
           ) : otpError ? (
-            <p className="text-center text-sm font-medium text-red-600">That code didn't match — give it another try.</p>
+            <p className="text-center text-sm font-medium text-red-600">That code didn&apos;t match — give it another try.</p>
           ) : devCode ? (
             <p className="text-center text-sm text-slate-500">
               Demo code (no SMS provider yet): <span className="font-bold tracking-widest text-slate-700">{devCode}</span>
