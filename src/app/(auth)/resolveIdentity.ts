@@ -4,7 +4,7 @@
  *   - Login's VerifyStep (Magic Link/Phone OTP) — the original caller.
  *   - Register's VerifyStep (Magic Link/Phone OTP) — added so registering
  *     with an email/phone that already has an account signs the user in
- *     instead of forcing them through Details/Role and then 409-ing on
+ *     instead of forcing them through Details and then 409-ing on
  *     `complete-profile` at the very last step.
  *
  * Calls `POST /api/auth/resolve-identity` (passing the `proof` token
@@ -14,14 +14,14 @@
  *     `redirectTarget` (the `?redirect=` param or `/`)
  *   - `suspended: true` → redirects to `/login?error=suspended` (same
  *     message as the OAuth suspension path) instead of funneling the user
- *     through Details/Role only to 409 at the very last step — see
+ *     through Details only to 409 at the very last step — see
  *     resolve-identity/route.ts's header for the fuller story.
  *   - `matched: false` → hands off into the shared `onboardingStore`
  *     (Register's store, renamed 2026-07-16 — see its header) via
  *     `setMethod` + `markAccountCreated`, then redirects to
- *     `/register/details` to complete the still-missing DOB/Gender/Role.
+ *     `/register/details` to complete the still-missing Name/DOB/Gender.
  *     This is intentional, not a bug — see `onboardingStore.ts` header
- *     and `DetailsStep.tsx`/`RoleStep.tsx` mount-guard comments. When
+ *     and `DetailsStep.tsx` mount-guard comments. When
  *     Register's own VerifyStep is the caller, `onboardingStore` already
  *     has this method/identifier — this re-set is a harmless no-op.
  *
@@ -35,7 +35,7 @@
  * Also propagates the raw `?redirect=` param (not just the "/" fallback)
  * into the no-match hand-off, so a user arriving via e.g.
  * `/login?redirect=/post` still lands on `/post` after completing
- * Register's Details/Role steps, instead of losing the target.
+ * Register's Details step, instead of losing the target.
  */
 import { toast } from "sonner";
 import type { useRouter } from "next/navigation";
@@ -109,14 +109,14 @@ export async function resolveIdentity({
   }
 
   // No matching account — hand off into the shared onboarding store and
-  // converge onto Register's own Details/Role screens.
+  // converge onto Register's own Details screen.
   const { setMethod, setVerified, setProof, markAccountCreated } = useOnboardingStore.getState();
   setMethod(method, identifier);
   if (method === "magic_link" || method === "phone_otp") {
     setVerified(true);
     // setMethod() above clears `proof` (new identifier) — restore it after,
     // since `proof` is exactly the token this function was just handed and
-    // RoleStep's complete-profile call requires it (see onboardingStore.ts).
+    // DetailsStep's complete-profile call requires it (see onboardingStore.ts).
     setProof(proof);
   }
   markAccountCreated(fullName);

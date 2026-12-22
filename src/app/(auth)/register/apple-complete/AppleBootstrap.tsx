@@ -5,7 +5,7 @@
  *  apple-callback/route.ts's header) — `identifier` is left null here
  *  rather than set to `appleData.appleEmailId` (that's a lookup key, not a
  *  real address). Every Apple sign-up is routed to `/register/apple-email`
- *  next to collect + OTP-verify a real one before Details/Role, instead of
+ *  next to collect + OTP-verify a real one before Details, instead of
  *  straight to `/register/details` like Google. One more Apple-specific
  *  note (from the old AppleCompleteForm this replaced): Apple's id_token
  *  carries no `name` claim in practice, so `appleData.name` is usually

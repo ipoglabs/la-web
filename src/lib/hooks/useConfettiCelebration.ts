@@ -1,28 +1,21 @@
 "use client";
 
 /**
- * useConfettiCelebration — pairs with `<ConfettiButton autoFire showButton={false} />`
- * for one-off success moments (registration/login) that redirect right
- * after a toast. `celebrate()` shows the confetti burst and resolves once
- * it's had time to actually register visually, so callers can `await` it
- * before navigating away instead of firing confetti the same tick as an
- * `router.push()` (which would never actually render).
+ * useConfettiCelebration — fires a one-off confetti burst for success moments
+ * (registration/login). The burst is rendered globally by
+ * `<CelebrationConfetti />` in the root layout, so callers can fire it and
+ * navigate immediately: the landing page shows straight away while the
+ * confetti keeps falling over it. `celebrate()` returns right away.
  */
-import { useCallback, useState } from "react";
-import { CONFETTI_CELEBRATION_MS } from "@/config/confetti";
+import { useCallback } from "react";
+import { useCelebrationStore } from "@/lib/stores/celebrationStore";
 
 export function useConfettiCelebration() {
-  const [celebrating, setCelebrating] = useState(false);
-
+  const fire = useCelebrationStore((s) => s.fire);
   const celebrate = useCallback(() => {
-    setCelebrating(true);
-    return new Promise<void>((resolve) => {
-      setTimeout(() => {
-        setCelebrating(false);
-        resolve();
-      }, CONFETTI_CELEBRATION_MS);
-    });
-  }, []);
+    fire();
+    return Promise.resolve();
+  }, [fire]);
 
-  return { celebrating, celebrate };
+  return { celebrate };
 }

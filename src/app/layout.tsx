@@ -1,3 +1,4 @@
+import CelebrationConfetti from "@/components/CelebrationConfetti";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { cookies, headers } from "next/headers";
@@ -161,6 +162,7 @@ export default async function RootLayout({
       className={`${inter.variable} ${interDisplay.variable} h-full antialiased`}
     >
       <body className="bg-stone-900/5 min-w-93.75 lg:min-w-240">
+        <CelebrationConfetti />
         <BrowserGuard>
           {allowed ? (
             <CountryProvider country={raw}>

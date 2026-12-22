@@ -6,13 +6,13 @@
  * future developer, instead of looking like a cross-feature bug):
  *
  *   1. Register (`/register` → `/register/verify` → `/register/details` →
- *      `/register/role`) — the full journey, writes every field.
+ *      `/register/details`, the last step) — the full journey, writes every field.
  *   2. Login (`/login` → `/login/verify`) — convergence-only. When a
  *      Google/Apple/Magic-Link/Phone-OTP identity has no matching account,
  *      Login calls `setMethod()` + `markAccountCreated()` on THIS store
  *      (not its own smaller `loginStore`), then redirects into
  *      `/register/details` to finish the account. This is intentional,
- *      not a bug — see `DetailsStep.tsx`/`RoleStep.tsx` mount guards for
+ *      not a bug — see `DetailsStep.tsx` mount guard for
  *      the matching note on the read side.
  *
  * Persisted to `sessionStorage` (NOT `localStorage`) — survives an
@@ -27,7 +27,7 @@
  * "Authenticate first, complete profile after." The account/session is
  * considered created (`accountCreated: true`) the MOMENT identity is
  * proven — i.e. right after Google/Apple OAuth succeeds, or right after
- * phone/email OTP is verified. This is intentionally BEFORE Details/Role
+ * phone/email OTP is verified. This is intentionally BEFORE Details
  * are filled in, so a visitor who authenticates then abandons mid-journey
  * still has a real (if incomplete) account they can resume later, rather
  * than losing everything and having to redo OAuth/OTP from scratch.
@@ -65,7 +65,7 @@ interface RegisterState {
   proof: string | null;
   /** True the moment identity is proven (OAuth success or OTP verified) —
    *  the account/session already exists from this point on, even though
-   *  Details/Role haven't been filled in yet. See header note above. */
+   *  Details haven't been filled in yet. See header note above. */
   accountCreated: boolean;
   roleIds: RoleId[];
   specialties: Partial<Record<RoleId, string>>;

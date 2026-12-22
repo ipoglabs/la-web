@@ -25,6 +25,7 @@ import { getFeatures, COUNTRY_CONFIGS, type CountryCode } from "@/config";
 import { LegalDrawer } from "@/components/la-blocks/LegalDrawer";
 import { FeedbackPopup } from "@/components/feedback";
 import { TimelineSheet } from "@/components/la-blocks/TimelineSheet";
+import { useConfettiCelebration } from "@/lib/hooks/useConfettiCelebration";
 import { isSimpleLayoutRoute, isNoFooterRoute } from "@/lib/layout-routes";
 
 export type AppFooterVariant = "default" | "simple";
@@ -83,6 +84,7 @@ function SocialLinks({ className }: { className?: string }) {
 
 export default function AppFooter({ countryCode, countryLabel, variant, popularCategories, topLocations }: AppFooterProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const { celebrate } = useConfettiCelebration();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const pathname = usePathname();
 
@@ -111,7 +113,7 @@ export default function AppFooter({ countryCode, countryLabel, variant, popularC
 
           {/* Row 1 */}
           <div className="flex items-center gap-3">
-            <Link className="flex gap-2 items-center shrink-0" href="/">
+            <Link className="flex gap-2 items-center shrink-0" href="/" onClick={() => void celebrate()}>
               <Image className="size-11" src="/assets/la-logo-symbol-black.svg" alt="lokalads logo" width={44} height={44} />
               <div className="relative">
                 <Image className="w-24 h-auto" src="/assets/la-text-white.svg" alt="lokalads" width={96} height={24} />

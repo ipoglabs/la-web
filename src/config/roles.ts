@@ -159,7 +159,7 @@ export function getRoleLabel(id: string): string {
 /**
  * Condensed labels for tight layouts (e.g. Register's 3-column masonry grid)
  * where the full "X / Y" labels above wrap and crowd the card. Moved here
- * 2026-07-15 (was local to `RoleStep.tsx`) so any consumer can opt in —
+ * 2026-07-15 (was local to the removed sign-up RoleStep) so any consumer can opt in —
  * Profile's `RolesEditor` still uses the full labels via `getRoleLabel`,
  * this is purely additive.
  */
@@ -176,7 +176,7 @@ export const SHORT_LABELS: Partial<Record<RoleId, string>> = {
 /**
  * Condensed descriptions paired with `SHORT_LABELS` — the full descriptions
  * above are tuned for Profile's single-column editor and read slightly long
- * in tighter layouts. Moved here 2026-07-15 (was local to `RoleStep.tsx`).
+ * in tighter layouts. Moved here 2026-07-15 (was local to the removed sign-up RoleStep).
  */
 export const SHORT_DESCRIPTIONS: Partial<Record<RoleId, string>> = {
   business_owner: "Shop, store, or small business",

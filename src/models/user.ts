@@ -127,7 +127,7 @@ const UserSchema = new mongoose.Schema(
     roleTitle: { type: String, trim: true },
     roleDescription: { type: String, trim: true },
 
-    // Additive — from the july16 multi-select RoleStep (config/roles.ts).
+    // Additive — from the Profile multi-select Roles editor (config/roles.ts); sign-up no longer asks.
     // `publicRole` above stays the single required string used elsewhere in
     // the app for display (set to the first selected role, or the implicit
     // BASE_ROLE "individual" default); these hold the full multi-select

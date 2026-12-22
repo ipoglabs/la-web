@@ -36,6 +36,7 @@ import { signIn } from "next-auth/react";
 import { LaButton, LaCard, LaInput, LaRadio, LaSeparator } from "@/components/la";
 import PhoneNumberInput from "@/components/phone-number-input";
 import { COUNTRIES, type Country } from "@/lib/data/countries";
+import { useOptionalCountry } from "@/components/country/CountryProvider";
 import { isValidEmail, isValidPhone } from "@/lib/validation";
 import { useLoginStore } from "@/lib/stores/loginStore";
 import Link from "next/link";
@@ -84,8 +85,11 @@ export function MethodStep() {
   const [identifierMethod, setIdentifierMethod] = useState<"email" | "phone">("email");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  // Flag/dial code follow the site's active market (cookie / geo-IP gate), not a fixed GB.
+  const activeIso = useOptionalCountry();
+  const defaultPhoneCode = ["IN", "GB", "SG"].includes(activeIso ?? "") ? (activeIso as string) : "GB";
   const [country, setCountry] = useState<Country>(
-    COUNTRIES.find((c) => c.code === "GB") ?? COUNTRIES[0]
+    COUNTRIES.find((c) => c.code === defaultPhoneCode) ?? COUNTRIES[0]
   );
   const [touched, setTouched] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -264,7 +268,7 @@ export function MethodStep() {
               id="signin-phone"
               value={phone}
               onChange={setPhone}
-              defaultCountry="GB"
+              defaultCountry={defaultPhoneCode}
               onlyCountries={["GB", "IN", "SG"]}
               onCountryChange={(c) => {
                 const next = COUNTRIES.find((ct) => ct.code === c.code) ?? COUNTRIES[0];

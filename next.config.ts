@@ -35,6 +35,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // The sign-up role step was removed (roles are edited in Profile); old
+      // bookmarks and in-flight tabs land back at the start of Register.
+      { source: "/register/role", destination: "/register", permanent: false },
+    ];
+  },
   async headers() {
     const siteWide =
       process.env.SITE_INDEXABLE === "true"

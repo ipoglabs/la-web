@@ -8,12 +8,12 @@
  * (see apple-callback/route.ts's header) — whatever it does send lands in
  * `appleEmailId` (models/user.ts), a lookup key only. So every Apple
  * sign-up is routed here by AppleBootstrap, right after OAuth succeeds and
- * before Details/Role, to collect a real email exactly the way Magic Link
+ * before Details, to collect a real email exactly the way Magic Link
  * registration does: send a 6-digit code via the existing
  * `/api/auth/magic-link` + `/api/auth/verify-magic` routes (same
  * Mongo-backed `otpService` used everywhere else), then carry the result
  * into `onboardingStore`'s `identifier`/`proof` fields — the same two
- * fields RoleStep's final `complete-profile` call already reads for every
+ * fields DetailsStep's final `complete-profile` call already reads for every
  * method. complete-profile re-verifies the proof server-side before
  * creating the account (see its Apple branch), so nothing here is trusted
  * just because the client claims it.

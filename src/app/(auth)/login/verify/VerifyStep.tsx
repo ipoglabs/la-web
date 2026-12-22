@@ -14,7 +14,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { OtpInput } from "@/components/ui/otp-input";
 import { LaCard } from "@/components/la";
-import ConfettiButton from "@/components/confettibutton";
 import { useConfettiCelebration } from "@/lib/hooks/useConfettiCelebration";
 import { useResendTimer } from "@/lib/hooks/useResendTimer";
 import { maskEmail } from "@/lib/utils";
@@ -39,7 +38,7 @@ export function VerifyStep() {
   const [verifying, setVerifying] = useState(false);
   const [resending, setResending] = useState(false);
   const { seconds, enabled, reset: resetTimer } = useResendTimer(60);
-  const { celebrating, celebrate } = useConfettiCelebration();
+  const { celebrate } = useConfettiCelebration();
 
   const redirectTarget = searchParams.get("redirect") || "/";
 
@@ -136,7 +135,6 @@ export function VerifyStep() {
 
   return (
     <div className="w-full flex items-center justify-center bg-[#e9eef4] px-4 py-12">
-      {celebrating && <ConfettiButton autoFire showButton={false} />}
       <LaCard className="w-full max-w-xs rounded-2xl p-8 flex flex-col gap-5">
 
         {/* Heading */}

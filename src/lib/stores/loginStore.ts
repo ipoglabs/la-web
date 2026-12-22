@@ -3,7 +3,7 @@
  * (`/login/verify` if phone/magic-link).
  *
  * Deliberately smaller than `onboardingStore` (Register's store) — Login
- * never collects Details/Role itself. It only needs to remember which
+ * never collects Details itself. It only needs to remember which
  * method/identifier was chosen on `/login` so `/login/verify` can read it
  * back without carrying it in the URL — same reasoning as Register's
  * store, just a smaller slice of state.
@@ -14,7 +14,7 @@
  * On the "no matching account" path (see `POST /api/auth/resolve-identity`),
  * this store is NOT where the hand-off data goes — that goes into the
  * shared `onboardingStore` instead (see its header), since that's what
- * `/register/details` and `/register/role` actually read from. This store
+ * `/register/details` actually reads from. This store
  * is only for Login's own two screens.
  */
 import { create } from "zustand";

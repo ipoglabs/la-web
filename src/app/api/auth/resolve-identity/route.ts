@@ -30,7 +30,7 @@ function signJwt(payload: object) {
  *     `{ matched: true }`.
  *   - suspended → returns `{ matched: false, suspended: true }` — the
  *     client redirects straight to `/login?error=suspended` instead of
- *     funneling the user through the entire Details/Role registration
+ *     funneling the user through the Details registration
  *     wizard only to 409 at the very last step with a confusing "account
  *     already exists" message (2026-08-07 fix — see docs/db-schemas.md /
  *     the audit that found this). Deleted accounts are deliberately NOT

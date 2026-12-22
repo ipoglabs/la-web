@@ -7,7 +7,7 @@
  * never asks for the identifier again, never carries it in the URL.
  * Guards against direct navigation: bounces back to `/register` if no
  * method was chosen, or if the chosen method doesn't need verification here
- * (google/apple skip straight to `/register/role`).
+ * (google/apple skip straight to `/register/details`).
  *
  * Calls the real verify routes — see `md/api-contracts/auth-register.md`:
  *   phone_otp  → POST /api/auth/phone/verify-otp { phone, otp } — Twilio
@@ -20,9 +20,9 @@
  * rather than being mistaken for "incorrect code".
  *
  * On success, hands off to the shared `resolveIdentity()` helper (mirrors
- * Login's VerifyStep) instead of always continuing to Details/Role —
+ * Login's VerifyStep) instead of always continuing to Details —
  * someone "registering" with an email/phone that already has an account
- * gets signed straight into it, rather than filling in Details/Role only
+ * gets signed straight into it, rather than filling in Details only
  * to have `complete-profile` 409 at the very last step.
  */
 
@@ -31,7 +31,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { OtpInput } from "@/components/ui/otp-input";
 import { LaCard } from "@/components/la";
-import ConfettiButton from "@/components/confettibutton";
 import { useConfettiCelebration } from "@/lib/hooks/useConfettiCelebration";
 import { useResendTimer } from "@/lib/hooks/useResendTimer";
 import { maskEmail, withRedirectParam } from "@/lib/utils";
@@ -57,7 +56,7 @@ export function VerifyStep() {
   const [verifying, setVerifying] = useState(false);
   const [resending, setResending] = useState(false);
   const { seconds, enabled, reset: resetTimer } = useResendTimer(60);
-  const { celebrating, celebrate } = useConfettiCelebration();
+  const { celebrate } = useConfettiCelebration();
 
   const handleOtpErrorCleared = useCallback(() => {
     setOtpError(false);
@@ -154,7 +153,6 @@ export function VerifyStep() {
 
   return (
     <div className="w-full flex items-center justify-center bg-[#e9eef4] px-4 py-12">
-      {celebrating && <ConfettiButton autoFire showButton={false} />}
       <LaCard className="w-full max-w-xs rounded-2xl p-8 flex flex-col gap-5">
 
         {/* Heading */}

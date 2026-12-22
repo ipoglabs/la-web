@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import dbConnect from "@/lib/db";
@@ -9,12 +9,19 @@ import { normalizeTarget } from "@/lib/otpUtils";
 import { sendWelcomeEmail } from "@/lib/sendWelcomeEmail";
 import { createUserSession } from "@/lib/userSession";
 import { logActivity } from "@/lib/activityLog";
-import { BASE_ROLE, ROLES, type RoleId } from "@/config/roles";
+import { BASE_ROLE } from "@/config/roles";
+import { isAgeValid, isValidFullName } from "@/lib/validation";
+import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 import { isAdminEmail } from "@/lib/admin";
 
 const COOKIE_NAME = "session";
 const MAX_AGE = 60 * 60 * 24 * 7;
-const VALID_ROLE_IDS = new Set<string>(ROLES.map((r) => r.id));
+const GENDERS = new Set(["Male", "Female", "Prefer not to say"]);
+const MIN_AGE = 18;
+// Sign-ups per IP per hour — generous for a shared office/mobile NAT, tight
+// enough to blunt scripted account creation.
+const SIGNUP_LIMIT = 10;
+const SIGNUP_WINDOW_MS = 60 * 60_000;
 
 // OAuth methods prove identity via the short-lived, httpOnly cookie
 // google-callback/apple-callback already set for a brand-new user — see
@@ -37,10 +44,14 @@ function signJwt(payload: object) {
 
 /**
  * POST /api/auth/complete-profile
- * { method, identifier, proof, fullName, gender, dateOfBirthIso, roleIds, specialties, customRole }
+ * { method, identifier, proof, fullName, gender, dateOfBirthIso }
  *
  * Real account creation for the Register journey (final step, called by
- * RoleStep's Skip/Continue) for every signup method:
+ * register/details/DetailsStep.tsx's "Create Account") for every signup method.
+ * Roles are not asked at sign-up: every account starts as the implicit
+ * BASE_ROLE ("Individual", `roles: []`) and adds roles later in Profile
+ * (updateProfile.ts). Any role fields a client sends here are ignored.
+ *   Identity proof by method:
  *   - magic_link / phone_otp: identity proven by `proof`, an auth-proof
  *     token minted after OTP verification (see lib/auth-proof.ts).
  *   - google: identity proven by the `google_pending` cookie
@@ -62,29 +73,35 @@ function signJwt(payload: object) {
  * pre-validate hook) and password is optional — this flow never sets one,
  * including for google/apple (they don't use password auth either).
  */
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
+    if (!checkRateLimit(`complete-profile:${getClientIp(req)}`, SIGNUP_LIMIT, SIGNUP_WINDOW_MS)) {
+      return rateLimitResponse(600);
+    }
+
     const body = await req.json().catch(() => ({} as any));
     const method = String(body?.method || "");
     const identifier: string | null = body?.identifier ?? null;
     const fullName = String(body?.fullName || "").trim();
     const gender = String(body?.gender || "").trim();
     const dateOfBirthIso = String(body?.dateOfBirthIso || "");
-    // Never trust client-supplied role ids — mirrors updateProfile.ts's
-    // VALID_ROLE_IDS check for the same field (config/roles.ts's fixed list).
-    const rawRoleIds: unknown = body?.roleIds;
-    const roleIds: RoleId[] = Array.isArray(rawRoleIds)
-      ? (rawRoleIds.filter((id): id is RoleId => typeof id === "string" && VALID_ROLE_IDS.has(id)))
-      : [];
-    const specialties = body?.specialties && typeof body.specialties === "object" ? body.specialties : {};
-    const customRole: string | null = body?.customRole ?? null;
-
     const isOAuth = method === "google" || method === "apple";
     if (!isOAuth && method !== "magic_link" && method !== "phone_otp") {
       return NextResponse.json({ error: "Unsupported method for this route" }, { status: 400 });
     }
     if (!identifier || !fullName || !dateOfBirthIso) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    }
+    // Same rules DetailsStep enforces — re-checked here because the client is
+    // not trusted (a bad date would otherwise surface as a 500 from Mongoose).
+    if (fullName.length < 2 || fullName.length > 60 || !isValidFullName(fullName)) {
+      return NextResponse.json({ error: "Enter a valid full name (2–60 letters)." }, { status: 400 });
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirthIso) || !isAgeValid(dateOfBirthIso, MIN_AGE)) {
+      return NextResponse.json({ error: `You must be at least ${MIN_AGE} to create an account.` }, { status: 400 });
+    }
+    if (!GENDERS.has(gender)) {
+      return NextResponse.json({ error: "Select a gender option." }, { status: 400 });
     }
 
     let oauthImage: string | undefined;
@@ -164,20 +181,18 @@ export async function POST(req: Request) {
     }
 
     const userId = await getNextUserId(12);
-    const primaryRole = roleIds[0] ?? BASE_ROLE.id;
 
     const created = await User.create({
       userId,
       fullName,
       dateOfBirth: new Date(dateOfBirthIso),
-      gender: gender || undefined,
+      gender,
       ...(usesEmail ? { email: target, isEmailVerified: true } : { primaryNumber: target, isPrimaryNumberVerified: true }),
       ...(oauthImage ? { image: oauthImage } : {}),
       ...(appleEmailId ? { appleEmailId } : {}),
-      publicRole: primaryRole,
-      roles: roleIds,
-      roleSpecialties: specialties,
-      customRole: customRole || undefined,
+      // Roles are picked later in Profile; every account starts as the base one.
+      publicRole: BASE_ROLE.id,
+      roles: [],
       provider: isOAuth ? method : "credentials",
       accountStatus: "Active",
       isNewUser: true,
