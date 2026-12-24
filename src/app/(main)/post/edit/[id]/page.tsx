@@ -1,8 +1,9 @@
 // src/app/post/edit/[id]/page.tsx
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import EditHydrator from "./ui/EditHydrator";
 import { getPostById } from "@/app/actions/getPostById";
+import { getSession } from "@/lib/auth";
 
 // Ensure this route is fully dynamic (no accidental static/ISR snapshot with stale data)
 export const revalidate = 0;
@@ -21,6 +22,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function EditPostPage({ params }: PageProps) {
   const { id } = await params;
+  const session = await getSession();
+  if (!session?.userId) redirect(`/login?redirect=/post/edit/${encodeURIComponent(id)}`);
+
+  // Null for someone else's post, a missing one, or one that can't be edited now.
   const post = await getPostById(id);
   if (!post) return notFound();
 

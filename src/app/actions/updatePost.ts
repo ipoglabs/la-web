@@ -1,6 +1,7 @@
 // src/app/actions/updatePost.ts
 "use server";
 
+import { canSellerEdit } from "@/lib/canSellerEdit";
 import { Types } from "mongoose";
 import {
   getSubmissionSchema,
@@ -117,6 +118,10 @@ export async function updatePost(
 
     if (!hasOwnerMatch && !hasEmailMatch) {
       return { ok: false, error: "Not found or not authorized to edit this post" };
+    }
+
+    if (!(await canSellerEdit(current))) {
+      return { ok: false, error: "This ad can't be edited right now" };
     }
 
     // ----- Core fields -----

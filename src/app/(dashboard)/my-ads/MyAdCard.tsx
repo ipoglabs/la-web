@@ -299,7 +299,7 @@ export function MyAdCard({ ad, onChanged }: MyAdCardProps) {
                 )}
               </LaButton>
               <LaButton intent="secondary" size="default" className="shrink-0 px-3" asChild>
-                <Link href="/post">
+                <Link href={`/post/edit/${ad.id}`}>
                   <Pencil /> Edit
                 </Link>
               </LaButton>
@@ -314,7 +314,7 @@ export function MyAdCard({ ad, onChanged }: MyAdCardProps) {
                 <Play /> Resume
               </LaButton>
               <LaButton intent="secondary" size="default" className="shrink-0 px-3" asChild>
-                <Link href="/post">
+                <Link href={`/post/edit/${ad.id}`}>
                   <Pencil /> Edit
                 </Link>
               </LaButton>
@@ -322,7 +322,7 @@ export function MyAdCard({ ad, onChanged }: MyAdCardProps) {
           )}
           {ad.status === "frozen" && (
             <LaButton intent="primary-blue" size="default" className="shrink-0 px-3" asChild>
-              <Link href="/post">
+              <Link href={`/post/edit/${ad.id}`}>
                 <Pencil /> Edit
               </Link>
             </LaButton>
@@ -333,7 +333,7 @@ export function MyAdCard({ ad, onChanged }: MyAdCardProps) {
                 <RefreshCw /> Renew
               </LaButton>
               <LaButton intent="secondary" size="default" className="shrink-0 px-3" asChild>
-                <Link href="/post">
+                <Link href={`/post/edit/${ad.id}`}>
                   <Pencil /> Edit
                 </Link>
               </LaButton>
@@ -341,7 +341,7 @@ export function MyAdCard({ ad, onChanged }: MyAdCardProps) {
           )}
           {ad.status === "closed" && (
             <LaButton intent="secondary" size="default" className="shrink-0 px-3" asChild>
-              <Link href="/post">
+              <Link href={`/post/edit/${ad.id}`}>
                 <Pencil /> Edit
               </Link>
             </LaButton>

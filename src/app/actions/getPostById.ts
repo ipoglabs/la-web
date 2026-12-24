@@ -1,14 +1,15 @@
 // src/app/actions/getPostById.ts
 "use server";
 
-import connectDB from "@/lib/db";
-import Post from "@/models/post";
-import { Types } from "mongoose";
+import { getOwnedPost } from "@/lib/getOwnedPost";
+import { canSellerEdit } from "@/lib/canSellerEdit";
 import { toClientPost } from "@/lib/serialize";
 
+/** The post being edited. A server action is callable by anyone, so it only
+ *  ever returns the caller's own post. */
 export async function getPostById(id: string) {
-  if (!id || !Types.ObjectId.isValid(id)) return null;
-  await connectDB();
-  const doc = await Post.findById(new Types.ObjectId(id)).lean();
-  return toClientPost(doc);
+  const post = await getOwnedPost(id);
+  if (!post || !(await canSellerEdit(post))) return null;
+  // The form saves against `id`; a lean document only has `_id`.
+  return toClientPost({ ...post, id: String(post._id) });
 }

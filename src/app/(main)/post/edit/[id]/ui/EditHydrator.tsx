@@ -125,23 +125,26 @@ export default function EditHydrator({ post }: { post: AnyPost }) {
     if (!post?.id) return;
     if (hydratedForId.current === post.id) return;
 
-    // 1) Clean slate
-    reset();
-
-    // 2) Build payload
-    const payload = toStoreShape(post);
-
-    // 3) Hydrate store atomically if possible
-    if (typeof setBulk === "function") {
-      setBulk(payload);
-    } else {
-      Object.entries(payload).forEach(([k, v]) => setField(k, v as any));
-    }
-
     hydratedForId.current = post.id;
 
-    // 4) Navigate into the wizard in edit mode
-    router.replace("/post/details?edit=1");
+    void (async () => {
+      // 1) Clean slate. Awaited: reset() clears saved photos first, and would
+      // otherwise wipe the ad we are about to load.
+      await reset();
+
+      // 2) Build payload
+      const payload = toStoreShape(post);
+
+      // 3) Hydrate store atomically if possible
+      if (typeof setBulk === "function") {
+        setBulk(payload);
+      } else {
+        Object.entries(payload).forEach(([k, v]) => setField(k, v as any));
+      }
+
+      // 4) Navigate into the wizard in edit mode
+      router.replace("/post/details?edit=1");
+    })();
   }, [post.id, reset, setBulk, setField, router, post]);
 
   return null; // no UI — this component just hydrates then redirects

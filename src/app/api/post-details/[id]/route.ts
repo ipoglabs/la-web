@@ -1,43 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
-import connectDB from "@/lib/db";
-import Post from "@/models/post";
-import mongoose from "mongoose";
+import { getSession } from "@/lib/auth";
+import { getOwnedPost } from "@/lib/getOwnedPost";
+
+// The whole post, seller contacts included, for its owner only (the
+// congratulation page). Never cached: a shared cache would hand one seller's
+// response to the next caller.
+const NO_STORE = { "Cache-Control": "private, no-store" };
 
 export async function GET(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    await connectDB();
+    const session = await getSession();
+    if (!session?.userId) {
+      return NextResponse.json({ success: false, error: "Sign in required" }, { status: 401, headers: NO_STORE });
+    }
 
     const { id } = await params;
-
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return NextResponse.json(
-        { success: false, error: "Invalid ID" },
-        { status: 400 }
-      );
-    }
-
-    const post = await Post.findById(id).lean();
-
+    const post = await getOwnedPost(id);
     if (!post) {
-      return NextResponse.json(
-        { success: false, error: "Post not found" },
-        { status: 404 }
-      );
+      // Someone else's post looks the same as a missing one.
+      return NextResponse.json({ success: false, error: "Post not found" }, { status: 404, headers: NO_STORE });
     }
 
-    return NextResponse.json(
-      { success: true, data: post },
-      { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120" } }
-    );
+    return NextResponse.json({ success: true, data: post }, { headers: NO_STORE });
   } catch (error) {
     console.error("Post fetch error:", error);
-
-    return NextResponse.json(
-      { success: false, error: "Server error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: false, error: "Server error" }, { status: 500, headers: NO_STORE });
   }
 }
