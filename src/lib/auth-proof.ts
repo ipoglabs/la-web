@@ -15,23 +15,16 @@
  * rejected outright, rather than silently confirming/denying its
  * existence.
  *
- * POC-scoped: HMAC-signed with `AUTH_PROOF_SECRET` (falls back to a
- * hardcoded dev-only secret with a loud comment below — never rely on
- * that fallback outside local development). 5-minute TTL. This is NOT a
- * session token — it proves nothing beyond "this exact identifier was
- * verified in the last 5 minutes", which is exactly what resolve-identity
- * needs and no more.
+ * HMAC-signed with `AUTH_PROOF_SECRET`, 5-minute TTL. This is NOT a session
+ * token — it proves nothing beyond "this exact identifier was verified in
+ * the last 5 minutes", which is exactly what resolve-identity needs.
  *
- * TODO [INTEGRATION — BEFORE PRODUCTION]: set a real `AUTH_PROOF_SECRET`
- * in every environment (`openssl rand -hex 32`). Once real sessions exist,
- * this whole mechanism can likely be replaced by resolve-identity simply
- * running server-side as part of the same request that verified the OTP/
- * OAuth code, rather than a second round-trip.
+ * The secret has no fallback: anyone who knows it can sign in as any account,
+ * so it must never appear in the code (this repository is readable).
+ * Set it in every environment (`openssl rand -hex 32`).
  */
 import { createHmac, timingSafeEqual } from "crypto";
 
-const FALLBACK_DEV_SECRET = "poc-dev-only-insecure-secret-do-not-use-in-production";
-const SECRET = process.env.AUTH_PROOF_SECRET ?? FALLBACK_DEV_SECRET;
 const TTL_MS = 5 * 60_000;
 
 interface ProofPayload {
@@ -41,7 +34,10 @@ interface ProofPayload {
 }
 
 function sign(payloadB64: string): string {
-  return createHmac("sha256", SECRET).update(payloadB64).digest("base64url");
+  // Read on use, not at import, so a build without the variable still completes.
+  const secret = process.env.AUTH_PROOF_SECRET;
+  if (!secret) throw new Error("AUTH_PROOF_SECRET is not set");
+  return createHmac("sha256", secret).update(payloadB64).digest("base64url");
 }
 
 /** Mints a proof token for a just-verified `{ method, identifier }` pair. */

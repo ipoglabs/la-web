@@ -87,4 +87,4 @@ The product owner has low vision (~50%) — these override normal styling instin
 
 ### Env vars (`.env.local`, never committed)
 
-`MONGODB_URI`, `COUNTRY_HEADER` (CDN country header override), `BASIC_AUTH_USER`/`BASIC_AUTH_PASS` (guards `/snippets` + `/design-system`), `RESEND_API_KEY`, `EMAIL_FROM`, `CRON_SECRET` (guards `POST /api/jobs/trigger`), `MOCK_COUNTRY` (dev-only country override — must never be set in production).
+`MONGODB_URI`, `AUTH_PROOF_SECRET` (signs the sign-in proof; required, `openssl rand -hex 32`), `COUNTRY_HEADER` (CDN country header override), `BASIC_AUTH_USER`/`BASIC_AUTH_PASS` (guards `/snippets` + `/design-system`), `RESEND_API_KEY`, `EMAIL_FROM`, `CRON_SECRET` (guards `POST /api/jobs/trigger`), `MOCK_COUNTRY` (dev-only country override — must never be set in production).

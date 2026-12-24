@@ -52,6 +52,9 @@ export interface ValidateOptions {
   saved?: Record<string, unknown>;
 }
 
+/** Number fields that hold a calendar year, so no fractions. */
+const YEAR_KEYS = new Set(["year", "minYear"]);
+
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 function localToday(): string {
@@ -155,7 +158,10 @@ function validateField(
   }
 
   if (field.type === "date" && value !== field.immediateOption) {
-    if (Number.isNaN(Date.parse(String(value)))) return DATE_FORMAT_ERROR;
+    // Date.parse rolls an impossible day over (31 February → 3 March), so a
+    // real date is one that survives the round trip.
+    const typed = isoDay(value);
+    if (Number.isNaN(Date.parse(String(value))) || (typed && addDays(typed, 0) !== typed)) return DATE_FORMAT_ERROR;
     const limitError = dateLimitError(field, value, opts);
     if (limitError) return limitError;
   }
@@ -163,6 +169,7 @@ function validateField(
   if (field.type === "number" || field.type === "currency") {
     const n = Number(value);
     if (!Number.isFinite(n)) return `${field.label} must be a number.`;
+    if (YEAR_KEYS.has(field.key) && !Number.isInteger(n)) return `${field.label} must be a whole year, e.g. 2020.`;
     if (field.min !== undefined && n < field.min) {
       return field.min === 0 ? `${field.label} must be 0 or more.` : `${field.label} must be at least ${fmt(field.min)}.`;
     }
