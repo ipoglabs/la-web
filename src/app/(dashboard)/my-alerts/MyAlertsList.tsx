@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Bell, Mail, MessageCircle, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -100,6 +101,17 @@ function AlertRow({
           {alert.keywords.length > 0 && (
             <p className="text-sm text-slate-500 mt-0.5">Keywords: {alert.keywords.join(", ")}</p>
           )}
+          {alert.filterLabels.length > 0 && (
+            <ul className="flex flex-wrap gap-1.5 mt-2" aria-label="Selected filters">
+              {alert.filterLabels.map((label) => (
+                <li key={label}>
+                  <LaBadge intent="neutral" variant="soft" className="whitespace-normal">
+                    {label}
+                  </LaBadge>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="flex items-center gap-3 mt-2 text-sm text-slate-500">
             <span className="inline-flex items-center gap-1">
               <Bell className="size-3.5" /> {FREQUENCY_LABEL[alert.frequency]}
@@ -124,6 +136,12 @@ function AlertRow({
               <>Created <LaRelativeDate value={alert.createdAt} /> — no notifications yet</>
             )}
           </p>
+          <Link
+            href={alert.resultsUrl}
+            className="inline-block mt-2 text-sm font-semibold text-blue-700 underline underline-offset-4"
+          >
+            View listings
+          </Link>
         </div>
 
         <div className="flex flex-col items-end gap-3 shrink-0">

@@ -29,7 +29,8 @@ import Alert from "@/models/Alert";
 import { sendEmail } from "@/lib/email";
 import { sendWhatsAppMessage } from "@/lib/whatsapp";
 import type { JobResult } from "@/lib/jobs/_types";
-import { alertListingsUrl, findAlertMatches, getAlertRecipient } from "@/lib/jobs/_utils";
+import { alertListingsUrl } from "@/lib/alerts/alertListingsUrl";
+import { findAlertMatches, getAlertRecipient } from "@/lib/jobs/_utils";
 
 const MAX_TRACKED_IDS = 500;
 
