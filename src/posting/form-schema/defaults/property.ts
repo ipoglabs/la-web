@@ -197,11 +197,11 @@ const ROOM_MIN_STAYS: FormFieldOption[] = [
 // ── Land for Sale / Lease ───────────────────────────────────────────────────
 const LAND_TYPES: Record<string, FormFieldOption[]> = {
   IN: [
-    { value: "ResidentialPlot", label: "Residential Plot" },
-    { value: "Agricultural", label: "Agricultural Land" },
-    { value: "CommercialPlot", label: "Commercial Plot" },
-    { value: "IndustrialPlot", label: "Industrial Plot" },
-    { value: "FarmHousePlot", label: "Farm House Plot" },
+    { value: "ResidentialPlot", label: "Residential" },
+    { value: "Agricultural", label: "Agricultural" },
+    { value: "CommercialPlot", label: "Commercial" },
+    { value: "IndustrialPlot", label: "Industrial" },
+    { value: "FarmHousePlot", label: "Farmhouse" },
   ],
   GB: [
     { value: "BuildingPlot", label: "Building Plot" },
@@ -217,7 +217,7 @@ const LAND_TYPES: Record<string, FormFieldOption[]> = {
   ],
 };
 const LAND_AREA_UNITS: Record<string, FormFieldOption[]> = {
-  IN: opts(["sq ft", "sq yd", "acre", "cent", "guntha", "bigha"]),
+  IN: opts(["sq ft", "acre", "cent"]),
   GB: opts(["sq ft", "acre", "hectare"]),
   SG: opts(["sq ft", "sq m"]),
 };
@@ -839,8 +839,6 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
             { key: "plotAreaUnit", type: "select", label: "Area Unit", required: true, options: LAND_AREA_UNITS[country] ?? [], width: "half" },
             ...(country === "IN"
               ? ([
-                  { key: "plotLength", type: "number", label: "Plot Length", unit: "ft", min: 1, max: 100_000, width: "half" },
-                  { key: "plotWidth", type: "number", label: "Plot Width", unit: "ft", min: 1, max: 100_000, width: "half" },
                   { key: "roadWidth", type: "number", label: "Road Width", unit: "ft", min: 1, max: 1000, width: "half" },
                 ] satisfies FormFieldDef[])
               : []),
@@ -901,13 +899,18 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
             { key: "builtup_area", type: "number", label: "Area From", unit: area, min: 1, width: "half" },
             { key: "areaTo", type: "number", label: "Area To", unit: area, min: 1, gteField: "builtup_area", width: "half" },
             { key: "totalUnits", type: "number", label: "Total Units", min: 1, max: 100_000, width: "half" },
-            {
-              key: "ownership",
-              type: "select",
-              label: "Tenure",
-              // Power of Attorney sales don't apply to a developer's new units.
-              options: c.sale.ownershipTypes.filter((o) => o.value !== "PowerOfAttorney"),
-            },
+            // India ads don't ask for Tenure.
+            ...(country === "IN"
+              ? []
+              : ([
+                {
+                  key: "ownership",
+                  type: "select",
+                  label: "Tenure",
+                  // Power of Attorney sales don't apply to a developer's new units.
+                  options: c.sale.ownershipTypes.filter((o) => o.value !== "PowerOfAttorney"),
+                },
+                ] satisfies FormFieldDef[])),
             ...(country === "GB"
               ? ([
                   { key: "buyerIncentives", type: "text", label: "Buyer Incentives", placeholder: "e.g. Stamp duty paid", maxLength: 100 },
