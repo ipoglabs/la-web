@@ -1,6 +1,8 @@
 import dbConnect from "@/lib/db";
 import Otp from "@/models/Otp";
 import { sendEmail } from "@/lib/email";
+import { randomInt } from "crypto";
+import { assertCanSendCode, TooManyRequestsError } from "@/lib/otpThrottle";
 import { normalizeTarget } from "@/lib/otpUtils";
 import { isTwilioConfigured, sendVerificationSms, checkVerificationCode } from "@/lib/twilioVerify";
 
@@ -11,7 +13,7 @@ const LOCK_MINUTES = 15;
 
 function generateCode(): string {
   // 6-digit numeric code, zero-padded (e.g. "042917")
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  return randomInt(100000, 1000000).toString();
 }
 
 interface SendOtpArgs {
@@ -31,6 +33,8 @@ export async function sendOtpService({ channel, value }: SendOtpArgs) {
     if (!/^\+\d{8,15}$/.test(target)) {
       throw new Error("Enter a valid phone number, including country code.");
     }
+    await dbConnect();
+    await assertCanSendCode("phone", target);
     await sendVerificationSms(target);
     return { success: true };
   }
@@ -38,11 +42,20 @@ export async function sendOtpService({ channel, value }: SendOtpArgs) {
   await dbConnect();
 
   const target = normalizeTarget(channel, value);
+  await assertCanSendCode(channel, target);
+
+  // A resend must not clear a lock, or the attempt limit means nothing.
+  const current = await Otp.findOne({ target, channel }).lean<{ lockedUntil?: Date | null }>();
+  if (current?.lockedUntil && current.lockedUntil > new Date()) {
+    throw new TooManyRequestsError("Too many wrong codes. Try again in 15 minutes.");
+  }
+  const lockEnded = !!current?.lockedUntil;
+
   const code = generateCode();
   const expiresAt = new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000);
 
   // One active OTP per (target, channel) — overwrite any previous unexpired
-  // one rather than accumulating rows, and reset attempts/lock on resend.
+  // one rather than accumulating rows. Wrong attempts carry over to the new code.
   await Otp.findOneAndUpdate(
     { target, channel },
     {
@@ -51,10 +64,9 @@ export async function sendOtpService({ channel, value }: SendOtpArgs) {
       code,
       expiresAt,
       verified: false,
-      attempts: 0,
-      lockedUntil: null,
+      ...(lockEnded ? { attempts: 0, lockedUntil: null } : {}),
     },
-    { upsert: true, new: true }
+    { upsert: true, new: true, setDefaultsOnInsert: true }
   );
 
   if (channel === "email") {
@@ -128,33 +140,45 @@ export async function verifyOtpService({ channel, value, otp }: VerifyOtpArgs) {
   await dbConnect();
 
   const target = normalizeTarget(channel, value);
-  const record = await Otp.findOne({ target, channel });
+  const now = new Date();
+
+  // The attempt is counted before the code is compared, in one step, so
+  // parallel guesses can't get past the limit.
+  const record = await Otp.findOneAndUpdate(
+    {
+      target,
+      channel,
+      attempts: { $lt: MAX_ATTEMPTS },
+      expiresAt: { $gt: now },
+      $or: [{ lockedUntil: null }, { lockedUntil: { $lte: now } }],
+    },
+    { $inc: { attempts: 1 } },
+    { new: true }
+  );
 
   if (!record) {
-    throw new Error("No verification code found — request a new one.");
-  }
-
-  if (record.lockedUntil && record.lockedUntil > new Date()) {
-    const minutesLeft = Math.ceil((record.lockedUntil.getTime() - Date.now()) / 60000);
-    throw new Error(`Too many attempts. Try again in ${minutesLeft} minute(s).`);
-  }
-
-  if (record.expiresAt < new Date()) {
+    const existing = await Otp.findOne({ target, channel });
+    if (!existing) throw new Error("No verification code found — request a new one.");
+    if (existing.lockedUntil && existing.lockedUntil > now) {
+      const minutesLeft = Math.ceil((existing.lockedUntil.getTime() - now.getTime()) / 60000);
+      throw new Error(`Too many attempts. Try again in ${minutesLeft} minute(s).`);
+    }
     throw new Error("This code has expired — request a new one.");
   }
 
   if (record.code !== otp) {
-    record.attempts += 1;
-
     if (record.attempts >= MAX_ATTEMPTS) {
-      record.lockedUntil = new Date(Date.now() + LOCK_MINUTES * 60 * 1000);
+      record.lockedUntil = new Date(now.getTime() + LOCK_MINUTES * 60 * 1000);
+      // Keep the record (and so the lock) until the lock ends.
+      record.expiresAt = record.lockedUntil;
+      await record.save();
     }
-    await record.save();
 
     throw new Error("Incorrect code.");
   }
 
   record.verified = true;
+  record.attempts = 0;
   await record.save();
 
   return { success: true };

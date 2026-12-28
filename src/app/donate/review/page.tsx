@@ -194,6 +194,7 @@ export default function DonateReviewPage() {
   const [retryKey, setRetryKey]           = useState(0)
   const [donationId, setDonationId]       = useState<string | null>(null)
   const pendingRecordCreated              = useRef(false)
+  const donationTokenRef                  = useRef('')
 
   const [scanQrUrl, setScanQrUrl]         = useState('')
   const [scanLoading, setScanLoading]     = useState(false)
@@ -354,7 +355,10 @@ export default function DonateReviewPage() {
     })
       .then((res) => res.json())
       .then((data) => {
-        if (data.id) setDonationId(data.id)
+        if (data.id) {
+          donationTokenRef.current = data.token
+          setDonationId(data.id)
+        }
       })
       .catch((err) => console.error('Failed to record pending donation:', err))
   }, [mounted, amountRaw, donorName, donorEmail])
@@ -365,7 +369,7 @@ export default function DonateReviewPage() {
     fetch(`/api/donations/${donationId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ method: activeTab, currency }),
+      body: JSON.stringify({ token: donationTokenRef.current, method: activeTab, currency }),
     }).catch((err) => console.error('Failed to sync donation method/currency:', err))
   }, [donationId, activeTab, currency])
 
@@ -378,10 +382,9 @@ export default function DonateReviewPage() {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          token: donationTokenRef.current,
           status: 'success',
           transactionId: txId,
-          amount: amountRaw,
-          currency,
           method: activeTab,
         }),
       }).catch((err) => console.error('Failed to mark donation complete:', err))
@@ -398,7 +401,7 @@ export default function DonateReviewPage() {
       fetch(`/api/donations/${donationId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: 'failed' }),
+        body: JSON.stringify({ token: donationTokenRef.current, status: 'failed' }),
       }).catch((err) => console.error('Failed to mark donation failed:', err))
     }
   }

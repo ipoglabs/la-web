@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import Donation from "@/models/donation";
+import { donationToken } from "@/lib/donationToken";
 import { getAuthUser } from "@/lib/session";
 
 export async function POST(req: NextRequest) {
@@ -34,7 +35,8 @@ export async function POST(req: NextRequest) {
       status: "pending",
     });
 
-    return NextResponse.json({ id: donation._id.toString() });
+    const id = donation._id.toString();
+    return NextResponse.json({ id, token: donationToken(id) });
   } catch (err) {
     console.error("Failed to create donation record:", err);
     return NextResponse.json(

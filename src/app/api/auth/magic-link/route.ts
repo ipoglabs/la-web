@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendOtpService } from "@/lib/otpService";
+import { TooManyRequestsError } from "@/lib/otpThrottle";
 
 /**
  * POST /api/auth/magic-link
@@ -28,7 +29,7 @@ export async function POST(req: Request) {
     console.error("magic-link send error:", err);
     return NextResponse.json(
       { error: err?.message || "Failed to send code" },
-      { status: 500 }
+      { status: err instanceof TooManyRequestsError ? 429 : 500 }
     );
   }
 }

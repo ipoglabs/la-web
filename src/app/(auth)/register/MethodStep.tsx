@@ -115,6 +115,11 @@ export function MethodStep() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email: trimmedEmail }),
         });
+        // A 429 says how long to wait; show that instead of the generic message.
+        if (res.status === 429) {
+          toast.error((await res.json()).error);
+          return;
+        }
         if (!res.ok) throw new Error("send failed");
         setMethod("magic_link", trimmedEmail);
       } else {
@@ -130,6 +135,11 @@ export function MethodStep() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ phone: fullPhone }),
         });
+        // A 429 says how long to wait; show that instead of the generic message.
+        if (res.status === 429) {
+          toast.error((await res.json()).error);
+          return;
+        }
         if (!res.ok) throw new Error("send failed");
         // devCode only comes back when Twilio isn't configured at all (dev
         // only, see otpService.ts), so this is the only place the user can

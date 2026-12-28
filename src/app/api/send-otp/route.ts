@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendOtpService } from "@/lib/otpService";
+import { TooManyRequestsError } from "@/lib/otpThrottle";
 
 export async function POST(req: Request) {
   try {
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
     console.error("send-otp error:", err);
     return NextResponse.json(
       { error: err?.message || "Failed to send OTP" },
-      { status: 500 }
+      { status: err instanceof TooManyRequestsError ? 429 : 500 }
     );
   }
 }

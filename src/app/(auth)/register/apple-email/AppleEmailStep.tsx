@@ -79,7 +79,11 @@ export function AppleEmailStep() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: targetEmail }),
     });
-    if (!res.ok) throw new Error("send failed");
+    if (!res.ok) {
+      // A 429 says how long to wait; show that instead of the generic message.
+      const limit = res.status === 429 ? (await res.json()).error : "";
+      throw new Error(limit);
+    }
   }
 
   async function handleSendCode() {
@@ -92,8 +96,8 @@ export function AppleEmailStep() {
       setEmail(trimmedEmail);
       setPhase("otp");
       resetTimer();
-    } catch {
-      toast.error("Couldn't send your code. Please try again.");
+    } catch (err) {
+      toast.error((err instanceof Error && err.message) || "Couldn't send your code. Please try again.");
     } finally {
       setSending(false);
     }
@@ -132,8 +136,8 @@ export function AppleEmailStep() {
 
   function handleResend() {
     resetTimer();
-    sendCode(email).catch(() => {
-      toast.error("Couldn't resend your code. Please try again.");
+    sendCode(email).catch((err: Error) => {
+      toast.error(err.message || "Couldn't resend your code. Please try again.");
     });
   }
 

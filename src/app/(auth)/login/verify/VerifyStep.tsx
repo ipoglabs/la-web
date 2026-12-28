@@ -111,6 +111,11 @@ export function VerifyStep() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
+      // A 429 says how long to wait; show that instead of the generic message.
+      if (res.status === 429) {
+        toast.error((await res.json()).error);
+        return;
+      }
       if (!res.ok) throw new Error("resend failed");
       // devCode only comes back when Twilio isn't configured at all (dev
       // only, see otpService.ts).
