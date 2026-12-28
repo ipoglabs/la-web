@@ -6,6 +6,7 @@
 // edit the DB documents — not this file — to change the live form.
 
 import { getPropertyConfig } from "@/config/property";
+import { goodToKnowExamples } from "../goodToKnow";
 import type { FormFieldDef, FormFieldOption, FormSection, PostFormSchemaData } from "../types";
 import { GOOD_TO_KNOW_FIELD } from "./shared";
 
@@ -119,16 +120,10 @@ const CONTRACT_LENGTHS: FormFieldOption[] = [
   { value: "year", label: "1 year" },
   { value: "flexible", label: "Flexible" },
 ];
-const CAMPUS_DISTANCES: FormFieldOption[] = [
-  { value: "walking", label: "Walking (< 1 km)" },
-  { value: "1-3", label: "1–3 km" },
-  { value: "3-5", label: "3–5 km" },
-  { value: "5+", label: "5+ km" },
-];
 const COLLEGE_EXAMPLES: Record<string, string> = {
-  IN: "e.g. Delhi University, IIT Bombay",
-  GB: "e.g. University of Manchester",
-  SG: "e.g. NUS, NTU",
+  IN: "Delhi University",
+  GB: "University of Manchester",
+  SG: "NUS",
 };
 // ── Room Rental ─────────────────────────────────────────────────────────────
 /** The building the room is in — HDB and condo rooms price very differently in SG. */
@@ -551,8 +546,6 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
             ...FLOOR_FIELDS,
             { key: "washrooms", type: "select", label: "Washrooms", options: COUNT_0_TO_5 },
             { key: "parkingSpaces", type: "select", label: "Parking Spaces", options: COUNT_0_TO_5 },
-            // Fit-out levels, not home furnishing — same `furnishing` key so filters keep working.
-            { key: "furnishing", type: "select", label: "Fit-out", options: opts(["Bare Shell", "Warm Shell", "Fully Fitted", "Plug and Play"]) },
             ...(country === "GB"
               ? ([
                   {
@@ -589,7 +582,21 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
 
     case "For Students":
       return [
-        basics,
+        // The nearby college is a Good To Know point here, shown as the first row's example.
+        {
+          ...basics,
+          fields: basics.fields.map((f) =>
+            f.type === "goodToKnow"
+              ? {
+                  ...f,
+                  examples: [
+                    `Nearby College / University: ${COLLEGE_EXAMPLES[country] ?? "name of the college"}`,
+                    ...goodToKnowExamples("Property").slice(0, 2),
+                  ],
+                }
+              : f,
+          ),
+        },
         {
           title: "Property",
           fields: [
@@ -635,14 +642,6 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
             },
             { key: "available_from", type: "date", label: "Available From", required: true, width: "half", dateLimit: "notPast" },
             { key: "contractLength", type: "select", label: "Contract Length", options: CONTRACT_LENGTHS },
-            {
-              key: "nearbyCollege",
-              type: "text",
-              label: "Nearby College / University",
-              placeholder: COLLEGE_EXAMPLES[country] ?? "e.g. the nearest college",
-              maxLength: 100,
-            },
-            { key: "campusDistance", type: "select", label: "Distance to Campus", options: CAMPUS_DISTANCES },
           ],
         },
         {
@@ -664,7 +663,7 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
           fields: [
             { key: "holidayType", type: "select", label: "Holiday Property Type", required: true, options: c.holiday.propertyTypes },
             { key: "listedBy", type: "select", label: "Listed By", required: true, options: HOLIDAY_LISTED_BY },
-            { key: "guests", type: "select", label: "Guests", options: counts(1, 16) },
+            { key: "guests", type: "select", label: "Guests", options: counts(1, 7) },
             { key: "bedrooms", type: "select", label: "Bedrooms", options: COUNT_1_TO_5 },
             BEDS,
             BATHS,
@@ -753,7 +752,13 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
             { key: "billsIncluded", type: "select", label: "Bills Included", options: STUDENT_BILLS },
             { key: "bathroom", type: "select", label: "Bathroom", options: bathroomOptions(country) },
             { key: "furnishing", type: "select", label: "Furnishing", options: opts(["Furnished", "Unfurnished"]) },
-            { key: "flatmates", type: "select", label: "Current Flatmates", options: counts(0, 5) },
+            {
+              key: "furnishingItems",
+              type: "multiselect",
+              label: "Furnished With",
+              options: opts(["Bed", "Mattress", "Wardrobe", "Study Table", "Chair", "Curtains", "Fan"]),
+              showWhen: { field: "furnishing", in: ["Furnished"] },
+            },
             { key: "available_from", type: "date", label: "Available From", required: true, width: "half", dateLimit: "notPast" },
             {
               key: "minStay",
@@ -1029,7 +1034,6 @@ const FIELD_LIMITS: Record<string, Partial<FormFieldDef>> = {
   description: { maxLength: 2000 }, // matches RichTextEditor's counter
   developerName: { maxLength: 100 },
   areaTo: { max: AREA_MAX },
-  nearbyCollege: { maxLength: 100 },
   nearbyAttraction: { maxLength: 100 },
 
   builtup_area: { max: AREA_MAX },

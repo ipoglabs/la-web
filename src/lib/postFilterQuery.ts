@@ -54,8 +54,11 @@ const FLOOR_LEVEL: Record<string, () => Record<string, unknown>> = Object.fromEn
 const GUESTS_TO_COUNT: Record<string, unknown> = {
   "1to2": { $gte: 1, $lte: 2 },
   "3to4": { $gte: 3, $lte: 4 },
-  "5to8": { $gte: 5, $lte: 8 },
-  "8up": { $gte: 8 },
+  "5to6": { $gte: 5, $lte: 6 },
+  "7up": { $gte: 7 },
+  // Older links and saved alerts. The form now tops out at "7+" (saved as 7).
+  "5to8": { $gte: 5 },
+  "8up": { $gte: 7 },
 };
 
 interface SubFilterMap {

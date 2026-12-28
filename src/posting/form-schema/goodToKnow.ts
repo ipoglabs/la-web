@@ -108,10 +108,12 @@ const EXAMPLES_BY_CATEGORY: Record<string, string[]> = {
 /** The Good To Know field as the code defaults define it for a category —
  *  what sync-form-field.ts writes to each form's DB document. */
 export function goodToKnowFieldFor(category: string, base: FormFieldDef): FormFieldDef {
+  // A subcategory form can set its own examples (e.g. Property › For Students).
+  const examples = base.examples?.length ? base.examples : goodToKnowExamples(category);
   return {
     ...base,
-    hint: goodToKnowHint(category),
-    examples: goodToKnowExamples(category),
+    hint: goodToKnowHint(category, examples),
+    examples,
     maxItems: GOOD_TO_KNOW.maxPoints,
     maxLength: GOOD_TO_KNOW.textMax,
     format: "adTitle",
@@ -124,6 +126,6 @@ export function goodToKnowExamples(category?: string | null): string[] {
 }
 
 /** The field's hint line, e.g. "…, e.g. Nearest bus stop 2 mins walk, Water supply 24 hrs, No brokerage fee." */
-export function goodToKnowHint(category?: string | null): string {
-  return `Add any extra detail buyers should know, one point per line, e.g. ${goodToKnowExamples(category).join(", ")}.`;
+export function goodToKnowHint(category?: string | null, examples = goodToKnowExamples(category)): string {
+  return `Add any extra detail buyers should know, one point per line, e.g. ${examples.join(", ")}.`;
 }

@@ -199,8 +199,8 @@ export const property: MainCategory = {
             { label: "Any", value: "any"  },
             { label: "1-2", value: "1to2" },
             { label: "3-4", value: "3to4" },
-            { label: "5-8", value: "5to8" },
-            { label: "8+",  value: "8up"  },
+            { label: "5-6", value: "5to6" },
+            { label: "7+",  value: "7up"  },
           ],
         },
         {
