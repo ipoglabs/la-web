@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
 
 /**
- * /dev — internal production-readiness status record ("05. Typical User
+ * /dev - internal production-readiness status record ("05. Typical User
  * Journeys and Current Development Status"). Basic-Auth gated in proxy.ts
- * like /design-system, /snippets and /dev-tools — not for public viewing.
+ * like /design-system, /snippets and /dev-tools - not for public viewing.
  */
 
 export const metadata: Metadata = {

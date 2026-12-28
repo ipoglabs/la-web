@@ -13,7 +13,7 @@ import { normalizeGoodToKnow } from "./goodToKnow";
 import { isFieldVisible, type FormFieldDef, type PostFormSchemaData } from "./types";
 
 /**
- * Keys a form schema may never write, whatever the DB document says —
+ * Keys a form schema may never write, whatever the DB document says -
  * ownership, moderation and lifecycle fields, plus the core fields the
  * actions already read and check themselves.
  */

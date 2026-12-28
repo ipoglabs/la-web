@@ -8,13 +8,13 @@ export default function ToastDemoPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Toast — demo</h1>
+        <h1 className="text-2xl font-semibold">Toast - demo</h1>
         <p className="text-sm text-slate-600">Examples using the project's Sonner wrapper.</p>
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Button onClick={() => toast('Top center toast — simple message')}>
-          From Top — Simple
+        <Button onClick={() => toast('Top center toast - simple message')}>
+          From Top - Simple
         </Button>
 
         <Button

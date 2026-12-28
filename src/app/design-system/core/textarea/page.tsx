@@ -151,11 +151,11 @@ export default function TextareaPage() {
                 <tbody className="divide-y divide-slate-100 text-slate-700">
                   {[
                     ["status", '"default" | "error" | "success"', '"default"', "Visual ring + bg. Auto-sets aria-invalid on error."],
-                    ["rows", "number", "—", "Number of visible text rows. Sets the initial height."],
-                    ["maxLength", "number", "—", "Native HTML maxlength. Combine with a char counter for best UX."],
+                    ["rows", "number", "-", "Number of visible text rows. Sets the initial height."],
+                    ["maxLength", "number", "-", "Native HTML maxlength. Combine with a char counter for best UX."],
                     ["disabled", "boolean", "false", "Dims and blocks interaction."],
                     ["readOnly", "boolean", "false", "Value shown but cannot be edited."],
-                    ["…rest", "TextareaHTMLAttributes", "—", "All native <textarea> props forwarded."],
+                    ["…rest", "TextareaHTMLAttributes", "-", "All native <textarea> props forwarded."],
                   ].map(([prop, type, def, desc]) => (
                     <tr key={prop}>
                       <td className="px-4 py-2.5 font-mono text-slate-800">{prop}</td>

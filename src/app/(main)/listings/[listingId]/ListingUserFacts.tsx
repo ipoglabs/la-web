@@ -15,9 +15,9 @@ export interface ListingUserFactsProps {
   className?: string;
 }
 
-// ─── Single fact row — key · · · value ────────────────────────────────────────
+// ─── Single fact row - key · · · value ────────────────────────────────────────
 function FactRow({ item }: { item: FactItem }) {
-  // One-line seller point (no value) — shown as a ✅ (or ❌) line.
+  // One-line seller point (no value) - shown as a ✅ (or ❌) line.
   if (!item.value) {
     return (
       <div className="flex items-start gap-2 py-2.5 border-b border-slate-100 last:border-0">
@@ -39,11 +39,11 @@ function FactRow({ item }: { item: FactItem }) {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 /**
- * ListingUserFacts — renders a titled grid of key/value fact rows.
+ * ListingUserFacts - renders a titled grid of key/value fact rows.
  *
  * Layout:
- *   Mobile        — single column
- *   md+ (tablet+) — 2-column grid with a vertical divider between columns
+ *   Mobile        - single column
+ *   md+ (tablet+) - 2-column grid with a vertical divider between columns
  */
 export default function ListingUserFacts({ title, items, className }: ListingUserFactsProps) {
   const mid = Math.ceil(items.length / 2);
@@ -64,7 +64,7 @@ export default function ListingUserFacts({ title, items, className }: ListingUse
           ))}
         </div>
 
-        {/* Vertical divider — md+ only */}
+        {/* Vertical divider - md+ only */}
         {rightItems.length > 0 && (
           <div className="hidden md:block bg-slate-200" aria-hidden />
         )}

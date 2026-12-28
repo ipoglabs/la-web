@@ -5,14 +5,14 @@ export const IN_PROPERTY_WANTED: MockListing[] = [
   {
     id: "prop-in-want-01", href: "/listings/prop-in-want-01", advId: "20701",
     images: [
-      { src: img(6), alt: "Wanted — 2BHK" },
+      { src: img(6), alt: "Wanted - 2BHK" },
     ],
     priceLabel: "Up to ₹90 Lakh",
-    title: "WANTED: 2BHK Flat in Whitefield — Ready-to-Move Preferred",
+    title: "WANTED: 2BHK Flat in Whitefield - Ready-to-Move Preferred",
     detailsLabel: "2 BHK • APARTMENT",
     locationLabel: "Whitefield, Bengaluru (preferred)",
     postedAt: hrsAgo(10),
-    description: "<p>IT professional couple looking for a <strong>ready-to-move 2BHK apartment</strong> in Whitefield or nearby Brookefield/ITPL. Budget firm at ₹90 Lakh — home loan pre-approved.</p><p>Prefer gated communities with good maintenance and clear RERA/OC documentation. Can move fast once the right unit is found.</p>",
+    description: "<p>IT professional couple looking for a <strong>ready-to-move 2BHK apartment</strong> in Whitefield or nearby Brookefield/ITPL. Budget firm at ₹90 Lakh - home loan pre-approved.</p><p>Prefer gated communities with good maintenance and clear RERA/OC documentation. Can move fast once the right unit is found.</p>",
     keyDetails: [
       { key: "Max Budget",  value: "₹90 Lakh"                  },
       { key: "Timeline",    value: "Within 6 weeks"            },
@@ -32,10 +32,10 @@ export const IN_PROPERTY_WANTED: MockListing[] = [
   {
     id: "prop-in-want-02", href: "/listings/prop-in-want-02", advId: "20702",
     images: [
-      { src: img(7), alt: "Wanted — office space" },
+      { src: img(7), alt: "Wanted - office space" },
     ],
     priceLabel: "Up to ₹1,00,000 / mo",
-    title: "WANTED: Office Space in Bengaluru CBD — 2,000–3,000 sq ft",
+    title: "WANTED: Office Space in Bengaluru CBD - 2,000–3,000 sq ft",
     detailsLabel: "2,000–3,000 SQ FT • OFFICE",
     locationLabel: "MG Road / Indiranagar, Bengaluru",
     postedAt: daysAgo(3),
@@ -49,7 +49,7 @@ export const IN_PROPERTY_WANTED: MockListing[] = [
     goodToKnow: [
       { key: "Occupancy",       value: "Within 1 month"       },
       { key: "Preferred Areas", value: "MG Road, Indiranagar" },
-      { key: "Decision",        value: "Fast — pre-approved budget" },
+      { key: "Decision",        value: "Fast - pre-approved budget" },
       { key: "Contact",         value: "Respond via LokalAds" },
     ],
     coordinates: { lat: 12.9719, lng: 77.6412 },

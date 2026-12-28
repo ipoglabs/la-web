@@ -3,7 +3,7 @@
 // Requires MONGODB_URI in your environment.
 //
 // One-off backfill for existing User documents created before the internal
-// `uuid` field existed (src/models/user.ts) — new docs already get one from
+// `uuid` field existed (src/models/user.ts) - new docs already get one from
 // the schema's `default: randomUUID`. Random per-document values can't be
 // generated inside a Mongo aggregation pipeline, so this loads ids only
 // (uuid is `select: false`, and this query doesn't ask for it either) and

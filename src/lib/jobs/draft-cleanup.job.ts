@@ -5,7 +5,7 @@
  *
  * Deletes post drafts whose 30 days are up (PostDraft.expiresAt), together
  * with their photos in R2. /drafts already hides expired drafts, so this job
- * is only about freeing space — it can run late without anyone seeing an
+ * is only about freeing space - it can run late without anyone seeing an
  * expired draft. (A Mongo TTL index isn't used because it would delete the
  * document but leave the photos orphaned in R2.)
  */

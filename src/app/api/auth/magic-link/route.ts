@@ -5,11 +5,11 @@ import { TooManyRequestsError } from "@/lib/otpThrottle";
 /**
  * POST /api/auth/magic-link
  *
- * Despite the name (kept from the july16 design for UI-copy continuity —
+ * Despite the name (kept from the july16 design for UI-copy continuity -
  * "we'll send a magic link" reads better than "we'll send a code"), this
  * sends a real 6-digit email code via the existing Mongo-backed
  * `otpService` (same code path `/api/send-otp` already uses for email
- * verification elsewhere in the app) rather than a clickable link — the
+ * verification elsewhere in the app) rather than a clickable link - the
  * corresponding verify step (`/login/verify`, `/register/verify`) always
  * asks for a 6-digit code, never follows a link.
  */

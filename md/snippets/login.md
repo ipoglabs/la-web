@@ -13,13 +13,13 @@ Two-step login form with email/phone identifier, password, Google OAuth stub, sh
 ## Flow
 
 ```
-Step 1 — Identifier
+Step 1 - Identifier
   ├── User selects: Email | Phone
   ├── Enters value → "Continue"
   ├── Validation inline (on blur + on submit attempt)
   └── OR: "Continue with Google"
 
-Step 2 — Password
+Step 2 - Password
   ├── Shows "Enter your password for [identifier]" pill
   ├── Password input with show/hide toggle
   ├── "Forgot password?" link (top-right of field)
@@ -87,7 +87,7 @@ signIn("google", { callbackUrl: "/dashboard" });
 ```
 
 ### 4. Navigation links
-Two `<a href="#">` placeholders — replace with Next.js `<Link>`:
+Two `<a href="#">` placeholders - replace with Next.js `<Link>`:
 ```tsx
 // Sign up
 <Link href="/signup">Sign up</Link>
@@ -97,7 +97,7 @@ Two `<a href="#">` placeholders — replace with Next.js `<Link>`:
 ```
 
 ### 5. Background image
-`public/bg-market-place-vintage.png` — swap for any full-bleed image:
+`public/bg-market-place-vintage.png` - swap for any full-bleed image:
 ```tsx
 // In LoginSnippet:
 className="... bg-[url('/your-image.png')] bg-cover bg-center"
@@ -108,18 +108,18 @@ className="... bg-[url('/your-image.png')] bg-cover bg-center"
 ## State Architecture
 
 ```
-method            "email" | "phone"     — selected login method
-email / phone     string                — identifier values
-country           Country               — selected country (phone mode only)
-identifierTouched boolean               — triggers inline validation on step 1
-step              "identifier"|"password" — which step is rendered
+method            "email" | "phone"     - selected login method
+email / phone     string                - identifier values
+country           Country               - selected country (phone mode only)
+identifierTouched boolean               - triggers inline validation on step 1
+step              "identifier"|"password" - which step is rendered
 password          string
-passwordVisible   boolean               — show/hide toggle
+passwordVisible   boolean               - show/hide toggle
 passwordTouched   boolean
-loading           boolean               — sign-in loading skeleton
-googleLoading     boolean               — google button loading state
-loginError        string                — server-returned error message
-shake             boolean               — triggers animate-shake + red ring
+loading           boolean               - sign-in loading skeleton
+googleLoading     boolean               - google button loading state
+loginError        string                - server-returned error message
+shake             boolean               - triggers animate-shake + red ring
 ```
 
 ---
@@ -133,7 +133,7 @@ Sourced from `lib/validation.ts`:
 | `isValidEmail(value)` | RFC-like regex: `[\w-.]+@[\w-]+\.[A-Za-z]{2,}` |
 | `isValidPhone(value, minLen)` | Strips non-digits, checks `>= minLen` (default 6) |
 
-Errors appear on blur or on submit attempt — never eagerly on first keystroke.
+Errors appear on blur or on submit attempt - never eagerly on first keystroke.
 
 ---
 
@@ -154,12 +154,12 @@ Errors appear on blur or on submit attempt — never eagerly on first keystroke.
 
 ## UX Details
 
-- **Shake animation** — `animate-shake` keyframe + `ring-2 ring-red-400` on the card on failed sign-in
-- **Native password eye hidden** — `[&::-ms-reveal]:hidden` + `[&::-webkit-credentials-auto-fill-button]:hidden` on `Input` to suppress browser-native reveal button clashing with custom toggle
-- **Identifier pill** — on step 2 the user's email/phone is shown in a `bg-slate-100 h-10 rounded-md` pill matching the input height, so they can confirm they're signing into the right account before entering a password
-- **autoFocus** — password field auto-focuses when step 2 renders
-- **Password autofill** — `autoComplete="current-password"` enables browser autofill correctly
-- **Loading skeleton** — 4-row animated pulse replaces the form during the sign-in API call
+- **Shake animation** - `animate-shake` keyframe + `ring-2 ring-red-400` on the card on failed sign-in
+- **Native password eye hidden** - `[&::-ms-reveal]:hidden` + `[&::-webkit-credentials-auto-fill-button]:hidden` on `Input` to suppress browser-native reveal button clashing with custom toggle
+- **Identifier pill** - on step 2 the user's email/phone is shown in a `bg-slate-100 h-10 rounded-md` pill matching the input height, so they can confirm they're signing into the right account before entering a password
+- **autoFocus** - password field auto-focuses when step 2 renders
+- **Password autofill** - `autoComplete="current-password"` enables browser autofill correctly
+- **Loading skeleton** - 4-row animated pulse replaces the form during the sign-in API call
 
 ---
 

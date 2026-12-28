@@ -5,14 +5,14 @@
  *
  * Recent search history for LaSearchBar (dropdown recents + landing page
  * "Recent Searches" section). Each entry captures keyword + category scope.
- * Max MAX_RECENT_SEARCHES entries — oldest are dropped automatically.
+ * Max MAX_RECENT_SEARCHES entries - oldest are dropped automatically.
  *
  * Signed-in accounts: backed by the real DB (models/user.ts's
  * recentSearches, via saveSearch/removeSearch/clearSearches server actions)
  * so search history follows the user across devices.
  *
  * Signed-out visitors have no account to persist to, but the feature still
- * needs to work for them — falls back to recentSearchesStore
+ * needs to work for them - falls back to recentSearchesStore
  * (lib/stores/recentSearchesStore.ts), a localStorage-backed Zustand store,
  * so saving/removing/clearing behaves the same either way. Mirrors the
  * pattern useSavedLocations.ts already uses for saved locations.
@@ -61,7 +61,7 @@ export function useRecentSearches() {
         guestAdd(entry);
         return;
       }
-      // Best-effort background save triggered by every search submit — a
+      // Best-effort background save triggered by every search submit - a
       // failure here (transient account-state change) isn't worth
       // surfacing to the user mid-search.
       saveSearch({ keyword: entry.keyword, scope: entry.scope }).then(setDbRecents).catch(() => {});

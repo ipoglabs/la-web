@@ -23,14 +23,14 @@ const REASONS = [
 /**
  * DeleteAccountConfirmPage
  *
- * Dedicated confirmation flow — opened from the Danger Zone banner on the profile page.
+ * Dedicated confirmation flow - opened from the Danger Zone banner on the profile page.
  * Handles 3 stages, all state lives in useDeleteAccountStore (Zustand):
  *
- * Stage 2 — Feedback : user selects reasons + optional free-text.
+ * Stage 2 - Feedback : user selects reasons + optional free-text.
  *            Action   : submitFeedback() → [API] POST /account/delete-feedback
- * Stage 3 — Review   : user reads their reasons and ticks acknowledgement checkbox.
+ * Stage 3 - Review   : user reads their reasons and ticks acknowledgement checkbox.
  *            Action   : deleteAccount() → [API] DELETE /account
- * Stage 4 — Goodbye  : warm confirmation screen.
+ * Stage 4 - Goodbye  : warm confirmation screen.
  *
  * Navigation:
  * - Back on Stage 2 → router.back() (returns to entry point)
@@ -43,7 +43,7 @@ const REASONS = [
 export default function DeleteAccountConfirmPage() {
   const router = useRouter();
 
-  // Captured on mount, before deletion — softDeleteAccount anonymizes
+  // Captured on mount, before deletion - softDeleteAccount anonymizes
   // fullName to "Deleted User" server-side, so this must be read up front to
   // greet the person by name on the Stage 4 goodbye screen.
   const [firstName, setFirstName] = useState("");
@@ -77,7 +77,7 @@ export default function DeleteAccountConfirmPage() {
           {stage === 2 && (
             <div className="px-6 py-7 sm:px-8 space-y-7">
               <div>
-                <h2 className="text-lg font-medium text-slate-900">Before you go — what happened?</h2>
+                <h2 className="text-lg font-medium text-slate-900">Before you go - what happened?</h2>
                 <p className="mt-1.5 text-sm font-light text-slate-600">
                   {"We'd love to make things right. Tell us what's not working and we'll do our best to help."}
                 </p>
@@ -123,7 +123,7 @@ export default function DeleteAccountConfirmPage() {
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   maxLength={150}
-                  placeholder="Share any extra context — it goes directly to our product team."
+                  placeholder="Share any extra context - it goes directly to our product team."
                   className="mt-2 min-h-25 w-full rounded-md border-[1.5px] border-slate-400 bg-white px-4 py-3 text-base text-slate-700 outline-none transition-all duration-150 placeholder:text-slate-400 focus:border-b-[3px] focus:border-b-blue-500"
                 />
                 <p className="mt-1 text-right text-xs text-slate-400">{detailsCount}/150</p>
@@ -249,7 +249,7 @@ export default function DeleteAccountConfirmPage() {
               </div>
 
               <p className="text-sm text-slate-500">
-                {"You're always welcome back — just sign up with the same email or phone number."}
+                {"You're always welcome back - just sign up with the same email or phone number."}
               </p>
 
               <button

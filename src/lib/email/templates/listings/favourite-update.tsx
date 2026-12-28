@@ -19,11 +19,11 @@ const CONFIG = {
     icon: "🏷️",
     heading: "Price drop on a listing you saved!",
     intro: (d: FavouriteUpdateData) =>
-      `Good news — the seller of <strong style="${s({ color: "#0f172a" })}">${esc(d.listingTitle)}</strong> has dropped the price.`,
+      `Good news - the seller of <strong style="${s({ color: "#0f172a" })}">${esc(d.listingTitle)}</strong> has dropped the price.`,
     noteBg: "#f0fdf4", noteBorder: "#bbf7d0", noteColor: "#15803d",
     note: "Listings with price drops often sell fast. Don't miss your chance!",
     ctaLabel: "View Listing", ctaBg: "#16a34a",
-    preview: (d: FavouriteUpdateData) => `Price drop on "${d.listingTitle}" — you saved it!`,
+    preview: (d: FavouriteUpdateData) => `Price drop on "${d.listingTitle}" - you saved it!`,
   },
   sold_removed: {
     icon: "😔",
@@ -39,11 +39,11 @@ const CONFIG = {
     icon: "🎉",
     heading: "A listing you liked is back!",
     intro: (d: FavouriteUpdateData) =>
-      `Great news — <strong style="${s({ color: "#0f172a" })}">${esc(d.listingTitle)}</strong> has been relisted and is available again.`,
+      `Great news - <strong style="${s({ color: "#0f172a" })}">${esc(d.listingTitle)}</strong> has been relisted and is available again.`,
     noteBg: "#eff6ff", noteBorder: "#bfdbfe", noteColor: "#1e40af",
-    note: "It's back — grab it before someone else does!",
+    note: "It's back - grab it before someone else does!",
     ctaLabel: "View Listing", ctaBg: "#2563eb",
-    preview: (d: FavouriteUpdateData) => `"${d.listingTitle}" is back — you saved it!`,
+    preview: (d: FavouriteUpdateData) => `"${d.listingTitle}" is back - you saved it!`,
   },
 } as const;
 

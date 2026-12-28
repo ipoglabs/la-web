@@ -1,4 +1,4 @@
-# LaImageGallery — Component Documentation
+# LaImageGallery - Component Documentation
 
 ## Overview
 
@@ -19,7 +19,7 @@ A full-featured image gallery and carousel with slide/fade transitions, fullscre
 | Location | `components/la-image-gallery/` |
 | Type | Client Component (`"use client"`) |
 | Max images | 10 |
-| Image element | Plain `<img>` (not next/image — arbitrary URLs work without hostname config) |
+| Image element | Plain `<img>` (not next/image - arbitrary URLs work without hostname config) |
 
 ---
 
@@ -42,8 +42,8 @@ const images: GalleryImageItem[] = [
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `images` | `GalleryImageItem[]` | required | Image list — max 10 |
-| `badge` | `string` | — | Badge text shown top-left |
+| `images` | `GalleryImageItem[]` | required | Image list - max 10 |
+| `badge` | `string` | - | Badge text shown top-left |
 | `badgeVariant` | `"default" \| "rose" \| "amber" \| "blue" \| "green"` | `"default"` | Badge colour |
 | `aspectRatio` | `"4/3" \| "16/9" \| "3/2" \| "1/1"` | `"4/3"` | Viewport aspect ratio |
 | `showThumbnails` | `boolean` | `true` | Show scrollable thumbnail strip |
@@ -52,8 +52,8 @@ const images: GalleryImageItem[] = [
 | `transition` | `"slide" \| "fade"` | `"slide"` | Transition between images |
 | `autoPlay` | `boolean` | `false` | Auto-advance slideshow |
 | `autoPlayInterval` | `number` | `3000` | Autoplay interval in ms |
-| `onImageChange` | `(index: number) => void` | — | Called on every image change |
-| `className` | `string` | — | Extra classes on root element |
+| `onImageChange` | `(index: number) => void` | - | Called on every image change |
+| `className` | `string` | - | Extra classes on root element |
 
 ### `GalleryImageItem`
 
@@ -80,7 +80,7 @@ interface GalleryImageItem {
 | Caption | Frosted bar in fullscreen only (not shown in normal view) |
 | AutoPlay | Play/pause hover-reveal button, pauses when fullscreen opens |
 | Body scroll lock | Locked when fullscreen is open, restored on close |
-| Photo counter | `1/N` badge — hide with `showPhotoCount={false}` |
+| Photo counter | `1/N` badge - hide with `showPhotoCount={false}` |
 | Image preload | ±1 neighbour images preloaded for instant prev/next |
 | Error recovery | Broken `src` → grey tile + `ImageOff` icon (per slot, independent) |
 | Empty state | `images={[]}` → Camera icon + "No photos available" |
@@ -100,8 +100,8 @@ interface GalleryImageItem {
 └────────────────────────────────────┘
 ```
 
-- Counter: `bottom-28` — clears the ~104px thumbnail strip
-- Caption bar: `bottom-36` — sits above counter
+- Counter: `bottom-28` - clears the ~104px thumbnail strip
+- Caption bar: `bottom-36` - sits above counter
 - Thumbnail strip: `absolute bottom-0`, height ~104px
 
 ---
@@ -110,7 +110,7 @@ interface GalleryImageItem {
 
 | # | Description |
 |---|---|
-| 1 | Default — slide transition, thumbnails |
+| 1 | Default - slide transition, thumbnails |
 | 2 | Fade transition |
 | 3 | No thumbnails (dots pagination) |
 | 4 | `16/9` aspect ratio |

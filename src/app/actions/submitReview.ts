@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/app/actions/getCurrentUser";
 import { logActivity } from "@/lib/activityLog";
 
 /**
- * One review per (profile, reviewer) pair — upserts so re-submitting edits
+ * One review per (profile, reviewer) pair - upserts so re-submitting edits
  * your existing review instead of stacking duplicates. `reviewerId`/`userId`
  * are both the stable `User.userId` handle (see models/review.ts), matching
  * how every other identity reference in this app works.

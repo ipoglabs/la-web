@@ -48,7 +48,7 @@ export const INVehicleConfig: VehicleFormConfig = {
   budgetPlaceholder: "e.g. 1000000",
 };
 
-/** States and union territories — a car's registering RTO state. */
+/** States and union territories - a car's registering RTO state. */
 export const IN_REGISTRATION_STATES = [
   "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa",
   "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala",

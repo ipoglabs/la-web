@@ -55,7 +55,7 @@ export type Country = {
   code: string; // ISO2
   name: string;
   dial: string; // without +
-  // Flags may be SVG components or image-returning components — accept any component type
+  // Flags may be SVG components or image-returning components - accept any component type
   Flag: React.ComponentType<any>;
 };
 

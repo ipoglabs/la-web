@@ -1,5 +1,5 @@
 /**
- * LaSelectResponsive — la design system responsive select
+ * LaSelectResponsive - la design system responsive select
  * - Mobile (< md): taps the trigger → opens a Vaul Drawer with a scrollable option list.
  * - Tablet & above (≥ md): renders a plain LaSelect (native <select>).
  *
@@ -76,9 +76,9 @@ export type { LaListSelectOption as LaSelectOption, LaListSelectOptionGroup as L
 export interface LaSelectResponsiveProps {
   value: string;
   onValueChange: (value: string) => void;
-  /** Flat list — use either `options` or `groups`, not both. */
+  /** Flat list - use either `options` or `groups`, not both. */
   options?: LaListSelectOption[];
-  /** Grouped list — use either `options` or `groups`, not both. */
+  /** Grouped list - use either `options` or `groups`, not both. */
   groups?: LaListSelectOptionGroup[];
   placeholder?: string;
   /** Drawer title shown on mobile. Falls back to placeholder. */
@@ -98,7 +98,7 @@ function flatOptions(
   return [];
 }
 
-/* ─── trigger button — mirrors LaSelect closed state ─────── */
+/* ─── trigger button - mirrors LaSelect closed state ─────── */
 const triggerBase = [
   "flex h-10 w-full items-center justify-between",
   "rounded-md border-[1.5px] border-gray-700/55 bg-gray-50 pl-3 pr-3",
@@ -130,7 +130,7 @@ export function LaSelectResponsive({
   const allOptions = flatOptions(options, groups);
   const selectedLabel = allOptions.find((o) => o.value === value)?.label;
   // If the first option already has value="" (e.g. "No Min" / "No Max"),
-  // skip the auto-rendered disabled placeholder — it would be a duplicate
+  // skip the auto-rendered disabled placeholder - it would be a duplicate
   // and the disabled attribute prevents the user from re-selecting it.
   const firstOptionIsEmpty = allOptions[0]?.value === "";
 
@@ -190,9 +190,9 @@ export function LaSelectResponsive({
 
       {/* Drawer */}
       <Drawer open={open} onOpenChange={setOpen}>
-        {/* pt-0 + hide built-in drag handle — we render our own inside the header */}
+        {/* pt-0 + hide built-in drag handle - we render our own inside the header */}
         <DrawerContent className="pt-0 [&>div:first-child]:hidden border-slate-200 max-h-[80svh]">
-          {/* Header — slate dark + drag handle + left title + close */}
+          {/* Header - slate dark + drag handle + left title + close */}
           <div className="rounded-t-2xl bg-linear-to-b from-slate-100 to-slate-50 px-4 pt-1.5 pb-1.5 border-b border-slate-200">
             {/* Drag handle */}
             <div className="mx-auto mb-1.5 h-0.5 w-6 rounded-full bg-slate-400" />

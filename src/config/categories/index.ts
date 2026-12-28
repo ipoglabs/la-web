@@ -5,7 +5,7 @@
  * All consumers import CATEGORIES from here.
  *
  * To add a category: create a new file and add it to the array below.
- * Filters belong in their own feature folders — NOT here.
+ * Filters belong in their own feature folders - NOT here.
  */
 import type { CategoryItem } from "./types";
 

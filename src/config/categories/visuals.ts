@@ -2,7 +2,7 @@
  * config/categories/visuals.ts
  *
  * Resolves the string keys stored in CategoryItem (color, cardIcon) into
- * actual UI values — Tailwind gradient classes + Heroicon components.
+ * actual UI values - Tailwind gradient classes + Heroicon components.
  *
  * This is the ONLY file that imports Heroicons or defines gradient strings.
  * To swap icon libraries or change gradients: edit here only.

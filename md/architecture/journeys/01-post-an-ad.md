@@ -1,7 +1,7 @@
 # Journey: Post an Ad
 
 > Seller creates and publishes a classified listing.  
-> Most complex flow — category drives the entire form shape.  
+> Most complex flow - category drives the entire form shape.  
 > Last updated: 2026-07-07
 
 ---
@@ -31,7 +31,7 @@ Seller                     Client                        Server
   │◄── /post ─────────────────│                             │
   │                           │                             │
   ├─── Step 1: Pick Country ──┤                             │
-  │    (if homeCountry ≠ active cookie — confirm market)    │
+  │    (if homeCountry ≠ active cookie - confirm market)    │
   │                           │                             │
   ├─── Step 2: Pick Category ─┤                             │
   │    Grid of enabled categories for selected country      │
@@ -44,7 +44,7 @@ Seller                     Client                        Server
   │    Title / Description (rich text)                      │
   │    Price + currency (locked to active country)          │
   │    Location picker → coordinates + locationLabel        │
-  │    attributes{} — shape driven by categoryId            │
+  │    attributes{} - shape driven by categoryId            │
   │    keyDetails[] + goodToKnow[]                          │
   │                           │                             │
   ├─── Step 5: Upload Images ─┤                             │
@@ -94,12 +94,12 @@ Seller                     Client                        Server
 
 ## Key Rules
 
-- `countryCode` on the listing = active browsing country cookie — not `users.homeCountry`
-- `categoryId` must be in `config/countries/[code].enabledCategories` — validated server-side
-- Image upload is decoupled — all images must be uploaded before form submit
-- `sellerSnapshot` is frozen at publish time — never updated when user edits profile
-- `expiresAt` = `publishedAt + 60 days` — background job sets `status: expired` after that
-- Slug collision handled silently server-side — client never sees a 409
+- `countryCode` on the listing = active browsing country cookie - not `users.homeCountry`
+- `categoryId` must be in `config/countries/[code].enabledCategories` - validated server-side
+- Image upload is decoupled - all images must be uploaded before form submit
+- `sellerSnapshot` is frozen at publish time - never updated when user edits profile
+- `expiresAt` = `publishedAt + 60 days` - background job sets `status: expired` after that
+- Slug collision handled silently server-side - client never sees a 409
 
 ---
 
@@ -140,17 +140,17 @@ Seller        /myads → Edit       PATCH /api/listings/[id]     DB
 
 | Rule | Behaviour |
 |---|---|
-| Slug | Never regenerated — title change keeps original URL |
-| `sellerSnapshot` | NOT updated on edit — only via `PUT /api/users/me` |
-| `status` | Preserved — editing active listing stays active |
-| After moderation rejection | User can edit + resubmit — status returns to `active` |
-| Owner check | `session.userId === listing.sellerId` — 403 otherwise |
+| Slug | Never regenerated - title change keeps original URL |
+| `sellerSnapshot` | NOT updated on edit - only via `PUT /api/users/me` |
+| `status` | Preserved - editing active listing stays active |
+| After moderation rejection | User can edit + resubmit - status returns to `active` |
+| Owner check | `session.userId === listing.sellerId` - 403 otherwise |
 
 ---
 
 ## Background Jobs
 
-### Listing Expiry (Cron — daily 02:00 UTC)
+### Listing Expiry (Cron - daily 02:00 UTC)
 
 ```
 Cron                            DB                           Seller

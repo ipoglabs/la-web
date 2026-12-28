@@ -1,19 +1,19 @@
 "use client";
 
 /**
- * Public Profile — refactored 2026-07-12, extended 2026-07-29 with a real
+ * Public Profile - refactored 2026-07-12, extended 2026-07-29 with a real
  * DB-backed path.
  *
  * Audit findings that drove the 2026-07-12 rewrite:
  *
  * Technical:
- *  - Old mock data was internally inconsistent — header stat said "37 listings"
+ *  - Old mock data was internally inconsistent - header stat said "37 listings"
  *    while only 11 fake items actually existed in the array.
  *  - Listing cards linked to a dead `/post-details` route.
  *  - Phone number used a Singapore (+65) format for a nominally UK-based agent.
  *  → Fixed by grounding the page in a real seller (`SELLERS.bob`) whose actual
  *    listings live in `ALL_PROPERTY_LISTINGS`, so `sellerListings.length` is the
- *    single source of truth everywhere (stat, tab count, empty state) — it can
+ *    single source of truth everywhere (stat, tab count, empty state) - it can
  *    never drift out of sync again. Phone corrected to UK format.
  *
  * Architecture:
@@ -31,29 +31,29 @@
  *  - 3 redundant contact rows (Email/Phone/Mobile).
  *  → Fixed by removing fake pagination (8 real listings fit on screen),
  *    dropping the filter pills (would still be data-driven if a seller ever
- *    has mixed statuses — simply not needed here), and collapsing contact
+ *    has mixed statuses - simply not needed here), and collapsing contact
  *    down to 2 rows (Email/Phone).
  *
  * 2026-07-29: real users' `/u/[handle]` (handle = User.userId) no longer 404s
- * as "Profile not found" — `page.tsx` now falls back to
+ * as "Profile not found" - `page.tsx` now falls back to
  * `getPublicProfileByHandle()` (real User + Post + Review data) whenever the
  * handle isn't one of the 6 demo sellers below. The 6 demo handles (and the
- * `anto27` alias) keep their exact pre-existing mock behaviour untouched —
+ * `anto27` alias) keep their exact pre-existing mock behaviour untouched -
  * `isMock` branches the few places real accounts differ:
- *   - No followers/last-active (not tracked on User yet) — that row is hidden.
- *   - No Contact tab (email/phone are private — see profile page's own
- *     "Your email is always private" copy) — buyers use "Send a message".
- *   - Reviews are real (`models/review.ts`, previously unwired) — persisted
+ *   - No followers/last-active (not tracked on User yet) - that row is hidden.
+ *   - No Contact tab (email/phone are private - see profile page's own
+ *     "Your email is always private" copy) - buyers use "Send a message".
+ *   - Reviews are real (`models/review.ts`, previously unwired) - persisted
  *     via `submitReview()`, one per (profile, reviewer), no upvote/downvote
- *     (never had backing data — was a mock-only decoration).
- *   - Listings are real Posts owned by this user (`status: "active"` only) —
+ *     (never had backing data - was a mock-only decoration).
+ *   - Listings are real Posts owned by this user (`status: "active"` only) -
  *     no DEMO_STATUS_CYCLE (that was explicitly for visually QA-ing every
  *     badge variant on the one demo seller who has none of the real
  *     lifecycle states).
  *
  * 2026-08-08: switched `@/components/ui/tabs` → `@/components/la/la-tabs`.
  * The "Architecture" note above (2026-07-12) predates the `la/` design
- * system layer — `ui/` is no longer the correct target for product pages,
+ * system layer - `ui/` is no longer the correct target for product pages,
  * see CLAUDE.md's component-layers rule.
  */
 
@@ -74,14 +74,14 @@ import { submitReview } from "@/app/actions/submitReview";
 import type { PublicProfileResult } from "@/app/actions/getPublicProfile";
 
 /**
- * DEMO ONLY — cycles every listing-lifecycle status across this seller's real
+ * DEMO ONLY - cycles every listing-lifecycle status across this seller's real
  * listings so every badge variant can be visually reviewed on one page. Per
  * `types/listing.ts`'s Public Visibility Matrix, only "active", "closed" and
- * "under-review" would ever genuinely appear on a real public profile —
+ * "under-review" would ever genuinely appear on a real public profile -
  * "draft"/"pending"/"off-market"/"expired"/"rejected"/"blocked" are
  * dashboard-only states (never shown on a public detail page), and "deleted"
  * listings aren't shown anywhere. Kept here purely for design-system-style
- * badge QA — only used on the mock demo sellers, never on real accounts.
+ * badge QA - only used on the mock demo sellers, never on real accounts.
  */
 const DEMO_STATUS_CYCLE: ListingStatus[] = [
   "active",
@@ -115,12 +115,12 @@ type ProfileReview = {
  * Per-handle demo reviews + contact details.
  *
  * Previously these were a single module-level `INITIAL_REVIEWS`/`CONTACT`
- * pair hardcoded to Bob Harrison — harmless while only Bob's profile was
+ * pair hardcoded to Bob Harrison - harmless while only Bob's profile was
  * reachable, but would have shown Bob's reviews/contact under every other
  * seller's hero card the moment `SellerCard.tsx` started linking to them.
  * Keyed by `ProfileHandle` so each of the 6 wired GB-property sellers gets
  * their own (still mock) content. Real accounts use `models/review.ts` via
- * `getPublicProfileByHandle`/`submitReview` instead — see top-of-file note.
+ * `getPublicProfileByHandle`/`submitReview` instead - see top-of-file note.
  */
 const REVIEWS_BY_HANDLE: Record<ProfileHandle, ProfileReview[]> = {
   "bob-harrison": [
@@ -150,7 +150,7 @@ const REVIEWS_BY_HANDLE: Record<ProfileHandle, ProfileReview[]> = {
       rating: 5,
       date: "2026-05-13T10:00:00Z",
       comment:
-        "Sold my flat in South London through Bob — knows the local market really well and negotiated a great price.",
+        "Sold my flat in South London through Bob - knows the local market really well and negotiated a great price.",
       upvotes: 15,
       downvotes: 0,
     },
@@ -170,7 +170,7 @@ const REVIEWS_BY_HANDLE: Record<ProfileHandle, ProfileReview[]> = {
       author: "Tom Baxter",
       rating: 5,
       date: "2026-06-20T10:00:00Z",
-      comment: "Alice has been a fantastic landlord — quick to fix issues and never charges hidden fees.",
+      comment: "Alice has been a fantastic landlord - quick to fix issues and never charges hidden fees.",
       upvotes: 9,
       downvotes: 0,
     },
@@ -190,7 +190,7 @@ const REVIEWS_BY_HANDLE: Record<ProfileHandle, ProfileReview[]> = {
       author: "Daniel Osei",
       rating: 5,
       date: "2026-06-18T10:00:00Z",
-      comment: "Sarah's agency was transparent about every fee upfront — no surprises at all.",
+      comment: "Sarah's agency was transparent about every fee upfront - no surprises at all.",
       upvotes: 11,
       downvotes: 0,
     },
@@ -210,7 +210,7 @@ const REVIEWS_BY_HANDLE: Record<ProfileHandle, ProfileReview[]> = {
       author: "Laura Kim",
       rating: 5,
       date: "2026-06-05T10:00:00Z",
-      comment: "James was upfront that he's selling his own home — no chain, made things really easy.",
+      comment: "James was upfront that he's selling his own home - no chain, made things really easy.",
       upvotes: 3,
       downvotes: 0,
     },
@@ -221,7 +221,7 @@ const REVIEWS_BY_HANDLE: Record<ProfileHandle, ProfileReview[]> = {
       author: "Robert Nguyen",
       rating: 5,
       date: "2026-06-25T10:00:00Z",
-      comment: "Bought a new-build through Prime Developments — quality finish and smooth handover.",
+      comment: "Bought a new-build through Prime Developments - quality finish and smooth handover.",
       upvotes: 18,
       downvotes: 0,
     },
@@ -241,12 +241,12 @@ const REVIEWS_BY_HANDLE: Record<ProfileHandle, ProfileReview[]> = {
       author: "Oliver Hughes",
       rating: 5,
       date: "2026-06-15T10:00:00Z",
-      comment: "Meridian found us the right retail unit in the City fast — very knowledgeable team.",
+      comment: "Meridian found us the right retail unit in the City fast - very knowledgeable team.",
       upvotes: 10,
       downvotes: 0,
     },
   ],
-  // Demo alias — mirrors HANDLE_TO_SELLER's anto27 → Bob alias, so the
+  // Demo alias - mirrors HANDLE_TO_SELLER's anto27 → Bob alias, so the
   // private `/profile` page's "preview my public profile" journey keeps
   // showing the same reviews it always has.
   anto27: [],
@@ -315,7 +315,7 @@ function ContactRow({ icon, label, value }: { icon: ReactNode; label: string; va
 
 /**
  * Derives the Avatar's presence dot from the seller's real `lastActive`
- * string (e.g. "30m ago", "1h ago", "5h ago") — replaces the earlier
+ * string (e.g. "30m ago", "1h ago", "5h ago") - replaces the earlier
  * hardcoded `status="online"` that contradicted whatever `lastActive` said.
  * Heuristic: active within the last hour → online, otherwise offline.
  * A real implementation would compare a `lastSeenAt` timestamp to now.
@@ -335,7 +335,7 @@ export default function PublicProfileClient({
   realProfile,
 }: {
   handle: string;
-  /** From `getPublicProfileByHandle()` — undefined/omitted for mock demo
+  /** From `getPublicProfileByHandle()` - undefined/omitted for mock demo
    *  handles (page.tsx doesn't even query the DB for those), null when the
    *  handle matched neither a demo seller nor a real, active User. */
   realProfile?: PublicProfileResult | null;
@@ -478,7 +478,7 @@ export default function PublicProfileClient({
                 )}
               </div>
               <p className="text-sm text-slate-500">{displayRoleLocation}</p>
-              {/* Not italicised — italics reduce legibility for low-vision reading */}
+              {/* Not italicised - italics reduce legibility for low-vision reading */}
               {displayTagline && <p className="mt-2 text-sm text-slate-700">{displayTagline}</p>}
 
               <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
@@ -504,7 +504,7 @@ export default function PublicProfileClient({
             </div>
           </div>
 
-          {/* Stat + primary CTA — right-aligned, uses the spare horizontal space on desktop.
+          {/* Stat + primary CTA - right-aligned, uses the spare horizontal space on desktop.
               Followers has no real backing data yet, so it's mock-only. */}
           <div className="hidden shrink-0 flex-col items-end gap-3 sm:flex">
             {isMock && (
@@ -518,7 +518,7 @@ export default function PublicProfileClient({
           </div>
         </div>
 
-        {/* Mobile stat + CTA — desktop's side-by-side layout has no room on narrow screens */}
+        {/* Mobile stat + CTA - desktop's side-by-side layout has no room on narrow screens */}
         <div className="mt-4 flex flex-col items-center border-t border-slate-300 pt-4 sm:hidden">
           {isMock && (
             <LaButton intent="link" size="default" className="h-auto p-0">
@@ -550,7 +550,7 @@ export default function PublicProfileClient({
                   real use only <span className="font-medium text-slate-700">Active</span>,{" "}
                   <span className="font-medium text-slate-700">Closed</span> and{" "}
                   <span className="font-medium text-slate-700">Under Review</span> ever appear on a
-                  public profile — the rest are seller-dashboard-only states.
+                  public profile - the rest are seller-dashboard-only states.
                 </p>
               )}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -581,7 +581,7 @@ export default function PublicProfileClient({
                               title: item.title,
                               detailsLabel: item.detailsLabel,
                               locationLabel: item.locationLabel,
-                              // postedAt is ISO string in Listing — store expects unix ms
+                              // postedAt is ISO string in Listing - store expects unix ms
                               postedAt: new Date(item.postedAt).getTime(),
                               status,
                             });
@@ -647,7 +647,7 @@ export default function PublicProfileClient({
                 </div>
                 <StarRating rating={review.rating} />
                 <p className="mt-2 text-sm text-slate-700">{review.comment}</p>
-                {/* Upvote/downvote never had real backing data — mock-only decoration */}
+                {/* Upvote/downvote never had real backing data - mock-only decoration */}
                 {isMock && (
                   <div className="mt-2 flex items-center gap-4">
                     <LaButton
@@ -700,7 +700,7 @@ export default function PublicProfileClient({
               )}
 
               <p className="mt-4 border-t border-slate-300 pt-4 text-sm text-slate-500">
-                Prefer to message instead? Use the &ldquo;Send a message&rdquo; button above —
+                Prefer to message instead? Use the &ldquo;Send a message&rdquo; button above -
                 usually replies within 24 hours · English.
               </p>
             </div>

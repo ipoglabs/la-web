@@ -3,11 +3,11 @@ import mongoose from "mongoose";
 /**
  * One document per signed-in device/browser. `sessionId` (a random opaque
  * id, NOT the JWT itself) is embedded in the session JWT's `sid` claim at
- * sign-time — see `lib/userSession.ts`. Revoking a device means setting
+ * sign-time - see `lib/userSession.ts`. Revoking a device means setting
  * `revokedAt` here; the JWT itself stays cryptographically valid until its
  * own expiry, but every session-read path (`lib/auth.ts`, `lib/session.ts`,
  * `app/actions/getCurrentUser.ts`) checks this collection and treats a
- * revoked/missing session as logged out — this is what makes per-device
+ * revoked/missing session as logged out - this is what makes per-device
  * sign-out actually work against an otherwise-stateless JWT.
  */
 const SessionSchema = new mongoose.Schema(

@@ -1,13 +1,13 @@
 /**
  * app/api/auth/sessions/route.ts
  *
- * GET /api/auth/sessions — lists the caller's active (non-revoked) device
+ * GET /api/auth/sessions - lists the caller's active (non-revoked) device
  * sessions for the account-settings "Login and Security" Devices list.
  *
  * Responses:
  *   200 { data: { sessions: DeviceSession[] } }
- *   401 { error }        — not signed in
- *   500 { error }         — server error
+ *   401 { error }        - not signed in
+ *   500 { error }         - server error
  */
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";

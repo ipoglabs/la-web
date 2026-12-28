@@ -1,7 +1,7 @@
 /**
- * config/types.ts — Core type definitions for the country configuration system.
+ * config/types.ts - Core type definitions for the country configuration system.
  *
- * Pure types only — no runtime code, no imports from other files.
+ * Pure types only - no runtime code, no imports from other files.
  * Every other config file imports from here.
  */
 
@@ -9,17 +9,17 @@
 
 /**
  * Internal config key for each supported country.
- * Deliberately lowercase and short — used as Record keys and URL params.
+ * Deliberately lowercase and short - used as Record keys and URL params.
  *
  * HOW TO ADD A NEW COUNTRY:
  *   1. Add the code here:  "au" | "my" | ...
  *   2. Create /config/countries/au.ts
  *   3. Register it in /config/index.ts
- *   TypeScript will error on every missing required field — that's intentional.
+ *   TypeScript will error on every missing required field - that's intentional.
  *
- * NOTE: Use ISO 3166-1 alpha-2 codes only (e.g. "gb", not "uk" — "UK" is not
+ * NOTE: Use ISO 3166-1 alpha-2 codes only (e.g. "gb", not "uk" - "UK" is not
  * a valid ISO code and breaks hreflang/Google indexing). Corrected app-wide
- * 2026-07-13 — see md/architecture/database/01-schema.md.
+ * 2026-07-13 - see md/architecture/database/01-schema.md.
  */
 export type CountryCode = "in" | "gb" | "sg";
 
@@ -67,7 +67,7 @@ export interface CountryFeatures {
 // ─── Stage feature flags ──────────────────────────────────────────────────────
 
 /**
- * Deployment-stage feature flags — gate features by environment rather than
+ * Deployment-stage feature flags - gate features by environment rather than
  * by country. Global values live in GLOBAL_CONFIG.stageFeatures
  * (config/global.ts), keyed by AppStage.
  *
@@ -91,7 +91,7 @@ export interface StageFeatures {
 
 /**
  * Full configuration for a single country.
- * Every field is required unless marked optional — no silent gaps.
+ * Every field is required unless marked optional - no silent gaps.
  *
  * FIELD GROUPS:
  *   Identity    → isoCode, displayName
@@ -107,7 +107,7 @@ export interface CountryConfig {
   /**
    * ISO 3166-1 alpha-2 code (uppercase).
    * Bridges the internal config key (e.g. "gb") and the cookie / CF header value ("GB").
-   * ALLOWED_COUNTRY_CODES is derived from this field — adding a country here
+   * ALLOWED_COUNTRY_CODES is derived from this field - adding a country here
    * automatically lets it through the country gate.
    */
   isoCode: string;
@@ -132,14 +132,14 @@ export interface CountryConfig {
    */
   radiusUnit: "km" | "mi";
 
-  /** ISO 4217 currency code — e.g. "INR", "GBP", "SGD" */
+  /** ISO 4217 currency code - e.g. "INR", "GBP", "SGD" */
   currency: string;
 
-  /** Currency symbol — e.g. "₹", "£", "S$" */
+  /** Currency symbol - e.g. "₹", "£", "S$" */
   currencySymbol: string;
 
   /**
-   * BCP 47 locale for formatting numbers and prices — e.g. "en-IN", "en-GB".
+   * BCP 47 locale for formatting numbers and prices - e.g. "en-IN", "en-GB".
    * India groups digits in lakhs and crores (₹6,00,000), the others in thousands.
    */
   locale: string;
@@ -156,7 +156,7 @@ export interface CountryConfig {
 
   // ── Legal ───────────────────────────────────────────────────────────────────
 
-  /** Legal entity name — shown in footer and legal documents. */
+  /** Legal entity name - shown in footer and legal documents. */
   companyName: string;
 
   /** Company registration / incorporation number for this country. */
@@ -182,7 +182,7 @@ export interface CountryConfig {
   /**
    * Ordered list of category IDs enabled for this country.
    * Controls which categories appear on the landing page CategoryGrid and in
-   * the listings page filter — and in what order.
+   * the listings page filter - and in what order.
    * Omit a category ID to hide it for this country.
    */
   enabledCategories: string[];

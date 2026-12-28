@@ -7,7 +7,7 @@
 // NOTE: this file previously also exported an inline card-entry form
 // (`RazorpayCardForm`) that called `rzp.createPayment(...)` directly. That
 // method only exists on Razorpay's separate Custom Checkout integration
-// (PCI-compliant, requires its own setup) — it does not exist on the
+// (PCI-compliant, requires its own setup) - it does not exist on the
 // standard checkout.js client loaded here, so calling it threw
 // `TypeError: createPayment is not a function`. Every current caller in
 // page.tsx already passes a `method` prop (card/wallet), which always uses
@@ -27,7 +27,7 @@ declare global {
 // Razorpay test/live orders below ₹10 reliably trip its own minimum-amount
 // error (see /api/create-order, which also enforces this server-side).
 // Clamping here too means even if a caller passes a lower amountInRupees,
-// the actual order/charge is never below ₹10 — note this is charge-side
+// the actual order/charge is never below ₹10 - note this is charge-side
 // only; the button `label` text passed in from the caller is NOT adjusted
 // here, so it can still display a lower figure than what's charged.
 const MIN_INR_AMOUNT = 10
@@ -37,7 +37,7 @@ interface RazorpayCheckoutButtonProps {
   currency?: string
   name?: string
   donorName?: string
-  donorMessage?: string   // optional message from the donate page — used in description & notes
+  donorMessage?: string   // optional message from the donate page - used in description & notes
   email?: string
   contact?: string
   label?: string
@@ -45,7 +45,7 @@ interface RazorpayCheckoutButtonProps {
   /** Opens the Razorpay modal pre-selected to this tab (card/wallet/UPI/etc). */
   method: 'card' | 'wallet' | 'upi' | 'netbanking' | 'emi'
   wallet?: string
-  /** Passed from page.tsx — true once the shared Razorpay <Script> has loaded. */
+  /** Passed from page.tsx - true once the shared Razorpay <Script> has loaded. */
   scriptLoaded: boolean
   onSuccess: (paymentId: string) => void
   onError: (message: string) => void
@@ -69,14 +69,14 @@ export default function RazorpayCheckoutButton({
 }: RazorpayCheckoutButtonProps) {
   const [loading, setLoading] = useState(false)
 
-  // Amount actually sent to Razorpay — floored at MIN_INR_AMOUNT regardless
+  // Amount actually sent to Razorpay - floored at MIN_INR_AMOUNT regardless
   // of what amountInRupees the caller passed (and regardless of what the
   // button's `label` text shows).
   const payableAmount = Math.max(amountInRupees, MIN_INR_AMOUNT)
 
   const handlePay = async () => {
     if (!scriptLoaded || !window.Razorpay) {
-      onError('Payment script is still loading — try again in a moment.')
+      onError('Payment script is still loading - try again in a moment.')
       return
     }
     setLoading(true)

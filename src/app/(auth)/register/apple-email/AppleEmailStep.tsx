@@ -1,18 +1,18 @@
 "use client";
 
 /**
- * AppleEmailStep — Register · Apple-only detour to collect + verify a real
+ * AppleEmailStep - Register · Apple-only detour to collect + verify a real
  * email.
  *
  * Apple's id_token never gives this app a trustworthy, reachable address
- * (see apple-callback/route.ts's header) — whatever it does send lands in
+ * (see apple-callback/route.ts's header) - whatever it does send lands in
  * `appleEmailId` (models/user.ts), a lookup key only. So every Apple
  * sign-up is routed here by AppleBootstrap, right after OAuth succeeds and
  * before Details, to collect a real email exactly the way Magic Link
  * registration does: send a 6-digit code via the existing
  * `/api/auth/magic-link` + `/api/auth/verify-magic` routes (same
  * Mongo-backed `otpService` used everywhere else), then carry the result
- * into `onboardingStore`'s `identifier`/`proof` fields — the same two
+ * into `onboardingStore`'s `identifier`/`proof` fields - the same two
  * fields DetailsStep's final `complete-profile` call already reads for every
  * method. complete-profile re-verifies the proof server-side before
  * creating the account (see its Apple branch), so nothing here is trusted
@@ -20,7 +20,7 @@
  *
  * Guard: only reachable mid-Apple-signup (method "apple", account already
  * silently created per onboardingStore's security-model note) and only
- * until an email has actually been verified — an apple sign-up that has
+ * until an email has actually been verified - an apple sign-up that has
  * already produced an `identifier` skips straight past this on re-entry.
  */
 
@@ -53,8 +53,8 @@ export function AppleEmailStep() {
 
   const emailValid = isValidEmail(email);
 
-  // Guard: must be mid-Apple-signup. Already-verified (identifier set) —
-  // e.g. back button after completing this step — just moves on.
+  // Guard: must be mid-Apple-signup. Already-verified (identifier set) -
+  // e.g. back button after completing this step - just moves on.
   useEffect(() => {
     if (method !== "apple" || !accountCreated) {
       router.replace("/register");
@@ -155,7 +155,7 @@ export function AppleEmailStep() {
             <div className="flex flex-col gap-1">
               <h1 className="text-xl font-bold text-slate-800">Add your email</h1>
               <p className="text-sm text-slate-600">
-                Apple didn&apos;t share a reachable email with us — add yours so we
+                Apple didn&apos;t share a reachable email with us - add yours so we
                 can keep your account secure and let buyers/sellers reach you.
               </p>
             </div>
@@ -176,7 +176,7 @@ export function AppleEmailStep() {
                   {email.length === 0 ? "Enter your email." : "Enter a valid email."}
                 </p>
               )}
-              <p className="text-sm text-slate-500">We&apos;ll send a 6-digit code — no password needed.</p>
+              <p className="text-sm text-slate-500">We&apos;ll send a 6-digit code - no password needed.</p>
             </div>
 
             <LaButton

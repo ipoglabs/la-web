@@ -1,18 +1,18 @@
 "use client";
 
 /**
- * AppHeader — la design system common application header.
+ * AppHeader - la design system common application header.
  *
  * Variants:
- *   "default" — full header: Logo + POST CTA + Favourites sheet + Avatar menu
- *   "simple"  — minimal header: Logo + Avatar menu only
- *   "hidden"  — renders nothing (auth journeys: /login, /register, /signup)
+ *   "default" - full header: Logo + POST CTA + Favourites sheet + Avatar menu
+ *   "simple"  - minimal header: Logo + Avatar menu only
+ *   "hidden"  - renders nothing (auth journeys: /login, /register, /signup)
  *
  * Props:
- *   variant  — layout variant (default | simple | hidden)
- *   user     — authenticated user from server session, or null/undefined when logged out
+ *   variant  - layout variant (default | simple | hidden)
+ *   user     - authenticated user from server session, or null/undefined when logged out
  *
- * Favourites are stored in localStorage (useFavouritesStore) — available to all users,
+ * Favourites are stored in localStorage (useFavouritesStore) - available to all users,
  * logged in or not. On login, call syncFromServer() to merge with server data.
  *
  * Usage:
@@ -86,7 +86,7 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
     </span>
   ) : null;
 
-  // The root layout no longer passes `variant` — a server-computed prop is
+  // The root layout no longer passes `variant` - a server-computed prop is
   // frozen after first paint, so next/link soft nav in or out of /login,
   // /register, /signup wouldn't otherwise flip it without a hard refresh
   // (see CLAUDE.md's "Layout signal system" note). Deriving straight from
@@ -97,18 +97,18 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
   // that isn't actually a simple-layout route).
   //
   // Auth journeys (/login, /register, /signup) drop the header entirely
-  // rather than falling back to "simple" — there's no logo bar on these
+  // rather than falling back to "simple" - there's no logo bar on these
   // pages at all.
   const effectiveVariant = variant ?? (isSimpleLayoutRoute(pathname) ? "hidden" : "default");
 
   // ── Auth state ─────────────────────────────────────────────────────────────
   // Seed from the server-rendered `user` prop (getAuthUser() in layout.tsx) so
   // there's no flash of "logged out" on first paint, then re-validate against
-  // /api/auth/me client-side — same checkAuth() + "auth-changed" event pattern
+  // /api/auth/me client-side - same checkAuth() + "auth-changed" event pattern
   // used on the develop branch. This is what the POST button below reads.
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(user);
   const isLoggedIn = currentUser !== null;
-  // Skip the skeleton when the server already handed us a user — only the
+  // Skip the skeleton when the server already handed us a user - only the
   // cold client-side check (no server session prop) has a visible wait.
   const [authChecked, setAuthChecked] = useState(false); // TEMP-DEBUG: forces skeleton visible for demo
 
@@ -165,15 +165,15 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
   const count = items.length;
 
   // Rehydrate from localStorage after client mount (skipHydration: true
-  // prevents SSR mismatch), then — for a signed-in user — flush any pending
+  // prevents SSR mismatch), then - for a signed-in user - flush any pending
   // deletes, push up favourites added while logged out (device-local only,
   // since addFavourite no-ops without a session), and merge in whatever the
   // DB already has (e.g. favourites added on another device).
   // Order matters:
   //   1. reconcile() BEFORE the getMyFavourites() read, so its snapshot is
-  //      taken after unconfirmed deletes have actually landed server-side —
+  //      taken after unconfirmed deletes have actually landed server-side -
   //      otherwise syncFromServer would resurrect a just-removed favourite.
-  //   2. await rehydrate() first — reading getState().items before it
+  //   2. await rehydrate() first - reading getState().items before it
   //      resolves would see an empty store and treat every local favourite
   //      as already synced, dropping it on the next persisted write.
   const currentUserId = currentUser?.id ?? null;
@@ -206,7 +206,7 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
     // keyed on the stable id, not the currentUser object reference: every
     // run below calls Server Actions (getMyFavourites/addFavourite), and
     // invoking a Server Action always triggers Next.js to refetch the RSC
-    // tree for the current route — which hands this component a brand-new
+    // tree for the current route - which hands this component a brand-new
     // `user` prop object even when the underlying user is unchanged. Keying
     // on the object itself turned this into an infinite loop (effect →
     // action call → route refresh → new object → effect fires again).
@@ -219,7 +219,7 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
       {/*  shadow  */}
       {/* Main App Header */}
       <div className="container-app h-16 flex items-center">
-        {/* Logo — not clickable on landing (already there, no point refreshing) */}
+        {/* Logo - not clickable on landing (already there, no point refreshing) */}
         {isLanding ? (
           <span className="flex gap-2 items-center">
             <Image src="/assets/la-logo-symbol-color.svg" alt="lokalads logo" width={46} height={46} />
@@ -295,7 +295,7 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
             </Link>
           )}
 
-          {/* Favourites — always visible; badge driven by favCount when logged in */}
+          {/* Favourites - always visible; badge driven by favCount when logged in */}
           {effectiveVariant === "default" && (
             <LaButton
               type="button"
@@ -323,7 +323,7 @@ export default function AppHeader({ variant, user = null }: AppHeaderProps) {
             </LaButton>
           )}
 
-          {/* Avatar — always visible; shows guest menu when logged out */}
+          {/* Avatar - always visible; shows guest menu when logged out */}
           <div className="flex items-center px-1">
             <AvatarDropdown
               isLoggedIn={isLoggedIn}

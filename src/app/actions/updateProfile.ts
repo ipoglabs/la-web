@@ -141,10 +141,10 @@ export async function updateProfile(payload: any) {
 
   /* ================= MULTI-SELECT ROLES (Profile page RolesEditor) =================
    * Separate from the legacy `payload.publicRole` ("individual"/"business"/"agency"/"other")
-   * block above — this is config/roles.ts's 12-option multi-select + custom
+   * block above - this is config/roles.ts's 12-option multi-select + custom
    * role, mirroring exactly how registration persists them
    * (see api/auth/complete-profile/route.ts). Never trust client-supplied
-   * role ids or unsanitized custom text — validate everything server-side. */
+   * role ids or unsanitized custom text - validate everything server-side. */
   if (payload.roleIds !== undefined) {
     const roleIds: unknown = payload.roleIds;
     if (!Array.isArray(roleIds) || !roleIds.every((id) => typeof id === "string" && VALID_ROLE_IDS.has(id))) {
@@ -171,7 +171,7 @@ export async function updateProfile(payload: any) {
     }
 
     // Mirrors complete-profile/route.ts: `publicRole` stays the single
-    // required display string — set to the first selected role (or the
+    // required display string - set to the first selected role (or the
     // implicit BASE_ROLE "individual" default).
     const primaryRole = (roleIds as string[])[0] ?? BASE_ROLE.id;
 
@@ -225,7 +225,7 @@ export async function updateProfile(payload: any) {
 
   /* ================= PROFILE PICTURE =================
    * Only ever set by the upload flow (ProfilePageScreen → /api/media/upload-avatar),
-   * which returns a trusted R2 public URL — never accepts arbitrary user input here. */
+   * which returns a trusted R2 public URL - never accepts arbitrary user input here. */
   if (payload.image !== undefined) {
     const v = String(payload.image).trim();
     if (v && !v.startsWith(process.env.R2_PUBLIC_URL || "")) {
@@ -238,7 +238,7 @@ export async function updateProfile(payload: any) {
 
   // Keep each ad's contact snapshot (seller_info.name) in sync with the
   // account's display name so old ads never show a name the seller has
-  // since changed — mirrors the email/phone sync in profile/updateContact.ts.
+  // since changed - mirrors the email/phone sync in profile/updateContact.ts.
   if (changes.some((c) => c.field === "Full Name")) {
     await Post.updateMany(
       { ownerId: user._id },
@@ -247,7 +247,7 @@ export async function updateProfile(payload: any) {
   }
 
   // ADO-style field-level history: log every changed field with its old→new
-  // value, not just name — see ActivityAction in models/ActivityLog.ts.
+  // value, not just name - see ActivityAction in models/ActivityLog.ts.
   const FIELD_ACTIONS: Record<string, import("@/models/ActivityLog").ActivityAction> = {
     "Full Name": "NAME_CHANGED",
     "Profile ID": "USERID_CHANGED",

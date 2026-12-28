@@ -21,7 +21,7 @@ export type SellerInfo = {
   phone: string;
   /** Show the number to buyers on this ad (off = hidden, Chat only). */
   showPhone?: boolean;
-  /** Up to 2 more contacts (name + verified phone) — lib/adContacts.ts. */
+  /** Up to 2 more contacts (name + verified phone) - lib/adContacts.ts. */
   extraContacts?: AdContact[];
 };
 export type Location = { address: string; lat?: number; lng?: number };
@@ -32,7 +32,7 @@ export type PostFormState = {
   name: string;
   description: string;
   sellerInfo: SellerInfo;
-  /** Account `sellerInfo` was filled for — so another account's contact never carries over. */
+  /** Account `sellerInfo` was filled for - so another account's contact never carries over. */
   sellerInfoUserId?: string | null;
 
   images: (File | string)[];
@@ -109,7 +109,7 @@ export const usePostFormStore = create<PostFormState>()(
 
         // Fills blanks in sellerInfo from the signed-in user's profile. The
         // stored contact is only kept when it was filled for this same
-        // account (or loaded from the post being edited) — contact details
+        // account (or loaded from the post being edited) - contact details
         // persisted by a previous account on this browser, or saved before
         // sellerInfoUserId existed, are replaced, never published under
         // someone else's ad.
@@ -144,7 +144,7 @@ export const usePostFormStore = create<PostFormState>()(
         reset: async () => {
           const refs = get().imageRefs || [];
           // Contact details carry over to the next post, but the Yes / No on
-          // "show the phone number" does not — every new ad starts unanswered.
+          // "show the phone number" does not - every new ad starts unanswered.
           const seller = { ...get().sellerInfo, showPhone: undefined };
           const sellerUserId = get().sellerInfoUserId ?? null;
 

@@ -1,4 +1,4 @@
-# Chat — Feature Documentation
+# Chat - Feature Documentation
 
 > **"Context before conversation."**
 > Every message lives inside the listing that started it. Never lose the thread.
@@ -7,34 +7,34 @@
 
 ## 1. Design Philosophy
 
-Classifieds chat is fundamentally different from a general messenger. Every conversation exists for one reason: **two people interested in the same item**. That context — the listing — must always be visible. The moment a buyer forgets which sofa or which iPhone they were asking about, trust erodes and deals fall through.
+Classifieds chat is fundamentally different from a general messenger. Every conversation exists for one reason: **two people interested in the same item**. That context - the listing - must always be visible. The moment a buyer forgets which sofa or which iPhone they were asking about, trust erodes and deals fall through.
 
 Three principles drive every decision:
 
-- **Context-first** — the ad (thumbnail, title, price) is always pinned at the top of the chat view. Never hidden.
-- **Role clarity** — you're either a buyer or a seller. The inbox filter makes this explicit so users can work both sides of the marketplace without confusion.
-- **Minimum viable interface** — name, last message, timestamp, send. Nothing else unless essential.
+- **Context-first** - the ad (thumbnail, title, price) is always pinned at the top of the chat view. Never hidden.
+- **Role clarity** - you're either a buyer or a seller. The inbox filter makes this explicit so users can work both sides of the marketplace without confusion.
+- **Minimum viable interface** - name, last message, timestamp, send. Nothing else unless essential.
 
 ---
 
 ## 2. User Flows
 
-### 2.1 — Opening Messages (entry point)
+### 2.1 - Opening Messages (entry point)
 ```
 Profile → Messages tab
         ↓
-Conversation list loads — sorted by most recent
+Conversation list loads - sorted by most recent
    → Tabs: All | Buying | Selling
    → Each row: avatar + online dot, name, last message preview, timestamp
         ↓
 Tap a row
         ↓
-Chat view opens — ad context bar pinned at top
+Chat view opens - ad context bar pinned at top
         ↓
 Scroll through history → type → send
 ```
 
-### 2.2 — Starting a New Conversation (from a listing)
+### 2.2 - Starting a New Conversation (from a listing)
 ```
 Browse listings
         ↓
@@ -51,7 +51,7 @@ Type first message → send
 Conversation appears in inbox under "Buying" tab
 ```
 
-### 2.3 — Receiving a Message (passive)
+### 2.3 - Receiving a Message (passive)
 ```
 User is offline
         ↓
@@ -68,7 +68,7 @@ Opens chat → reads message → replies
 
 ## 3. Screens & Components
 
-### Screen 1 — Conversation List (`/profile/chat`)
+### Screen 1 - Conversation List (`/profile/chat`)
 
 | Element | Details |
 |---|---|
@@ -78,11 +78,11 @@ Opens chat → reads message → replies
 | Scroll | Infinite scroll or pagination for large inboxes |
 
 **Tab filter logic:**
-- `All` — every conversation
-- `Buying` — conversations where `convo.role === "buying"` (I enquired about their listing)
-- `Selling` — conversations where `convo.role === "selling"` (they enquired about my listing)
+- `All` - every conversation
+- `Buying` - conversations where `convo.role === "buying"` (I enquired about their listing)
+- `Selling` - conversations where `convo.role === "selling"` (they enquired about my listing)
 
-### Screen 2 — Chat View
+### Screen 2 - Chat View
 
 | Element | Details |
 |---|---|
@@ -113,7 +113,7 @@ type Ad = {
   title: string;
   price: string;
   category: string;
-  imageUrl: string;       // thumbnail — Next.js <Image> in production
+  imageUrl: string;       // thumbnail - Next.js <Image> in production
   // Current POC: uses a Tailwind bg color class as placeholder
 };
 
@@ -121,7 +121,7 @@ type Ad = {
 type Convo = {
   id: string;
   name: string;           // the other person's display name
-  avatarUrl?: string;     // optional photo — falls back to initials
+  avatarUrl?: string;     // optional photo - falls back to initials
   initials: string;       // 2-letter fallback for avatar
   online: boolean;        // real-time presence status
   unreadCount?: number;   // badge for unread messages
@@ -129,7 +129,7 @@ type Convo = {
   lastTime: string;       // relative label: "9:51 AM", "Yesterday", "Mon"
   role: "buying" | "selling";
   ad: Ad;
-  messages: Message[];    // paginated in production — first page only on load
+  messages: Message[];    // paginated in production - first page only on load
 };
 ```
 
@@ -139,7 +139,7 @@ type Convo = {
 
 The POC uses static mock data. Here is every integration point and what needs to happen at each.
 
-### 5.1 — Fetch Conversation List
+### 5.1 - Fetch Conversation List
 
 ```ts
 // Replace CONVOS constant with:
@@ -151,12 +151,12 @@ const { data: convos, isLoading } = useQuery(
 
 **Endpoint:** `GET /conversations?role=buying|selling`
 **Auth:** Bearer token (logged-in user only)
-**Returns:** `Convo[]` (without `messages` — list view only needs previews)
+**Returns:** `Convo[]` (without `messages` - list view only needs previews)
 **Notes:** Sort by `updatedAt DESC`. Include `unreadCount` for badge support.
 
 ---
 
-### 5.2 — Fetch Messages for a Conversation
+### 5.2 - Fetch Messages for a Conversation
 
 ```ts
 // When a conversation is opened, load its messages:
@@ -168,11 +168,11 @@ const { data: messages } = useQuery(
 
 **Endpoint:** `GET /conversations/:id/messages`
 **Returns:** `Message[]` sorted oldest-first
-**Notes:** Paginate — load latest 50 first, fetch more on scroll-to-top.
+**Notes:** Paginate - load latest 50 first, fetch more on scroll-to-top.
 
 ---
 
-### 5.3 — Send a Message
+### 5.3 - Send a Message
 
 ```ts
 // In ChatView.handleSend():
@@ -180,7 +180,7 @@ const mutation = useMutation(
   (text: string) => api.post(`/conversations/${conv.id}/messages`, { text }),
   {
     onMutate: (text) => {
-      // Optimistic update — add message immediately before API responds
+      // Optimistic update - add message immediately before API responds
       setMessages(prev => [...prev, { id: `temp-${Date.now()}`, from: "me", text, time: formatNow() }]);
     },
     onError: () => {
@@ -197,7 +197,7 @@ const mutation = useMutation(
 
 ---
 
-### 5.4 — Start a New Conversation (from listing page)
+### 5.4 - Start a New Conversation (from listing page)
 
 ```ts
 // Triggered by "Message Seller" button on a listing detail page
@@ -215,7 +215,7 @@ const mutation = useMutation(
 
 ---
 
-### 5.5 — Real-Time Updates (WebSocket / SSE)
+### 5.5 - Real-Time Updates (WebSocket / SSE)
 
 For live online presence and instant message delivery:
 
@@ -244,11 +244,11 @@ useEffect(() => {
 }, [selected?.id, authToken]);
 ```
 
-**Alternative:** Server-Sent Events (SSE) via `GET /conversations/stream` — simpler if you don't need bidirectional real-time.
+**Alternative:** Server-Sent Events (SSE) via `GET /conversations/stream` - simpler if you don't need bidirectional real-time.
 
 ---
 
-### 5.6 — Mark as Read
+### 5.6 - Mark as Read
 
 ```ts
 // Call when a conversation is opened
@@ -265,13 +265,13 @@ useEffect(() => {
 
 ---
 
-### 5.7 — Push Notifications (mobile / web)
+### 5.7 - Push Notifications (mobile / web)
 
 When the user receives a message while offline:
 
 1. **Backend** sends a push via FCM (mobile) or Web Push (browser)
 2. **Payload:** `{ type: "new_message", convoId, senderName, preview }`
-3. **On tap:** Deep-link to `/profile/chat?convoId=<id>` — chat view opens directly
+3. **On tap:** Deep-link to `/profile/chat?convoId=<id>` - chat view opens directly
 4. **Email fallback:** If user hasn't been online for >24h, send email digest
 
 ---
@@ -298,7 +298,7 @@ When the user receives a message while offline:
 - **Message sanitisation:** All message text must be sanitised on the backend before storage and on render. Never use `dangerouslySetInnerHTML` for message content.
 - **Rate limiting:** Enforce server-side message send rate limits (e.g. max 10 messages/minute) to prevent spam.
 - **Reporting:** Each conversation should have a "Report" action. Attach `convoId` and `reportedUserId` to the report payload.
-- **Phone/email detection:** Consider server-side scanning of message content for phone numbers or emails shared too early — common fraud vector on classifieds platforms.
+- **Phone/email detection:** Consider server-side scanning of message content for phone numbers or emails shared too early - common fraud vector on classifieds platforms.
 
 ---
 
@@ -339,7 +339,7 @@ lib/
 
 ## 9. Phased Build Plan
 
-### Phase 1 — POC (done ✓)
+### Phase 1 - POC (done ✓)
 - [x] Conversation list with avatar, online dot, last message, timestamp
 - [x] Buying / Selling / All tab filter
 - [x] Chat view with ad context bar (title, price, category, "View ad" link)
@@ -349,7 +349,7 @@ lib/
 - [x] Desktop: two-panel side-by-side layout
 - [x] Placeholder Header + Footer
 
-### Phase 2 — Real API
+### Phase 2 - Real API
 - [ ] Swap mock data for `useConversations` hook (React Query)
 - [ ] Swap mock messages for `useMessages` hook with pagination
 - [ ] `POST /conversations/:id/messages` on send with optimistic update
@@ -359,13 +359,13 @@ lib/
 - [ ] Replace ad thumbnail div with `<Image>` component
 - [ ] Deep-link support: `/profile/chat?convoId=x` opens directly into a chat
 
-### Phase 3 — Real-Time
+### Phase 3 - Real-Time
 - [ ] WebSocket hook (`useChatSocket`) for live message delivery
 - [ ] Presence updates (online/offline dot goes live)
 - [ ] Typing indicator ("…" animated dots)
 - [ ] Unread badge on conversation list rows + Messages nav icon
 
-### Phase 4 — Polish & Safety
+### Phase 4 - Polish & Safety
 - [ ] Message send error state + retry
 - [ ] "Listing no longer active" banner
 - [ ] Report conversation flow

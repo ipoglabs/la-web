@@ -1,4 +1,4 @@
-// ── Account Created — Welcome Email ──────────────────────────────────────────
+// ── Account Created - Welcome Email ──────────────────────────────────────────
 // Sent immediately after successful registration.
 // Plain text fallback: accountCreatedText()
 
@@ -20,7 +20,7 @@ export function AccountCreatedEmail(data: AccountCreatedData): string {
   ).join("");
   const content = `
 <h1 style="${s({ ...emailText.h1, margin: "0 0 12px" })}">Welcome to LokalAds, ${esc(data.firstName)}!</h1>
-<p style="${s({ ...emailText.body, margin: "0 0 28px" })}">Your account is ready. You&#39;re now part of the ${esc(data.country)} community &mdash; buy, sell, and connect with people right in your neighbourhood.</p>
+<p style="${s({ ...emailText.body, margin: "0 0 28px" })}">Your account is ready. You&#39;re now part of the ${esc(data.country)} community - buy, sell, and connect with people right in your neighbourhood.</p>
 <div style="${s({ textAlign: "center", marginBottom: 32 })}">
   ${emailButton("Start Exploring", `${APP_URL}/listings`)}
 </div>

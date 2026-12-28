@@ -21,11 +21,11 @@ function parseCountryCode(raw: string | null): CountryCode | null {
 }
 
 /**
- * Category-less "browse everything" endpoint — backs the landing page's
+ * Category-less "browse everything" endpoint - backs the landing page's
  * Recent Posts / Top Picks "See all" links (which have no single category
  * to scope /api/listings/[category] to) and the footer/LocationPicker's
  * `loc`-based city browse (no filter sidebar applies here either way, same
- * as /listings with cat empty never showing filters — see resolveFilters()).
+ * as /listings with cat empty never showing filters - see resolveFilters()).
  */
 export async function GET(req: NextRequest) {
   const searchParams = req.nextUrl.searchParams;
@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
   const source = getListingsDataSource(country, stage);
 
   if (source !== "db") {
-    // No cross-category mock resolver exists for this market yet — see
+    // No cross-category mock resolver exists for this market yet - see
     // useListingSearch.ts's loc-based city browse, which falls back to
     // lib/mock/country-map.ts's getListingsForCity() when this returns [].
     const response: ListingsApiResponse = {
@@ -70,7 +70,7 @@ export async function GET(req: NextRequest) {
     $or: [{ country }, { country: { $exists: false } }],
   };
 
-  // Combined via $and rather than spread — baseQuery and the keyword clause
+  // Combined via $and rather than spread - baseQuery and the keyword clause
   // each use their own top-level $or, which would collide (last write wins)
   // if merged into one object. locationQuery has no $or of its own, but
   // stays in the same array for one consistent combining rule.
@@ -95,7 +95,7 @@ export async function GET(req: NextRequest) {
     mapPostToListing(post, ownerId ?? null, ownerId?._id ? activeCounts.get(String(ownerId._id)) ?? 1 : 1),
   );
 
-  // "Near me" search — see lib/geo.ts. Applied post-fetch/post-map since
+  // "Near me" search - see lib/geo.ts. Applied post-fetch/post-map since
   // Post.location isn't stored in Mongo's geospatial shape (no 2dsphere
   // index); fine at this data volume (same POC-scale limit(50) above).
   const sortParam = searchParams.get("sort");

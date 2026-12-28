@@ -39,7 +39,7 @@ const homeVisits: FormFieldDef = { key: "homeVisits", type: "select", label: "Ho
 const freeTrial: FormFieldDef = { key: "freeTrial", type: "select", label: "Free Trial / First Session", options: YES_NO, width: "half" };
 const suitableFor = select("suitableFor", "Suitable For", [["all", "Everyone"], ["women", "Women only"], ["men", "Men only"]]);
 
-/** Languages practitioners speak in each market — the Language filter's values. */
+/** Languages practitioners speak in each market - the Language filter's values. */
 export const LANGUAGES: Record<string, [string, string][]> = {
   IN: [["english", "English"], ["hindi", "Hindi"], ["tamil", "Tamil"], ["telugu", "Telugu"], ["kannada", "Kannada"], ["malayalam", "Malayalam"], ["bengali", "Bengali"], ["marathi", "Marathi"], ["gujarati", "Gujarati"], ["other", "Other"]],
   GB: [["english", "English"], ["polish", "Polish"], ["urdu", "Urdu"], ["punjabi", "Punjabi"], ["hindi", "Hindi"], ["bengali", "Bengali"], ["arabic", "Arabic"], ["other", "Other"]],

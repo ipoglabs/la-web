@@ -24,7 +24,7 @@ export async function saveSearch({
   if (!user || user.isDeleted) throw new Error("User not found");
 
   // Dedupe: drop any existing entry with the same keyword + category scope
-  // before pushing the new one to the front — mirrors upsertRecentSearch
+  // before pushing the new one to the front - mirrors upsertRecentSearch
   // (the guest localStorage path) so behavior is identical either way.
   const deduped = user.recentSearches.filter(
     (r: { keyword?: string; scopeCat?: string }) =>

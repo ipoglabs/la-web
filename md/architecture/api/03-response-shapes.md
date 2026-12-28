@@ -1,4 +1,4 @@
-# Response Shapes — LokalAds API
+# Response Shapes - LokalAds API
 
 > Every API route returns JSON in these exact shapes.  
 > Consistent responses mean the frontend never needs to guess the error structure.  
@@ -44,7 +44,7 @@ return NextResponse.json({ id: report._id.toString(), ticketId: report.ticketId 
 }
 ```
 
-Always return `total` and `hasMore` — never make the client do `items.length < pageSize` to detect the last page.
+Always return `total` and `hasMore` - never make the client do `items.length < pageSize` to detect the last page.
 
 ```ts
 return NextResponse.json({ items, total, page, pageSize, hasMore: offset + items.length < total });
@@ -68,18 +68,18 @@ return NextResponse.json({ ok: true });
 { "ok": true, "cleaned": [...], "warnings": ["row 3 was empty and skipped"] }
 ```
 
-Used by the `good-to-know/validate` pattern — operation succeeded but with non-fatal notices.
+Used by the `good-to-know/validate` pattern - operation succeeded but with non-fatal notices.
 
 ---
 
 ## Error Responses
 
-All errors use this envelope — **no exceptions**:
+All errors use this envelope - **no exceptions**:
 
 ```json
 {
   "error": "error_code",
-  "message": "Human-readable description (optional — only for developer debugging)",
+  "message": "Human-readable description (optional - only for developer debugging)",
   "fields": ["fieldName1", "fieldName2"]
 }
 ```
@@ -87,8 +87,8 @@ All errors use this envelope — **no exceptions**:
 | Field | Required | Description |
 |---|---|---|
 | `error` | Always | Snake_case machine-readable code (see Error Codes below) |
-| `message` | Optional | Developer-facing description — never show raw to end users |
-| `fields` | Optional | Array of field names that failed validation — for form highlighting |
+| `message` | Optional | Developer-facing description - never show raw to end users |
+| `fields` | Optional | Array of field names that failed validation - for form highlighting |
 
 ---
 
@@ -102,19 +102,19 @@ All errors use this envelope — **no exceptions**:
 | `401 Unauthorized` | No session / session expired / sessionVersion mismatch |
 | `403 Forbidden` | Authenticated but wrong role or not resource owner |
 | `404 Not Found` | Resource with that ID/slug/ticketId does not exist |
-| `409 Conflict` | Duplicate — resource already exists (duplicate email, duplicate save, duplicate follow) |
+| `409 Conflict` | Duplicate - resource already exists (duplicate email, duplicate save, duplicate follow) |
 | `429 Too Many Requests` | Rate limit exceeded |
-| `500 Internal Server Error` | Unhandled exception — log it, return generic message |
+| `500 Internal Server Error` | Unhandled exception - log it, return generic message |
 | `502 Bad Gateway` | Upstream API (Google Places, Cloudflare) returned an error |
 
 **Rules:**
-- Never return `200` for an error — the status code must match the outcome
-- Never return `500` for a validation error — that's always `400`
+- Never return `200` for an error - the status code must match the outcome
+- Never return `500` for a validation error - that's always `400`
 - Never expose raw MongoDB errors, stack traces, or internal field names in `500` responses
 
 ---
 
-## Error Codes — Complete List
+## Error Codes - Complete List
 
 Machine-readable codes used in the `error` field. Frontend maps these to UI copy.
 
@@ -126,7 +126,7 @@ Machine-readable codes used in the `error` field. Frontend maps these to UI copy
 | `unauthorized` | 401 | Not logged in or session expired |
 | `forbidden` | 403 | Logged in but not allowed to perform this action |
 | `not_found` | 404 | Resource does not exist |
-| `rate_limit` | 429 | Too many requests — try again later |
+| `rate_limit` | 429 | Too many requests - try again later |
 | `server_error` | 500 | Unexpected server error |
 
 ### Auth-specific
@@ -134,7 +134,7 @@ Machine-readable codes used in the `error` field. Frontend maps these to UI copy
 |---|---|---|
 | `email_taken` | 409 | Email already registered |
 | `invalid_otp` | 400 | OTP code is wrong |
-| `attempts_exceeded` | 400 | Max OTP attempts reached — re-send required |
+| `attempts_exceeded` | 400 | Max OTP attempts reached - re-send required |
 | `otp_expired` | 400 | OTP has expired (TTL passed) |
 | `invalid_token` | 400 | Magic link / reset token is invalid, used, or expired |
 | `wrong_purpose` | 400 | Token exists but was issued for a different purpose |
@@ -146,8 +146,8 @@ Machine-readable codes used in the `error` field. Frontend maps these to UI copy
 | Code | Status | Meaning |
 |---|---|---|
 | `category_not_allowed` | 400 | Category not enabled for the selected country |
-| `slug_conflict` | 409 | Slug collision not resolved (should never reach client — handled server-side) |
-| `listing_expired` | 409 | Listing cannot be edited — it has expired |
+| `slug_conflict` | 409 | Slug collision not resolved (should never reach client - handled server-side) |
+| `listing_expired` | 409 | Listing cannot be edited - it has expired |
 
 ### Reports
 | Code | Status | Meaning |
@@ -174,11 +174,11 @@ Machine-readable codes used in the `error` field. Frontend maps these to UI copy
 ### Infrastructure
 | Code | Status | Meaning |
 |---|---|---|
-| `service_unavailable` | 503 | Database or upstream service temporarily unreachable — retry after `Retry-After` seconds |
+| `service_unavailable` | 503 | Database or upstream service temporarily unreachable - retry after `Retry-After` seconds |
 
 ---
 
-## Standard Error Handler — Wrap Every Route
+## Standard Error Handler - Wrap Every Route
 
 Use this pattern in every handler's `catch` block:
 
@@ -194,9 +194,9 @@ export async function POST(req: NextRequest) {
 ```
 
 **Rules:**
-- Always `console.error` with the route path prefix — makes logs searchable
+- Always `console.error` with the route path prefix - makes logs searchable
 - Never `console.log` sensitive data (session contents, email addresses, tokens)
-- The `500` response body must be exactly `{ error: "server_error" }` — no stack trace, no message
+- The `500` response body must be exactly `{ error: "server_error" }` - no stack trace, no message
 
 **Catch MongoDB network errors specifically and return `503`:**
 ```ts

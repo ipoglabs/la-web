@@ -86,7 +86,7 @@ export async function updateContact({
     const emailLower = trimmed.toLowerCase();
 
     // Even if it's the same email as before, an OTP was just verified for
-    // it above — this is also the only path that can flip isEmailVerified
+    // it above - this is also the only path that can flip isEmailVerified
     // for an account that had none (e.g. phone_otp signups), so don't skip
     // the flag update just because the address string is unchanged.
     if (user.email === emailLower) {
@@ -111,7 +111,7 @@ export async function updateContact({
 
   /* ================= PRIMARY PHONE ================= */
   if (field === "primaryNumber") {
-    // Same reasoning as email above — this is the only path that can flip
+    // Same reasoning as email above - this is the only path that can flip
     // isPrimaryNumberVerified for accounts missing it (e.g. apple/google/
     // magic_link signups), so still persist it even if unchanged.
     if (user.primaryNumber === normalized) {

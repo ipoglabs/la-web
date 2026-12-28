@@ -1,4 +1,4 @@
-# Category Grid — Feature Documentation
+# Category Grid - Feature Documentation
 
 > **Last updated:** July 2026
 > **Component:** `components/la-blocks/CategoryGrid.tsx`
@@ -12,7 +12,7 @@
 
 `CategoryGrid` renders the main category navigation on the landing page. Each card shows a coloured header with an icon + category title + "See all" link, a list of clickable subcategory rows, and an inline expand/collapse footer when a category has more subcategories than the visible limit.
 
-The grid uses a **masonry column layout** — items are distributed across columns (`i % numCols`) and each column is a flex column. This ensures cards of different heights sit flush within their column with no ugly gap rows (unlike CSS grid).
+The grid uses a **masonry column layout** - items are distributed across columns (`i % numCols`) and each column is a flex column. This ensures cards of different heights sit flush within their column with no ugly gap rows (unlike CSS grid).
 
 ---
 
@@ -30,13 +30,13 @@ config/categories/          ← ONE SOURCE OF TRUTH
 └── free-giveaway.ts        ┘
 
 components/la-blocks/
-└── CategoryGrid.tsx        ← production component — imports from config/categories/
+└── CategoryGrid.tsx        ← production component - imports from config/categories/
 
 app/snippets/landing-category/
 └── page.tsx                ← self-contained sandbox (local CategoryCard + CategoryGridNew)
 
 lib/
-└── category-map.ts         ← derived from CATEGORIES — zero manual maintenance
+└── category-map.ts         ← derived from CATEGORIES - zero manual maintenance
 ```
 
 ---
@@ -71,7 +71,7 @@ columns[i % numCols].push(cat)              (left-to-right, top-to-bottom distri
 
 **Why not CSS grid?** Grid fills row by row at equal heights. Cards have variable heights (different subcategory counts). A CSS grid would show uneven gaps between cards in different rows. The masonry approach lets each column stack naturally.
 
-**SSR note:** `useMediaQuery` always returns `false` on the server (SSR-safe — see `lib/hooks/useMediaQuery.ts`). This means the initial render always uses 2 columns. After hydration it jumps to the correct column count. This is expected and intentional — avoids hydration mismatch.
+**SSR note:** `useMediaQuery` always returns `false` on the server (SSR-safe - see `lib/hooks/useMediaQuery.ts`). This means the initial render always uses 2 columns. After hydration it jumps to the correct column count. This is expected and intentional - avoids hydration mismatch.
 
 ---
 
@@ -108,7 +108,7 @@ const Icon  = resolveCardIcon(category.cardIcon); // Heroicon component | null
 ```
 
 **Active palette:** solid `bg-*-500` with `text-white`
-**Pastel palette:** commented out in `visuals.ts` as `bg-*-200` with `text-slate-800` — ready to A/B test.
+**Pastel palette:** commented out in `visuals.ts` as `bg-*-200` with `text-slate-800` - ready to A/B test.
 
 **Fallback:** unknown color → `bg-slate-500 text-white`. Unknown icon → `null` (icon slot hidden).
 
@@ -119,7 +119,7 @@ const Icon  = resolveCardIcon(category.cardIcon); // Heroicon component | null
 | Consumer | Import | Notes |
 |---|---|---|
 | `app/page.tsx` | `CategoryGrid` | Filters `CATEGORIES` by `countryConfig.enabledCategories` |
-| `app/snippets/landing-category/page.tsx` | local `CategoryGridNew` | Self-contained sandbox — uses same data source |
+| `app/snippets/landing-category/page.tsx` | local `CategoryGridNew` | Self-contained sandbox - uses same data source |
 | `lib/category-map.ts` | `CATEGORIES` | Derives `CATEGORY_LABELS` + `SUBCATEGORY_LABELS` for search + breadcrumbs |
 | `CreateAlertJourney.tsx` | `CATEGORIES` | Category selection grid in Step 1. Filters joined from `ALERT_CONFIG` by id. |
 
@@ -131,8 +131,8 @@ All marked inline with `// TODO [INTEGRATION]:` in source.
 
 | Location | What to wire |
 |---|---|
-| `CategoryGrid.tsx` | `GET /api/categories?country={code}` → `CategoryItem[]` — replace static prop |
-| `CategoryGrid.tsx` | Loading skeleton state — N ghost cards with pulse animation |
+| `CategoryGrid.tsx` | `GET /api/categories?country={code}` → `CategoryItem[]` - replace static prop |
+| `CategoryGrid.tsx` | Loading skeleton state - N ghost cards with pulse animation |
 | `app/page.tsx` | API-driven category ordering per country (featured/trending) |
 
 Until the API is ready, the category list is derived from `CATEGORIES` filtered by `countryConfig.enabledCategories` (client-side, zero network cost).
@@ -141,17 +141,17 @@ Until the API is ready, the category list is derived from `CATEGORIES` filtered 
 
 ## 9. How to Add a New Category
 
-> See [create-alert.md](./create-alert.md#7-how-to-add-a-new-category) — the process is the same starting at Step 1 and Step 4.
+> See [create-alert.md](./create-alert.md#7-how-to-add-a-new-category) - the process is the same starting at Step 1 and Step 4.
 > Display data → `config/categories/`. Filter data → `components/create-alert/config/`.
 
 Quick checklist:
-- [ ] `config/categories/my-category.ts` — id, label, description, color, cardIcon, subcategories
+- [ ] `config/categories/my-category.ts` - id, label, description, color, cardIcon, subcategories
 - [ ] Register in `config/categories/index.ts`
 - [ ] Add `color` token to `visuals.ts` CARD_COLORS (if new color)
 - [ ] Add `cardIcon` key to `visuals.ts` CARD_ICONS (if new icon)
-- [ ] `components/create-alert/config/my-category.ts` — alert filters
+- [ ] `components/create-alert/config/my-category.ts` - alert filters
 - [ ] Register in `components/create-alert/config/index.ts`
 - [ ] Add to `CATEGORY_ICON_MAP` + `CATEGORY_BG` in `CreateAlertJourney.tsx`
 - [ ] Add `"my_category"` to relevant `config/countries/{code}.ts` enabledCategories
 
-`lib/category-map.ts` updates automatically — no manual maintenance.
+`lib/category-map.ts` updates automatically - no manual maintenance.

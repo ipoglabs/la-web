@@ -1,5 +1,5 @@
 /**
- * favouritesStore — local-first favourites with server sync.
+ * favouritesStore - local-first favourites with server sync.
  *
  * Strategy:
  *   - Persisted to localStorage via Zustand `persist` middleware.
@@ -29,11 +29,11 @@ export interface FavItem {
   title: string;
   detailsLabel: string;
   locationLabel: string;
-  postedAt: number; // unix ms — serialises cleanly to JSON
+  postedAt: number; // unix ms - serialises cleanly to JSON
   status?: ListingStatus;
 }
 
-/** Bound on retained tombstones — far more than real usage needs. */
+/** Bound on retained tombstones - far more than real usage needs. */
 const MAX_TOMBSTONES = 200;
 
 interface FavouritesState {
@@ -111,7 +111,7 @@ export const useFavouritesStore = create<FavouritesState>()(
                 !serverItems.some((si) => si.id === i.id)
             ),
           ],
-          // Keep only tombstones the server still shows — the rest are gone.
+          // Keep only tombstones the server still shows - the rest are gone.
           removedIds: removedIds.filter((id) =>
             serverItems.some((si) => si.id === id)
           ),

@@ -33,7 +33,7 @@ function Log({ value }: { value: string[] }) {
 
 // ── Use cases ──────────────────────────────────────────────────────────────────
 
-/** Case 1 — Default, no constraints */
+/** Case 1 - Default, no constraints */
 function Case1() {
   const [tags, setTags] = useState<string[]>([]);
   return (
@@ -49,7 +49,7 @@ function Case1() {
   );
 }
 
-/** Case 2 — Pre-seeded with values */
+/** Case 2 - Pre-seeded with values */
 function Case2() {
   const [tags, setTags] = useState<string[]>(["leather sofa", "vintage", "ikea"]);
   return (
@@ -65,7 +65,7 @@ function Case2() {
   );
 }
 
-/** Case 3 — maxTags cap with counter */
+/** Case 3 - maxTags cap with counter */
 function Case3() {
   const [tags, setTags] = useState<string[]>([]);
   return (
@@ -82,7 +82,7 @@ function Case3() {
   );
 }
 
-/** Case 4 — Used inside a form field context */
+/** Case 4 - Used inside a form field context */
 function Case4() {
   const [tags, setTags] = useState<string[]>([]);
   const [submitted, setSubmitted] = useState(false);
@@ -120,7 +120,7 @@ function Case4() {
   );
 }
 
-/** Case 5 — Custom hint (search context) */
+/** Case 5 - Custom hint (search context) */
 function Case5() {
   const [tags, setTags] = useState<string[]>(["Honda", "Toyota"]);
   return (
@@ -159,35 +159,35 @@ export default function LaTagInputPage() {
           <div className="flex flex-col gap-8">
 
             <Section
-              title="1 — Default"
+              title="1 - Default"
               hint="No constraints, press Enter/comma/Tab to add a tag."
             >
               <Case1 />
             </Section>
 
             <Section
-              title="2 — Pre-seeded"
+              title="2 - Pre-seeded"
               hint="Component initialised with existing tags."
             >
               <Case2 />
             </Section>
 
             <Section
-              title="3 — Max tags cap"
-              hint="maxTags={5} — counter shown, input locked once cap reached."
+              title="3 - Max tags cap"
+              hint="maxTags={5} - counter shown, input locked once cap reached."
             >
               <Case3 />
             </Section>
 
             <Section
-              title="4 — Inside a form (with validation)"
+              title="4 - Inside a form (with validation)"
               hint="Submit with no tags triggers an inline error."
             >
               <Case4 />
             </Section>
 
             <Section
-              title="5 — Custom hint"
+              title="5 - Custom hint"
               hint="Hint text adapted for a search/filter context."
             >
               <Case5 />
@@ -239,12 +239,12 @@ export default function LaTagInputPage() {
                   </thead>
                   <tbody className="text-slate-700">
                     {[
-                      ["value", "string[]", "—", "Controlled list of current tags"],
-                      ["onChange", "(tags: string[]) => void", "—", "Fires every time tags change"],
+                      ["value", "string[]", "-", "Controlled list of current tags"],
+                      ["onChange", "(tags: string[]) => void", "-", "Fires every time tags change"],
                       ["placeholder", "string", '"Type and press Enter…"', "Shown when field is empty"],
-                      ["maxTags", "number", "—", "Cap on number of tags; shows counter"],
+                      ["maxTags", "number", "-", "Cap on number of tags; shows counter"],
                       ["hint", "string", '"Alerts fire if a listing matches any keyword"', "Helper text below the field"],
-                      ["className", "string", "—", "Extra classes on the root wrapper"],
+                      ["className", "string", "-", "Extra classes on the root wrapper"],
                     ].map(([prop, type, def, desc]) => (
                       <tr key={prop} className="border-b border-slate-100">
                         <td className="py-2 pr-4 font-mono text-slate-800">{prop}</td>
@@ -268,11 +268,11 @@ export default function LaTagInputPage() {
                   ["On blur commit", "Typing text and clicking away commits the pending input automatically."],
                   ["Validation", "Only a–z, A–Z, 0–9, spaces. Min 2 chars, max 30 chars. No duplicates (case-insensitive)."],
                   ["maxTags behaviour", "Once the cap is reached the input is hidden and a 'Max N keywords reached' hint appears."],
-                  ["Always controlled", "LaTagInput is fully controlled — always pass value + onChange. No internal state for tags."],
+                  ["Always controlled", "LaTagInput is fully controlled - always pass value + onChange. No internal state for tags."],
                 ].map(([term, desc]) => (
                   <li key={term as string} className="flex gap-2">
                     <code className="font-mono text-violet-600 flex-none shrink-0 text-sm">{term}</code>
-                    <span className="text-slate-500">— {desc}</span>
+                    <span className="text-slate-500">- {desc}</span>
                   </li>
                 ))}
               </ul>

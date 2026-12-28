@@ -1,18 +1,18 @@
 "use client";
 
 /**
- * AppFooter — la design system common application footer.
+ * AppFooter - la design system common application footer.
  *
  * Variants:
- *   "default" — full footer: collapsible nav + social icons + legal + optional donation banner
- *   "simple"  — minimal footer: logo + tagline + legal + optional donation banner (no nav toggle)
+ *   "default" - full footer: collapsible nav + social icons + legal + optional donation banner
+ *   "simple"  - minimal footer: logo + tagline + legal + optional donation banner (no nav toggle)
  *
  * Usage:
  *   <AppFooter countryCode="in" countryLabel="India" />
  *   <AppFooter countryCode="uk" countryLabel="UK" variant="simple" />
  *
  * countryCode drives feature flags (e.g. donation banner) via COUNTRY_CONFIGS.
- * countryLabel is display-only — pass it from your country context/session.
+ * countryLabel is display-only - pass it from your country context/session.
  */
 
 import { useState } from "react";
@@ -37,19 +37,19 @@ export interface NavLink {
 }
 
 interface AppFooterProps {
-  /** ISO country code — used to resolve feature flags from country-config */
+  /** ISO country code - used to resolve feature flags from country-config */
   countryCode: CountryCode;
   /** Country name shown beneath the logo (e.g. "India", "UK") */
   countryLabel?: string;
   /** "default" shows collapsible nav + social icons. "simple" shows logo + tagline + legal only. Defaults to "default". */
   variant?: AppFooterVariant;
-  /** Popular categories to show in the nav grid. Optional — column hidden if omitted. */
+  /** Popular categories to show in the nav grid. Optional - column hidden if omitted. */
   popularCategories?: NavLink[];
-  /** Top locations to show in the nav grid. Optional — column hidden if omitted. */
+  /** Top locations to show in the nav grid. Optional - column hidden if omitted. */
   topLocations?: NavLink[];
 }
 
-/** Reusable social icon row — caller controls display via className */
+/** Reusable social icon row - caller controls display via className */
 function SocialLinks({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-row gap-2", className)}>
@@ -89,12 +89,12 @@ export default function AppFooter({ countryCode, countryLabel, variant, popularC
   const pathname = usePathname();
 
   // These routes own a fixed, full-height layout (e.g. /chat's header/list/
-  // composer shell) — stacking the footer below would push the page taller
+  // composer shell) - stacking the footer below would push the page taller
   // than one viewport, forcing a scroll to reach always-visible content.
   if (isNoFooterRoute(pathname)) return null;
 
   // Derived from the live pathname so it's correct on soft navigation in
-  // both directions (see AppHeader.tsx for the full rationale — same
+  // both directions (see AppHeader.tsx for the full rationale - same
   // shared route list). `variant` still works as an explicit override for
   // callers that pass it directly (e.g. /snippets/app-shell, /feedback).
   const effectiveVariant = variant ?? (isSimpleLayoutRoute(pathname) ? "simple" : "default");
@@ -108,7 +108,7 @@ export default function AppFooter({ countryCode, countryLabel, variant, popularC
 
       <div className="container-app">
 
-        {/* Header: two-row layout — Row 1: Logo | circles (desktop) | toggle. Row 2: tagline */}
+        {/* Header: two-row layout - Row 1: Logo | circles (desktop) | toggle. Row 2: tagline */}
         <div className="flex flex-col gap-1.5 py-4">
 
           {/* Row 1 */}
@@ -125,10 +125,10 @@ export default function AppFooter({ countryCode, countryLabel, variant, popularC
 
             <div className="flex-1" />
 
-            {/* Social icons — always visible on desktop */}
+            {/* Social icons - always visible on desktop */}
             <SocialLinks className="hidden md:flex" />
 
-            {/* Toggle — default variant only */}
+            {/* Toggle - default variant only */}
             {effectiveVariant === "default" && (
             <button
               type="button"
@@ -156,7 +156,7 @@ export default function AppFooter({ countryCode, countryLabel, variant, popularC
 
         </div>
 
-        {/* Nav columns — always in DOM for aria-controls; hidden/shown via class */}
+        {/* Nav columns - always in DOM for aria-controls; hidden/shown via class */}
         <div id="footer-nav" className={cn("grid-cols-2 gap-y-1 pt-2 pb-2", gridColsClass, isOpen ? "grid" : "hidden")}>
           <div className="mb-5">
             <div className="mb-2 text-sm text-slate-200 font-bold">Resources</div>
@@ -208,17 +208,17 @@ export default function AppFooter({ countryCode, countryLabel, variant, popularC
 
       </div>
 
-      {/* Separator + legal — always visible */}
+      {/* Separator + legal - always visible */}
       <div className="flex flex-col items-center pb-3 container mx-auto px-4 max-w-5xl">
-        {/* Social icons — mobile only, above separator */}
+        {/* Social icons - mobile only, above separator */}
         <SocialLinks className="flex md:hidden mb-3" />
         <hr className="w-full max-w-sm h-px border-slate-500 mb-2" />
         <div className="flex flex-col items-center gap-1 py-1 text-slate-300 text-center">
-          {/* Line 1 — company info */}
+          {/* Line 1 - company info */}
           <p className="text-sm">
             &copy;&nbsp;{new Date().getFullYear()} {companyName} | Co. Reg. No. {companyRegNo}.
           </p>
-          {/* Line 2 — links */}
+          {/* Line 2 - links */}
           <div className="flex flex-row flex-wrap items-center justify-center gap-y-0.5">
             <span className="inline-flex items-center">
               <LegalDrawer countryCode={countryCode} type="privacy-policy">
@@ -249,7 +249,7 @@ export default function AppFooter({ countryCode, countryLabel, variant, popularC
         </div>
       </div>
 
-      {/* Donation banner — controlled by features.donationFooter in country-config;
+      {/* Donation banner - controlled by features.donationFooter in country-config;
           hidden on "simple" variant (login/register/signup) since a growth/goodwill
           CTA has no place on a conversion-critical single-purpose screen. */}
       {features.donationFooter && effectiveVariant === "default" && (

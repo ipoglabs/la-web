@@ -23,7 +23,7 @@ export default function CreateAlertSnippetPage() {
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-slate-400 mb-2">Snippet</p>
           <h1 className="text-2xl font-bold text-slate-900">Create Alert</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Journey component — category picker → filters → confirmation.
+            Journey component - category picker → filters → confirmation.
             Bottom sheet on mobile, dialog on tablet+.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function CreateAlertSnippetPage() {
                   vals.length > 0 ? <p key={id}>{id}: [{vals.join(", ")}]</p> : null
                 )}
                 {lastPayload.keywords.length === 0 && !lastPayload.location && (Object.values(lastPayload.filterValues) as string[][]).every(v => v.length === 0) && (
-                  <p className="text-slate-400">No filters set — watching all {lastPayload.subCategory.label} listings</p>
+                  <p className="text-slate-400">No filters set - watching all {lastPayload.subCategory.label} listings</p>
                 )}
               </div>
               <div className="flex gap-2 pt-1">

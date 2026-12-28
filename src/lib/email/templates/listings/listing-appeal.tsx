@@ -1,8 +1,8 @@
 // ── Listing Appeal Template ───────────────────────────────────────────────────
 // Covers the full appeal lifecycle for a removed/rejected listing:
-//   submitted — appeal received, in queue
-//   approved  — listing reinstated
-//   rejected  — appeal denied, listing stays removed
+//   submitted - appeal received, in queue
+//   approved  - listing reinstated
+//   rejected  - appeal denied, listing stays removed
 // Plain text fallback: listingAppealText()
 
 import { baseEmail, s, esc, APP_URL, emailText, emailButton } from "../_base";
@@ -24,17 +24,17 @@ const CONFIG = {
     noteBg: "#eff6ff", noteBorder: "#bfdbfe", noteColor: "#1e40af",
     note: "You don't need to take any further action right now. We'll email you as soon as a decision has been made.",
     ctaLabel: "Contact Support", ctaUrl: "/support", ctaBg: "#2563eb",
-    preview: "Your listing appeal has been received — we'll be in touch within 48 hours.",
+    preview: "Your listing appeal has been received - we'll be in touch within 48 hours.",
   },
   approved: {
     icon: "✅",
     heading: "Your appeal has been approved!",
-    intro: "Great news — after reviewing your appeal, our team has decided to reinstate your listing. It is now live on LokalAds.",
+    intro: "Great news - after reviewing your appeal, our team has decided to reinstate your listing. It is now live on LokalAds.",
     badgeBg: "#f0fdf4", badgeColor: "#15803d", badgeBorder: "#bbf7d0", badgeLabel: "Reinstated",
     noteBg: "#f0fdf4", noteBorder: "#bbf7d0", noteColor: "#15803d",
     note: "Your listing is live again and visible to buyers. Thank you for your patience during the review.",
     ctaLabel: "View Your Listing", ctaUrl: "/myads", ctaBg: "#16a34a",
-    preview: "Your listing appeal was approved — your listing is live again!",
+    preview: "Your listing appeal was approved - your listing is live again!",
   },
   rejected: {
     icon: "❌",
@@ -44,7 +44,7 @@ const CONFIG = {
     noteBg: "#fef2f2", noteBorder: "#fecaca", noteColor: "#991b1b",
     note: "This is a final decision. If you have new evidence not previously considered, please contact our support team.",
     ctaLabel: "Contact Support", ctaUrl: "/support", ctaBg: "#dc2626",
-    preview: "Your listing appeal has been reviewed — the original decision has been upheld.",
+    preview: "Your listing appeal has been reviewed - the original decision has been upheld.",
   },
 } as const;
 

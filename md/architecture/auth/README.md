@@ -1,4 +1,4 @@
-# LokalAds — Authentication Architecture
+# LokalAds - Authentication Architecture
 
 > Entry point for all auth developer documentation.  
 > Last updated: 2026-07-07
@@ -22,8 +22,8 @@
 | Actor | Description |
 |---|---|
 | **User** | Person using the browser |
-| **Browser** | Next.js client — React components, pages |
-| **Next.js** | App Router server — pages + `app/api/` route handlers |
+| **Browser** | Next.js client - React components, pages |
+| **Next.js** | App Router server - pages + `app/api/` route handlers |
 | **DB** | MongoDB via Mongoose (`lib/db.ts`) |
 | **OAuth** | Google / Apple identity provider |
 | **Email** | Transactional email service (e.g. Resend, SendGrid) |
@@ -59,20 +59,20 @@
 - Passwords: hashed with **bcrypt** (cost factor 12), never stored plain
 - Tokens (OTP, magic link): stored as **SHA-256 hash** in DB, raw value sent only via email
 - Session cookie: **HttpOnly, Secure, SameSite=Lax**
-- Age gate: DOB validation must happen **server-side** — never trust client-only validation
+- Age gate: DOB validation must happen **server-side** - never trust client-only validation
 - All `/api/auth/*` routes must sanitise and validate inputs before DB access
 
 ---
 
 ## Developer TODO Checklist
 
-- [ ] `POST /api/auth/register` — validate, hash password, create pending user
-- [ ] `POST /api/auth/send-email-otp` — generate OTP, store hash + expiry, send email
-- [ ] `POST /api/auth/verify-email-otp` — validate OTP, activate user, issue session
-- [ ] `GET /api/auth/callback/google` — exchange code, upsert user, issue session
-- [ ] `GET /api/auth/callback/apple` — exchange code, store name on first auth only
-- [ ] `POST /api/auth/complete-profile` — save DOB + terms for OAuth users
-- [ ] `POST /api/auth/magic-link` — generate signed token (15 min TTL), send email
-- [ ] `GET /api/auth/verify-magic` — validate token, mark used, issue session
-- [ ] `lib/session.ts` — implement signed JWT or Iron Session (HttpOnly cookie)
+- [ ] `POST /api/auth/register` - validate, hash password, create pending user
+- [ ] `POST /api/auth/send-email-otp` - generate OTP, store hash + expiry, send email
+- [ ] `POST /api/auth/verify-email-otp` - validate OTP, activate user, issue session
+- [ ] `GET /api/auth/callback/google` - exchange code, upsert user, issue session
+- [ ] `GET /api/auth/callback/apple` - exchange code, store name on first auth only
+- [ ] `POST /api/auth/complete-profile` - save DOB + terms for OAuth users
+- [ ] `POST /api/auth/magic-link` - generate signed token (15 min TTL), send email
+- [ ] `GET /api/auth/verify-magic` - validate token, mark used, issue session
+- [ ] `lib/session.ts` - implement signed JWT or Iron Session (HttpOnly cookie)
 - [ ] Add rate limiting middleware to all `/api/auth/*` routes

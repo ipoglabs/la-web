@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // Static literal paths (not interpolated) so Next's file tracer bundles
-// these into the deployed function — a dynamically built path can be missed.
+// these into the deployed function - a dynamically built path can be missed.
 const PRIVACY_POLICY_HTML: Record<CountryCode, string> = {
   in: readFileSync(path.join(process.cwd(), "public/html/in/privacy-policy.html"), "utf-8"),
   gb: readFileSync(path.join(process.cwd(), "public/html/gb/privacy-policy.html"), "utf-8"),

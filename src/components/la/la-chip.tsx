@@ -2,8 +2,8 @@
  * la-chip.tsx
  *
  * Exports:
- *   LaChip            — single dismissible chip / filter pill
- *   LaFilterChipStrip — horizontal scrollable strip of LaChips with drag-to-scroll
+ *   LaChip            - single dismissible chip / filter pill
+ *   LaFilterChipStrip - horizontal scrollable strip of LaChips with drag-to-scroll
  */
 "use client";
 import * as React from "react";

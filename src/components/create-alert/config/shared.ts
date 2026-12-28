@@ -1,5 +1,5 @@
 /**
- * shared.ts — reusable FilterConfig constants used across multiple categories.
+ * shared.ts - reusable FilterConfig constants used across multiple categories.
  * Import only what you need in each category file.
  */
 import type { FilterConfig } from "../types";

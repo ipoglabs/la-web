@@ -11,12 +11,12 @@ export function getRazorpay() {
   });
 }
 
-// Ready-to-use singleton — your other routes (create-qr-payment,
+// Ready-to-use singleton - your other routes (create-qr-payment,
 // create-order, check-razorpay-qr-status) import { razorpay } directly
 // rather than calling getRazorpay(). Constructed lazily on first property
 // access (not at module scope) so importing this file doesn't crash Next's
 // build-time page-data collection in environments missing
-// RAZORPAY_KEY_ID/SECRET (e.g. preview deploys) — same eager-construction
+// RAZORPAY_KEY_ID/SECRET (e.g. preview deploys) - same eager-construction
 // bug this pattern already fixes for lib/stripe.ts.
 let cached: Razorpay | undefined;
 export const razorpay = new Proxy({} as Razorpay, {

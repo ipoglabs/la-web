@@ -44,7 +44,7 @@ const DEFINITIONS: Record<string, string> = {
   Dealer: "a dealer, showroom or shop selling it as a business.",
   Broker: "you're arranging the sale for the owner, for a fee.",
   Private: "you're a private seller, not a business.",
-  Trade: "you sell as a business — a garage, breaker or parts shop.",
+  Trade: "you sell as a business - a garage, breaker or parts shop.",
   // Jobs
   Employer: "you're hiring for your own company.",
   Consultancy: "you're recruiting on behalf of another company.",
@@ -83,7 +83,7 @@ export function listedByHint(field: FormFieldDef, category: string): string | un
       label === "Owner"
         ? (!common && OWNER_BY_CATEGORY[category]) || "it's your own item, service or post."
         : label === "Middleman"
-          ? `you're listing for the owner but aren't ${hasAgent ? "an agent" : "a business"} — e.g. family, a friend or a caretaker.`
+          ? `you're listing for the owner but aren't ${hasAgent ? "an agent" : "a business"} - e.g. family, a friend or a caretaker.`
           : DEFINITIONS[label];
     return meaning ? [`${label}: ${meaning}`] : [];
   });

@@ -3,10 +3,10 @@
 /**
  * getMyAds.ts
  *
- * Real data source for /my-ads — replaces getMyPosts.ts (kept no callers
+ * Real data source for /my-ads - replaces getMyPosts.ts (kept no callers
  * after this port; see plan). Returns the exact MyAd shape MyAdCard.tsx
  * (ported from la-design-aug14) expects, built entirely from real Post
- * documents — no mock data.
+ * documents - no mock data.
  */
 import connectDB from "@/lib/db";
 import Post from "@/models/post";

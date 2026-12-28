@@ -1,8 +1,8 @@
 /**
  * lib/jobs/alert-digest.job.ts
  *
- * Daily digest:  runs every day at 08:00  — cron: 0 8 daily
- * Weekly digest: runs every Monday at 08:00 — cron: 0 8 monday
+ * Daily digest:  runs every day at 08:00  - cron: 0 8 daily
+ * Weekly digest: runs every Monday at 08:00 - cron: 0 8 monday
  *
  * Targets alerts with frequency matching the given parameter ("daily" | "weekly").
  * Same match logic as alert-match.job.ts (findAlertMatches in _utils.ts),
@@ -74,7 +74,7 @@ export async function runAlertDigestJob(
         const matchWord = matches.length === 1 ? "match" : "matches";
         const sent = await sendWhatsAppMessage(
           recipient.phone,
-          `Your ${frequency} digest — ${matches.length} new ${matchWord} for "${alert.name}"`,
+          `Your ${frequency} digest - ${matches.length} new ${matchWord} for "${alert.name}"`,
           `${process.env.NEXT_PUBLIC_APP_URL ?? "https://lokalads.com"}${alertListingsUrl(alert)}`,
         );
         if (sent) result.whatsappSent++;

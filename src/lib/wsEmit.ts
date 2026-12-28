@@ -1,4 +1,4 @@
-// Server-side helper — replaces getPusherServer().trigger()
+// Server-side helper - replaces getPusherServer().trigger()
 export async function wsEmit(room: string, event: string, data: unknown): Promise<void> {
   const url    = process.env.WS_SERVER_URL;
   const secret = process.env.INTERNAL_SECRET;

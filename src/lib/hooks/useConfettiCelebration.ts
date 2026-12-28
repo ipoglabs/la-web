@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * useConfettiCelebration — fires a one-off confetti burst for success moments
+ * useConfettiCelebration - fires a one-off confetti burst for success moments
  * (registration/login). The burst is rendered globally by
  * `<CelebrationConfetti />` in the root layout, so callers can fire it and
  * navigate immediately: the landing page shows straight away while the

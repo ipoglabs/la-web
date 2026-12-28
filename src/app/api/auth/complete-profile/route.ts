@@ -18,13 +18,13 @@ const COOKIE_NAME = "session";
 const MAX_AGE = 60 * 60 * 24 * 7;
 const GENDERS = new Set(["Male", "Female", "Prefer not to say"]);
 const MIN_AGE = 18;
-// Sign-ups per IP per hour — generous for a shared office/mobile NAT, tight
+// Sign-ups per IP per hour - generous for a shared office/mobile NAT, tight
 // enough to blunt scripted account creation.
 const SIGNUP_LIMIT = 10;
 const SIGNUP_WINDOW_MS = 60 * 60_000;
 
 // OAuth methods prove identity via the short-lived, httpOnly cookie
-// google-callback/apple-callback already set for a brand-new user — see
+// google-callback/apple-callback already set for a brand-new user - see
 // that route for how it's minted. Reading it server-side here (rather than
 // trusting a client-supplied proof string) means the identity check never
 // leaves the server.
@@ -59,18 +59,18 @@ function signJwt(payload: object) {
  *     GoogleBootstrap.tsx for how the onboarding wizard picks the journey
  *     up from there); `identifier` is Google's own (trustworthy) email,
  *     matched directly against the cookie.
- *   - apple: two-factor — the `apple_pending` cookie (apple-callback,
+ *   - apple: two-factor - the `apple_pending` cookie (apple-callback,
  *     AppleBootstrap.tsx) proves the Apple sign-in itself, but Apple never
  *     gives us a trustworthy email (see apple-callback/route.ts), so
  *     `identifier` is instead a real email the user separately typed +
  *     OTP-verified via register/apple-email/AppleEmailStep.tsx (reusing
- *     the magic_link proof flow) — proven by `proof`, not by matching the
+ *     the magic_link proof flow) - proven by `proof`, not by matching the
  *     cookie. Apple's own email-or-sub lands in `appleEmailId`
  *     (models/user.ts), never in `identifier`/`email`.
  *
  * Per the schema migration agreed for this port: email and primaryNumber
  * are each optional+sparse (one is required, enforced by the model's
- * pre-validate hook) and password is optional — this flow never sets one,
+ * pre-validate hook) and password is optional - this flow never sets one,
  * including for google/apple (they don't use password auth either).
  */
 export async function POST(req: NextRequest) {
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
     if (!identifier || !fullName || !dateOfBirthIso) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
-    // Same rules DetailsStep enforces — re-checked here because the client is
+    // Same rules DetailsStep enforces - re-checked here because the client is
     // not trusted (a bad date would otherwise surface as a 500 from Mongoose).
     if (fullName.length < 2 || fullName.length > 60 || !isValidFullName(fullName)) {
       return NextResponse.json({ error: "Enter a valid full name (2–60 letters)." }, { status: 400 });
@@ -106,7 +106,7 @@ export async function POST(req: NextRequest) {
 
     let oauthImage: string | undefined;
     let pendingCookieName: string | undefined;
-    // Apple only — see apple-callback/route.ts and register/apple-email/
+    // Apple only - see apple-callback/route.ts and register/apple-email/
     // AppleEmailStep.tsx. Never set for google (Google's `identifier` IS
     // its trustworthy email, matched directly against the pending cookie).
     let appleEmailId: string | undefined;
@@ -131,11 +131,11 @@ export async function POST(req: NextRequest) {
           }
           oauthImage = pending.image || undefined;
         } else {
-          // apple — the pending cookie proves the Apple sign-in happened
+          // apple - the pending cookie proves the Apple sign-in happened
           // (appleEmailId is Apple's own email-or-sub, never a reliably
-          // reachable address — see models/user.ts). `identifier` here is a
+          // reachable address - see models/user.ts). `identifier` here is a
           // DIFFERENT, real email the user just typed and OTP-verified via
-          // the reused magic-link flow (AppleEmailStep) — proven by
+          // the reused magic-link flow (AppleEmailStep) - proven by
           // `proof`, not by matching the pending cookie the way Google's
           // identifier is.
           const pending = JSON.parse(decoded.payload) as {

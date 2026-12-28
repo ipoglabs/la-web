@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LocationSearch — Search subcomponent for LocationPicker
+ * LocationSearch - Search subcomponent for LocationPicker
  *
  * ─── DEVELOPER NOTES: Switching to real Google Places API ────────────────────
  *
@@ -13,13 +13,13 @@
  *
  * 2. searchProvider="google" + googleApiKey="YOUR_KEY"
  *    Calls Google Places Autocomplete API via a Next.js API route (proxy).
- *    The key is NEVER exposed to the browser — all calls go through /api/places.
+ *    The key is NEVER exposed to the browser - all calls go through /api/places.
  *
  *    SETUP STEPS:
  *    a) Enable "Places API" in Google Cloud Console (same project/key as
  *       GOOGLE_MAPS_API_KEY, used elsewhere for Geocoding)
  *       → https://console.cloud.google.com/apis/library/places-backend.googleapis.com
- *    b) No new key needed — the proxy route reuses GOOGLE_MAPS_API_KEY.
+ *    b) No new key needed - the proxy route reuses GOOGLE_MAPS_API_KEY.
  *    c) Create the proxy route (already prepared below at /api/places/route.ts).
  *       The route accepts ?input=<query> and returns normalised suggestions.
  *    d) Pass props to LocationPicker:
@@ -38,7 +38,7 @@ export type SearchSuggestion = {
   sublabel?: string;
   lat?: number;
   lng?: number;
-  placeId?: string; // Google Place ID — useful for downstream detail fetches
+  placeId?: string; // Google Place ID - useful for downstream detail fetches
 };
 
 type Props = {
@@ -109,7 +109,7 @@ export const STATIC_SUGGESTIONS: SearchSuggestion[] = [
 /**
  * Real Google Places fetch via proxy route (/api/places/route.ts).
  * Note: that route already returns pre-normalised { label, sublabel, placeId }
- * objects, so no further reshaping is needed here — lat/lng aren't returned by
+ * objects, so no further reshaping is needed here - lat/lng aren't returned by
  * Autocomplete and would need a separate Place Details call if a caller needs
  * coordinates immediately on select.
  */

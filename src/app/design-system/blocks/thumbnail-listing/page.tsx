@@ -3,10 +3,10 @@ import { LaThumbnailListingCard } from "@/components/la-blocks/la-thumbnail-list
 // ── Developer guide code snippets (static strings, no client needed) ──────────
 
 const SNIPPET_IMPORT = `import { LaThumbnailListingCard } from "@/components/la-blocks/la-thumbnail-listing";
-// Type import (optional — for images array typing)
+// Type import (optional - for images array typing)
 import type { ListingImageItem } from "@/components/la-blocks/la-thumbnail-listing";`;
 
-const SNIPPET_MINIMAL = `// Minimal — uncontrolled, no favourite callback
+const SNIPPET_MINIMAL = `// Minimal - uncontrolled, no favourite callback
 <LaThumbnailListingCard
   images={[
     { src: "/img/photo1.jpg", alt: "Front view" },
@@ -20,7 +20,7 @@ const SNIPPET_MINIMAL = `// Minimal — uncontrolled, no favourite callback
   postedAt={listing.createdAt}
 />`;
 
-const SNIPPET_CONTROLLED = `// Controlled favourite — track & persist state in your own component
+const SNIPPET_CONTROLLED = `// Controlled favourite - track & persist state in your own component
 const [isFav, setIsFav] = useState(false);
 
 <LaThumbnailListingCard
@@ -37,7 +37,7 @@ const [isFav, setIsFav] = useState(false);
   }}
 />`;
 
-const SNIPPET_UNCONTROLLED = `// Uncontrolled — let the card manage its own state.
+const SNIPPET_UNCONTROLLED = `// Uncontrolled - let the card manage its own state.
 // Use defaultFavorite to set the initial state from your data.
 // onFavoriteChange still fires so you can side-effect (analytics, toast, etc.)
 <LaThumbnailListingCard
@@ -55,18 +55,18 @@ const SNIPPET_UNCONTROLLED = `// Uncontrolled — let the card manage its own st
 
 const SNIPPET_TITLE_LINES = `// titleLines controls how many lines the title shows before truncating.
 // Default is 2. Use 1 for very compact grids, 3 to show more detail.
-<LaThumbnailListingCard {...props} titleLines={1} />   // one-liner — tightest
+<LaThumbnailListingCard {...props} titleLines={1} />   // one-liner - tightest
 <LaThumbnailListingCard {...props} titleLines={2} />   // default
-<LaThumbnailListingCard {...props} titleLines={3} />   // relaxed — 3 lines`;
+<LaThumbnailListingCard {...props} titleLines={3} />   // relaxed - 3 lines`;
 
-const SNIPPET_IMAGES = `// images — array of { src: string; alt?: string }
+const SNIPPET_IMAGES = `// images - array of { src: string; alt?: string }
 //
 // • src  must be resolvable by next/image.
 //         Public folder:    "/img/photo.jpg"
 //         Remote domain:    add hostname to next.config remotePatterns
 //         Relative URL:     "https://cdn.example.com/photo.jpg"
 // • alt  optional but recommended for accessibility.
-// • Any number of images — the carousel loops infinitely.
+// • Any number of images - the carousel loops infinitely.
 // • Single image → nav arrows and counter badge are hidden automatically.
 
 const images: ListingImageItem[] = [
@@ -76,9 +76,9 @@ const images: ListingImageItem[] = [
 ];`;
 
 const SNIPPET_POSTED_AT = `// postedAt accepts any of:
-//   string  — ISO 8601  e.g. "2026-06-01T10:30:00Z"
-//   number  — Unix ms   e.g. Date.now() - 3 * 60 * 1000
-//   Date    — JS Date   e.g. new Date()
+//   string  - ISO 8601  e.g. "2026-06-01T10:30:00Z"
+//   number  - Unix ms   e.g. Date.now() - 3 * 60 * 1000
+//   Date    - JS Date   e.g. new Date()
 //
 // The card uses <LaRelativeDate> which auto-selects the right label:
 //   < 1 min   → "just now"
@@ -174,18 +174,18 @@ export default function ThumbnailListingBlockPage() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {[
-                    ["images", "ListingImageItem[]", "—", "Required. Array of { src, alt? } objects for the carousel."],
-                    ["priceLabel", "string", "—", "Required. Main price text e.g. \"$4,500\"."],
-                    ["priceSuffix", "string", "—", "Optional unit after price e.g. \"pcm\", \"/mo\"."],
-                    ["title", "string", "—", "Required. Listing headline. Clamped by titleLines."],
-                    ["detailsLabel", "string", "—", "Required. Specs row e.g. \"3 BEDS • 2 BATHS • APARTMENT\"."],
-                    ["locationLabel", "string", "—", "Required. Truncated to one line — keep it concise."],
-                    ["postedAt", "string | number | Date", "—", "Required. ISO string, Unix ms, or JS Date."],
+                    ["images", "ListingImageItem[]", "-", "Required. Array of { src, alt? } objects for the carousel."],
+                    ["priceLabel", "string", "-", "Required. Main price text e.g. \"$4,500\"."],
+                    ["priceSuffix", "string", "-", "Optional unit after price e.g. \"pcm\", \"/mo\"."],
+                    ["title", "string", "-", "Required. Listing headline. Clamped by titleLines."],
+                    ["detailsLabel", "string", "-", "Required. Specs row e.g. \"3 BEDS • 2 BATHS • APARTMENT\"."],
+                    ["locationLabel", "string", "-", "Required. Truncated to one line - keep it concise."],
+                    ["postedAt", "string | number | Date", "-", "Required. ISO string, Unix ms, or JS Date."],
                     ["titleLines", "1 | 2 | 3", "2", "Lines before title truncates. 1 = compact, 3 = relaxed."],
-                    ["favorite", "boolean", "—", "Controlled favourite state. Pair with onFavoriteChange."],
+                    ["favorite", "boolean", "-", "Controlled favourite state. Pair with onFavoriteChange."],
                     ["defaultFavorite", "boolean", "false", "Initial favourite state for uncontrolled usage."],
-                    ["onFavoriteChange", "(next: boolean) => void", "—", "Called whenever the heart is toggled."],
-                    ["className", "string", "—", "Extra Tailwind classes on the root element."],
+                    ["onFavoriteChange", "(next: boolean) => void", "-", "Called whenever the heart is toggled."],
+                    ["className", "string", "-", "Extra Tailwind classes on the root element."],
                   ].map(([prop, type, def, desc]) => (
                     <tr key={prop} className="odd:bg-background even:bg-muted/20">
                       <td className="px-3 py-2 font-mono text-sky-600 dark:text-sky-400">{prop}</td>
@@ -209,7 +209,7 @@ export default function ThumbnailListingBlockPage() {
 
           {/* Example: controlled favourite */}
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold text-foreground">Controlled favourite — persist to API</p>
+            <p className="text-xs font-semibold text-foreground">Controlled favourite - persist to API</p>
             <p className="text-xs text-muted-foreground">
               Use <code className="font-mono text-sky-600 dark:text-sky-400">favorite</code> +{" "}
               <code className="font-mono text-sky-600 dark:text-sky-400">onFavoriteChange</code> when you own the state
@@ -222,7 +222,7 @@ export default function ThumbnailListingBlockPage() {
 
           {/* Example: uncontrolled */}
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold text-foreground">Uncontrolled favourite — fire-and-forget</p>
+            <p className="text-xs font-semibold text-foreground">Uncontrolled favourite - fire-and-forget</p>
             <p className="text-xs text-muted-foreground">
               Use <code className="font-mono text-sky-600 dark:text-sky-400">defaultFavorite</code> to seed the initial
               value from your data, then let the card manage its own toggle state.{" "}
@@ -252,7 +252,7 @@ export default function ThumbnailListingBlockPage() {
 
           {/* Example: postedAt */}
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold text-foreground">postedAt — accepted formats &amp; display behaviour</p>
+            <p className="text-xs font-semibold text-foreground">postedAt - accepted formats &amp; display behaviour</p>
             <pre className="overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs leading-relaxed text-slate-200">
               <code>{SNIPPET_POSTED_AT}</code>
             </pre>
@@ -260,17 +260,17 @@ export default function ThumbnailListingBlockPage() {
 
         </div>
 
-        {/* ── Live demos — all timestamp variants ──────────────────────────── */}
+        {/* ── Live demos - all timestamp variants ──────────────────────────── */}
         <div className="space-y-1.5">
           <p className="text-xs font-mono uppercase tracking-[0.18em] text-muted-foreground">Live demos</p>
           <h2 className="text-base font-semibold text-foreground">All timestamp variants</h2>
           <p className="text-xs text-muted-foreground">
             Each card uses a different <code className="font-mono">postedAt</code> offset to preview every relative-time label.
-            Cards 3 &amp; 7 show the <code className="font-mono">status</code> badge — <span className="font-medium text-rose-500">Closed</span> and <span className="font-medium text-slate-500">Off Market</span>.
+            Cards 3 &amp; 7 show the <code className="font-mono">status</code> badge - <span className="font-medium text-rose-500">Closed</span> and <span className="font-medium text-slate-500">Off Market</span>.
           </p>
         </div>
 
-        {/* 2-column grid — all timestamp variants for developer reference */}
+        {/* 2-column grid - all timestamp variants for developer reference */}
         <div className="grid grid-cols-2 gap-3">
 
           {/* 3m ago */}
@@ -298,7 +298,7 @@ export default function ThumbnailListingBlockPage() {
             defaultFavorite
           />
 
-          {/* 1h ago — CLOSED */}
+          {/* 1h ago - CLOSED */}
           <LaThumbnailListingCard
             images={demoImages.slice(4)}
             priceLabel="$850"
@@ -346,7 +346,7 @@ export default function ThumbnailListingBlockPage() {
             defaultFavorite
           />
 
-          {/* 14d ago — OFF MARKET */}
+          {/* 14d ago - OFF MARKET */}
           <LaThumbnailListingCard
             images={demoImages.slice(5)}
             priceLabel="$990"

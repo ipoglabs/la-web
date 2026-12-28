@@ -43,7 +43,7 @@ export default function RadioInputPage() {
 
       {/* ── 1. Basic Group (Vertical) ────────────────────── */}
       <Section title="Basic Group">
-        <Row label="Vertical stack — same name, one controlled">
+        <Row label="Vertical stack - same name, one controlled">
           <div className="flex flex-col gap-3">
             <LaRadio
               name="fruit-v"
@@ -93,19 +93,19 @@ export default function RadioInputPage() {
       {/* ── 3. States ────────────────────────────────────── */}
       <Section title="States">
 
-        <Row label="Default — unchecked">
+        <Row label="Default - unchecked">
           <LaRadio name="s1" value="a" label="Unchecked option" />
         </Row>
 
-        <Row label="Default — checked (defaultChecked)">
+        <Row label="Default - checked (defaultChecked)">
           <LaRadio name="s2" value="a" label="Pre-selected option" defaultChecked />
         </Row>
 
-        <Row label="Disabled — unchecked">
+        <Row label="Disabled - unchecked">
           <LaRadio name="s3" value="a" label="Unavailable option" disabled />
         </Row>
 
-        <Row label="Disabled — checked">
+        <Row label="Disabled - checked">
           <LaRadio name="s4" value="a" label="Locked selection" defaultChecked disabled />
         </Row>
 
@@ -136,7 +136,7 @@ export default function RadioInputPage() {
 
       {/* ── 4. Without Label (circle only) ───────────────── */}
       <Section title="Without Label">
-        <Row label="Circle only — label placed externally">
+        <Row label="Circle only - label placed externally">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
               <LaRadio
@@ -202,7 +202,7 @@ export default function RadioInputPage() {
                 <tr>
                   <td className="py-1.5 pr-4 font-mono">name</td>
                   <td className="py-1.5 pr-4 text-slate-500">string</td>
-                  <td className="py-1.5">Same name groups radios — only one can be checked.</td>
+                  <td className="py-1.5">Same name groups radios - only one can be checked.</td>
                 </tr>
                 <tr>
                   <td className="py-1.5 pr-4 font-mono">value</td>
@@ -227,12 +227,12 @@ export default function RadioInputPage() {
                 <tr>
                   <td className="py-1.5 pr-4 font-mono">className</td>
                   <td className="py-1.5 pr-4 text-slate-500">string</td>
-                  <td className="py-1.5">Applied to the root label — for layout spacing.</td>
+                  <td className="py-1.5">Applied to the root label - for layout spacing.</td>
                 </tr>
                 <tr>
                   <td className="py-1.5 pr-4 font-mono">ref</td>
                   <td className="py-1.5 pr-4 text-slate-500">Ref&lt;HTMLInputElement&gt;</td>
-                  <td className="py-1.5">forwardRef — direct access to the input node.</td>
+                  <td className="py-1.5">forwardRef - direct access to the input node.</td>
                 </tr>
               </tbody>
             </table>
@@ -241,9 +241,9 @@ export default function RadioInputPage() {
           <div>
             <LaText type="label" as="p" className="mb-1">Tips</LaText>
             <ul className="list-disc pl-4 space-y-1 text-slate-600">
-              <li>Give every group a unique <code>name</code> — this is what links them together.</li>
+              <li>Give every group a unique <code>name</code> - this is what links them together.</li>
               <li>Use <code>checked + onChange</code> for controlled; <code>defaultChecked</code> for uncontrolled.</li>
-              <li><code>className</code> goes on the outer label — use it for gap/margin spacing.</li>
+              <li><code>className</code> goes on the outer label - use it for gap/margin spacing.</li>
               <li>Omit <code>label</code> if you want to place your own label text externally via <code>htmlFor</code>.</li>
             </ul>
           </div>

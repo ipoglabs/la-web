@@ -5,7 +5,7 @@ import { goodToKnowError, normalizeGoodToKnow } from "./goodToKnow";
 // strips anything else while typing, so the server rejects it outright.
 const AD_TITLE_DISALLOWED = /[^a-zA-Z0-9 .,&'()/+-]/;
 
-/** Visible text of a value — HTML tags removed, each entity counted as one char. */
+/** Visible text of a value - HTML tags removed, each entity counted as one char. */
 function plainText(value: string): string {
   return value
     .replace(/<[^>]*>/g, "")
@@ -125,7 +125,7 @@ function validateField(
     }
   }
 
-  // Choice fields only accept values the schema offers — the chips can't
+  // Choice fields only accept values the schema offers - the chips can't
   // produce anything else, so a mismatch means a tampered/stale submission
   // (dropdowns excepted, below).
   if ((field.type === "select" || field.type === "multiselect") && field.options?.length) {
@@ -178,7 +178,7 @@ function validateField(
     }
   }
 
-  // Cross-field bounds — numbers, and number chips (e.g. Floor ≤ Total Floors).
+  // Cross-field bounds - numbers, and number chips (e.g. Floor ≤ Total Floors).
   if (field.type === "date" && (field.gteField || field.lteField)) {
     const day = isoDay(value);
     if (!day) return null;

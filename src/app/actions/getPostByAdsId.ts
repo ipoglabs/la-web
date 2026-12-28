@@ -15,7 +15,7 @@ import type { CountryCode } from "@/config";
 const COUNTRY_CODES: CountryCode[] = ["in", "gb", "sg"];
 
 /**
- * Looks up a real Post by its public id — `adsId` first (the normal case;
+ * Looks up a real Post by its public id - `adsId` first (the normal case;
  * see resolvePostId in mapPostToFeaturedItem.ts for why a raw Mongo id is
  * also a valid fallback), then `_id` if the segment looks like one. Mirrors
  * lib/mock/country-map.ts's resolveListingContext() return shape so
@@ -23,7 +23,7 @@ const COUNTRY_CODES: CountryCode[] = ["in", "gb", "sg"];
  * mock resolver with minimal branching.
  *
  * Returns null for anything not meant to be publicly visible (pending
- * approval, rejected, or suspended — see lib/postVisibility.ts).
+ * approval, rejected, or suspended - see lib/postVisibility.ts).
  */
 export async function resolvePostListingContext(publicId: string): Promise<{
   listing: Listing;
@@ -50,7 +50,7 @@ export async function resolvePostListingContext(publicId: string): Promise<{
 
   if (!post) return null;
 
-  // Real page-view counter for /my-ads's MyAdCard — fire-and-forget, never
+  // Real page-view counter for /my-ads's MyAdCard - fire-and-forget, never
   // blocks the detail page render on a write.
   Post.updateOne({ _id: post._id }, { $inc: { viewCount: 1 } }).exec().catch((err) =>
     console.error("[resolvePostListingContext] viewCount increment failed:", err),

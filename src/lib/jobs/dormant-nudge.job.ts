@@ -14,12 +14,12 @@
  * So a user is nudged at most once per dormancy spell, but a user who
  * returns and later goes quiet again for 180+ days becomes eligible afresh.
  *
- * MARKETING_OPT_IN_ONLY: this is a re-engagement email, not transactional —
+ * MARKETING_OPT_IN_ONLY: this is a re-engagement email, not transactional -
  * we only send to users who opted in to marketing. Flip the constant to
  * false to send to every dormant user regardless.
  *
  * MAX_PER_RUN caps a single run so the first execution against a large
- * backlog doesn't fire thousands of emails at once — the daily cron drains
+ * backlog doesn't fire thousands of emails at once - the daily cron drains
  * the rest over subsequent days (oldest logins first).
  *
  * TODO [scalability]: swap User.find().lean() for
@@ -71,7 +71,7 @@ export async function runDormantNudgeJob(): Promise<JobResult> {
 
   const users = await User.find(query)
     .select("email fullName lastLoginAt")
-    .sort({ lastLoginAt: 1 }) // oldest logins first — fair drain of the backlog
+    .sort({ lastLoginAt: 1 }) // oldest logins first - fair drain of the backlog
     .limit(MAX_PER_RUN)
     .lean<DormantUser[]>();
 

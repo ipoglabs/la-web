@@ -67,7 +67,7 @@ export interface TimelineEvent {
   type: EventType;   // Controls dot + badge colour
   title: string;
   description: string;
-  tag?: string;      // Optional version tag, e.g. "v2.0" — rendered in monospace
+  tag?: string;      // Optional version tag, e.g. "v2.0" - rendered in monospace
   points?: string[]; // Optional bullet points below description
 }
 ```
@@ -95,11 +95,11 @@ export interface TimelineEvent {
 
 ### Behaviour
 
-- **Lazy loading** — renders 6 events on mount, loads the next 6 each time the sentinel element enters the viewport (`IntersectionObserver`, `threshold: 0.5`). Simulates a 700ms async delay with skeleton placeholders.
-- **Year dividers** — a dark `bg-slate-900` pill with a filled white dot is injected whenever the year changes in the visible set.
-- **Stats strip** — four pastel tiles at the top: Total (rose), Span in years (sky), Features (violet), Releases (emerald).
-- **Legend** — colour-coded dot + label for each event type.
-- **End state** — when all events are loaded, a pure-CSS success animation appears: green circle pop → white checkmark stroke-draw → 6 sparkle dots, plus "You're all caught up" text.
+- **Lazy loading** - renders 6 events on mount, loads the next 6 each time the sentinel element enters the viewport (`IntersectionObserver`, `threshold: 0.5`). Simulates a 700ms async delay with skeleton placeholders.
+- **Year dividers** - a dark `bg-slate-900` pill with a filled white dot is injected whenever the year changes in the visible set.
+- **Stats strip** - four pastel tiles at the top: Total (rose), Span in years (sky), Features (violet), Releases (emerald).
+- **Legend** - colour-coded dot + label for each event type.
+- **End state** - when all events are loaded, a pure-CSS success animation appears: green circle pop → white checkmark stroke-draw → 6 sparkle dots, plus "You're all caught up" text.
 
 ### Subcomponents (internal)
 
@@ -124,15 +124,15 @@ Thin wrapper around `@radix-ui/react-dialog` styled as a right-side slide panel.
 | `Sheet` | Root (= `DialogPrimitive.Root`) |
 | `SheetTrigger` | Trigger element |
 | `SheetClose` | Raw close primitive |
-| `SheetCloseButton` | Pre-styled × button — drop directly into `SheetHeader` |
-| `SheetContent` | Panel container — animates in/out from the right |
+| `SheetCloseButton` | Pre-styled × button - drop directly into `SheetHeader` |
+| `SheetContent` | Panel container - animates in/out from the right |
 | `SheetHeader` | Top bar with `justify-between` flex layout and bottom border |
 | `SheetTitle` | Bold panel title |
 | `SheetDescription` | Muted subtitle below title |
 
 ### Overlay
 
-- `bg-black/30` dim + `backdrop-blur-[2px]` — subtle blur on background content when sheet is open.
+- `bg-black/30` dim + `backdrop-blur-[2px]` - subtle blur on background content when sheet is open.
 
 ### Animations
 
@@ -143,7 +143,7 @@ Defined in `app/globals.css`:
 @keyframes sheetOut { from { transform: translateX(0); } to { transform: translateX(100%); } }
 ```
 
-Radix applies `data-state="open"` / `data-state="closed"` automatically. The sheet waits for the `animationend` event before unmounting — no `forceMount` needed.
+Radix applies `data-state="open"` / `data-state="closed"` automatically. The sheet waits for the `animationend` event before unmounting - no `forceMount` needed.
 
 ---
 
@@ -161,7 +161,7 @@ Radix applies `data-state="open"` / `data-state="closed"` automatically. The she
 
 ## Design Decisions
 
-- **No external animation library** — the success animation is pure CSS/SVG. `@lottiefiles/dotlottie-react` is installed but not used (CDN unreachable at time of build; replaced with self-contained keyframes).
-- **Descending order** — events should be passed most-recent-first so the newest appears at the top of the sheet.
-- **Sheet width** — `max-w-sm` (384px). Works well on mobile; on wider screens it slides in from the right edge without covering the full viewport.
-- **Threshold `0.5`** — the IntersectionObserver fires when the sentinel is 50% visible, which is more reliable on narrow viewports than `threshold: 1`.
+- **No external animation library** - the success animation is pure CSS/SVG. `@lottiefiles/dotlottie-react` is installed but not used (CDN unreachable at time of build; replaced with self-contained keyframes).
+- **Descending order** - events should be passed most-recent-first so the newest appears at the top of the sheet.
+- **Sheet width** - `max-w-sm` (384px). Works well on mobile; on wider screens it slides in from the right edge without covering the full viewport.
+- **Threshold `0.5`** - the IntersectionObserver fires when the sentinel is 50% visible, which is more reliable on narrow viewports than `threshold: 1`.

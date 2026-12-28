@@ -1,6 +1,6 @@
 // Dropdown values sellers typed that aren't in the form's options (see
 // CUSTOM_OPTION in ./types): queued in models/OptionRequest.ts for the admin,
-// and — once the admin adds one — written into the form's options.
+// and - once the admin adds one - written into the form's options.
 
 import { Types } from "mongoose";
 import { ADMIN_EMAIL, BACK_OFFICE_URL } from "@/lib/admin";
@@ -24,7 +24,7 @@ export function customOptionValues(schema: PostFormSchemaData, data: Record<stri
 /**
  * Queues each typed dropdown value on `postId` for the admin, and emails the
  * admin about a value nobody has typed before (`notify: false` skips that,
- * for scripts). Never throws — a failed request mustn't fail the post, which
+ * for scripts). Never throws - a failed request mustn't fail the post, which
  * already saved the value.
  */
 export async function recordOptionRequests(
@@ -66,7 +66,7 @@ async function notifyAdmin(schema: PostFormSchemaData, fieldLabel: string, value
       subject: `New ${fieldLabel.toLowerCase()} to review: ${value}`,
       body:
         `A seller typed “${value}” as the ${fieldLabel} in ${schema.category} › ${schema.subcategory} ` +
-        `(${schema.country.toUpperCase()}) — it isn't in that form's list.\n\n` +
+        `(${schema.country.toUpperCase()}) - it isn't in that form's list.\n\n` +
         `Add it to the form or dismiss it in the back office → Options.`,
       actionUrl: `${BACK_OFFICE_URL}/bo/option-requests`,
       actionLabel: "Review option requests",
@@ -96,7 +96,7 @@ export function withOption(sections: FormSection[], fieldKey: string, value: str
   }));
 }
 
-/** `sections` with every option the admin has added to this form — re-applied after a code sync replaces it. */
+/** `sections` with every option the admin has added to this form - re-applied after a code sync replaces it. */
 export async function withAddedOptions(
   category: string,
   subcategory: string,

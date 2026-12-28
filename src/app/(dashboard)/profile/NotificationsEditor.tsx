@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * NotificationsEditor — notification preference toggles (activity +
+ * NotificationsEditor - notification preference toggles (activity +
  * marketing). Split out of page.tsx (Golden Rule file-size split,
  * 2026-07-14).
  *

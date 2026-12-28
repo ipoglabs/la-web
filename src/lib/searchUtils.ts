@@ -1,6 +1,6 @@
 import type { LocationValue } from "@/components/location-picker";
 
-/** Shared cap on saved recent searches — enforced client-side (guest
+/** Shared cap on saved recent searches - enforced client-side (guest
  *  localStorage, via recentSearchesStore) and server-side (saveSearch), so
  *  it holds regardless of which surface a search comes from. */
 export const MAX_RECENT_SEARCHES = 8;
@@ -56,7 +56,7 @@ export interface RawRecentSearch {
 }
 
 /** DB subdocument → client RecentSearch. Location is never persisted server
- *  side (LaSearchBar always saves location: null — the picker's location
+ *  side (LaSearchBar always saves location: null - the picker's location
  *  context lives separately), so it's always null here too. */
 export function mapRecentSearch(raw: RawRecentSearch): RecentSearch {
   return {

@@ -34,7 +34,7 @@ export async function getOrCreateRazorpayCustomer(
     const created = await createRes.json()
 
     if (createRes.ok && created.id) {
-      // New customer — also patch the name immediately in case fail_existing
+      // New customer - also patch the name immediately in case fail_existing
       // returned an existing record with a stale/empty name
       if (created.name !== name && name) {
         await fetch(`${RZP_BASE}/customers/${created.id}`, {

@@ -16,7 +16,7 @@ export function computeEarliestMissingStep(state: any): StepKey | null {
   // must have details to proceed beyond details
   if (!hasText(state.name) || !hasText(state.description)) return "details";
 
-  // Photos are optional — no check for upload-photo.
+  // Photos are optional - no check for upload-photo.
 
   // must have location to proceed beyond pick-location
   const addr = state.location?.address;

@@ -30,7 +30,7 @@ export default async function CountryContextPocPage() {
           </h1>
           <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
             Demonstrates IP-based auto-detection with a manual fallback. Country is stored
-            in a cookie and enforced globally — no route is accessible until it resolves.
+            in a cookie and enforced globally - no route is accessible until it resolves.
           </p>
         </div>
 
@@ -67,7 +67,7 @@ export default async function CountryContextPocPage() {
           </div>
         ) : (
           <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-6">
-            <p className="text-sm text-destructive">No country detected — should not happen if middleware is running.</p>
+            <p className="text-sm text-destructive">No country detected - should not happen if middleware is running.</p>
           </div>
         )}
 

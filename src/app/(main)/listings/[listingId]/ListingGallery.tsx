@@ -19,7 +19,7 @@ interface ListingGalleryProps {
   badge?: string;
   /**
    * Iconised spec strip shown below the price.
-   * Value from Listing.detailsLabel — e.g. "3 BEDS • 2 BATHS • APARTMENT"
+   * Value from Listing.detailsLabel - e.g. "3 BEDS • 2 BATHS • APARTMENT"
    */
   detailsLabel?: string;
 }
@@ -43,23 +43,23 @@ export default function ListingGallery({ images, badge, price, priceSuffix, titl
   async function handleShare() {
     const url = window.location.href;
 
-    // Web Share API — pops native OS share sheet (WhatsApp, Telegram, iMessage, copy link, etc.)
+    // Web Share API - pops native OS share sheet (WhatsApp, Telegram, iMessage, copy link, etc.)
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({ title, url });
       } catch {
-        // User cancelled or share failed — swallow silently
+        // User cancelled or share failed - swallow silently
       }
       return;
     }
 
-    // Desktop fallback — copy link to clipboard
+    // Desktop fallback - copy link to clipboard
     try {
       await navigator.clipboard.writeText(url);
       setShareState("copied");
       shareTimerRef.current = setTimeout(() => setShareState("idle"), 2000);
     } catch {
-      // Clipboard not available — nothing to do
+      // Clipboard not available - nothing to do
     }
   }
 
@@ -104,7 +104,7 @@ export default function ListingGallery({ images, badge, price, priceSuffix, titl
           )}
         </button>
 
-        {/* Favourite — wired to useFavouritesStore; header badge updates automatically */}
+        {/* Favourite - wired to useFavouritesStore; header badge updates automatically */}
         <button
           type="button"
           aria-label={saved ? "Remove from favourites" : "Save to favourites"}

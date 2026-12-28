@@ -1,16 +1,16 @@
 /**
  * app/api/reports/route.ts
  *
- * POST /api/reports — submit a new ad report
+ * POST /api/reports - submit a new ad report
  *
  * Request body: ReportAdPayload (see components/report-ad/types.ts)
  *
  * Responses:
- *   201 { ticketId }              — report created
- *   400 { error, fields? }        — validation error
- *   409 { error }                 — reporter already has an active report for this ad
- *   429 { error }                 — IP rate limit exceeded (max 10/hr)
- *   500 { error }                 — unexpected server error
+ *   201 { ticketId }              - report created
+ *   400 { error, fields? }        - validation error
+ *   409 { error }                 - reporter already has an active report for this ad
+ *   429 { error }                 - IP rate limit exceeded (max 10/hr)
+ *   500 { error }                 - unexpected server error
  *
  * TODO [INTEGRATION]: Replace IP-based rate limiting with a proper
  *   solution (e.g. Upstash Redis + @upstash/ratelimit) for production.
@@ -120,12 +120,12 @@ export async function POST(req: NextRequest) {
 
     await dbConnect();
 
-    // Never trust a client-supplied reporterId — always derive it from the
+    // Never trust a client-supplied reporterId - always derive it from the
     // real session, same as every other identity field in this app.
     const session = await getAuthUser();
     const reporterId: string | null = session?.id ?? null;
 
-    // Duplicate check — reporter already has an active report for this ad
+    // Duplicate check - reporter already has an active report for this ad
     if (reporterId) {
       const existing = await AdReport.findOne({
         reporterId,
@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
       ticketId = generateTicketId();
     }
 
-    // Boolean(...) rather than a plain `??` default — payload.hideIdentity is
+    // Boolean(...) rather than a plain `??` default - payload.hideIdentity is
     // unvalidated client JSON (see validate()'s `...b` spread below it), so a
     // non-boolean value (e.g. a stray "false" string, which is truthy in JS)
     // must still coerce predictably instead of silently flipping the
@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
     const hideIdentity = Boolean(payload.hideIdentity ?? true);
 
     // Only look up (and store) the reporter's email when they explicitly
-    // consented — ReportAdJourney's identity toggle reuses hideIdentity as
+    // consented - ReportAdJourney's identity toggle reuses hideIdentity as
     // that consent signal (hideIdentity: false = "not anonymous", only
     // reachable for signed-in reporters). Fetched fresh from the User doc
     // rather than trusted from the JWT/session claims.
@@ -178,7 +178,7 @@ export async function POST(req: NextRequest) {
       details:       payload.details ?? "",
     });
 
-    // Guests report anonymously (reporterId: null) by design — nothing to
+    // Guests report anonymously (reporterId: null) by design - nothing to
     // log against for them, only signed-in reporters get an audit entry.
     if (reporterId) {
       await logActivity(reporterId, "AD_REPORTED", { title: payload.adTitle });

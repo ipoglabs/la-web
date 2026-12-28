@@ -15,7 +15,7 @@ export function normalizeCategory(uiCategory: string) {
   return m[key] || key.toLowerCase();
 }
 
-// Aliases are namespaced per category — the same raw subcategory string
+// Aliases are namespaced per category - the same raw subcategory string
 // (e.g. "accessories") can mean different things in different categories,
 // so a single flat table is unsafe (see: Pets > Accessories used to resolve
 // to Vehicles' "parts" bucket).

@@ -1,5 +1,5 @@
 /**
- * LaSelect — la design system select
+ * LaSelect - la design system select
  * Native <select> with the same look-and-feel as LaInput.
  *
  * ─────────────────────────────────────────────────────────────

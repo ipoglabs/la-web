@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Login snippet — two-step identifier (email/phone) then password.
+ * Login snippet - two-step identifier (email/phone) then password.
  * Replace the mock auth/google handlers with real integrations in production.
  */
 
@@ -23,8 +23,8 @@ import { isValidEmail, isValidPhone } from "@/lib/validation";
 import { IconGoogle } from "@/components/icons/inline";
 import { toast } from "@/components/ui/sonner";
 
-// ─── INTEGRATION ① — Email / Phone + Password Auth ──────────────────────────
-// Illustrative only — the real app's login flow is passwordless (OTP/magic
+// ─── INTEGRATION ① - Email / Phone + Password Auth ──────────────────────────
+// Illustrative only - the real app's login flow is passwordless (OTP/magic
 // link/OAuth via /api/auth/resolve-identity, see (auth)/login/MethodStep.tsx).
 // Replace with your real auth call if you actually need password auth:
 //   Next-Auth  → signIn("credentials", { identifier, password, redirect: false })
@@ -40,7 +40,7 @@ async function mockAuthenticate(
   return { ok: false, error: "Incorrect password. Try 123456 for the demo." };
 }
 
-// ─── INTEGRATION ② — Google / Social OAuth ────────────────────────────────
+// ─── INTEGRATION ② - Google / Social OAuth ────────────────────────────────
 // Replace with: signIn("google", { callbackUrl: POST_LOGIN_ROUTE })
 async function mockGoogleLogin(): Promise<void> {
   await new Promise((r) => setTimeout(r, 800));
@@ -118,7 +118,7 @@ function LoginForm({ className, ...props }: React.ComponentProps<"div">) {
 
     if (result.ok) {
       toast("Welcome back! Signing you in…");
-      // ─── INTEGRATION ③ — Post-login redirect ────────────────────────────
+      // ─── INTEGRATION ③ - Post-login redirect ────────────────────────────
       // Replace "/" with your post-login route, e.g. "/dashboard"
       router.push("/");
     } else {
@@ -132,7 +132,7 @@ function LoginForm({ className, ...props }: React.ComponentProps<"div">) {
     setGoogleLoading(true);
     await mockGoogleLogin();
     setGoogleLoading(false);
-    toast("Google login — wire up your OAuth provider.");
+    toast("Google login - wire up your OAuth provider.");
   }
 
   // ── Error visibility ──────────────────────────────────────────────────────
@@ -276,7 +276,7 @@ function LoginForm({ className, ...props }: React.ComponentProps<"div">) {
               <div className="text-center pb-1">
                 <FieldDescription className="text-md">
                   New user?{" "}
-                  {/* ─── INTEGRATION ⑤ — Sign-up route ─── replace href */}
+                  {/* ─── INTEGRATION ⑤ - Sign-up route ─── replace href */}
                   <a href="/signup" className="font-semibold text-slate-800">Sign up</a>
                 </FieldDescription>
               </div>
@@ -287,7 +287,7 @@ function LoginForm({ className, ...props }: React.ComponentProps<"div">) {
               <Field>
                 <div className="flex items-center justify-between">
                   <FieldLabel htmlFor="password">Password</FieldLabel>
-                  {/* ─── INTEGRATION ⑥ — Forgot-password route ─── replace href */}
+                  {/* ─── INTEGRATION ⑥ - Forgot-password route ─── replace href */}
                   <a href="/forgot-password" className="text-xs text-slate-500 hover:text-slate-800">
                     Forgot password?
                   </a>
@@ -351,7 +351,7 @@ function LoginForm({ className, ...props }: React.ComponentProps<"div">) {
         </CardContent>
       </Card>
 
-      {/* ── Demo hint — remove in production ── */}
+      {/* ── Demo hint - remove in production ── */}
       <p className="text-center text-[11px] text-slate-400">
         Demo: any valid {method} · password <span className="font-mono font-semibold">123456</span>
       </p>

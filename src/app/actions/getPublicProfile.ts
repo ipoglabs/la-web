@@ -1,11 +1,11 @@
 "use server";
 
 /**
- * Public-safe lookup for the `/u/[handle]` public profile page — the real
+ * Public-safe lookup for the `/u/[handle]` public profile page - the real
  * (non-demo) counterpart to `handle-map.ts`'s hardcoded seller pool. Handle
  * IS the User's `userId` field (there's no separate `handle` field on the
- * schema — see models/user.ts). Deliberately selects a narrow allowlist:
- * never email, phone, dateOfBirth, nationality/residency, savedLocations —
+ * schema - see models/user.ts). Deliberately selects a narrow allowlist:
+ * never email, phone, dateOfBirth, nationality/residency, savedLocations -
  * unlike getCurrentUser.ts, this result is served to anyone, logged in or
  * not.
  */
@@ -37,16 +37,16 @@ export type PublicReview = {
 
 export type PublicProfile = {
   userId: string; // the /u/[handle] slug
-  // Real Mongo ObjectId (as a string) — never derivable from `userId` above.
+  // Real Mongo ObjectId (as a string) - never derivable from `userId` above.
   // Needed client-side so "Send a message" can start a real conversation via
   // POST /api/conversations, which requires the recipient's actual `_id`.
   id: string;
   name: string;
   avatar: string;
-  // Public-facing "hats worn" badges — from the Roles editor's roles[] +
+  // Public-facing "hats worn" badges - from the Roles editor's roles[] +
   // customRole (see models/user.ts), formatted with any specialty attached
   // (e.g. "Agent / Broker · Real Estate Agent"). Falls back to BASE_ROLE's
-  // label ("Individual") when the user hasn't picked any explicit roles —
+  // label ("Individual") when the user hasn't picked any explicit roles -
   // same convention as ProfilePageScreen's buildDisplayedRoleBadges.
   roleLabels: string[];
   tagline: string;
@@ -100,7 +100,7 @@ export async function getPublicProfileByHandle(
   ]);
 
   // Every post here already belongs to this one seller (query above is
-  // ownerId-scoped), so posts.length IS their real active-listing count —
+  // ownerId-scoped), so posts.length IS their real active-listing count -
   // no extra aggregation needed, unlike the batched lookup other callers of
   // mapPostToListing need (see lib/postActiveListingsCount.ts).
   const listings = posts.map((post) => mapPostToListing(post as LeanPost, ownerUser, posts.length));

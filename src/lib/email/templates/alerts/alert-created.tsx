@@ -1,5 +1,5 @@
 // ── Alert Created Template ────────────────────────────────────────────────────
-// Sent immediately when a user saves a new alert — confirms what they'll be
+// Sent immediately when a user saves a new alert - confirms what they'll be
 // notified about and on which channel(s). Distinct from ALERT_MATCH (sent
 // later, once a matching listing is actually found).
 // Plain text fallback: alertCreatedText()
@@ -40,7 +40,7 @@ export function AlertCreatedEmail(data: AlertCreatedData): string {
 <div style="${s({ marginBottom: 16 })}">
   <span style="${s({ display: "inline-block", backgroundColor: "#dcfce7", color: "#166534", ...emailText.badge, padding: "4px 12px", borderRadius: 100, border: "1px solid #86efac" })}">✅ Alert Created</span>
 </div>
-<h1 style="${s({ ...emailText.h1, margin: "0 0 10px" })}">You&#39;re all set — we&#39;ll ping you</h1>
+<h1 style="${s({ ...emailText.h1, margin: "0 0 10px" })}">You&#39;re all set - we&#39;ll ping you</h1>
 <p style="${s({ ...emailText.body, margin: "0 0 20px" })}">Your alert <strong>${esc(data.alertName)}</strong> is now live. We&#39;ll notify you the moment a matching listing goes up.</p>
 <table style="${s({ width: "100%", borderCollapse: "collapse", marginBottom: 28, borderTop: "1px solid #e2e8f0", borderBottom: "1px solid #e2e8f0" })}">
   ${detailRows}
@@ -48,9 +48,9 @@ export function AlertCreatedEmail(data: AlertCreatedData): string {
 <div style="${s({ textAlign: "center", marginBottom: 28 })}">
   ${emailButton("Manage Your Alerts", esc(fullUrl))}
 </div>
-<p style="${s({ ...emailText.disclaimer, margin: 0 })}">Didn&#39;t create this alert, or want to change it? <a href="${fullUrl}" style="${s(emailText.link)}">Manage your alerts</a> — you can pause or delete it anytime.</p>
+<p style="${s({ ...emailText.disclaimer, margin: 0 })}">Didn&#39;t create this alert, or want to change it? <a href="${fullUrl}" style="${s(emailText.link)}">Manage your alerts</a> - you can pause or delete it anytime.</p>
 `;
-  return baseEmail(content, `Your alert "${data.alertName}" is live — we'll notify you about new matches`);
+  return baseEmail(content, `Your alert "${data.alertName}" is live - we'll notify you about new matches`);
 }
 
 export function alertCreatedText(data: AlertCreatedData): string {

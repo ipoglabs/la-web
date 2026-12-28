@@ -3,7 +3,7 @@ import { serviceMode } from "./shared";
 
 // Reworked subs' option values are what their post forms save
 // (posting/form-schema/defaults/services.ts), matched in lib/postFilterQuery.ts.
-// Each list covers every market — lib/listing-filters.ts trims it per country.
+// Each list covers every market - lib/listing-filters.ts trims it per country.
 
 export const services: MainCategory = {
   id: "services",

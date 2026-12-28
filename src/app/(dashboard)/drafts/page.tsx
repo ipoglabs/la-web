@@ -1,5 +1,5 @@
 /**
- * /drafts — unfinished ads the seller saved from the post Review page
+ * /drafts - unfinished ads the seller saved from the post Review page
  * ("Save as draft"). Each is kept for 30 days after its last save. The page
  * owns auth + the data fetch; DraftsClient.tsx renders the list and resumes
  * a draft back into the post form.

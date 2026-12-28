@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const MAX_NUMBERS = 3;
 const LABELS = ["Primary", "Secondary 1", "Secondary 2"] as const;
 const MIN_DIGITS = 5;
-// Countries shown in the picker — update here to change across the whole component
+// Countries shown in the picker - update here to change across the whole component
 const ALLOWED_COUNTRIES: string[] = ["SG", "IN", "GB"];
 
 type Stage = "enter-phone" | "verify-otp" | "summary";
@@ -25,15 +25,15 @@ interface VerifiedEntry {
 }
 
 /**
- * Phone OTP v2 — same flow as PhoneOtpCard but uses PhoneNumberInput
+ * Phone OTP v2 - same flow as PhoneOtpCard but uses PhoneNumberInput
  * (SVG flags + searchable country picker) instead of native <select>.
  *
  * Stages: enter-phone → verify-otp → summary
  * Supports up to 3 numbers (1 primary + 2 secondary).
  *
  * ## API integration points
- * 1. `handleSend`       — call your "send OTP" endpoint here
- * 2. `handleOtpComplete` — call your "verify OTP" endpoint here
+ * 1. `handleSend`       - call your "send OTP" endpoint here
+ * 2. `handleOtpComplete` - call your "verify OTP" endpoint here
  *
  * ## Customisation
  * - Change which countries appear: edit `ALLOWED_COUNTRIES` at the top of this file

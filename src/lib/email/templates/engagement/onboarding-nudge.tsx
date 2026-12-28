@@ -15,14 +15,14 @@ const CONFIG = {
     intro:
       "Thousands of buyers in your area are browsing LokalAds right now. Your first listing could sell today!",
     sub: "It only takes 2 minutes to create a listing.",
-    preview: "Thousands of buyers are waiting — post your first listing today!",
+    preview: "Thousands of buyers are waiting - post your first listing today!",
   },
   3: {
-    heading: "Don't miss out — buyers are searching now",
+    heading: "Don't miss out - buyers are searching now",
     intro:
       "You're one step away from reaching buyers near you. Listings on LokalAds get views within hours of going live.",
     sub: "Sellers who post their first listing within 3 days see 40% more early views.",
-    preview: "Buyers near you are searching — post your listing before they find someone else.",
+    preview: "Buyers near you are searching - post your listing before they find someone else.",
   },
 } as const;
 
@@ -68,9 +68,9 @@ export function onboardingNudgeText(data: OnboardingNudgeData): string {
     cfg.sub,
     "",
     "Why LokalAds?",
-    "- Local reach — Connect with buyers in your city",
-    "- Fast & free — Post in under 2 minutes, no fees",
-    "- Safe & secure — Verified profiles, in-app chat",
+    "- Local reach - Connect with buyers in your city",
+    "- Fast & free - Post in under 2 minutes, no fees",
+    "- Safe & secure - Verified profiles, in-app chat",
     "",
     `Post your first listing: ${APP_URL}/post`,
   ].join("\n");

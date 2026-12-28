@@ -22,12 +22,12 @@ export default function AppleSuccessPage() {
         }
         // Toast survives the router.push() below (<Toaster/> lives in the
         // root layout) so the success moment is still visible after the
-        // confetti burst itself gets cut off — see resolveIdentity.ts's
+        // confetti burst itself gets cut off - see resolveIdentity.ts's
         // identical pairing for the OTP/magic-link sign-in path.
         const firstName = data.user?.fullName?.trim().split(/\s+/)[0];
         toast.success(firstName ? `Welcome, ${firstName}!` : "Signed in successfully!");
       } catch {
-        // session cookie is already set — user can still navigate
+        // session cookie is already set - user can still navigate
       }
 
       await celebrate();

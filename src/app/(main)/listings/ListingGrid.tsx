@@ -30,9 +30,9 @@ function SkeletonCard() {
 interface ListingGridProps {
   items: MockListing[];
   desktopFilterOpen?: boolean;
-  /** True while results are loading — renders skeleton instead of real cards */
+  /** True while results are loading - renders skeleton instead of real cards */
   isLoading?: boolean;
-  /** Human-readable context shown above skeleton — "Searching 'flat' in Property…" */
+  /** Human-readable context shown above skeleton - "Searching 'flat' in Property…" */
   loadingContext?: string;
 }
 
@@ -47,7 +47,7 @@ export default function ListingGrid({
     desktopFilterOpen ? "lg:grid-cols-4" : "lg:grid-cols-5"
   );
 
-  // ── Favourites — wired to store so hearts persist and header badge updates ──
+  // ── Favourites - wired to store so hearts persist and header badge updates ──
   const favItems = useFavouritesStore((s) => s.items);
   const addFav   = useFavouritesStore((s) => s.add);
   const removeFav = useFavouritesStore((s) => s.remove);
@@ -104,7 +104,7 @@ export default function ListingGrid({
                     title:         item.title,
                     detailsLabel:  item.detailsLabel,
                     locationLabel: item.locationLabel,
-                    // postedAt is ISO string in Listing — store expects unix ms
+                    // postedAt is ISO string in Listing - store expects unix ms
                     postedAt:      new Date(item.postedAt).getTime(),
                     status:        item.status,
                   });

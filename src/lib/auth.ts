@@ -17,14 +17,14 @@ export type SessionPayload = {
   id?: string;
   email?: string;
   // Self-declared "how I participate" identity carried in the JWT purely for
-  // display convenience — never a permission claim. Real admin access is
+  // display convenience - never a permission claim. Real admin access is
   // decided server-side per-request against a fixed allowlist, never trusted
   // from a token. See lib/admin.ts.
   publicRole?: string;
   username?: string;
   primaryNumber?: string;
   sub?: string;
-  /** Opaque per-device session id — see `models/session.ts` / `lib/userSession.ts`. */
+  /** Opaque per-device session id - see `models/session.ts` / `lib/userSession.ts`. */
   sid?: string;
 };
 
@@ -109,7 +109,7 @@ export const getSession = cache(async (): Promise<SessionPayload | null> => {
   }
 });
 
-/** Signs the caller out of THIS device only — revokes its Session record
+/** Signs the caller out of THIS device only - revokes its Session record
  *  (so it drops off the account-settings Devices list and its JWT stops
  *  validating even though the token itself hasn't expired yet) then clears
  *  the cookies. */
@@ -124,7 +124,7 @@ export async function clearSession() {
         await connectDB();
         await Session.updateOne({ sessionId: payload.sid }, { $set: { revokedAt: new Date() } });
       } catch {
-        // Best-effort — cookie clearing below still signs the browser out.
+        // Best-effort - cookie clearing below still signs the browser out.
       }
     }
   }

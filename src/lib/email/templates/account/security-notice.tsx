@@ -1,7 +1,7 @@
 // ── Security Notice Template ──────────────────────────────────────────────────
 // Covers two security confirmation events:
-//   signed_out_all — user chose "sign out of all devices"
-//   device_trusted  — user explicitly marked a device as trusted
+//   signed_out_all - user chose "sign out of all devices"
+//   device_trusted  - user explicitly marked a device as trusted
 // Plain text fallback: securityNoticeText()
 
 import { baseEmail, s, esc, APP_URL, emailText, emailButton } from "../_base";

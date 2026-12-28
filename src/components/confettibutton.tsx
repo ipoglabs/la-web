@@ -4,7 +4,7 @@ import Confetti from 'react-confetti'
 import { useWindowSize } from 'react-use'
 
 interface ConfettiButtonProps {
-  /** Fires the confetti burst as soon as this mounts — no click needed.
+  /** Fires the confetti burst as soon as this mounts - no click needed.
    *  Pair with `showButton={false}` for a fire-and-forget celebration
    *  (e.g. registration/login success) rather than a persistent button. */
   autoFire?: boolean
@@ -23,7 +23,7 @@ export default function ConfettiButton({
 }: ConfettiButtonProps) {
   const { width, height } = useWindowSize()
   // Seeded from `autoFire` at mount time (this component is meant to be
-  // mounted fresh per burst — see `showButton={false}` usage), so the
+  // mounted fresh per burst - see `showButton={false}` usage), so the
   // effect below only ever needs to manage the auto-stop timer, never an
   // initial setState (avoids the cascading-render lint rule).
   const [fire, setFire] = useState(autoFire)
@@ -49,7 +49,7 @@ export default function ConfettiButton({
           recycle={false}
           numberOfPieces={numberOfPieces}
           // react-confetti ramps particle count in gradually over
-          // `tweenDuration` (defaults to 5000ms) — far longer than the
+          // `tweenDuration` (defaults to 5000ms) - far longer than the
           // ~1.2-2s window autoFire callers actually keep this mounted for,
           // so the burst barely gets going before being cut off. Force a
           // fast ramp so the full piece count is visible almost immediately.

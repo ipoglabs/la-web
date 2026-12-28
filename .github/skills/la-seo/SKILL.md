@@ -4,7 +4,7 @@ description: "Use when implementing SEO in LokalAds poc-next: metadata API, href
 argument-hint: "What you are implementing (e.g. 'Add metadata to listing page', 'Generate sitemap', 'JSON-LD for listing', 'hreflang setup')"
 ---
 
-# LokalAds — SEO Guide
+# LokalAds - SEO Guide
 
 > For: Any developer implementing SEO in poc-next.
 > URL strategy deep-dive: `md/architecture/seo-url-strategy.md`
@@ -12,26 +12,26 @@ argument-hint: "What you are implementing (e.g. 'Add metadata to listing page', 
 
 ---
 
-## The Big Picture — Current POC vs Production SEO
+## The Big Picture - Current POC vs Production SEO
 
-> Updated: 2026-07-09 — hreflang, sitemaps, and JSON-LD are implemented in the POC (on the cookie-routed URLs). Only the URL structure itself (country prefix) remains a POC→PROD gap.
+> Updated: 2026-07-09 - hreflang, sitemaps, and JSON-LD are implemented in the POC (on the cookie-routed URLs). Only the URL structure itself (country prefix) remains a POC→PROD gap.
 
 | | POC (now) | Production (target) |
 |---|---|---|
-| URL structure | `lokalads.com/listings/...` + cookie for country | `lokalads.com/in/listings/...` — country in URL |
-| Google indexing | Single version — Google can't see country content | Three distinct, indexable versions per market |
+| URL structure | `lokalads.com/listings/...` + cookie for country | `lokalads.com/in/listings/...` - country in URL |
+| Google indexing | Single version - Google can't see country content | Three distinct, indexable versions per market |
 | hreflang | ✅ Implemented on `[country]/listings/page.tsx` (alternates for in/gb/sg) | Re-point alternates at country-prefixed URLs |
 | Sitemaps | ✅ `sitemap.ts` index + `sitemap-in.xml`/`sitemap-gb.xml`/`sitemap-sg.xml` route handlers | Same structure, real country-prefixed URLs |
 | Structured data | ✅ JSON-LD `Product` + `BreadcrumbList` on `(main)/listings/[listingId]/page.tsx` | Same, on country-prefixed page |
-| robots.ts | ✅ Implemented — literal per-route disallow list + AI scraper block | Update `allow`/`disallow` to real country-prefixed paths |
+| robots.ts | ✅ Implemented - literal per-route disallow list + AI scraper block | Update `allow`/`disallow` to real country-prefixed paths |
 
 **This skill covers both:** the SEO primitives already implemented (metadata, hreflang, sitemaps, JSON-LD, robots, Core Web Vitals) and what still changes during the POC→PROD URL migration.
 
 ---
 
-## Next.js 16 Metadata API — The Only Way
+## Next.js 16 Metadata API - The Only Way
 
-Use `generateMetadata()` — never add `<head>` tags directly in JSX. Never use `next/head`.
+Use `generateMetadata()` - never add `<head>` tags directly in JSX. Never use `next/head`.
 
 ### Static metadata (simple pages)
 ```typescript
@@ -39,11 +39,11 @@ Use `generateMetadata()` — never add `<head>` tags directly in JSX. Never use 
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About LokalAds — Classifieds Done Right",
+  title: "About LokalAds - Classifieds Done Right",
   description: "LokalAds is a classifieds marketplace for India, UK, and Singapore. Buy, sell, and discover locally.",
   openGraph: {
     title: "About LokalAds",
-    description: "Classifieds Done Right — India · UK · Singapore",
+    description: "Classifieds Done Right - India · UK · Singapore",
     url: "https://lokalads.com/about",
     siteName: "LokalAds",
     type: "website",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 ```
 
-### Dynamic metadata (listing detail page — most important)
+### Dynamic metadata (listing detail page - most important)
 ```typescript
 // src/app/(main)/listings/[listingId]/page.tsx  (POC)
 // src/app/[country]/listings/[slug]/page.tsx     (PROD)
@@ -63,7 +63,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { listingId } = await params;
-  // Fetch listing — use your data fetching pattern
+  // Fetch listing - use your data fetching pattern
   const listing = await getListingById(listingId);
 
   if (!listing) {
@@ -97,10 +97,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 ### Title template (root layout)
 ```typescript
-// src/app/layout.tsx — set once, all pages inherit
+// src/app/layout.tsx - set once, all pages inherit
 export const metadata: Metadata = {
   title: {
-    default: "LokalAds — Buy & Sell Locally",
+    default: "LokalAds - Buy & Sell Locally",
     template: "%s | LokalAds",    // page title becomes: "Page Title | LokalAds"
   },
   description: "The classifieds marketplace for India, United Kingdom, and Singapore.",
@@ -110,7 +110,7 @@ export const metadata: Metadata = {
 
 ---
 
-## hreflang — Multi-Market Implementation
+## hreflang - Multi-Market Implementation
 
 Every country-scoped page must declare its alternates. This tells Google which version is for which market.
 
@@ -143,7 +143,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 ```
 
-> **Note:** Only include hreflang for a country if that listing exists in that market. Country-specific listings only need canonical — no alternates.
+> **Note:** Only include hreflang for a country if that listing exists in that market. Country-specific listings only need canonical - no alternates.
 
 ### On country home pages (PROD)
 ```typescript
@@ -170,7 +170,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 ---
 
-## JSON-LD Structured Data — Listing Detail Page
+## JSON-LD Structured Data - Listing Detail Page
 
 Structured data helps Google understand listing content and can produce rich results (price, image, availability in search).
 
@@ -234,11 +234,11 @@ function BreadcrumbJsonLd({ listing }: { listing: Listing }) {
 }
 ```
 
-Place both in the page's Server Component — not in a client component.
+Place both in the page's Server Component - not in a client component.
 
 ---
 
-## Sitemap — Country-Scoped Structure
+## Sitemap - Country-Scoped Structure
 
 ### Target structure (PROD)
 ```
@@ -262,7 +262,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 }
 ```
 
-> **Already implemented** — see `src/app/sitemap.ts` (index) and `src/app/sitemap-in.xml/route.ts`, `sitemap-gb.xml/route.ts`, `sitemap-sg.xml/route.ts` (dotted folder names, not `sitemap-in/route.ts`). Shared per-country logic lives in `lib/seo/sitemap-country.ts`. Use these as the reference pattern rather than writing a new one from scratch.
+> **Already implemented** - see `src/app/sitemap.ts` (index) and `src/app/sitemap-in.xml/route.ts`, `sitemap-gb.xml/route.ts`, `sitemap-sg.xml/route.ts` (dotted folder names, not `sitemap-in/route.ts`). Shared per-country logic lives in `lib/seo/sitemap-country.ts`. Use these as the reference pattern rather than writing a new one from scratch.
 
 ```typescript
 // src/app/sitemap-in.xml/route.ts  ← per-country dynamic sitemap (real path)
@@ -293,12 +293,12 @@ export async function GET() {
 
 ---
 
-## robots.ts — Current Implementation
+## robots.ts - Current Implementation
 
-`src/app/robots.ts` is fully implemented and matches the actual route structure — copy it as the reference:
+`src/app/robots.ts` is fully implemented and matches the actual route structure - copy it as the reference:
 
 ```typescript
-// src/app/robots.ts — already implemented
+// src/app/robots.ts - already implemented
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -311,7 +311,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: ["/in/", "/gb/", "/sg/"],
         disallow: [
           "/design-system/", "/snippets/", "/unsupported/", "/api/",
-          // (dashboard) route group adds NO "/dashboard/" URL prefix in this app —
+          // (dashboard) route group adds NO "/dashboard/" URL prefix in this app -
           // a blanket "/dashboard/" disallow would not block these, so each is listed:
           "/chat", "/favourites", "/myads", "/profile",
           "/switch-country", "/delete-account", "/donation-history",
@@ -324,43 +324,43 @@ export default function robots(): MetadataRoute.Robots {
 }
 ```
 
-**`SITE_URL`** is a shared constant in `lib/constants.ts` (reads `NEXT_PUBLIC_APP_URL`) — never hardcode `https://lokalads.com` in new SEO code, import `SITE_URL` instead.
+**`SITE_URL`** is a shared constant in `lib/constants.ts` (reads `NEXT_PUBLIC_APP_URL`) - never hardcode `https://lokalads.com` in new SEO code, import `SITE_URL` instead.
 
 ### POC→PROD update needed
 When the country-prefixed URL migration happens, replace the individual dashboard-route disallow entries with whatever the equivalent country-prefixed paths become (they may still need per-route entries if the route group still adds no prefix).
 
 ---
 
-## Core Web Vitals — Classifieds-Specific Rules
+## Core Web Vitals - Classifieds-Specific Rules
 
-### LCP (Largest Contentful Paint) — listing images are the culprit
+### LCP (Largest Contentful Paint) - listing images are the culprit
 ```tsx
-// Hero image on listing detail page — always priority
+// Hero image on listing detail page - always priority
 <Image
   src={listing.images[0].src}
   alt={listing.images[0].alt}
-  priority            // ← preloads the first image — critical for LCP
+  priority            // ← preloads the first image - critical for LCP
   fill
   sizes="(max-width: 768px) 100vw, 60vw"
 />
 
-// Thumbnail images on listing cards — never priority (below fold)
+// Thumbnail images on listing cards - never priority (below fold)
 <Image
   src={listing.images[0].src}
   alt={listing.title}
   sizes="(max-width: 640px) 50vw, 25vw"
-  // no priority — let browser decide
+  // no priority - let browser decide
 />
 ```
 
-### CLS (Cumulative Layout Shift) — filter panels and image carousels
+### CLS (Cumulative Layout Shift) - filter panels and image carousels
 ```tsx
-// Always declare aspect ratio on image containers — never let images reflow
+// Always declare aspect ratio on image containers - never let images reflow
 <div className="relative aspect-[4/3] w-full">    // ← locks the space before image loads
   <Image src={...} fill />
 </div>
 
-// Filter panel opening — use CSS transitions, never mount/unmount
+// Filter panel opening - use CSS transitions, never mount/unmount
 // Use height: auto with max-height transition, not display:none → display:block
 ```
 
@@ -378,10 +378,10 @@ The current POC uses cookie-based country detection with no country in the URL. 
 - [ ] Add `[country]` dynamic segment to all product routes
 - [ ] Update middleware to validate country URL param + redirect `/` based on cookie
 - [x] Add compound unique index `(countryCode + slug)` to listings (already in schema)
-- [x] Implement `generateMetadata` with `canonical` + `hreflang` on `[country]/listings/page.tsx` — re-point at country-prefixed URLs once the segment is real
+- [x] Implement `generateMetadata` with `canonical` + `hreflang` on `[country]/listings/page.tsx` - re-point at country-prefixed URLs once the segment is real
 - [x] Add `metadataBase` to root `layout.tsx`
-- [x] Create `sitemap.ts` (index) + `sitemap-{in,gb,sg}.xml/route.ts` per market — update URLs once country prefix lands
-- [x] `robots.ts` implemented with AI-scraper block — update `disallow` entries once country prefix lands
+- [x] Create `sitemap.ts` (index) + `sitemap-{in,gb,sg}.xml/route.ts` per market - update URLs once country prefix lands
+- [x] `robots.ts` implemented with AI-scraper block - update `disallow` entries once country prefix lands
 - [x] Add JSON-LD `Product` + `BreadcrumbList` to listing detail page
 - [ ] Add JSON-LD `WebSite` + `SearchAction` to home page (enables Google Sitelinks Search Box)
 - [ ] 301 redirect old POC URLs → new country-prefixed URLs (middleware)
@@ -390,25 +390,25 @@ The current POC uses cookie-based country detection with no country in the URL. 
 
 ---
 
-## Pages That Must Never Be Indexed — Already Handled
+## Pages That Must Never Be Indexed - Already Handled
 
 | Route | Mechanism |
 |---|---|
 | `/design-system/*` | `X-Robots-Tag: noindex` header in `next.config.ts` **+** `robots.ts` disallow |
 | `/snippets/*` | Same (both header and disallow) |
-| `/unsupported` | `robots.ts` disallow only — **no** `X-Robots-Tag` header (only `/design-system` and `/snippets` get the header in `next.config.ts`) |
+| `/unsupported` | `robots.ts` disallow only - **no** `X-Robots-Tag` header (only `/design-system` and `/snippets` get the header in `next.config.ts`) |
 | `/api/*` | `robots.ts` disallow |
-| `/chat`, `/favourites`, `/myads`, `/profile`, `/switch-country`, `/delete-account`, `/donation-history` | `robots.ts` disallow, listed individually (no `/dashboard/` URL prefix exists to block as a group) — also auth-protected |
+| `/chat`, `/favourites`, `/myads`, `/profile`, `/switch-country`, `/delete-account`, `/donation-history` | `robots.ts` disallow, listed individually (no `/dashboard/` URL prefix exists to block as a group) - also auth-protected |
 
-No action needed — already implemented.
+No action needed - already implemented.
 
 ---
 
-## How This Skill Evolves — Self-Update Protocol
+## How This Skill Evolves - Self-Update Protocol
 
-> **This file is a living document. Copilot updates it automatically — no instruction from the owner needed.**
+> **This file is a living document. Copilot updates it automatically - no instruction from the owner needed.**
 
-### Triggers — update this file when any of these happen
+### Triggers - update this file when any of these happen
 - A new product route is added that needs metadata (`generateMetadata` pattern)
 - The POC→PROD URL migration is executed (cookie → subdirectory routing)
 - A new JSON-LD schema type is used on a page
@@ -420,12 +420,12 @@ No action needed — already implemented.
 - The owner confirms an SEO priority or decision that wasn't previously documented
 
 ### How to update
-1. Edit the relevant section directly — keep it concise
-2. Replace outdated patterns — never leave contradictions
-3. Add a `> Updated: YYYY-MM-DD — [what changed and why]` note at the top of the changed section
+1. Edit the relevant section directly - keep it concise
+2. Replace outdated patterns - never leave contradictions
+3. Add a `> Updated: YYYY-MM-DD - [what changed and why]` note at the top of the changed section
 4. Also update `md/architecture/seo-url-strategy.md` if the URL strategy changes
 
 ### What NOT to add
-- Unconfirmed decisions — mark as `[PROPOSED]` if uncertain, confirm before merging into rules
-- One-off patterns that don't generalise — if it happened once, it's not a convention yet
+- Unconfirmed decisions - mark as `[PROPOSED]` if uncertain, confirm before merging into rules
+- One-off patterns that don't generalise - if it happened once, it's not a convention yet
 - Anything the owner has explicitly said NOT to do

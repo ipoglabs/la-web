@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * /snippets/report-ad — Demo page
+ * /snippets/report-ad - Demo page
  *
  * Shows the Report Ad journey trigger in context:
  *   • The Ad ID + Report banner (copied from the listing detail page)
@@ -20,7 +20,7 @@ import type { ReportAdPayload, ReportAdTarget } from "@/components/report-ad";
 
 const DEMO_TARGET: ReportAdTarget = {
   adId:        "10109",
-  title:       "2BR Apartment for Rent in Orchard Road — Fully Furnished",
+  title:       "2BR Apartment for Rent in Orchard Road - Fully Furnished",
   thumbnail:   "/img/img1.jpg",
   sellerName:  "Sarah Tan",
   location:    "Orchard Road, Singapore",
@@ -58,7 +58,7 @@ export default function ReportAdSnippetPage() {
             This is the exact component that appears at the bottom of the listing detail page.
           </p>
 
-          {/* Ad ID + Report row — copied from ListingDetailPage */}
+          {/* Ad ID + Report row - copied from ListingDetailPage */}
           <div className="bg-white px-4 py-3.5 border border-slate-200 rounded-xl flex items-center gap-3 shadow-sm">
             <p className="text-sm text-slate-500 flex-1">
               Ad ID: <span className="font-semibold text-slate-800">{DEMO_TARGET.adId}</span>

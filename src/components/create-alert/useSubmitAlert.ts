@@ -6,7 +6,7 @@ import { createAlert } from "@/app/actions/createAlert";
 import type { AlertPayload } from "./types";
 
 /** Shared onSubmit wiring for every CreateAlertDialog/CreateAlertBanner
- * render site — calls the real createAlert action, surfaces success/failure
+ * render site - calls the real createAlert action, surfaces success/failure
  * via toast, and re-throws on failure so CreateAlertJourney's handleSubmit
  * keeps the user on step 2 instead of advancing to the "done" step. */
 export function useSubmitAlert() {
@@ -29,6 +29,6 @@ export function useSubmitAlert() {
       throw new Error(result.error);
     }
 
-    toast.success("Alert created — we'll notify you about new matches.");
+    toast.success("Alert created - we'll notify you about new matches.");
   };
 }

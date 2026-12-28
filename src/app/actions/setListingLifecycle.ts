@@ -4,12 +4,12 @@
  * setListingLifecycle.ts
  *
  * One action for every seller-triggered ad lifecycle transition on
- * /my-ads — pause/resume/renew/close/delete. Mirrors the transition table
+ * /my-ads - pause/resume/renew/close/delete. Mirrors the transition table
  * from md/api-contracts/myads.md (la-design-aug14, PATCH /api/listings/[id]/
  * status), adapted to our real Post schema (status/isSuspended, not their
  * hypothetical Listing model).
  *
- * Delete is a soft-delete (status: "deleted") — never a literal Mongo
+ * Delete is a soft-delete (status: "deleted") - never a literal Mongo
  * delete. Every public read path already filters to status:"active"/
  * publicPostFilter(), so a deleted post is already invisible everywhere
  * else with no further changes needed.
@@ -46,7 +46,7 @@ export async function setListingLifecycle(postId: string, action: LifecycleActio
   if (!session?.userId) return { ok: false, error: "Sign in required." };
 
   if (!checkRateLimit(`listing-lifecycle:${session.userId}`, RATE_LIMIT, RATE_WINDOW_MS)) {
-    return { ok: false, error: "Too many requests — please wait a moment and try again." };
+    return { ok: false, error: "Too many requests - please wait a moment and try again." };
   }
 
   await connectDB();
@@ -58,7 +58,7 @@ export async function setListingLifecycle(postId: string, action: LifecycleActio
     return { ok: false, error: "Not allowed." };
   }
 
-  // Same status the seller sees on the card — guarantees the server only
+  // Same status the seller sees on the card - guarantees the server only
   // ever allows a transition the UI actually offered (report-aware).
   const adId = resolvePostId(post as unknown as LeanPost);
   const hasOpenReport = (await getOpenReportAdIds([adId])).has(adId);

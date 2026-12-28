@@ -8,7 +8,7 @@ type StoreState = any;
 
 /**
  * `schema` is the DB-driven form the details step rendered, when the
- * category is on it — its fields are submitted instead of the static
+ * category is on it - its fields are submitted instead of the static
  * posting/config spec, so every field the user saw is sent.
  */
 export function buildPostFormData(data: StoreState, schema?: PostFormSchemaData | null) {

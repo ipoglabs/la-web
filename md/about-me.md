@@ -6,27 +6,27 @@ UX Designer · Mid-level UX/Frontend Developer · Visionary Product Owner / Mana
 ---
 
 ## Design Philosophy
-- **Super simple, straight-forward experience — always.** If it needs explaining, it needs redesigning.
+- **Super simple, straight-forward experience - always.** If it needs explaining, it needs redesigning.
 - Clean, bold aesthetic with strong visual hierarchy
 - No clutter. No clever-for-its-own-sake.
 - Every pixel must earn its place
 - Purposeful, confident design over decorative complexity
-- Intuitive first — the best UX is the one the user never notices
+- Intuitive first - the best UX is the one the user never notices
 
 ---
 
 ## How I Work
 - Think in user journeys, not screens
-- Validate ideas by building — POCs over presentations
+- Validate ideas by building - POCs over presentations
 - Decisions are product decisions, not just design decisions
 - Simple solutions scale. Complex ones break.
 
 ---
 
 ## Code Style
-- Tailwind utility-first — no custom CSS unless unavoidable
+- Tailwind utility-first - no custom CSS unless unavoidable
 - Component-focused, readable over clever
-- Minimal abstractions — only when clearly needed
+- Minimal abstractions - only when clearly needed
 - Ship it clean the first time
 
 ---
@@ -41,5 +41,5 @@ UX Designer · Mid-level UX/Frontend Developer · Visionary Product Owner / Mana
 
 ## Guiding Principle
 > **"Less, but better."**
-> Every decision traces back to that — fewer steps, fewer words, fewer elements,
+> Every decision traces back to that - fewer steps, fewer words, fewer elements,
 > but each one doing its job with complete confidence.

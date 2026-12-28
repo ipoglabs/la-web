@@ -42,7 +42,7 @@ export async function POST(req: Request) {
     const orderPayload: Orders.RazorpayOrderCreateRequestBody = {
       // Razorpay expects the smallest currency unit (paise for INR).
       // `amount` here is rupees as sent from the client (`amountInRupees`),
-      // so it must be multiplied by 100 — this was previously passed
+      // so it must be multiplied by 100 - this was previously passed
       // straight through, sending e.g. 1 paise instead of 100 for a ₹1 donation,
       // which tripped Razorpay's own minimum-amount check.
       amount:   Math.round(amount * 100),

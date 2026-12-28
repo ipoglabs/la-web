@@ -6,15 +6,15 @@ import { ListingsLink } from "@/components/la-blocks/ListingsLink";
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const INDIVIDUALS = [
-  { title: "100% free", body: "Post as many ads as you like. No listing fees, no hidden charges — ever." },
+  { title: "100% free", body: "Post as many ads as you like. No listing fees, no hidden charges - ever." },
   { title: "Reach local buyers", body: "Your ad goes straight to people nearby who are already looking for what you're selling." },
   { title: "Live in minutes", body: "No approval queues. Fill in the details, hit post, and you're live." },
   { title: "Your privacy protected", body: "Your contact details stay hidden until you choose to share them." },
 ];
 
 const BUSINESSES = [
-  { title: "Targeted local visibility", body: "Get seen by the right people in the right area — not random traffic from across the globe." },
-  { title: "Post multiple listings", body: "List your full inventory, all your services, or every vacancy — no caps, no cost." },
+  { title: "Targeted local visibility", body: "Get seen by the right people in the right area - not random traffic from across the globe." },
+  { title: "Post multiple listings", body: "List your full inventory, all your services, or every vacancy - no caps, no cost." },
   { title: "Build your reputation", body: "Collect reviews from real buyers and build a trusted profile that keeps customers coming back." },
   { title: "21 categories", body: "One account covers property, vehicles, jobs, services, and 17 more categories." },
 ];
@@ -49,7 +49,7 @@ export default function WhyPage() {
           Why advertise
         </p>
         <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight max-w-2xl">
-          Whether you're clearing your garage or growing your business — LokalAds works for you.
+          Whether you're clearing your garage or growing your business - LokalAds works for you.
         </h1>
         <p className="mt-4 text-lg text-slate-700 leading-relaxed max-w-2xl">
           Free to post. Easy to use. Trusted by real people in your community.

@@ -36,14 +36,14 @@ interface ListingDetailPageProps {
 }
 
 /**
- * Real DB post first, mock catalog as fallback — lets real posted ads
+ * Real DB post first, mock catalog as fallback - lets real posted ads
  * (id = adsId, or raw Mongo id) resolve here while every existing mock
  * listing URL (id = a slug like "sports-in-gym-01", never a real post's id
  * shape) keeps working unchanged. See resolvePostListingContext's header
  * for why the two can't be told apart in advance without just trying DB
- * first — a mock-slug lookup in Post is just a fast, cheap, indexed miss.
+ * first - a mock-slug lookup in Post is just a fast, cheap, indexed miss.
  */
-// cache() dedupes within one request — generateMetadata and the page body
+// cache() dedupes within one request - generateMetadata and the page body
 // below both call this with the same listingId; without this, the real-DB
 // path's viewCount increment (getPostByAdsId.ts) would fire twice per visit.
 const resolveContext = cache(async (listingId: string) => {
@@ -83,7 +83,7 @@ export async function generateMetadata({ params }: ListingDetailPageProps): Prom
   };
 }
 
-/** JSON-LD Product schema — helps Google surface price/availability in results. */
+/** JSON-LD Product schema - helps Google surface price/availability in results. */
 function ListingJsonLd({ listing, market, cat }: { listing: Listing; market: CountryCode | null; cat: string }) {
   // Special Offers labels like "20% off" or "Buy 1 Get 1" aren't a price.
   const notAPrice = cat === "special_offers" && /[%a-z]/i.test(listing.priceLabel);
@@ -122,7 +122,7 @@ function ListingJsonLd({ listing, market, cat }: { listing: Listing; market: Cou
   );
 }
 
-/** JSON-LD BreadcrumbList — navigation context for search results. */
+/** JSON-LD BreadcrumbList - navigation context for search results. */
 function BreadcrumbJsonLd({ listing, cat, catLabel }: { listing: Listing; cat: string; catLabel?: string }) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -153,7 +153,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
   const catLabel = CATEGORY_LABELS[cat];
   const subLabel = SUBCATEGORY_LABELS[cat]?.[sub];
 
-  // Own-listing guard — a seller should never see contact CTAs (Email/Call/
+  // Own-listing guard - a seller should never see contact CTAs (Email/Call/
   // ChitChat) on their own ad. See SellerContactGate.tsx for the rationale.
   const session = await getAuthUser();
   const isOwnListing = !!session && session.id === listing.seller.id;
@@ -218,7 +218,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
               <ListingGallery images={images} price={price} priceSuffix={priceSuffix} title={title} favItem={favItem} detailsLabel={detailsLabel} />
             </section>
 
-            {/* Seller — left column / mobile only (sections + CTA strip self-contained) */}
+            {/* Seller - left column / mobile only (sections + CTA strip self-contained) */}
             <SellerContactGate seller={seller} variant="left" isOwnListing={isOwnListing} listingId={id} />
 
             {/* Description */}
@@ -244,7 +244,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
               className={card}
             />
 
-            {/* Map — mobile only */}
+            {/* Map - mobile only */}
             <ListingMap location={location} lat={coordinates.lat} lng={coordinates.lng} className="md:hidden" />
 
             {/* Disclaimer */}
@@ -276,7 +276,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
               />
             </section>
 
-            {/* ChitChat — mobile only. Hidden on your own listing — a seller
+            {/* ChitChat - mobile only. Hidden on your own listing - a seller
                 shouldn't be able to message themselves. */}
             {!isOwnListing && (
               <ChitChat
@@ -316,18 +316,18 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
         </div>
       </div>
 
-      {/* Similar Listings — outside container-app so FeaturedListings can apply its own container + full-width scroll strip */}
+      {/* Similar Listings - outside container-app so FeaturedListings can apply its own container + full-width scroll strip */}
       <SimilarListingsRow cat={cat} sub={sub} excludeId={id} subLabel={subLabel} market={market} />
     </>
   );
 }
 
 // ─── Similar Listings row ────────────────────────────────────────────────────
-// Uses the same FeaturedListings component as the landing page — single scroll row.
-// Real DB posts first (getSimilarPosts — same category, market-scoped),
+// Uses the same FeaturedListings component as the landing page - single scroll row.
+// Real DB posts first (getSimilarPosts - same category, market-scoped),
 // mock catalog as fallback for categories/markets with too little real
 // inventory yet, same "DB first, mock fallback" shape as resolveContext()
-// above. `market` is resolved by resolveContext() from the listing itself —
+// above. `market` is resolved by resolveContext() from the listing itself -
 // no cookie read needed here, it just flows through as a prop.
 async function SimilarListingsRow({
   cat, sub, excludeId, subLabel, market,

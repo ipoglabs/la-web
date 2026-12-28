@@ -2,18 +2,18 @@
 
 import { LaImageGallery } from "@/components/la-image-gallery";
 
-// ─── Image sets — placehold.co (themed colours, no network config needed) ─────
-// Uses plain <img> so any URL works — no next.config.ts remotePatterns required.
+// ─── Image sets - placehold.co (themed colours, no network config needed) ─────
+// Uses plain <img> so any URL works - no next.config.ts remotePatterns required.
 
 const IMAGES_8 = [
   { src: "https://placehold.co/900x675/334155/e2e8f0?text=Living+Room",    alt: "Living room",    caption: "Spacious living room with natural light" },
   { src: "https://placehold.co/900x675/1e3a5f/bfdbfe?text=Master+Bedroom", alt: "Master bedroom", caption: "Master bedroom with en-suite" },
   { src: "https://placehold.co/900x675/1c3d2e/bbf7d0?text=Kitchen",        alt: "Kitchen",        caption: "Modern open-plan kitchen" },
-  { src: "https://placehold.co/900x675/2d4a22/d9f99d?text=Garden",         alt: "Garden",         caption: "Private garden — south facing" },
+  { src: "https://placehold.co/900x675/2d4a22/d9f99d?text=Garden",         alt: "Garden",         caption: "Private garden - south facing" },
   { src: "https://placehold.co/900x675/1a3a4a/bae6fd?text=Bathroom",       alt: "Bathroom",       caption: "Family bathroom with walk-in shower" },
   { src: "https://placehold.co/900x675/3d2a1a/fed7aa?text=Dining+Area",    alt: "Dining area",    caption: "Dining area with garden view" },
   { src: "https://placehold.co/900x675/2a1a3d/e9d5ff?text=Home+Office",    alt: "Office",         caption: "Home office / 4th bedroom" },
-  { src: "https://placehold.co/900x675/1a1a2e/c7d2fe?text=Exterior",       alt: "Exterior",       caption: "Front elevation — quiet cul-de-sac" },
+  { src: "https://placehold.co/900x675/1a1a2e/c7d2fe?text=Exterior",       alt: "Exterior",       caption: "Front elevation - quiet cul-de-sac" },
 ];
 
 const IMAGES_6_WIDE = [
@@ -37,7 +37,7 @@ const IMAGE_SINGLE = [
   { src: "https://placehold.co/900x675/334155/e2e8f0?text=Property+Photo", alt: "Property", caption: "Only photo available" },
 ];
 
-// Mixed: valid placehold.co + broken hostnames — onError fires, grey tile shown
+// Mixed: valid placehold.co + broken hostnames - onError fires, grey tile shown
 const IMAGES_MIXED_BROKEN = [
   { src: "https://placehold.co/900x675/334155/e2e8f0?text=Image+1", alt: "OK image 1" },
   { src: "https://broken.invalid/image.jpg",                        alt: "Broken image" },
@@ -112,10 +112,10 @@ export default function ImageGalleryPage() {
 
         {/* ════════════════════════ USE CASES ════════════════════════ */}
 
-        {/* 1 — Full gallery */}
+        {/* 1 - Full gallery */}
         <Section
           id="full"
-          title="1 — Full Gallery"
+          title="1 - Full Gallery"
           description="8 images · badge · thumbnail strip · fullscreen · slide transition. Hover the image for nav arrows and expand button."
         >
           <div className="max-w-lg">
@@ -132,11 +132,11 @@ export default function ImageGalleryPage() {
           </div>
         </Section>
 
-        {/* 2 — Cinematic 16/9 with fade */}
+        {/* 2 - Cinematic 16/9 with fade */}
         <Section
           id="cinematic"
-          title="2 — Cinematic 16 / 9 · Fade Transition"
-          description="Wide format — great for property hero shots, hotel listings, venue showcases."
+          title="2 - Cinematic 16 / 9 · Fade Transition"
+          description="Wide format - great for property hero shots, hotel listings, venue showcases."
         >
           <LaImageGallery
             images={IMAGES_6_WIDE}
@@ -149,10 +149,10 @@ export default function ImageGalleryPage() {
           />
         </Section>
 
-        {/* 3 — Square aspect */}
+        {/* 3 - Square aspect */}
         <Section
           id="square"
-          title="3 — Square Format (1:1)"
+          title="3 - Square Format (1:1)"
           description="Perfect for social-style listings or product galleries."
         >
           <div className="max-w-sm">
@@ -165,10 +165,10 @@ export default function ImageGalleryPage() {
           </div>
         </Section>
 
-        {/* 4 — No thumbnails → pagination dots */}
+        {/* 4 - No thumbnails → pagination dots */}
         <Section
           id="dots"
-          title="4 — No Thumbnails → Pagination Dots"
+          title="4 - No Thumbnails → Pagination Dots"
           description="showThumbnails={false} collapses the strip and shows pill-dots instead. Active dot expands to a wider pill."
         >
           <div className="max-w-lg">
@@ -184,11 +184,11 @@ export default function ImageGalleryPage() {
           </div>
         </Section>
 
-        {/* 5 — Auto-play slideshow */}
+        {/* 5 - Auto-play slideshow */}
         <Section
           id="autoplay"
-          title="5 — Auto-Play Slideshow"
-          description="autoPlay demo — currently paused so it doesn't jump while scrolling. Click the play button on the gallery to start the 2 s slideshow."
+          title="5 - Auto-Play Slideshow"
+          description="autoPlay demo - currently paused so it doesn't jump while scrolling. Click the play button on the gallery to start the 2 s slideshow."
         >
           <div className="max-w-lg">
             <LaImageGallery
@@ -204,11 +204,11 @@ export default function ImageGalleryPage() {
           </div>
         </Section>
 
-        {/* 6 — No counter, no fullscreen (embed mode) */}
+        {/* 6 - No counter, no fullscreen (embed mode) */}
         <Section
           id="embed"
-          title="6 — Embed Mode"
-          description="allowFullscreen={false} · showPhotoCount={false} — ideal for tight card layouts where fullscreen would be disruptive."
+          title="6 - Embed Mode"
+          description="allowFullscreen={false} · showPhotoCount={false} - ideal for tight card layouts where fullscreen would be disruptive."
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <LaImageGallery
@@ -228,11 +228,11 @@ export default function ImageGalleryPage() {
           </div>
         </Section>
 
-        {/* 7 — Single image */}
+        {/* 7 - Single image */}
         <Section
           id="single"
-          title="7 — Single Image"
-          description="When only one photo is available: no arrows, no counter, no thumbnail strip — clean and minimal."
+          title="7 - Single Image"
+          description="When only one photo is available: no arrows, no counter, no thumbnail strip - clean and minimal."
         >
           <div className="max-w-sm">
             <LaImageGallery
@@ -245,22 +245,22 @@ export default function ImageGalleryPage() {
           </div>
         </Section>
 
-        {/* 8 — Empty state */}
+        {/* 8 - Empty state */}
         <Section
           id="empty"
-          title="8 — Empty State"
-          description='images={[]} — no photos uploaded yet. Shows camera icon + friendly message.'
+          title="8 - Empty State"
+          description='images={[]} - no photos uploaded yet. Shows camera icon + friendly message.'
         >
           <div className="max-w-sm">
             <LaImageGallery images={[]} aspectRatio="4/3" />
           </div>
         </Section>
 
-        {/* 9 — Mixed valid + broken */}
+        {/* 9 - Mixed valid + broken */}
         <Section
           id="mixed"
-          title="9 — Mixed: Valid + Broken Images"
-          description="Images 2 and 4 have invalid URLs. Each slot fails gracefully with its own error tile — other images are unaffected."
+          title="9 - Mixed: Valid + Broken Images"
+          description="Images 2 and 4 have invalid URLs. Each slot fails gracefully with its own error tile - other images are unaffected."
         >
           <div className="max-w-lg">
             <LaImageGallery
@@ -272,11 +272,11 @@ export default function ImageGalleryPage() {
           </div>
         </Section>
 
-        {/* 10 — All broken */}
+        {/* 10 - All broken */}
         <Section
           id="all-broken"
-          title="10 — All Images Broken"
-          description="Every src is invalid. Each image slot shows its own fallback tile independently — the gallery still navigates normally."
+          title="10 - All Images Broken"
+          description="Every src is invalid. Each image slot shows its own fallback tile independently - the gallery still navigates normally."
         >
           <div className="max-w-sm">
             <LaImageGallery
@@ -288,10 +288,10 @@ export default function ImageGalleryPage() {
           </div>
         </Section>
 
-        {/* 11 — 3/2 ratio with captions */}
+        {/* 11 - 3/2 ratio with captions */}
         <Section
           id="captions"
-          title="11 — 3:2 with Captions"
+          title="11 - 3:2 with Captions"
           description="Captions appear as a frosted overlay bar at the bottom in fullscreen mode. Open fullscreen to see them."
         >
           <div className="max-w-lg">
@@ -359,7 +359,7 @@ export default function ImageGalleryPage() {
           <div className="space-y-2">
             <p className="text-xs font-medium text-slate-400 uppercase tracking-widest">GalleryImageItem</p>
             <CodeBlock>{`interface GalleryImageItem {
-  src: string;       // URL — relative or absolute
+  src: string;       // URL - relative or absolute
   alt?: string;      // Screen reader alt text
   caption?: string;  // Shown in fullscreen as frosted overlay
 }`}</CodeBlock>
@@ -388,7 +388,7 @@ export default function ImageGalleryPage() {
                   <tr className="border-b border-slate-100">
                     <td className="px-4 py-2.5 font-mono text-xs text-slate-800">badge</td>
                     <td className="px-4 py-2.5 font-mono text-xs text-blue-600">string</td>
-                    <td className="px-4 py-2.5 text-xs text-slate-400">—</td>
+                    <td className="px-4 py-2.5 text-xs text-slate-400">-</td>
                     <td className="px-4 py-2.5 text-xs text-slate-600">{`Top-left badge text e.g. "For Sale", "Featured", "New".`}</td>
                   </tr>
                   <tr className="border-b border-slate-100">
@@ -442,13 +442,13 @@ export default function ImageGalleryPage() {
                   <tr className="border-b border-slate-100">
                     <td className="px-4 py-2.5 font-mono text-xs text-slate-800">onImageChange</td>
                     <td className="px-4 py-2.5 font-mono text-xs text-blue-600">(index: number) =&gt; void</td>
-                    <td className="px-4 py-2.5 text-xs text-slate-400">—</td>
+                    <td className="px-4 py-2.5 text-xs text-slate-400">-</td>
                     <td className="px-4 py-2.5 text-xs text-slate-600">Fires whenever the active image changes. Useful for analytics.</td>
                   </tr>
                   <tr>
                     <td className="px-4 py-2.5 font-mono text-xs text-slate-800">className</td>
                     <td className="px-4 py-2.5 font-mono text-xs text-blue-600">string</td>
-                    <td className="px-4 py-2.5 text-xs text-slate-400">—</td>
+                    <td className="px-4 py-2.5 text-xs text-slate-400">-</td>
                     <td className="px-4 py-2.5 text-xs text-slate-600">Extra Tailwind classes on the outer wrapper.</td>
                   </tr>
                 </tbody>
@@ -464,14 +464,14 @@ export default function ImageGalleryPage() {
                 ["Keyboard", "← / → arrows navigate while the gallery is focused. Esc closes fullscreen from anywhere on the page."],
                 ["Touch / Swipe", "Touch-start + touch-end with ≥36 px horizontal delta triggers prev/next. Works in both inline and fullscreen."],
                 ["Preloading", "The ±1 neighbour images are rendered (but invisible) so the next/prev image loads before the user gets there."],
-                ["Error recovery", "Each image slot tracks its own load state. A broken src shows a grey tile + icon independently — other images are unaffected."],
+                ["Error recovery", "Each image slot tracks its own load state. A broken src shows a grey tile + icon independently - other images are unaffected."],
                 ["Empty state", "images={[]} renders a camera-icon empty state instead of a broken carousel."],
                 ["Thumbnail strip", "Scrolls horizontally. The active thumbnail auto-scrolls into view via scrollIntoView({ inline: 'center' })."],
                 ["Pagination dots", "Shown automatically when showThumbnails={false} and images count ≤ 10. Active dot expands to a pill shape."],
                 ["Fullscreen", "Opens a fixed inset-0 overlay (z-50). Thumbnail strip is always shown inside fullscreen regardless of the showThumbnails prop. Esc or X button closes it."],
-                ["Captions", "Per-image caption prop is shown only in fullscreen as a frosted overlay — keeps the inline view clean."],
+                ["Captions", "Per-image caption prop is shown only in fullscreen as a frosted overlay - keeps the inline view clean."],
                 ["Auto-play", "Pauses automatically when fullscreen opens. The play/pause icon button appears on hover in the top-right control cluster."],
-                ["Single image", "With total === 1: no arrows, no counter, no thumbnail strip, no dots — all navigation chrome is hidden."],
+                ["Single image", "With total === 1: no arrows, no counter, no thumbnail strip, no dots - all navigation chrome is hidden."],
               ].map(([label, desc]) => (
                 <div key={label} className="flex gap-4 px-4 py-3">
                   <span className="w-32 shrink-0 text-xs font-semibold text-slate-700">{label}</span>
@@ -483,7 +483,7 @@ export default function ImageGalleryPage() {
 
           {/* placehold.co note */}
           <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-4">
-            <p className="text-xs font-semibold text-amber-800 mb-1">Demo images — placehold.co</p>
+            <p className="text-xs font-semibold text-amber-800 mb-1">Demo images - placehold.co</p>
             <p className="text-xs text-amber-700">
               This demo uses <code className="font-mono">https://placehold.co/&#123;w&#125;x&#123;h&#125;/&#123;bg&#125;/&#123;fg&#125;?text=Label</code> for themed placeholder images with zero network config.
               Because the component uses plain <code className="font-mono">&lt;img&gt;</code> (not <code className="font-mono">next/image</code>), any URL works without adding to <code className="font-mono">remotePatterns</code>.

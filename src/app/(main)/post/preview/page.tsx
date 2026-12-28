@@ -40,7 +40,7 @@ import SubmitProgressModal, {
 
 /** A price in the market's symbol and digit grouping, as listing cards show it ("₹6,00,000", "S$90,000"). */
 function fmtCurrency(v: unknown, market: Market) {
-  if (!v) return "—";
+  if (!v) return "-";
   const n = Number(v);
   if (Number.isNaN(n)) return String(v);
   return `${market.currencySymbol}${Math.round(n).toLocaleString(market.locale)}`;
@@ -49,7 +49,7 @@ function fmtCurrency(v: unknown, market: Market) {
 type Market = { currencySymbol: string; locale: string };
 
 function fmtDate(v: unknown) {
-  if (!v) return "—";
+  if (!v) return "-";
   const d = new Date(String(v));
   return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleDateString();
 }
@@ -61,11 +61,11 @@ function renderByType(spec: FieldSpec, value: any, market: Market): string {
     value === "" ||
     (Array.isArray(value) && value.length === 0)
   ) {
-    return "—";
+    return "-";
   }
 
   if (spec.type === "array") {
-    return Array.isArray(value) ? value.join(", ") : "—";
+    return Array.isArray(value) ? value.join(", ") : "-";
   }
 
   if (spec.type === "currency") return fmtCurrency(value, market);
@@ -78,7 +78,7 @@ function renderByType(spec: FieldSpec, value: any, market: Market): string {
 
   if (spec.type === "number") {
     const n = Number(value);
-    if (Number.isNaN(n)) return "—";
+    if (Number.isNaN(n)) return "-";
     return spec.unit ? `${n} ${spec.unit}` : String(n);
   }
 
@@ -124,7 +124,7 @@ export default function PreviewPage() {
 
   // useAuthStore is only ever populated by the Google/Apple OAuth success
   // pages and can go stale after e.g. adding a phone number in Account
-  // Settings — refetch the authoritative, DB-backed profile (same source
+  // Settings - refetch the authoritative, DB-backed profile (same source
   // /account-settings itself uses) so the seller-info auto-fill below (and
   // the "Phone" required-field check) see the real saved numbers instead of
   // a null/stale client-persisted snapshot.
@@ -144,7 +144,7 @@ export default function PreviewPage() {
 
   /* ---------------- SELLER AUTO-FILL ---------------- */
 
-  // Only ever this account's contact — see syncSellerInfo.
+  // Only ever this account's contact - see syncSellerInfo.
   useEffect(() => {
     if (user) usePostFormStore.getState().syncSellerInfo(user);
   }, [user]);
@@ -181,7 +181,7 @@ export default function PreviewPage() {
     if (!data.location?.address?.trim()) m.push("Location");
     if (!sellerInfo.name?.trim()) m.push("Contact Name");
     // Email or phone may be missing (the Contact notice asks for it), but
-    // not both — buyers and LokalAds need some way to reach the seller.
+    // not both - buyers and LokalAds need some way to reach the seller.
     if (!sellerInfo.phone?.trim() && !user?.isEmailVerified) m.push("Email or phone number");
     // With a phone on the account the seller must answer Yes or No.
     if (sellerInfo.phone?.trim() && sellerInfo.showPhone === undefined) {
@@ -259,10 +259,10 @@ export default function PreviewPage() {
       categorySpecific: [],
     };
 
-    groups.basic.push({ title: "Title", value: data.name || "—" });
+    groups.basic.push({ title: "Title", value: data.name || "-" });
     groups.basic.push({
       title: "Description",
-      value: data.description || "—",
+      value: data.description || "-",
       noWrap: true,
     });
 
@@ -354,7 +354,7 @@ export default function PreviewPage() {
       }
       usePostFormStore.setState({ images, imageRefs: images });
       refreshAllowance();
-      toast.success(`Draft saved — we'll keep it for ${DRAFT_TTL_DAYS} days.`, {
+      toast.success(`Draft saved - we'll keep it for ${DRAFT_TTL_DAYS} days.`, {
         action: { label: "View drafts", onClick: () => router.push("/drafts") },
       });
     } catch (err) {
@@ -475,7 +475,7 @@ export default function PreviewPage() {
 
       if (!res || (res as any).ok === false) {
         setStep("save", "error");
-        // addPost/updatePost failed — clean up any newly uploaded R2 images
+        // addPost/updatePost failed - clean up any newly uploaded R2 images
         if (newlyUploadedUrls.length > 0) {
           deleteImageVariants(newlyUploadedUrls).catch((e) =>
             console.error("R2 orphan cleanup after submit failure:", e)
@@ -489,7 +489,7 @@ export default function PreviewPage() {
 
       setStep("finalize", "active");
       const savedId = (res as any).id as string | undefined;
-      // Published — a draft of this ad (if it was saved or resumed) is done.
+      // Published - a draft of this ad (if it was saved or resumed) is done.
       if (!store.editMode) discardDraftRecord(postId).catch(() => undefined);
       await usePostFormStore.getState().reset();
       setStep("finalize", "done");
@@ -526,7 +526,7 @@ export default function PreviewPage() {
             description="Review everything before submitting."
           />
 
-          {/* Debug — development only; it dumps the seller's profile and draft */}
+          {/* Debug - development only; it dumps the seller's profile and draft */}
           {process.env.NODE_ENV !== "production" && (
             <div className="flex justify-end mb-2">
               <button
@@ -611,7 +611,7 @@ export default function PreviewPage() {
     <div className="mb-4 space-y-1">
       <p className="text-sm text-slate-700">
         <span className="font-semibold text-slate-800">Address:</span>{" "}
-        {data.location?.address || "—"}
+        {data.location?.address || "-"}
       </p>
       {typeof data.location?.lat === "number" && typeof data.location?.lng === "number" && (
         <p className="text-sm text-slate-700">
@@ -624,7 +624,7 @@ export default function PreviewPage() {
   }
 />
 
-          {/* PHOTOS — optional; with none, Change still leads back to add some */}
+          {/* PHOTOS - optional; with none, Change still leads back to add some */}
           {imgUrls.length > 0 ? (
             <ReviewDetailsSection
   title="Photos"
@@ -642,7 +642,7 @@ export default function PreviewPage() {
             </ReviewDetailsSection>
           )}
 
-          {/* CONTACT DETAILS — the seller (name/email from the profile, phone
+          {/* CONTACT DETAILS - the seller (name/email from the profile, phone
               from the account's numbers) plus up to 2 more contacts; a
               missing email / phone can be added here in a popup */}
           <ReviewDetailsSection title="Contact Details" required hideChange showAutoFillHint isLastItem>

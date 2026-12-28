@@ -1,21 +1,21 @@
 "use client";
 
 /**
- * ChangeEmailEditor — 4-stage flow for changing the account email in
+ * ChangeEmailEditor - 4-stage flow for changing the account email in
  * Contact Information on /profile.
  *
  * Stage 1 "enter-email":       new email entry + availability check.
- * Stage 2 "verify-new-email":  OtpVerify — proves the user owns the
+ * Stage 2 "verify-new-email":  OtpVerify - proves the user owns the
  *   new address.
- * Stage 3 "verify-phone":      OtpVerify — second factor via the
+ * Stage 3 "verify-phone":      OtpVerify - second factor via the
  *   account's primary phone. Skipped entirely when the account has no
  *   primary phone yet (e.g. an Apple/Google/magic-link signup that hasn't
- *   added one) — there's nothing to 2FA against, and the point of this
+ *   added one) - there's nothing to 2FA against, and the point of this
  *   editor for that account is often adding a first real email in the first
- *   place. No back-link here — once the new email is verified, the only way
+ *   place. No back-link here - once the new email is verified, the only way
  *   out is Cancel (discards everything) or completing this step.
  * Stage 4 "confirm":           real review screen (shows the new email once
- *   more + explicit "Confirm Change") — never auto-commits right after the
+ *   more + explicit "Confirm Change") - never auto-commits right after the
  *   phone OTP passes.
  *
  * Cancel at any stage discards everything; nothing is saved on the account
@@ -24,7 +24,7 @@
  * Availability check: POST /api/check-email (real, DB-backed).
  * Email OTP send/verify: sendOtp/verifyOtp server actions (real, DB-backed,
  * same Otp collection used at registration).
- * Phone 2nd-factor OTP: sendOtp/verifyOtp with channel "phone" — DB-backed,
+ * Phone 2nd-factor OTP: sendOtp/verifyOtp with channel "phone" - DB-backed,
  * but no SMS provider is wired up yet (see otpService.ts), so the code is
  * shown in-app via toast instead of a real text message until one is added.
  * Commit: updateContact({ field: "email", value }) server action.
@@ -143,7 +143,7 @@ export function ChangeEmailEditor({
       await verifyOtp({ channel: "email", value: newEmail.trim(), otp });
       setOtpError(false);
       if (!primaryPhone) {
-        // No phone on file — nothing to 2FA against, skip straight to confirm.
+        // No phone on file - nothing to 2FA against, skip straight to confirm.
         setStage("confirm");
         return;
       }

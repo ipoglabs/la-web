@@ -37,30 +37,30 @@ export default function DateInputPage() {
 
         <p className="text-sm text-slate-500 mb-8">
             Masked single-field date input. Always emits ISO <code className="bg-slate-100 px-1 rounded">YYYY-MM-DD</code>{" "}
-            — or <code className="bg-slate-100 px-1 rounded">null</code> when incomplete.
+            - or <code className="bg-slate-100 px-1 rounded">null</code> when incomplete.
         </p>
 
         <div className="flex flex-col gap-8">
 
-            <DateCase label="Use Case 1 — Default (DD / MM / YYYY)" hint="Separator: /  ·  Format: DMY" />
+            <DateCase label="Use Case 1 - Default (DD / MM / YYYY)" hint="Separator: /  ·  Format: DMY" />
 
-            <DateCase label="Use Case 2 — US Format (MM / DD / YYYY)" hint="Separator: /  ·  Format: MDY" inputFormat="MDY" />
+            <DateCase label="Use Case 2 - US Format (MM / DD / YYYY)" hint="Separator: /  ·  Format: MDY" inputFormat="MDY" />
 
-            <DateCase label="Use Case 3 — ISO Format (YYYY - MM - DD)" hint="Separator: -  ·  Format: YMD" inputFormat="YMD" separator="-" />
+            <DateCase label="Use Case 3 - ISO Format (YYYY - MM - DD)" hint="Separator: -  ·  Format: YMD" inputFormat="YMD" separator="-" />
 
-            <DateCase label="Use Case 4 — Dot separator (DD . MM . YYYY)" hint="Separator: .  ·  Format: DMY" separator="." />
+            <DateCase label="Use Case 4 - Dot separator (DD . MM . YYYY)" hint="Separator: .  ·  Format: DMY" separator="." />
 
-            <DateCase label='Use Case 5 — Blur display: long' hint='Click away to see "21 July 2024"' blurDisplay="long" defaultValue="2024-07-21" />
+            <DateCase label='Use Case 5 - Blur display: long' hint='Click away to see "21 July 2024"' blurDisplay="long" defaultValue="2024-07-21" />
 
-            <DateCase label='Use Case 6 — Blur display: medium' hint='Click away to see "21 Jul 2024"' blurDisplay="medium" defaultValue="2024-07-21" />
+            <DateCase label='Use Case 6 - Blur display: medium' hint='Click away to see "21 Jul 2024"' blurDisplay="medium" defaultValue="2024-07-21" />
 
-            <DateCase label='Use Case 7 — Blur display: short' hint='Click away to see "21/07/2024"' blurDisplay="short" defaultValue="2024-07-21" />
+            <DateCase label='Use Case 7 - Blur display: short' hint='Click away to see "21/07/2024"' blurDisplay="short" defaultValue="2024-07-21" />
 
-            <DateCase label="Use Case 8 — Disabled with pre-filled date" defaultValue="1990-03-15" disabled />
+            <DateCase label="Use Case 8 - Disabled with pre-filled date" defaultValue="1990-03-15" disabled />
 
-            <DateCase label="Use Case 9 — Auto inline error on blur" hint='Type "99 / 99 / 2024" then click away' id="case9" />
+            <DateCase label="Use Case 9 - Auto inline error on blur" hint='Type "99 / 99 / 2024" then click away' id="case9" />
 
-            <DateCase label="Use Case 10 — External error from form" hint="Server-side or required-field error via prop" id="case10" error="Date of birth is required" />
+            <DateCase label="Use Case 10 - External error from form" hint="Server-side or required-field error via prop" id="case10" error="Date of birth is required" />
 
         </div>
 
@@ -76,7 +76,7 @@ export default function DateInputPage() {
                 <code className="bg-slate-100 px-1 rounded">onChange</code> always emits{" "}
                 <code className="bg-slate-100 px-1 rounded">ISO 8601 (YYYY-MM-DD)</code> when the date
                 is complete and valid, or <code className="bg-slate-100 px-1 rounded">null</code>{" "}
-                otherwise. The input format only affects what the user types — your code always gets clean ISO.
+                otherwise. The input format only affects what the user types - your code always gets clean ISO.
                 </p>
             </div>
 
@@ -108,16 +108,16 @@ export default function DateInputPage() {
                 </thead>
                 <tbody className="text-slate-700 divide-y divide-slate-100">
                     {[
-                    ["value", "string", "—", "Controlled ISO value (YYYY-MM-DD)"],
-                    ["defaultValue", "string", "—", "Uncontrolled initial ISO value"],
-                    ["onChange", "(iso: string | null) => void", "—", "Emits ISO or null"],
+                    ["value", "string", "-", "Controlled ISO value (YYYY-MM-DD)"],
+                    ["defaultValue", "string", "-", "Uncontrolled initial ISO value"],
+                    ["onChange", "(iso: string | null) => void", "-", "Emits ISO or null"],
                     ["inputFormat", '"DMY" | "MDY" | "YMD"', '"DMY"', "Field order"],
                     ["separator", '"/" | "-" | "."', '"/"', "Auto-spaced between parts"],
                     ["blurDisplay", '"none" | "long" | "medium" | "short" | "iso"', '"none"', "Friendly display on blur"],
-                    ["disabled", "boolean", "false", "—"],
+                    ["disabled", "boolean", "false", "-"],
                     ["placeholder", "string", "Auto from format", "Overrides generated placeholder"],
-                    ["id / label", "string", "—", "Label association & a11y"],
-                    ["className / inputClassName", "string", "—", "Styling hooks"],
+                    ["id / label", "string", "-", "Label association & a11y"],
+                    ["className / inputClassName", "string", "-", "Styling hooks"],
                     ].map(([prop, type, def, note]) => (
                     <tr key={prop}>
                         <td className="py-1.5 pr-4 font-mono font-medium text-slate-800">{prop}</td>

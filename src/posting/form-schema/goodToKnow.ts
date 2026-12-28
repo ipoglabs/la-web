@@ -1,5 +1,5 @@
 // Shared handling of "goodToKnow" field values (the seller's own label/value
-// points from components/good-to-know) — used by the form, the FormData
+// points from components/good-to-know) - used by the form, the FormData
 // builder, the server actions and validation so they all agree on its shape.
 
 import { GOOD_TO_KNOW, type FormFieldDef, type GoodToKnowValue } from "./types";
@@ -7,7 +7,7 @@ import { sanitizeAdTitle } from "../validation/sanitizeAdTitle";
 
 /**
  * Accepts the store value, or its JSON string from FormData, and returns it
- * trimmed with fully-empty rows dropped — or undefined when nothing is left.
+ * trimmed with fully-empty rows dropped - or undefined when nothing is left.
  */
 export function normalizeGoodToKnow(raw: unknown): GoodToKnowValue | undefined {
   let value = raw;
@@ -46,7 +46,7 @@ export function goodToKnowPointText(p: { label?: string; value?: string }): stri
 }
 
 /** Most points / characters per point / character rule for a Good To Know
- *  field — from the field's own DB settings, falling back to GOOD_TO_KNOW. */
+ *  field - from the field's own DB settings, falling back to GOOD_TO_KNOW. */
 export function goodToKnowLimits(field?: Pick<FormFieldDef, "maxItems" | "maxLength" | "format">) {
   return {
     maxPoints: field?.maxItems ?? GOOD_TO_KNOW.maxPoints,
@@ -105,7 +105,7 @@ const EXAMPLES_BY_CATEGORY: Record<string, string[]> = {
   "Free & Giveaway": ["Pickup evenings only", "Works fine", "Must go by Sunday"],
 };
 
-/** The Good To Know field as the code defaults define it for a category —
+/** The Good To Know field as the code defaults define it for a category -
  *  what sync-form-field.ts writes to each form's DB document. */
 export function goodToKnowFieldFor(category: string, base: FormFieldDef): FormFieldDef {
   // A subcategory form can set its own examples (e.g. Property › For Students).

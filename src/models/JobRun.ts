@@ -25,11 +25,11 @@ export interface IJobRunStats {
   emailsSent: number;
   whatsappSent: number;
   errors: number;
-  /** popular-search job only — raw SearchEvent docs aggregated this run */
+  /** popular-search job only - raw SearchEvent docs aggregated this run */
   eventsProcessed?: number;
-  /** popular-search job only — PopularSearch locationKey docs upserted this run */
+  /** popular-search job only - PopularSearch locationKey docs upserted this run */
   locationsUpdated?: number;
-  /** dormant-nudge job only — users evaluated as dormancy candidates this run */
+  /** dormant-nudge job only - users evaluated as dormancy candidates this run */
   usersProcessed?: number;
 }
 
@@ -71,7 +71,7 @@ const JobRunSchema = new Schema<IJobRun>(
     },
     error: { type: String },
   },
-  { timestamps: false },  // startedAt/completedAt are explicit — no auto timestamps needed
+  { timestamps: false },  // startedAt/completedAt are explicit - no auto timestamps needed
 );
 
 // Keep recent job runs queryable by name + date for health dashboards

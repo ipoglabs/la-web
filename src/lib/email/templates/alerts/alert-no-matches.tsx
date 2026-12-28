@@ -35,7 +35,7 @@ export function alertNoMatchesText(data: AlertNoMatchesData): string {
     "",
     "Your alert hasn't had any new matches in the last 14 days.",
     "",
-    "Try broadening your search — edit your alert:",
+    "Try broadening your search - edit your alert:",
     `${APP_URL}/profile`,
     "",
     `Or browse all listings: ${APP_URL}/listings`,

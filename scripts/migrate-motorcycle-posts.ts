@@ -7,7 +7,7 @@
 // - Make, Transmission and Color became choices, so typed values are
 //   matched to an option ignoring case. A make not on the country's list
 //   becomes Make = Other + Other Make. Other unmatched values are only
-//   reported — the seller re-picks them on their next edit.
+//   reported - the seller re-picks them on their next edit.
 
 import mongoose from "mongoose";
 import dbConnect from "../src/lib/db";
@@ -50,7 +50,7 @@ async function run() {
       const value = post[key];
       if (!value) continue;
       const option = match(key, value);
-      if (!option) console.log(`${id}: ${key} "${value}" matches no option — left for the seller to re-pick`);
+      if (!option) console.log(`${id}: ${key} "${value}" matches no option - left for the seller to re-pick`);
       else if (option !== value) $set[key] = option;
     }
     if (!Object.keys($set).length) continue;

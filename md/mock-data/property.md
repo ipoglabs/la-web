@@ -1,6 +1,6 @@
-# Property Category — LokalAds Mock Data
+# Property Category - LokalAds Mock Data
 
-> **Category #1 of 18** — The most complex category in the platform.
+> **Category #1 of 18** - The most complex category in the platform.
 > Read [README.md](./README.md) first for global rules that apply here too.
 
 ---
@@ -11,7 +11,7 @@
 2. [Who Posts in Property?](#2-who-posts-in-property)
 3. [File Structure](#3-file-structure)
 4. [Seller Pool (Property-Specific)](#4-seller-pool-property-specific)
-5. [Subcategories — Deep Dive](#5-subcategories--deep-dive)
+5. [Subcategories - Deep Dive](#5-subcategories--deep-dive)
    - [to-rent](#to-rent)
    - [to-buy](#to-buy)
    - [room-rental](#room-rental)
@@ -34,17 +34,17 @@
 Property is the **flagship category** of any classifieds platform. It drives the highest traffic, the most repeat visits, and the most commercial value.
 
 On LokalAds, Property covers the entire London residential and commercial market:
-- **Residential for rent** — from studio flats to large family homes
-- **Residential for sale** — first-time buyers to luxury detached
-- **Room rental** — HMO, house shares, lodgings
-- **Student accommodation** — near universities, short-contract leases
-- **Commercial** — offices, retail units, industrial space
-- **Holiday rental** — short-let properties posted by the owner (not a travel agent — that's `travel-stays/`)
-- **Land** — development plots, agricultural land, building plots
-- **Wanted** — buyers/tenants posting what they're looking for (reversed role)
+- **Residential for rent** - from studio flats to large family homes
+- **Residential for sale** - first-time buyers to luxury detached
+- **Room rental** - HMO, house shares, lodgings
+- **Student accommodation** - near universities, short-contract leases
+- **Commercial** - offices, retail units, industrial space
+- **Holiday rental** - short-let properties posted by the owner (not a travel agent - that's `travel-stays/`)
+- **Land** - development plots, agricultural land, building plots
+- **Wanted** - buyers/tenants posting what they're looking for (reversed role)
 
 ### Design principle
-Property listings have the **richest `keyDetails`** of any category because buyers/renters need specific facts before even visiting. Every subcategory has its own mandatory keys — never borrow keys from another subcategory.
+Property listings have the **richest `keyDetails`** of any category because buyers/renters need specific facts before even visiting. Every subcategory has its own mandatory keys - never borrow keys from another subcategory.
 
 ---
 
@@ -59,7 +59,7 @@ Property listings have the **richest `keyDetails`** of any category because buye
 | Private owner selling | Individual selling their home | ✗ Usually | `SELLERS.james` |
 | Commercial agent | Office/retail/industrial leasing | ✅ Yes | `SELLERS.comm` |
 
-**Key observation**: In `wanted` subcategory, the "seller" is actually the **buyer/tenant**. They are still represented via a `seller` field (the schema has no `buyer` concept yet — see [proposed `listingType`](./README.md#12-proposed-future-schema-fields)). Use `SELLERS.james` for a private individual seeking property.
+**Key observation**: In `wanted` subcategory, the "seller" is actually the **buyer/tenant**. They are still represented via a `seller` field (the schema has no `buyer` concept yet - see [proposed `listingType`](./README.md#12-proposed-future-schema-fields)). Use `SELLERS.james` for a private individual seeking property.
 
 ---
 
@@ -88,11 +88,11 @@ lib/mock/property/
 Property subcategory files use their own sellers, not `shared-sellers.ts`:
 
 ```ts
-// ✅ Correct — property files
+// ✅ Correct - property files
 import type { MockListing } from "../mock-listing-schema";
 import { SELLERS, img, daysAgo, hrsAgo } from "./sellers";
 
-// ❌ Wrong — don't import from shared-sellers in property/
+// ❌ Wrong - don't import from shared-sellers in property/
 import { SELLERS } from "../../shared-sellers";
 ```
 
@@ -114,23 +114,23 @@ Defined in `lib/mock/property/sellers.ts`. The helpers (`img`, `daysAgo`, `hrsAg
 ### Profile highlights
 
 ```
-alice  — Landlord since 2015 · 4 listings · verified · East London
-bob    — Agent 10+ years · 22 listings · verified · South London
-sarah  — Letting agent · 18 listings · verified · North London
-prime  — Developer · 31 listings · verified · London-wide
-james  — Private owner · 1 listing · not verified · West London
-comm   — Commercial specialist · 47 listings · verified · City of London
+alice  - Landlord since 2015 · 4 listings · verified · East London
+bob    - Agent 10+ years · 22 listings · verified · South London
+sarah  - Letting agent · 18 listings · verified · North London
+prime  - Developer · 31 listings · verified · London-wide
+james  - Private owner · 1 listing · not verified · West London
+comm   - Commercial specialist · 47 listings · verified · City of London
 ```
 
 ---
 
-## 5. Subcategories — Deep Dive
+## 5. Subcategories - Deep Dive
 
 ---
 
 ### to-rent
 
-**Purpose**: Residential properties available for rent — flats, houses, studios, maisonettes.
+**Purpose**: Residential properties available for rent - flats, houses, studios, maisonettes.
 
 **Typical users**: Young professionals, families, students (though students have their own subcat), couples relocating.
 
@@ -138,9 +138,9 @@ comm   — Commercial specialist · 47 listings · verified · City of London
 
 | Entry | Scenario | Seller |
 |---|---|---|
-| `prop-rent-01` | Studio / 1-bed in outer London — private landlord, affordable | `alice` |
-| `prop-rent-02` | 2–3 bed in popular area — agency managed, mid-range | `bob` or `sarah` |
-| `prop-rent-03` | Premium / large — high-end, furnished, central London | `sarah` or `bob` |
+| `prop-rent-01` | Studio / 1-bed in outer London - private landlord, affordable | `alice` |
+| `prop-rent-02` | 2–3 bed in popular area - agency managed, mid-range | `bob` or `sarah` |
+| `prop-rent-03` | Premium / large - high-end, furnished, central London | `sarah` or `bob` |
 
 **Standard `keyDetails` keys:**
 
@@ -167,7 +167,7 @@ goodToKnow: [
 ]
 ```
 
-**`priceLabel` format**: `"£X,XXX"` — always with `priceSuffix: "/ mo"`
+**`priceLabel` format**: `"£X,XXX"` - always with `priceSuffix: "/ mo"`
 
 **`detailsLabel` format**: `"{N} BEDS • {N} BATHS • {TYPE}"`
 - Types: `FLAT` · `APARTMENT` · `HOUSE` · `STUDIO` · `MAISONETTE` · `TERRACED` · `SEMI-DETACHED` · `DETACHED`
@@ -182,7 +182,7 @@ goodToKnow: [
 
 ### to-buy
 
-**Purpose**: Residential properties for sale — flats, houses, new builds.
+**Purpose**: Residential properties for sale - flats, houses, new builds.
 
 **Typical users**: First-time buyers, upsizers/downsizers, investors, developers.
 
@@ -190,9 +190,9 @@ goodToKnow: [
 
 | Entry | Scenario | Seller |
 |---|---|---|
-| `prop-buy-01` | Private owner sale — family home, no chain | `james` |
-| `prop-buy-02` | New build developer — Help to Buy, NHBC warranty | `prime` |
-| `prop-buy-03` | Agency sale — leasehold flat, competitive area | `bob` |
+| `prop-buy-01` | Private owner sale - family home, no chain | `james` |
+| `prop-buy-02` | New build developer - Help to Buy, NHBC warranty | `prime` |
+| `prop-buy-03` | Agency sale - leasehold flat, competitive area | `bob` |
 
 **Standard `keyDetails` keys:**
 
@@ -221,7 +221,7 @@ goodToKnow: [
 ]
 ```
 
-**`priceLabel` format**: `"£XXX,XXX"` — **no `priceSuffix`** (one-off purchase)
+**`priceLabel` format**: `"£XXX,XXX"` - **no `priceSuffix`** (one-off purchase)
 
 **`detailsLabel` format**: `"{N} BEDS • {N} BATHS • {TYPE}"`
 
@@ -239,9 +239,9 @@ goodToKnow: [
 
 | Entry | Scenario | Seller |
 |---|---|---|
-| `prop-room-01` | Room in house share — private individual renting out one room | `alice` |
-| `prop-room-02` | Room in professionally managed HMO — agency or operator | `sarah` |
-| `prop-room-03` | Lodgings with live-in landlord — bills included, all-in price | `alice` |
+| `prop-room-01` | Room in house share - private individual renting out one room | `alice` |
+| `prop-room-02` | Room in professionally managed HMO - agency or operator | `sarah` |
+| `prop-room-03` | Lodgings with live-in landlord - bills included, all-in price | `alice` |
 
 **Standard `keyDetails` keys:**
 
@@ -267,7 +267,7 @@ keyDetails: [
 
 ### for-students
 
-**Purpose**: Student-specific accommodation — near universities, often short-contract, student bills packages.
+**Purpose**: Student-specific accommodation - near universities, often short-contract, student bills packages.
 
 **Typical users**: University students (undergrad and postgrad), international students, language school attendees.
 
@@ -275,15 +275,15 @@ keyDetails: [
 
 | Entry | Scenario | Seller |
 |---|---|---|
-| `prop-stu-01` | Private student house — 3–5 beds, near university, group booking | `alice` or `sarah` |
-| `prop-stu-02` | Purpose-built student accommodation (PBSA) — ensuite studio | `prime` or `sarah` |
-| `prop-stu-03` | Room in family home — quiet study environment, International students welcomed | `alice` |
+| `prop-stu-01` | Private student house - 3–5 beds, near university, group booking | `alice` or `sarah` |
+| `prop-stu-02` | Purpose-built student accommodation (PBSA) - ensuite studio | `prime` or `sarah` |
+| `prop-stu-03` | Room in family home - quiet study environment, International students welcomed | `alice` |
 
 **Standard `keyDetails` keys:**
 
 ```ts
 keyDetails: [
-  { key: "Near University",  value: "UCL — 10 min walk / 5 min bus" },
+  { key: "Near University",  value: "UCL - 10 min walk / 5 min bus" },
   { key: "Bills Included",   value: "All inclusive / Utilities only" },
   { key: "Available From",   value: "Sep 2026 / Immediately"         },
   { key: "Contract",         value: "44 weeks (Sept–Jun)"            },
@@ -296,7 +296,7 @@ keyDetails: [
 
 **`detailsLabel` format**: `"{N} BEDS • STUDENTS • {UNIVERSITY AREA}"`
 
-**Critical UX note**: `title` should name the nearest university. e.g. `"5-Bed Student House — Near UCL, All Bills Included"`. This is the #1 search term for this subcat.
+**Critical UX note**: `title` should name the nearest university. e.g. `"5-Bed Student House - Near UCL, All Bills Included"`. This is the #1 search term for this subcat.
 
 ---
 
@@ -310,9 +310,9 @@ keyDetails: [
 
 | Entry | Scenario | Seller |
 |---|---|---|
-| `prop-com-01` | Grade A office in city centre — commercial agent, £/sqft pricing | `comm` |
-| `prop-com-02` | Ground floor retail unit — high street, shell condition | `comm` |
-| `prop-com-03` | Serviced office / hot desk — flexible monthly, all-in price | `comm` or `bob` |
+| `prop-com-01` | Grade A office in city centre - commercial agent, £/sqft pricing | `comm` |
+| `prop-com-02` | Ground floor retail unit - high street, shell condition | `comm` |
+| `prop-com-03` | Serviced office / hot desk - flexible monthly, all-in price | `comm` or `bob` |
 
 **Standard `keyDetails` keys:**
 
@@ -332,15 +332,15 @@ keyDetails: [
 - Examples: `"2,400 SQ FT • OFFICE • FITTED"`, `"850 SQ FT • RETAIL • SHELL"`
 
 **UK planning use classes** (use correctly in `keyDetails`):
-- `E` — commercial, business, service (offices, retail, restaurants, gyms)
-- `B2` — general industrial
-- `B8` — storage/distribution
+- `E` - commercial, business, service (offices, retail, restaurants, gyms)
+- `B2` - general industrial
+- `B8` - storage/distribution
 
 ---
 
 ### holiday-rental
 
-**Purpose**: Short-let properties posted directly by the **property owner** — holiday cottages, city apartments, beach houses.
+**Purpose**: Short-let properties posted directly by the **property owner** - holiday cottages, city apartments, beach houses.
 
 **Typical users**: Families planning holidays, couples on city breaks, groups seeking group accommodation.
 
@@ -349,15 +349,15 @@ keyDetails: [
 > `property/holiday-rental` = **owner of the property** posting their own home/cottage
 > `travel-stays/holiday-rentals` = **travel agency or platform listing** managing multiple properties
 
-This is intentional — both exist. The framing and `seller` are different.
+This is intentional - both exist. The framing and `seller` are different.
 
 **Three-scenario rule**:
 
 | Entry | Scenario | Seller |
 |---|---|---|
-| `prop-hol-01` | City apartment, short-let — owner listing their London flat | `james` |
-| `prop-hol-02` | Rural cottage — private owner, countryside retreat | `alice` |
-| `prop-hol-03` | Premium/unique — large house, pool, sleeps 8+ | `james` |
+| `prop-hol-01` | City apartment, short-let - owner listing their London flat | `james` |
+| `prop-hol-02` | Rural cottage - private owner, countryside retreat | `alice` |
+| `prop-hol-03` | Premium/unique - large house, pool, sleeps 8+ | `james` |
 
 **Standard `keyDetails` keys:**
 
@@ -390,8 +390,8 @@ keyDetails: [
 | Entry | Scenario | Seller |
 |---|---|---|
 | `prop-land-01` | Residential building plot with planning permission | `comm` or `james` |
-| `prop-land-02` | Agricultural land, no planning — investment/farming | `james` |
-| `prop-land-03` | Development site, outline planning — commercial opportunity | `comm` |
+| `prop-land-02` | Agricultural land, no planning - investment/farming | `james` |
+| `prop-land-03` | Development site, outline planning - commercial opportunity | `comm` |
 
 **Standard `keyDetails` keys:**
 
@@ -406,7 +406,7 @@ keyDetails: [
 ]
 ```
 
-**`priceLabel` format**: `"£XXX,XXX"` — **no `priceSuffix`** (land is purchased, not rented)
+**`priceLabel` format**: `"£XXX,XXX"` - **no `priceSuffix`** (land is purchased, not rented)
 
 **`detailsLabel` format**: `"{AREA} • {PLANNING STATUS} • {LAND TYPE}"`
 - Examples: `"0.5 ACRES • FULL PLANNING • RESIDENTIAL"`, `"2,400 SQ FT • NO PLANNING • GARDEN PLOT"`
@@ -420,11 +420,11 @@ keyDetails: [
 
 ### wanted
 
-**Purpose**: Buyers and tenants **advertising what they are looking for**. Reversed role — the poster is the seeker, not the seller.
+**Purpose**: Buyers and tenants **advertising what they are looking for**. Reversed role - the poster is the seeker, not the seller.
 
 **Typical users**: Cash buyers wanting a quick deal, families with specific school catchment needs, investors seeking off-market deals, tenants in urgent need.
 
-**This is a unique subcategory** — the UX framing is entirely different:
+**This is a unique subcategory** - the UX framing is entirely different:
 - Title starts with `"WANTED:"` by convention
 - `priceLabel` represents **budget**, not asking price
 - `seller` represents the buyer/tenant (use `SELLERS.james` for individuals)
@@ -434,9 +434,9 @@ keyDetails: [
 
 | Entry | Scenario | Seller |
 |---|---|---|
-| `prop-want-01` | Cash buyer — quick completion, flexible on condition | `james` |
-| `prop-want-02` | Family buyer — school catchment essential, mortgage approved | `james` |
-| `prop-want-03` | Investor seeking rental yield — off-market preferred | `james` or `bob` |
+| `prop-want-01` | Cash buyer - quick completion, flexible on condition | `james` |
+| `prop-want-02` | Family buyer - school catchment essential, mortgage approved | `james` |
+| `prop-want-03` | Investor seeking rental yield - off-market preferred | `james` or `bob` |
 
 **Standard `keyDetails` keys:**
 
@@ -463,7 +463,7 @@ goodToKnow: [
 ]
 ```
 
-**`priceLabel` format**: `"Up to £XXX,XXX"` — note the `"Up to"` prefix. No `priceSuffix`.
+**`priceLabel` format**: `"Up to £XXX,XXX"` - note the `"Up to"` prefix. No `priceSuffix`.
 
 **`detailsLabel` format**: `"{N} BEDS • {PROPERTY TYPE}"` (no price range in detailsLabel)
 
@@ -517,16 +517,16 @@ wanted (buy):    "4 BEDS • DETACHED OR SEMI-DETACHED"
 
 ## 9. Common keyDetails Mistakes
 
-These are real mistakes found in early mock data — use this as a checklist:
+These are real mistakes found in early mock data - use this as a checklist:
 
 | ❌ Wrong | ✅ Correct | Why |
 |---|---|---|
 | `{ key: "MOT Expiry", value: "..." }` in a property listing | Use `{ key: "EPC Rating", ... }` | MOT is vehicles-only |
-| `{ key: "Pet Friendly", value: "..." }` in commercial | Remove — not relevant | Commercial tenants don't bring pets |
+| `{ key: "Pet Friendly", value: "..." }` in commercial | Remove - not relevant | Commercial tenants don't bring pets |
 | `{ key: "Available", value: "..." }` duplicated in both `keyDetails` AND `goodToKnow` with different values | Consistent value in both, or put in `keyDetails` only | Contradictory data confuses users |
-| `{ key: "Price", value: "£2,400/mo" }` in `keyDetails` | Remove — price is already in `priceLabel` | Duplication is noise |
-| `{ key: "Chain Free", value: "Yes" }` in a rental listing | Remove — chain only applies to sales | Wrong subcategory key |
-| `{ key: "Deposit", value: "£1,200" }` in to-buy | Remove — deposits are for rentals | Wrong subcategory key |
+| `{ key: "Price", value: "£2,400/mo" }` in `keyDetails` | Remove - price is already in `priceLabel` | Duplication is noise |
+| `{ key: "Chain Free", value: "Yes" }` in a rental listing | Remove - chain only applies to sales | Wrong subcategory key |
+| `{ key: "Deposit", value: "£1,200" }` in to-buy | Remove - deposits are for rentals | Wrong subcategory key |
 
 ---
 
@@ -541,7 +541,7 @@ These are real mistakes found in early mock data — use this as a checklist:
 | Number of properties | One specific property | May represent many |
 | Booking process | Direct with owner | Agency booking flow |
 | UI label | "Listed by Owner" | "Listed by Agency" |
-| Example | "Rent my Cornish cottage for summer" | "5 holiday cottages in Cornwall — from £150/night" |
+| Example | "Rent my Cornish cottage for summer" | "5 holiday cottages in Cornwall - from £150/night" |
 
 ### property/commercial vs services/business-services
 
@@ -549,7 +549,7 @@ These are real mistakes found in early mock data — use this as a checklist:
 |---|---|---|
 | What is being listed | A physical space (lease/sale) | A professional service offering |
 | `priceLabel` | Rent per month or purchase price | Hourly/day/project rate |
-| Example | "Office to let — 1,200 sq ft" | "Virtual CFO service — £150/hr" |
+| Example | "Office to let - 1,200 sq ft" | "Virtual CFO service - £150/hr" |
 
 ---
 

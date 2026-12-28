@@ -2,7 +2,7 @@
 applyTo: "lib/email/**"
 ---
 
-# Email Engine Rules — poc-next
+# Email Engine Rules - poc-next
 
 The email engine lives entirely in `lib/email/`. It is **frozen at Phase 8 (CODE FREEZE)**.
 FSD: `md/feature-spec-doc/email-engine.md`
@@ -14,13 +14,13 @@ FSD: `md/feature-spec-doc/email-engine.md`
 ```
 lib/email/
   index.ts          ← ONLY public export: sendEmail(event: EmailEvent)
-  types.ts          ← Discriminated union — 28 EmailEvent members (source of truth)
-  subjects.ts       ← Pure function getSubject(event) — all subject line copy
+  types.ts          ← Discriminated union - 28 EmailEvent members (source of truth)
+  subjects.ts       ← Pure function getSubject(event) - all subject line copy
   renderer.ts       ← renderEmail(event) → { subject, html, text }
-  provider.ts       ← Resend wrapper — only file that knows about Resend
+  provider.ts       ← Resend wrapper - only file that knows about Resend
   preview-data.ts   ← 71 mock entries for design-system demo
   templates/
-    _base.tsx       ← APP_URL · baseEmail() · s() · esc() — no JSX, no react-dom/server
+    _base.tsx       ← APP_URL · baseEmail() · s() · esc() - no JSX, no react-dom/server
     account/        ← 14 templates (otp, account-created, email-verified, ...)
     listings/       ← 8 templates (listing-live, listing-status, ...)
     alerts/         ← 3 templates (alert-match, alert-digest, alert-no-matches)
@@ -31,18 +31,18 @@ lib/email/
 
 ---
 
-## HARD RULE — No JSX, No react-dom/server
+## HARD RULE - No JSX, No react-dom/server
 
 Next.js 16 Turbopack **bans `react-dom/server`** from the entire App Router bundle.
 **Templates must return HTML strings, never JSX components.**
 
 ```ts
-// ✅ CORRECT — plain string function
+// ✅ CORRECT - plain string function
 export function OtpEmail(data: OtpData): string {
   return baseEmail(`<h1 style="${s({...})}">...</h1>`);
 }
 
-// ❌ WRONG — JSX + react-dom/server — will break at build time
+// ❌ WRONG - JSX + react-dom/server - will break at build time
 export function OtpEmail(data: OtpData) {
   return <div>...</div>;
 }
@@ -65,15 +65,15 @@ import { baseEmail, s, esc, APP_URL } from "../_base";
 | `esc(str)` | HTML-escapes user-supplied strings (XSS prevention) | `${esc(data.firstName)}` |
 | `APP_URL` | Base URL from env (`NEXT_PUBLIC_APP_URL`) | `href="${APP_URL}/listings"` |
 
-**Always use `esc()` on any user-supplied data** — listing titles, names, messages, etc.
+**Always use `esc()` on any user-supplied data** - listing titles, names, messages, etc.
 
 ---
 
-## Adding a New Email Type — 6-Step Checklist
+## Adding a New Email Type - 6-Step Checklist
 
 Do these steps in order. Do not skip any.
 
-### Step 1 — `types.ts`
+### Step 1 - `types.ts`
 Add a new union member to `EmailEvent`:
 ```ts
 | {
@@ -83,11 +83,11 @@ Add a new union member to `EmailEvent`:
   }
 ```
 
-### Step 2 — `subjects.ts`
+### Step 2 - `subjects.ts`
 Add a `case "MY_NEW_TYPE":` to the `getSubject()` switch.
-The switch must remain exhaustive — TypeScript will error if a case is missing.
+The switch must remain exhaustive - TypeScript will error if a case is missing.
 
-### Step 3 — Create template file
+### Step 3 - Create template file
 Pick the correct group subfolder. Create `templates/[group]/my-new-type.tsx`:
 ```ts
 import { baseEmail, s, esc, APP_URL } from "../_base";
@@ -104,7 +104,7 @@ export function myNewTypeText(data: MyNewTypeData): string {
 }
 ```
 
-### Step 4 — `renderer.ts`
+### Step 4 - `renderer.ts`
 Add import at the top (in the correct group section):
 ```ts
 import { MyNewTypeEmail, myNewTypeText } from "./templates/[group]/my-new-type";
@@ -117,11 +117,11 @@ case "MY_NEW_TYPE":
   break;
 ```
 
-### Step 5 — `preview-data.ts`
+### Step 5 - `preview-data.ts`
 Add a mock entry to `PREVIEW_DATA`:
 ```ts
 {
-  label: "My New Type — scenario name",
+  label: "My New Type - scenario name",
   event: {
     type: "MY_NEW_TYPE",
     to: "gopi@example.com",
@@ -130,13 +130,13 @@ Add a mock entry to `PREVIEW_DATA`:
 },
 ```
 
-### Step 6 — Restart dev server
+### Step 6 - Restart dev server
 **Always restart the dev server after adding/moving template files.**
-Turbopack caches module paths — it will return 404 until restarted.
+Turbopack caches module paths - it will return 404 until restarted.
 
 ---
 
-## Calling `sendEmail()` — From API Routes Only
+## Calling `sendEmail()` - From API Routes Only
 
 ```ts
 // app/api/auth/otp/route.ts
@@ -170,6 +170,6 @@ Always call it from an `app/api/` route handler.
 
 ## What is NOT built (by design)
 
-- **Unsubscribe footer link** — needs token-based `/api/unsubscribe` endpoint first. Phase 11 Enhancement #3.
-- **2FA emails** — not in roadmap.
-- **Email preference centre** — Phase 11 Enhancement #3.
+- **Unsubscribe footer link** - needs token-based `/api/unsubscribe` endpoint first. Phase 11 Enhancement #3.
+- **2FA emails** - not in roadmap.
+- **Email preference centre** - Phase 11 Enhancement #3.

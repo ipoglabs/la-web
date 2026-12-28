@@ -1,4 +1,4 @@
-// UNUSED — share and favourite actions are now handled inside ListingGallery.tsx.
+// UNUSED - share and favourite actions are now handled inside ListingGallery.tsx.
 // Safe to delete once confirmed no other consumer exists.
 "use client";
 
@@ -17,7 +17,7 @@ interface ListingActionsProps {
 }
 
 export default function ListingActions({ price, priceSuffix, title, favItem }: ListingActionsProps) {
-  // Use items directly in the selector — avoids calling get() inside a selector (Zustand anti-pattern)
+  // Use items directly in the selector - avoids calling get() inside a selector (Zustand anti-pattern)
   const favId  = favItem.id;
   const saved  = useFavouritesStore((s) => s.items.some((i) => i.id === favId));
   const add    = useFavouritesStore((s) => s.add);
@@ -36,23 +36,23 @@ export default function ListingActions({ price, priceSuffix, title, favItem }: L
   async function handleShare() {
     const url = window.location.href;
 
-    // Web Share API — pops native OS share sheet (WhatsApp, Telegram, iMessage, copy link, etc.)
+    // Web Share API - pops native OS share sheet (WhatsApp, Telegram, iMessage, copy link, etc.)
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({ title, url });
       } catch {
-        // User cancelled or share failed — swallow silently
+        // User cancelled or share failed - swallow silently
       }
       return;
     }
 
-    // Desktop fallback — copy link to clipboard
+    // Desktop fallback - copy link to clipboard
     try {
       await navigator.clipboard.writeText(url);
       setShareState("copied");
       shareTimerRef.current = setTimeout(() => setShareState("idle"), 2000);
     } catch {
-      // Clipboard not available — nothing to do
+      // Clipboard not available - nothing to do
     }
   }
 
@@ -81,7 +81,7 @@ export default function ListingActions({ price, priceSuffix, title, favItem }: L
         )}
       </button>
 
-      {/* Favourite — wired to useFavouritesStore; header badge updates automatically */}
+      {/* Favourite - wired to useFavouritesStore; header badge updates automatically */}
       <button
         type="button"
         aria-label={saved ? "Remove from favourites" : "Save to favourites"}

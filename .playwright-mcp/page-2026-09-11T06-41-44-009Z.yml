@@ -23,11 +23,11 @@
           - paragraph [ref=e28]: “Your contribution keeps Lokalads free and growing, so millions can benefit from our platform.”
         - group "Choose your contribution amount:" [ref=e29]:
           - generic [ref=e31]:
-            - button "£1 Test Test mode — smallest real charge, for payment flow QA only." [ref=e32]:
+            - button "£1 Test Test mode - smallest real charge, for payment flow QA only." [ref=e32]:
               - generic [ref=e33]:
                 - generic [ref=e34]: £1
                 - generic [ref=e35]: Test
-              - generic [ref=e36]: Test mode — smallest real charge, for payment flow QA only.
+              - generic [ref=e36]: Test mode - smallest real charge, for payment flow QA only.
             - button "£10 Help keep Lokalads running smoothly every day." [ref=e40]:
               - generic [ref=e41]: £10
               - generic [ref=e43]: Help keep Lokalads running smoothly every day.
@@ -43,9 +43,9 @@
             - button "£500 Fuel a bigger change and help us reach more communities." [ref=e56]:
               - generic [ref=e57]: £500
               - generic [ref=e59]: Fuel a bigger change and help us reach more communities.
-            - button "Other Amount Every contribution counts — customise your support and make a difference!" [ref=e60]:
+            - button "Other Amount Every contribution counts - customise your support and make a difference!" [ref=e60]:
               - generic [ref=e61]: Other Amount
-              - generic [ref=e62]: Every contribution counts — customise your support and make a difference!
+              - generic [ref=e62]: Every contribution counts - customise your support and make a difference!
         - separator [ref=e63]
         - generic [ref=e64]:
           - heading "Your details:" [level=2] [ref=e65]

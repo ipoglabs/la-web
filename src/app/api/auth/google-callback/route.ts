@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
     isDeleted: { $ne: true },
   });
 
-  // New Google user — store profile in a short-lived signed cookie, redirect to completion
+  // New Google user - store profile in a short-lived signed cookie, redirect to completion
   if (!user) {
     const payload = JSON.stringify({
       email,
@@ -63,7 +63,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(new URL("/login?error=suspended", req.url));
   }
 
-  // Existing user — issue our JWT and redirect to client-side hydration page
+  // Existing user - issue our JWT and redirect to client-side hydration page
   const sid = await createUserSession(String(user._id), req);
   await logActivity(user._id, "LOGIN");
   const token = jwt.sign(

@@ -1,4 +1,4 @@
-# API Conventions — LokalAds
+# API Conventions - LokalAds
 
 > Every `/api/` route in this codebase follows these rules without exception.  
 > If something isn't covered here, come back and add it before building the route.  
@@ -8,7 +8,7 @@
 
 ## Folder Structure
 
-All API routes live under `app/api/`. Next.js App Router uses the filesystem as the router — each `route.ts` file becomes one endpoint.
+All API routes live under `app/api/`. Next.js App Router uses the filesystem as the router - each `route.ts` file becomes one endpoint.
 
 ```
 app/api/
@@ -76,54 +76,54 @@ app/api/
 |---|---|---|
 | Fetch a resource | `GET` | Idempotent, safe to cache |
 | Create a new resource | `POST` | Non-idempotent, body carries data |
-| Replace an entire resource | `PUT` | Full replacement — all fields sent |
+| Replace an entire resource | `PUT` | Full replacement - all fields sent |
 | Partial update / status change | `PATCH` | Only changed fields sent |
 | Remove a resource | `DELETE` | |
 
 **Rules:**
 - Never use `GET` with a request body
 - Never use `POST` for idempotent reads
-- Use `PATCH` for status transitions (listing status, notification read, etc.) — not `PUT`
-- Auth routes always `POST` — even logout — to prevent CSRF on GET
+- Use `PATCH` for status transitions (listing status, notification read, etc.) - not `PUT`
+- Auth routes always `POST` - even logout - to prevent CSRF on GET
 
 ---
 
 ## Naming Rules
 
 ### URL segments
-- **Lowercase kebab-case** — `/api/saved-alerts`, `/api/unread-count`
-- **Plural nouns** for collections — `/api/listings`, `/api/conversations`, `/api/reviews`
-- **Singular noun for actions** that aren't a resource — `/api/auth/logout`, `/api/conversations/[id]/read`
-- **Never verbs in the URL** for CRUD — use `DELETE /api/favourites/[id]` not `POST /api/remove-favourite`
+- **Lowercase kebab-case** - `/api/saved-alerts`, `/api/unread-count`
+- **Plural nouns** for collections - `/api/listings`, `/api/conversations`, `/api/reviews`
+- **Singular noun for actions** that aren't a resource - `/api/auth/logout`, `/api/conversations/[id]/read`
+- **Never verbs in the URL** for CRUD - use `DELETE /api/favourites/[id]` not `POST /api/remove-favourite`
 
 ### Parameter names
-- Path params: **camelCase** — `[listingId]`, `[ticketId]`, `[userId]`
-- Query params: **camelCase** — `?categoryId=`, `?countryCode=`, `?page=`
+- Path params: **camelCase** - `[listingId]`, `[ticketId]`, `[userId]`
+- Query params: **camelCase** - `?categoryId=`, `?countryCode=`, `?page=`
 - Request body keys: **camelCase** throughout
 
 ---
 
-## Every Route File — Standard Structure
+## Every Route File - Standard Structure
 
-Follow this order in every `route.ts`. Consistency matters — any developer should be able to read any route without surprise.
+Follow this order in every `route.ts`. Consistency matters - any developer should be able to read any route without surprise.
 
 ```ts
 /**
  * app/api/[path]/route.ts
  *
- * METHOD /api/[path] — one-line description
+ * METHOD /api/[path] - one-line description
  *
  * Request body: TypeName (see types/xxx.ts)
  *
  * Responses:
- *   200/201  { ... }              — success shape
- *   400      { error, fields? }  — validation error
- *   401      { error }           — not authenticated
- *   403      { error }           — authenticated but not authorised
- *   404      { error }           — resource not found
- *   409      { error }           — conflict (duplicate, already exists)
- *   429      { error }           — rate limit exceeded
- *   500      { error }           — unexpected server error
+ *   200/201  { ... }              - success shape
+ *   400      { error, fields? }  - validation error
+ *   401      { error }           - not authenticated
+ *   403      { error }           - authenticated but not authorised
+ *   404      { error }           - resource not found
+ *   409      { error }           - conflict (duplicate, already exists)
+ *   429      { error }           - rate limit exceeded
+ *   500      { error }           - unexpected server error
  */
 
 import { NextRequest, NextResponse } from "next/server";
@@ -137,16 +137,16 @@ import { getSession } from "@/lib/session";
 ```
 
 **Rules:**
-- One `route.ts` per URL path — never mix unrelated resources in one file
-- Export only the methods the route supports — don't export empty `GET` stubs
-- `await dbConnect()` goes inside the handler, after auth checks — don't connect before rejecting an unauthed request
-- All handlers are wrapped in `try/catch` — uncaught errors return `500 { error: "server_error" }`
+- One `route.ts` per URL path - never mix unrelated resources in one file
+- Export only the methods the route supports - don't export empty `GET` stubs
+- `await dbConnect()` goes inside the handler, after auth checks - don't connect before rejecting an unauthed request
+- All handlers are wrapped in `try/catch` - uncaught errors return `500 { error: "server_error" }`
 
 ---
 
 ## Request Parsing
 
-Always parse `req.json()` defensively — the body may be missing or malformed:
+Always parse `req.json()` defensively - the body may be missing or malformed:
 
 ```ts
 const body = await req.json().catch(() => null);
@@ -171,12 +171,12 @@ if (!["in", "gb", "sg"].includes(countryCode ?? "")) {
 Add `Cache-Control` on public `GET` routes to improve performance:
 
 ```ts
-// Public listing detail — safe to cache for 60 seconds
+// Public listing detail - safe to cache for 60 seconds
 return NextResponse.json(data, {
   headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" }
 });
 
-// Authenticated data — never cache
+// Authenticated data - never cache
 return NextResponse.json(data, {
   headers: { "Cache-Control": "no-store" }
 });
@@ -198,14 +198,14 @@ Keep route handlers thin. If a function would be useful in two routes, it belong
 
 ---
 
-## External API Calls — Proxy Rule
+## External API Calls - Proxy Rule
 
 **Never call an external API directly from a page or client component.**  
 All external calls go through an `app/api/` proxy route. This protects API keys and allows server-side error handling.
 
 Existing examples:
-- `app/api/places/route.ts` — proxies Google Places API (key never reaches the browser)
-- `app/api/upload/route.ts` (to build) — proxies Cloudflare Images signed URL request
+- `app/api/places/route.ts` - proxies Google Places API (key never reaches the browser)
+- `app/api/upload/route.ts` (to build) - proxies Cloudflare Images signed URL request
 
 ```
 Client → POST /api/upload → server fetches Cloudflare signed URL → returns { uploadUrl } → client uploads directly to Cloudflare
@@ -217,8 +217,8 @@ Client → POST /api/upload → server fetches Cloudflare signed URL → returns
 
 | Variable | Used by | Required |
 |---|---|---|
-| `MONGODB_URI` | `lib/db.ts` — all DB routes | Yes |
-| `JWT_SECRET` | `lib/session.ts` — all auth routes | Yes |
+| `MONGODB_URI` | `lib/db.ts` - all DB routes | Yes |
+| `JWT_SECRET` | `lib/session.ts` - all auth routes | Yes |
 | `GOOGLE_PLACES_API_KEY` | `/api/places` | Yes for location search |
 | `CLOUDFLARE_ACCOUNT_ID` | `/api/upload` | Yes for image upload |
 | `CLOUDFLARE_IMAGES_API_TOKEN` | `/api/upload` | Yes for image upload |

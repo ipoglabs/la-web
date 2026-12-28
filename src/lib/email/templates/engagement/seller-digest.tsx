@@ -61,12 +61,12 @@ ${topListingBlock}
 </div>
 <p style="${s({ ...emailText.disclaimer, margin: 0 })}">You're receiving this because you have active listings on LokalAds. Manage digest preferences in <a href="${APP_URL}/profile" style="${s(emailText.link)}">your profile</a>.</p>
 `;
-  return baseEmail(content, `Your LokalAds weekly digest — ${data.period}`);
+  return baseEmail(content, `Your LokalAds weekly digest - ${data.period}`);
 }
 
 export function sellerDigestText(data: SellerDigestData): string {
   const lines = [
-    `Weekly Digest — ${data.period}`,
+    `Weekly Digest - ${data.period}`,
     "",
     `Hi ${data.firstName}, here's how your ${data.activeListings} listing${data.activeListings !== 1 ? "s" : ""} performed:`,
     "",

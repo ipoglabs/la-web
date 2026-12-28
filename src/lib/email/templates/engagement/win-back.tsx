@@ -15,25 +15,25 @@ const CONFIG = {
     icon: "👋",
     heading: "We miss you, come back!",
     intro:
-      "It's been a while since you last visited LokalAds. There's a lot going on — new listings, new buyers, and deals waiting to be made.",
+      "It's been a while since you last visited LokalAds. There's a lot going on - new listings, new buyers, and deals waiting to be made.",
     noteBg: "#eff6ff", noteBorder: "#bfdbfe", noteColor: "#1e40af",
     noteHeading: "What's new since you left",
     note: "New listings are added every day in your area. Your saved alerts may have new matches waiting for you.",
     ctaLabel: "Check What's New", ctaBg: "#2563eb",
     extra: null,
-    preview: "It's been a while — come back and see what's new on LokalAds!",
+    preview: "It's been a while - come back and see what's new on LokalAds!",
   },
   60: {
     icon: "💌",
-    heading: "Your account is still here — we haven't forgotten you",
+    heading: "Your account is still here - we haven't forgotten you",
     intro:
       "You haven't logged in for a while, and we wanted to check in. Your listings, favourites, and alerts are all still saved and waiting for you.",
     noteBg: "#fffbeb", noteBorder: "#fde68a", noteColor: "#92400e",
     noteHeading: "A heads-up",
     note: "Inactive accounts and listings may be scheduled for cleanup after an extended period of inactivity. Log in to keep everything active.",
     ctaLabel: "Log Back In", ctaBg: "#d97706",
-    extra: "This is our last nudge — we respect your inbox. If you'd rather unsubscribe, use the link below.",
-    preview: "Your LokalAds account is still here — log back in before it expires.",
+    extra: "This is our last nudge - we respect your inbox. If you'd rather unsubscribe, use the link below.",
+    preview: "Your LokalAds account is still here - log back in before it expires.",
   },
 } as const;
 

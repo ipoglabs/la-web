@@ -1,4 +1,4 @@
-# State Management — Principles
+# State Management - Principles
 
 > The decision rule for every piece of state in LokalAds.  
 > Last updated: 2026-07-07
@@ -19,10 +19,10 @@ Everything else follows from that.
 New state needed?
   │
   ├─ Only used within a single component (toggle, hover, form field)?
-  │   └─► useState — keep it local, no ceremony
+  │   └─► useState - keep it local, no ceremony
   │
   ├─ Shared between sibling components on the same page?
-  │   └─► useState lifted to parent — or Context if prop-drilling gets ugly
+  │   └─► useState lifted to parent - or Context if prop-drilling gets ugly
   │
   ├─ Persists across pages / survives navigation?
   │   │
@@ -34,10 +34,10 @@ New state needed?
   │
   ├─ Comes from the server (listings, user profile, alerts...)?
   │   └─► Fetch from API route in a Server Component or useEffect
-  │       No Zustand for server data — don't cache the API response in a store
+  │       No Zustand for server data - don't cache the API response in a store
   │
   └─ Derived from multiple stores or URL params?
-      └─► Custom hook — computes on-read, no store needed
+      └─► Custom hook - computes on-read, no store needed
 ```
 
 ---
@@ -48,16 +48,16 @@ New state needed?
 |---|---|
 | `lib/stores/` | State that multiple components write to AND read from, across pages |
 | `lib/hooks/` | Read-only derived state, URL-backed state, or single-consumer async logic |
-| Component `useState` | UI-only ephemeral state — open/close, hover, form field before submit |
+| Component `useState` | UI-only ephemeral state - open/close, hover, form field before submit |
 
 ### The anti-patterns to avoid
 
 | Anti-pattern | What to do instead |
 |---|---|
 | Storing API response in Zustand | Fetch directly in Server Component or `useEffect` + local `useState` |
-| Using `useState` for user's favourites list | `useFavouritesStore` — it must survive navigation |
-| Putting URL filter state in Zustand | `useListingFilters` hook — URL IS the store |
-| Reading a Zustand store in a Server Component | Impossible — stores are client-only. Fetch from DB/API directly |
+| Using `useState` for user's favourites list | `useFavouritesStore` - it must survive navigation |
+| Putting URL filter state in Zustand | `useListingFilters` hook - URL IS the store |
+| Reading a Zustand store in a Server Component | Impossible - stores are client-only. Fetch from DB/API directly |
 
 ---
 
@@ -71,26 +71,26 @@ New state needed?
 | Recent searches | Zustand + localStorage persist | `lib/stores/recentSearchesStore.ts` |
 | Listing filter state | URL params via `useListingFilters` | `lib/hooks/useListingFilters.ts` |
 | Listing search results | `useListingSearch` hook + API | `lib/hooks/useListingSearch.ts` |
-| Delete account flow | Zustand (no persist — session only) | `lib/stores/deleteAccountStore.ts` |
-| Donation flow | Zustand (no persist — session only) | `lib/stores/donationStore.ts` |
+| Delete account flow | Zustand (no persist - session only) | `lib/stores/deleteAccountStore.ts` |
+| Donation flow | Zustand (no persist - session only) | `lib/stores/donationStore.ts` |
 | Auth session | HttpOnly cookie (server-managed) | `lib/session.ts` |
 | Country gate cookies | `lib/country-context.ts` constants | See below |
 | Responsive layout breakpoints | `useMediaQuery` hook | `lib/hooks/useMediaQuery.ts` |
 | OTP resend countdown | `useResendTimer` hook | `lib/hooks/useResendTimer.ts` |
 
-### Country gate — three cookies
+### Country gate - three cookies
 
 The country system uses three cookies, all defined in `lib/country-context.ts`:
 
 | Cookie | Constant | Purpose |
 |---|---|---|
-| `countryContext` | `COUNTRY_COOKIE` | Active market — set after detection or user selection |
-| `countryPending` | `PENDING_COOKIE` | Detection in flight — prevents race conditions (5 min TTL) |
+| `countryContext` | `COUNTRY_COOKIE` | Active market - set after detection or user selection |
+| `countryPending` | `PENDING_COOKIE` | Detection in flight - prevents race conditions (5 min TTL) |
 | `countryBlocked` | `BLOCKED_COOKIE` | User's IP is in a non-supported country |
 
 **Seeding path:** cookie (read by middleware) → Server Component reads header → passed as prop to `CountryProvider` → `useCountry()` → `useCountryConfig()` hook.
 
-### Auth session — `getSession()` is a stub
+### Auth session - `getSession()` is a stub
 
 > ⚠️ **`lib/session.ts` currently returns `null` unconditionally.** Auth is not yet wired.
 
@@ -121,7 +121,7 @@ localStorage.removeItem('la:recent-searches');
 // 4. router.push('/') or router.push('/login')
 ```
 
-In-memory stores (`deleteAccountStore`, `donationStore`) reset automatically on page navigation — no cleanup needed.
+In-memory stores (`deleteAccountStore`, `donationStore`) reset automatically on page navigation - no cleanup needed.
 
 ---
 
@@ -132,9 +132,9 @@ Only two stores persist to localStorage:
 | Store | Key | Why persisted |
 |---|---|---|
 | `useFavouritesStore` | `la-favourites` | Favourites should survive refresh + work before login |
-| `useRecentSearchesStore` | `la:recent-searches` | Search history UX — useless if lost on every page load |
+| `useRecentSearchesStore` | `la:recent-searches` | Search history UX - useless if lost on every page load |
 
-All other stores are **in-memory only** — they reset on page refresh by design.
+All other stores are **in-memory only** - they reset on page refresh by design.
 
 ### Hydration safety
 
@@ -163,7 +163,7 @@ Never read persisted store values in a Server Component or during SSR.
 ## Sync-on-Login Pattern
 
 Favourites are tracked locally before the user logs in.  
-On login, server favourites are merged with local ones — server wins on conflict.
+On login, server favourites are merged with local ones - server wins on conflict.
 
 ```
 User logs in
@@ -175,4 +175,4 @@ User logs in
   │   deduped by id
 ```
 
-`syncFromServer()` is called once at session start — not on every navigation.
+`syncFromServer()` is called once at session start - not on every navigation.

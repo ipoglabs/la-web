@@ -4,7 +4,7 @@ export const img     = (n: number) => `/img/img${((n - 1) % 9) + 1}.jpg`;
 export const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 export const hrsAgo  = (n: number) => new Date(Date.now() - n *  3_600_000).toISOString();
 
-// ─── Sellers pool — Singapore community ──────────────────────────────────────
+// ─── Sellers pool - Singapore community ──────────────────────────────────────
 export const SELLERS: Record<string, MockListingSeller> = {
   neighbourhoodWatchSG: {
     name: "Neighbourhood Watch Bishan", role: "Community Volunteer", location: "Bishan, Singapore",

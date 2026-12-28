@@ -49,7 +49,7 @@ interface Props {
   onClose?: () => void;
   /**
    * Whether selecting a country navigates to "/" (fresh landing for the new
-   * market) + router.refresh(). Defaults to true — this is required for
+   * market) + router.refresh(). Defaults to true - this is required for
    * correct behaviour anywhere in the real app (see handleSelect for why).
    * Set to false only for isolated design-system/snippet demos that render
    * this component purely for visual reference and must never navigate the
@@ -77,24 +77,24 @@ export function OverlayCountrySelect({ currentCode, detectedCountry, onSelect, o
     setSelected(code);
     commitCountry(code);
 
-    // Always land on the fresh landing page for the new country — never stay
+    // Always land on the fresh landing page for the new country - never stay
     // on the current route. Two reasons this matters:
     //  1. Country-prefixed routes (/in/listings, /sg/listings/...) treat the
-    //     URL segment as the source of truth (see CountryProvider) — it wins
+    //     URL segment as the source of truth (see CountryProvider) - it wins
     //     over the cookie, so refresh() alone would leave the UI looking
     //     unchanged until the user manually navigated away.
-    //  2. Listing/browse data is market-specific (ids, currency, mock data) —
+    //  2. Listing/browse data is market-specific (ids, currency, mock data) -
     //     refreshing in place would either show stale data for the old
     //     market or mix markets. Returning to "/" guarantees a clean start.
     // push() navigates first, refresh() (same tick) forces the root layout
     // and every Server Component to re-read the just-committed cookie rather
-    // than serve a cached render — same pattern used everywhere else in the
+    // than serve a cached render - same pattern used everywhere else in the
     // app, just paired with a navigation this time.
     if (navigateOnSelect) {
       router.push("/");
       router.refresh();
     }
-    // Always refresh immediately — before any parent closes/unmounts.
+    // Always refresh immediately - before any parent closes/unmounts.
     // The onSelect callback handles UI cleanup only (close dropdown etc.).
     if (onSelect) onSelect(code);
 
@@ -114,7 +114,7 @@ export function OverlayCountrySelect({ currentCode, detectedCountry, onSelect, o
     >
       <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
 
-        {/* ── Contextual banner — shown when a non-allowed country was detected ── */}
+        {/* ── Contextual banner - shown when a non-allowed country was detected ── */}
         {detected && (
           <div className="px-5 pt-5 pb-4 bg-amber-50 border-b border-amber-200">
             <p className="text-sm font-semibold text-amber-900 leading-snug">
@@ -157,7 +157,7 @@ export function OverlayCountrySelect({ currentCode, detectedCountry, onSelect, o
           )}
         </div>
 
-        {/* ── Country grid — 3 allowed countries ── */}
+        {/* ── Country grid - 3 allowed countries ── */}
         <div className="p-5 grid grid-cols-3 gap-3">
           {openCountries.map((c) => {
             const isSelected = selected === c.code;
@@ -173,7 +173,7 @@ export function OverlayCountrySelect({ currentCode, detectedCountry, onSelect, o
                     : "border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50",
                 ].join(" ")}
               >
-                {/* Tick badge — top-right corner when selected */}
+                {/* Tick badge - top-right corner when selected */}
                 {isSelected && (
                   <span className="absolute top-2 right-2 flex items-center justify-center w-5 h-5 rounded-full bg-blue-500">
                     <svg className="w-3 h-3 text-white" viewBox="0 0 12 12" fill="none" aria-hidden>

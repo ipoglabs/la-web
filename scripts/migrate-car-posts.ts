@@ -6,7 +6,7 @@
 // - Make, Transmission, Body Type and Color became choices, so typed values
 //   are matched to an option ignoring case ("Automatic" → "automatic").
 //   A make not on the country's list becomes Make = Other + Other Make.
-//   Other unmatched values are only reported — the seller re-picks them on
+//   Other unmatched values are only reported - the seller re-picks them on
 //   their next edit.
 
 import mongoose from "mongoose";
@@ -33,7 +33,7 @@ async function run() {
     const country = (post.country ?? "").toUpperCase();
     const schema = country ? getDefaultSchema("Vehicles", "Cars", country) : null;
     if (!schema) {
-      console.log(`${id}: no country — values left as they are`);
+      console.log(`${id}: no country - values left as they are`);
     } else {
       const fields = new Map<string, FormFieldDef>(schema.sections.flatMap((s) => s.fields).map((f) => [f.key, f]));
       const match = (key: string, value: unknown) =>
@@ -50,7 +50,7 @@ async function run() {
         const value = post[key];
         if (!value) continue;
         const option = match(key, value);
-        if (!option) console.log(`${id}: ${key} "${value}" matches no option — left for the seller to re-pick`);
+        if (!option) console.log(`${id}: ${key} "${value}" matches no option - left for the seller to re-pick`);
         else if (option !== value) $set[key] = option;
       }
     }

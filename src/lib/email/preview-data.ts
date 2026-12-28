@@ -1,7 +1,7 @@
-// ── Email Engine — Preview Mock Data ─────────────────────────────────────────
+// ── Email Engine - Preview Mock Data ─────────────────────────────────────────
 // Shared by the design-system demo page and the /api/email-preview route.
-// No react-dom/server import — safe to use in Server Components.
-// 57 entries — one per use case (55 in coverage map + 1 admin-triggered reset variant + ALERT_CREATED).
+// No react-dom/server import - safe to use in Server Components.
+// 57 entries - one per use case (55 in coverage map + 1 admin-triggered reset variant + ALERT_CREATED).
 
 import type { EmailEvent } from "./types";
 
@@ -10,7 +10,7 @@ export type PreviewEntry = { label: string; event: EmailEvent };
 export const PREVIEW_DATA: PreviewEntry[] = [
   // ── 🔐 Login ──────────────────────────────────────────────────────────────
   {
-    label: "Login — OTP",
+    label: "Login - OTP",
     event: {
       type: "OTP",
       to: "preview@example.com",
@@ -18,7 +18,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Login — Unrecognised Device",
+    label: "Login - Unrecognised Device",
     event: {
       type: "LOGIN_SECURITY",
       to: "preview@example.com",
@@ -26,7 +26,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Login — Account Locked",
+    label: "Login - Account Locked",
     event: {
       type: "LOGIN_SECURITY",
       to: "preview@example.com",
@@ -35,7 +35,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 📝 Register ───────────────────────────────────────────────────────────
   {
-    label: "Register — Welcome / Account Created",
+    label: "Register - Welcome / Account Created",
     event: {
       type: "ACCOUNT_CREATED",
       to: "preview@example.com",
@@ -43,7 +43,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Register — Verify Email OTP",
+    label: "Register - Verify Email OTP",
     event: {
       type: "OTP",
       to: "preview@example.com",
@@ -51,7 +51,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Register — Verify Phone OTP",
+    label: "Register - Verify Phone OTP",
     event: {
       type: "OTP",
       to: "preview@example.com",
@@ -59,7 +59,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Register — Email Verified Confirmation",
+    label: "Register - Email Verified Confirmation",
     event: {
       type: "EMAIL_VERIFIED",
       to: "preview@example.com",
@@ -67,7 +67,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Register — Onboarding Nudge (Day 2)",
+    label: "Register - Onboarding Nudge (Day 2)",
     event: {
       type: "ONBOARDING_NUDGE",
       to: "preview@example.com",
@@ -75,7 +75,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Register — Onboarding Nudge (Day 3)",
+    label: "Register - Onboarding Nudge (Day 3)",
     event: {
       type: "ONBOARDING_NUDGE",
       to: "preview@example.com",
@@ -84,7 +84,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 🔑 Password ───────────────────────────────────────────────────────────
   {
-    label: "Password — OTP Reset",
+    label: "Password - OTP Reset",
     event: {
       type: "OTP",
       to: "preview@example.com",
@@ -92,7 +92,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Password — Reset Link",
+    label: "Password - Reset Link",
     event: {
       type: "PASSWORD_RESET",
       to: "preview@example.com",
@@ -103,7 +103,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Password — Changed Confirmation",
+    label: "Password - Changed Confirmation",
     event: {
       type: "PASSWORD_CHANGED",
       to: "preview@example.com",
@@ -111,7 +111,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Password — Admin-Triggered Reset (reuses reset link template)",
+    label: "Password - Admin-Triggered Reset (reuses reset link template)",
     event: {
       type: "PASSWORD_RESET",
       to: "preview@example.com",
@@ -123,7 +123,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── ⚙️ Account ────────────────────────────────────────────────────────────
   {
-    label: "Account — Email Address Changed",
+    label: "Account - Email Address Changed",
     event: {
       type: "CONTACT_CHANGED",
       to: "preview@example.com",
@@ -131,7 +131,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Account — Phone Number Changed",
+    label: "Account - Phone Number Changed",
     event: {
       type: "CONTACT_CHANGED",
       to: "preview@example.com",
@@ -139,7 +139,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Account — Profile Updated",
+    label: "Account - Profile Updated",
     event: {
       type: "PROFILE_UPDATED",
       to: "preview@example.com",
@@ -147,7 +147,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Account — Deleted",
+    label: "Account - Deleted",
     event: {
       type: "ACCOUNT_DELETED",
       to: "preview@example.com",
@@ -155,7 +155,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Account — Suspended",
+    label: "Account - Suspended",
     event: {
       type: "ACCOUNT_STATUS",
       to: "preview@example.com",
@@ -167,7 +167,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Account — Reinstated",
+    label: "Account - Reinstated",
     event: {
       type: "ACCOUNT_STATUS",
       to: "preview@example.com",
@@ -175,7 +175,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Account — Permanently Banned",
+    label: "Account - Permanently Banned",
     event: {
       type: "ACCOUNT_STATUS",
       to: "preview@example.com",
@@ -188,31 +188,31 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 📢 Listing / Seller ───────────────────────────────────────────────────
   {
-    label: "Listing — Live",
+    label: "Listing - Live",
     event: {
       type: "LISTING_LIVE",
       to: "preview@example.com",
       data: {
-        listingTitle: "iPhone 14 Pro Max — Midnight Black",
+        listingTitle: "iPhone 14 Pro Max - Midnight Black",
         listingUrl: "http://localhost:3000/listings/LA-20260708-001",
         listingId: "LA-20260708-001",
       },
     },
   },
   {
-    label: "Listing — Under Review",
+    label: "Listing - Under Review",
     event: {
       type: "LISTING_STATUS",
       to: "preview@example.com",
       data: {
-        listingTitle: "iPhone 14 Pro Max — Midnight Black",
+        listingTitle: "iPhone 14 Pro Max - Midnight Black",
         listingId: "LA-20260708-001",
         status: "under_review",
       },
     },
   },
   {
-    label: "Listing — Rejected",
+    label: "Listing - Rejected",
     event: {
       type: "LISTING_STATUS",
       to: "preview@example.com",
@@ -225,12 +225,12 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Listing — Edited & Re-submitted",
+    label: "Listing - Edited & Re-submitted",
     event: {
       type: "LISTING_STATUS",
       to: "preview@example.com",
       data: {
-        listingTitle: "iPhone 14 Pro Max — Midnight Black",
+        listingTitle: "iPhone 14 Pro Max - Midnight Black",
         listingId: "LA-20260708-001",
         status: "edited",
         listingUrl: "http://localhost:3000/listings/LA-20260708-001",
@@ -238,7 +238,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Listing — Expiring Soon",
+    label: "Listing - Expiring Soon",
     event: {
       type: "LISTING_STATUS",
       to: "preview@example.com",
@@ -251,7 +251,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Listing — Expired",
+    label: "Listing - Expired",
     event: {
       type: "LISTING_STATUS",
       to: "preview@example.com",
@@ -263,12 +263,12 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Listing — Removed by Admin",
+    label: "Listing - Removed by Admin",
     event: {
       type: "LISTING_STATUS",
       to: "preview@example.com",
       data: {
-        listingTitle: "Free iPhone 15 — Claim Now",
+        listingTitle: "Free iPhone 15 - Claim Now",
         listingId: "LA-20260708-004",
         status: "removed_by_admin",
         reason: "Listing was flagged as spam/scam and violates our content guidelines.",
@@ -276,19 +276,19 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Listing — Marked Sold",
+    label: "Listing - Marked Sold",
     event: {
       type: "LISTING_STATUS",
       to: "preview@example.com",
       data: {
-        listingTitle: "iPhone 14 Pro Max — Midnight Black",
+        listingTitle: "iPhone 14 Pro Max - Midnight Black",
         listingId: "LA-20260708-001",
         status: "marked_sold",
       },
     },
   },
   {
-    label: "Listing — New Inquiry from Buyer",
+    label: "Listing - New Inquiry from Buyer",
     event: {
       type: "LISTING_INQUIRY",
       to: "preview@example.com",
@@ -302,12 +302,12 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Listing — High-Views Milestone",
+    label: "Listing - High-Views Milestone",
     event: {
       type: "LISTING_MILESTONE",
       to: "preview@example.com",
       data: {
-        listingTitle: "iPhone 14 Pro Max — Midnight Black",
+        listingTitle: "iPhone 14 Pro Max - Midnight Black",
         listingId: "LA-20260708-001",
         viewCount: 250,
         listingUrl: "http://localhost:3000/listings/LA-20260708-001",
@@ -316,7 +316,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 🔍 Alerts / Buyer ─────────────────────────────────────────────────────
   {
-    label: "Alert — Match (Instant)",
+    label: "Alert - Match (Instant)",
     event: {
       type: "ALERT_MATCH",
       to: "preview@example.com",
@@ -328,7 +328,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Alert — Daily Digest",
+    label: "Alert - Daily Digest",
     event: {
       type: "ALERT_DIGEST",
       to: "preview@example.com",
@@ -341,7 +341,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Alert — Weekly Digest",
+    label: "Alert - Weekly Digest",
     event: {
       type: "ALERT_DIGEST",
       to: "preview@example.com",
@@ -354,7 +354,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Alert — No Matches (14-day nudge)",
+    label: "Alert - No Matches (14-day nudge)",
     event: {
       type: "ALERT_NO_MATCHES",
       to: "preview@example.com",
@@ -365,7 +365,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Alert — Created Confirmation",
+    label: "Alert - Created Confirmation",
     event: {
       type: "ALERT_CREATED",
       to: "preview@example.com",
@@ -382,7 +382,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── ❤️ Favourites ─────────────────────────────────────────────────────────
   {
-    label: "Favourites — Price Drop",
+    label: "Favourites - Price Drop",
     event: {
       type: "FAVOURITE_UPDATE",
       to: "preview@example.com",
@@ -397,7 +397,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Favourites — Listing Sold / Removed",
+    label: "Favourites - Listing Sold / Removed",
     event: {
       type: "FAVOURITE_UPDATE",
       to: "preview@example.com",
@@ -410,7 +410,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Favourites — Listing Relisted",
+    label: "Favourites - Listing Relisted",
     event: {
       type: "FAVOURITE_UPDATE",
       to: "preview@example.com",
@@ -424,7 +424,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 💬 Chat ───────────────────────────────────────────────────────────────
   {
-    label: "Chat — New Message",
+    label: "Chat - New Message",
     event: {
       type: "CHAT_NOTIFICATION",
       to: "preview@example.com",
@@ -439,7 +439,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Chat — Reply Received",
+    label: "Chat - Reply Received",
     event: {
       type: "CHAT_NOTIFICATION",
       to: "preview@example.com",
@@ -447,14 +447,14 @@ export const PREVIEW_DATA: PreviewEntry[] = [
         firstName: "Gopi",
         senderName: "Priya S.",
         listingTitle: "Sony WH-1000XM5 Headphones",
-        previewText: "Sure, I can do £185 — can we meet this weekend?",
+        previewText: "Sure, I can do £185 - can we meet this weekend?",
         chatUrl: "http://localhost:3000/chat?thread=abc123",
         event: "reply_received",
       },
     },
   },
   {
-    label: "Chat — Deal Confirmed",
+    label: "Chat - Deal Confirmed",
     event: {
       type: "CHAT_NOTIFICATION",
       to: "preview@example.com",
@@ -470,19 +470,19 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 🚩 Trust & Safety ─────────────────────────────────────────────────────
   {
-    label: "Report — Ticket Created",
+    label: "Report - Ticket Created",
     event: {
       type: "REPORT_TICKET_CREATED",
       to: "preview@example.com",
       data: {
         ticketId: "RPT-20260708-001",
         reason: "Spam or scam",
-        listingTitle: "Free iPhone 15 — Too Good to Be True",
+        listingTitle: "Free iPhone 15 - Too Good to Be True",
       },
     },
   },
   {
-    label: "Report — Ticket Under Review",
+    label: "Report - Ticket Under Review",
     event: {
       type: "REPORT_TICKET_UPDATED",
       to: "preview@example.com",
@@ -490,7 +490,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Report — Ticket Resolved",
+    label: "Report - Ticket Resolved",
     event: {
       type: "REPORT_TICKET_UPDATED",
       to: "preview@example.com",
@@ -502,7 +502,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Report — Ticket Dismissed",
+    label: "Report - Ticket Dismissed",
     event: {
       type: "REPORT_TICKET_UPDATED",
       to: "preview@example.com",
@@ -514,7 +514,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Report — Ticket Escalated",
+    label: "Report - Ticket Escalated",
     event: {
       type: "REPORT_TICKET_UPDATED",
       to: "preview@example.com",
@@ -526,18 +526,18 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Report — Your Listing Was Reported",
+    label: "Report - Your Listing Was Reported",
     event: {
       type: "LISTING_REPORTED",
       to: "preview@example.com",
       data: {
-        listingTitle: "Free iPhone 15 — Limited Offer",
+        listingTitle: "Free iPhone 15 - Limited Offer",
         listingId: "LA-20260708-004",
       },
     },
   },
   {
-    label: "Report — Counter-Report (Disputed by Seller)",
+    label: "Report - Counter-Report (Disputed by Seller)",
     event: {
       type: "COUNTER_REPORT",
       to: "preview@example.com",
@@ -549,7 +549,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 💝 Donations ──────────────────────────────────────────────────────────
   {
-    label: "Donation — Receipt",
+    label: "Donation - Receipt",
     event: {
       type: "DONATION_RECEIPT",
       to: "preview@example.com",
@@ -562,7 +562,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Donation — Payment Failed",
+    label: "Donation - Payment Failed",
     event: {
       type: "DONATION_FAILED",
       to: "preview@example.com",
@@ -571,7 +571,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 📜 Platform ───────────────────────────────────────────────────────────
   {
-    label: "Platform — Terms of Service Updated",
+    label: "Platform - Terms of Service Updated",
     event: {
       type: "PLATFORM_NOTICE",
       to: "preview@example.com",
@@ -579,7 +579,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Platform — Privacy Policy Updated",
+    label: "Platform - Privacy Policy Updated",
     event: {
       type: "PLATFORM_NOTICE",
       to: "preview@example.com",
@@ -587,7 +587,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Platform — Scheduled Maintenance",
+    label: "Platform - Scheduled Maintenance",
     event: {
       type: "PLATFORM_NOTICE",
       to: "preview@example.com",
@@ -600,7 +600,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 🛡️ Admin ──────────────────────────────────────────────────────────────
   {
-    label: "Admin — Manual Message",
+    label: "Admin - Manual Message",
     event: {
       type: "ADMIN_MESSAGE",
       to: "preview@example.com",
@@ -614,7 +614,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Admin — ID Verification Requested",
+    label: "Admin - ID Verification Requested",
     event: {
       type: "ID_VERIFICATION",
       to: "preview@example.com",
@@ -627,7 +627,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Admin — ID Verification Approved",
+    label: "Admin - ID Verification Approved",
     event: {
       type: "ID_VERIFICATION",
       to: "preview@example.com",
@@ -636,7 +636,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 🔐 Security ───────────────────────────────────────────────────────────
   {
-    label: "Security — All-Device Sign-Out Confirmation",
+    label: "Security - All-Device Sign-Out Confirmation",
     event: {
       type: "SECURITY_NOTICE",
       to: "preview@example.com",
@@ -644,7 +644,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Security — New Device Trusted",
+    label: "Security - New Device Trusted",
     event: {
       type: "SECURITY_NOTICE",
       to: "preview@example.com",
@@ -653,7 +653,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── ⚖️ GDPR / Compliance ──────────────────────────────────────────────────
   {
-    label: "GDPR — Data Export Ready",
+    label: "GDPR - Data Export Ready",
     event: {
       type: "GDPR_NOTICE",
       to: "preview@example.com",
@@ -666,7 +666,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "GDPR — Unsubscribe Confirmation",
+    label: "GDPR - Unsubscribe Confirmation",
     event: {
       type: "GDPR_NOTICE",
       to: "preview@example.com",
@@ -674,7 +674,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "GDPR — Re-subscribe Confirmation",
+    label: "GDPR - Re-subscribe Confirmation",
     event: {
       type: "GDPR_NOTICE",
       to: "preview@example.com",
@@ -683,24 +683,24 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 📋 Listing Appeals ────────────────────────────────────────────────────
   {
-    label: "Appeal — Submitted",
+    label: "Appeal - Submitted",
     event: {
       type: "LISTING_APPEAL",
       to: "preview@example.com",
       data: {
-        listingTitle: "Free iPhone 15 — Claim Now",
+        listingTitle: "Free iPhone 15 - Claim Now",
         listingId: "LA-20260708-004",
         status: "submitted",
       },
     },
   },
   {
-    label: "Appeal — Approved (Listing Reinstated)",
+    label: "Appeal - Approved (Listing Reinstated)",
     event: {
       type: "LISTING_APPEAL",
       to: "preview@example.com",
       data: {
-        listingTitle: "iPhone 14 Pro Max — Midnight Black",
+        listingTitle: "iPhone 14 Pro Max - Midnight Black",
         listingId: "LA-20260708-001",
         status: "approved",
         listingUrl: "http://localhost:3000/listings/LA-20260708-001",
@@ -709,12 +709,12 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Appeal — Rejected",
+    label: "Appeal - Rejected",
     event: {
       type: "LISTING_APPEAL",
       to: "preview@example.com",
       data: {
-        listingTitle: "Free iPhone 15 — Claim Now",
+        listingTitle: "Free iPhone 15 - Claim Now",
         listingId: "LA-20260708-004",
         status: "rejected",
         reason: "The listing was confirmed to contain misleading content and violates our spam policy. This decision is final.",
@@ -723,7 +723,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 📊 Seller Digest ──────────────────────────────────────────────────────
   {
-    label: "Seller — Weekly Digest",
+    label: "Seller - Weekly Digest",
     event: {
       type: "SELLER_DIGEST",
       to: "preview@example.com",
@@ -732,14 +732,14 @@ export const PREVIEW_DATA: PreviewEntry[] = [
         period: "30 June – 6 July 2026",
         stats: { views: 1240, saves: 38, inquiries: 12 },
         activeListings: 4,
-        topListingTitle: "iPhone 14 Pro Max — Midnight Black",
+        topListingTitle: "iPhone 14 Pro Max - Midnight Black",
         topListingUrl: "http://localhost:3000/listings/LA-20260708-001",
       },
     },
   },
   // ── 💌 Win-Back ───────────────────────────────────────────────────────────
   {
-    label: "Win-Back — 30-Day Inactivity",
+    label: "Win-Back - 30-Day Inactivity",
     event: {
       type: "WIN_BACK",
       to: "preview@example.com",
@@ -747,7 +747,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Win-Back — 60-Day Final Nudge",
+    label: "Win-Back - 60-Day Final Nudge",
     event: {
       type: "WIN_BACK",
       to: "preview@example.com",
@@ -755,7 +755,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Dormant Nudge — ~6 Months Since Last Login",
+    label: "Dormant Nudge - ~6 Months Since Last Login",
     event: {
       type: "DORMANT_NUDGE",
       to: "preview@example.com",
@@ -764,7 +764,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
   },
   // ── 🏆 Milestones ─────────────────────────────────────────────────────────
   {
-    label: "Milestone — First Sale Congratulations",
+    label: "Milestone - First Sale Congratulations",
     event: {
       type: "MILESTONE",
       to: "preview@example.com",
@@ -776,7 +776,7 @@ export const PREVIEW_DATA: PreviewEntry[] = [
     },
   },
   {
-    label: "Milestone — Profile Completion Reminder",
+    label: "Milestone - Profile Completion Reminder",
     event: {
       type: "MILESTONE",
       to: "preview@example.com",
@@ -788,18 +788,18 @@ export const PREVIEW_DATA: PreviewEntry[] = [
       },
     },
   },
-  // ── 📝 G1 — Email Verification Reminder ──────────────────────────────────
+  // ── 📝 G1 - Email Verification Reminder ──────────────────────────────────
   {
-    label: "Register — Email Verification Reminder (24h nudge)",
+    label: "Register - Email Verification Reminder (24h nudge)",
     event: {
       type: "EMAIL_VERIFY_REMINDER",
       to: "preview@example.com",
       data: { firstName: "Gopi" },
     },
   },
-  // ── 📢 G2 — Listing Renewal Confirmation ─────────────────────────────────
+  // ── 📢 G2 - Listing Renewal Confirmation ─────────────────────────────────
   {
-    label: "Listing — Renewal Confirmation",
+    label: "Listing - Renewal Confirmation",
     event: {
       type: "LISTING_RENEWED",
       to: "preview@example.com",
@@ -811,9 +811,9 @@ export const PREVIEW_DATA: PreviewEntry[] = [
       },
     },
   },
-  // ── ⚠️ G4 — Account Deletion Pending (GDPR cooling-off) ──────────────────
+  // ── ⚠️ G4 - Account Deletion Pending (GDPR cooling-off) ──────────────────
   {
-    label: "Account — Deletion Pending (GDPR cooling-off notice)",
+    label: "Account - Deletion Pending (GDPR cooling-off notice)",
     event: {
       type: "ACCOUNT_DELETION_PENDING",
       to: "preview@example.com",

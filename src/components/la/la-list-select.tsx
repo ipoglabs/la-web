@@ -1,6 +1,6 @@
 /**
- * LaListSelect — la design system selectable list
- * A standalone "pick one" list — selected item highlighted in blue with a check.
+ * LaListSelect - la design system selectable list
+ * A standalone "pick one" list - selected item highlighted in blue with a check.
  * Use wherever you need a scrollable option list: drawers, sheets, sidebars, settings pages.
  *
  * ─────────────────────────────────────────────────────────────

@@ -27,13 +27,13 @@ export async function softDeleteAccount(feedback?: string) {
 
     const { email, fullName, primaryNumber } = user;
 
-    // Anonymize immediately (no grace period): $unset — not null/undefined —
+    // Anonymize immediately (no grace period): $unset - not null/undefined -
     // is required so the sparse unique indexes on email/primaryNumber/
     // appleEmailId treat this account as if the field were never set,
     // freeing the identifier for a genuinely fresh re-registration. Bypasses
     // the pre-validate hook (which would otherwise reject a doc with neither
     // email nor primaryNumber) since updateOne doesn't run document
-    // middleware — that invariant only matters for live, loggable-in accounts.
+    // middleware - that invariant only matters for live, loggable-in accounts.
     await User.updateOne(
       { _id: user._id },
       {
@@ -62,7 +62,7 @@ export async function softDeleteAccount(feedback?: string) {
       }
     );
 
-    // Hide this user's listings from every public/owner-facing read path —
+    // Hide this user's listings from every public/owner-facing read path -
     // getPublicProfile, /api/listings, etc. all filter on status: "active".
     // The documents (and their seller_info/chat history) stay in Mongo, just
     // no longer reachable outside a direct DB/admin lookup.

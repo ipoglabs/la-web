@@ -23,7 +23,7 @@ export type PhoneEntry = {
   number: string;
   primary: boolean;
   /** Consent to show this number on public listings/profile. Defaults to
-   *  false — buyers reach the seller via Chat until explicitly opted in. */
+   *  false - buyers reach the seller via Chat until explicitly opted in. */
   visibleToBuyers: boolean;
 };
 
@@ -34,7 +34,7 @@ export type ContactValues = {
 };
 
 export type SavedLocation = {
-  id: string; // Mongo subdocument _id — see User.savedLocations in models/user.ts
+  id: string; // Mongo subdocument _id - see User.savedLocations in models/user.ts
   flagCode: string; // ISO 3166-1 alpha-2 lowercase, e.g. "sg", "gb", "in"
   city: string;
   region: string;
@@ -43,7 +43,7 @@ export type SavedLocation = {
 };
 
 /**
- * One row in the account-settings "Login and Security" Devices list — one
+ * One row in the account-settings "Login and Security" Devices list - one
  * signed-in device/browser for this account's single email/phone identity.
  * Mirrors `GET /api/auth/sessions`'s response shape (see that route and
  * `models/session.ts`).
@@ -58,14 +58,14 @@ export type DeviceSession = {
 };
 
 /**
- * Shape returned by `getCurrentUser()` (src/app/actions/getCurrentUser.ts) —
+ * Shape returned by `getCurrentUser()` (src/app/actions/getCurrentUser.ts) -
  * the real, DB-backed user record for the signed-in account. This is the
  * server-fetched source of truth that ProfilePageScreen seeds its local
  * editor state from (replacing the old hardcoded mock values).
  */
 export type ProfileUser = {
   id: string;
-  profileId: string; // maps to User.userId — used as the public @handle
+  profileId: string; // maps to User.userId - used as the public @handle
   username: string;
   fullName: string;
   dateOfBirth: string; // ISO yyyy-mm-dd
@@ -81,11 +81,11 @@ export type ProfileUser = {
   secondaryNumber2: string;
   publicRole: string;
   // Real admin-panel access, derived server-side from a fixed verified-email
-  // allowlist (lib/admin.ts) — NOT from `publicRole` above (see that file for why).
+  // allowlist (lib/admin.ts) - NOT from `publicRole` above (see that file for why).
   isAdmin: boolean;
   roleTitle: string;
   roleDescription: string;
-  // Raw DB values for the multi-select "Roles" editor (config/roles.ts) —
+  // Raw DB values for the multi-select "Roles" editor (config/roles.ts) -
   // untyped strings here since the config's canonical list can change over
   // time; ProfilePageScreen filters/validates against RoleId/IntentId when
   // seeding editor state.

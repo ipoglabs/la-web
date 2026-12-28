@@ -24,7 +24,7 @@ export default function FilterContent({
   currentSub,
   onSubSelect,
 }: FilterContentProps) {
-  // ── Mode 1: Subcategory picker — cat selected, no sub chosen yet ──────────
+  // ── Mode 1: Subcategory picker - cat selected, no sub chosen yet ──────────
   if (filters.length === 0 && subcategories && subcategories.length > 0) {
     return (
       <div className="pt-1">
@@ -58,7 +58,7 @@ export default function FilterContent({
     );
   }
 
-  // ── Mode 2: True empty state — sub is set but has no filters defined ──────
+  // ── Mode 2: True empty state - sub is set but has no filters defined ──────
   if (filters.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-10 text-center gap-2">

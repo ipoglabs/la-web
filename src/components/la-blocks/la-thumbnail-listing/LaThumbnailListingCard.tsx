@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LaThumbnailListingCard — reusable classifieds thumbnail card block.
+ * LaThumbnailListingCard - reusable classifieds thumbnail card block.
  *
  * Requirement coverage:
  * 1) Thumbnail carousel supports swipe (mobile touch) + prev/next arrow buttons (desktop hover).
@@ -11,7 +11,7 @@
  * 4) Favourite heart is a toggle. Supports controlled (`favorite` + `onFavoriteChange`)
  *    and uncontrolled (`defaultFavorite`) usage.
  * 5) Location row is always a single truncated line based on available width.
- * 6) Posted time uses `LaRelativeDate` — click to toggle relative ↔ exact date.
+ * 6) Posted time uses `LaRelativeDate` - click to toggle relative ↔ exact date.
  * 7) Carousel index is intentionally uncontrolled (pure internal state).
  *    No consumer needs to sync it externally.
  *
@@ -44,7 +44,7 @@ export interface ListingImageItem {
   alt?: string;
 }
 
-// Local mirror of types/listing.ts — keep in sync.
+// Local mirror of types/listing.ts - keep in sync.
 // See types/listing.ts for the full state machine, visibility matrix, and comments.
 export type ListingStatus =
   | "draft"
@@ -63,11 +63,11 @@ export type ListingStatus =
  * Badge config for every non-active status shown on the thumbnail card.
  *
  * Colours convey intent at a glance:
- *   slate  — seller-side neutral (draft, paused, expired, deleted)
- *   blue   — pending approval
- *   rose   — closed / ended
- *   amber  — needs attention (under review)
- *   red    — moderation action (rejected, frozen, blocked)
+ *   slate  - seller-side neutral (draft, paused, expired, deleted)
+ *   blue   - pending approval
+ *   rose   - closed / ended
+ *   amber  - needs attention (under review)
+ *   red    - moderation action (rejected, frozen, blocked)
  */
 const STATUS_CONFIG: Record<Exclude<ListingStatus, "active">, { label: string; className: string }> = {
   "draft":         { label: "Draft",        className: "bg-slate-400 text-white" },
@@ -157,7 +157,7 @@ export function LaThumbnailListingCard({
 }: LaThumbnailListingCardProps) {
   const totalImages = images.length;
 
-  // Carousel index is always uncontrolled — no consumer needs to sync it.
+  // Carousel index is always uncontrolled - no consumer needs to sync it.
   const [activeIndex, setActiveIndex] = React.useState(0);
 
   const [isFavorite, setIsFavorite] = useControllableBoolean({
@@ -247,7 +247,7 @@ export function LaThumbnailListingCard({
           </div>
         )}
 
-        {/* Prev / Next — desktop only, appear on hover */}
+        {/* Prev / Next - desktop only, appear on hover */}
         {totalImages > 1 && (
           <>
             <div className="absolute left-2 top-1/2 -translate-y-1/2 z-20 hidden sm:flex opacity-0 group-hover:opacity-100 transition-opacity">
@@ -289,7 +289,7 @@ export function LaThumbnailListingCard({
           </div>
         )}
 
-        {/* Status badge — top-left */}
+        {/* Status badge - top-left */}
         {status !== "active" && (
           <div className="absolute left-3 top-3 z-20">
             <span className={cn(
@@ -301,7 +301,7 @@ export function LaThumbnailListingCard({
           </div>
         )}
 
-        {/* Favourite — top-right, over image */}
+        {/* Favourite - top-right, over image */}
         <button
           type="button"
           data-pressed={isFavorite}

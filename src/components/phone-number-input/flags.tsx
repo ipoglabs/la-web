@@ -215,7 +215,7 @@ export const FlagAU = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
   <FlagImage code="au" name="Australia" {...props} />
 );
 
-// Emoji-based flag renderer — renders the regional indicator emoji in an SVG
+// Emoji-based flag renderer - renders the regional indicator emoji in an SVG
 function codeToEmoji(code: string) {
   if (!code || code.length !== 2) return "🏳️";
   const A = 0x1f1e6;
@@ -233,7 +233,7 @@ export const FlagEmoji = ({ code = "--", ...props }: { code?: string } & React.S
   );
 };
 
-// Programmatic SVG flag generator — lightweight placeholder SVGs for every country
+// Programmatic SVG flag generator - lightweight placeholder SVGs for every country
 function colorFromCode(code = "") {
   const s = code.toUpperCase().split("").reduce((a, c) => a + c.charCodeAt(0), 0);
   const hue = s % 360;

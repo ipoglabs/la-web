@@ -1,6 +1,6 @@
 // ── Listing Reported Template ─────────────────────────────────────────────────
 // Sent to a seller when one of their listings has been reported.
-// Informational only — admin review is underway, no action needed from seller.
+// Informational only - admin review is underway, no action needed from seller.
 // Plain text fallback: listingReportedText()
 
 import { baseEmail, s, esc, APP_URL, emailText } from "../_base";

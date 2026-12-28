@@ -2,7 +2,7 @@
  * lib/search-keywords.ts
  *
  * Keyword → category mapping for smart category suggestion in LaSearchBar.
- * No AI needed — plain string matching against curated keyword lists.
+ * No AI needed - plain string matching against curated keyword lists.
  *
  * Rules:
  *   - All keywords lowercase

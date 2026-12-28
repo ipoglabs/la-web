@@ -4,7 +4,7 @@
 //
 // One-off backfill for the `lastLoginAt` field on User (src/models/user.ts).
 // Going forward every login stamps it via createUserSession() in
-// lib/userSession.ts, but existing users have no value — which would make the
+// lib/userSession.ts, but existing users have no value - which would make the
 // dormant-nudge job (lib/jobs/dormant-nudge.job.ts) ignore them entirely.
 //
 // Seeds `lastLoginAt` from the most recent Session activity we have for each
@@ -57,13 +57,13 @@ async function backfill() {
   });
 
   if (ops.length === 0) {
-    console.log("Nothing to backfill — every user already has lastLoginAt.");
+    console.log("Nothing to backfill - every user already has lastLoginAt.");
     return;
   }
 
   const result = await User.bulkWrite(ops, { ordered: false });
   console.log(
-    `Backfilled lastLoginAt on ${result.modifiedCount}/${ops.length} user(s) — ` +
+    `Backfilled lastLoginAt on ${result.modifiedCount}/${ops.length} user(s) - ` +
       `${fromSession} from Session activity, ${fromCreatedAt} from account creation date.`,
   );
 }

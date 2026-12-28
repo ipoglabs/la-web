@@ -23,7 +23,7 @@ import { getAllVisibleCategories, getHiddenCountries, type VisibleCategoriesByCo
 /**
  * Footer nav content is derived per-country from the categories shown there
  * (lib/visibleCategories.ts: config enabledCategories + back-office ticks)
- * and mock data (footer-locations.ts) — no hardcoded India-only lists.
+ * and mock data (footer-locations.ts) - no hardcoded India-only lists.
  * TODO [INTEGRATION]: once a real "top categories/locations by traffic" API
  * exists, replace these derivations with a server-fetched call; the shape
  * (NavLink[]) is designed to stay the same either way.
@@ -81,7 +81,7 @@ const interDisplay = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "LokalAds — Buy & Sell Locally",
+    default: "LokalAds - Buy & Sell Locally",
     template: "%s | LokalAds",
   },
   description: "The classifieds marketplace for India, United Kingdom, and Singapore.",
@@ -91,7 +91,7 @@ export const metadata: Metadata = {
     email: false,
     address: false,
   },
-  // Site-wide search-engine gate — flip SITE_INDEXABLE=true (Vercel env +
+  // Site-wide search-engine gate - flip SITE_INDEXABLE=true (Vercel env +
   // .env.local) once production is actually ready to go live. Defaults to
   // hidden (fail-safe) when unset. See also src/app/robots.ts.
   robots: process.env.SITE_INDEXABLE === "true"
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
 };
 
 // viewport-fit: "cover" lets the page draw under the iPhone notch/home
-// indicator instead of leaving a hard letterbox — required for
+// indicator instead of leaving a hard letterbox - required for
 // env(safe-area-inset-*) to resolve to a real value anywhere in the app
 // instead of always 0. Without this, bottom-anchored sheets/drawers can sit
 // flush against the home-indicator gesture area on notched iPhones.
@@ -119,7 +119,7 @@ export default async function RootLayout({
   const isBareLayout   = reqHeaders.get("x-bare-layout")   === "1";
 
   // Bare routes (/unsupported) skip the full app shell entirely.
-  // No country detection, no header/footer — just the page content.
+  // No country detection, no header/footer - just the page content.
   if (isBareLayout) {
     return (
       <html
@@ -132,7 +132,7 @@ export default async function RootLayout({
   }
 
   const jar = await cookies();
-  // Country-prefixed URLs (/in/, /gb/, /sg/) set this header in middleware —
+  // Country-prefixed URLs (/in/, /gb/, /sg/) set this header in middleware -
   // it always wins over the cookie so the very first server render already
   // reflects the URL's country (no flash of the wrong country on hard nav).
   const urlCountryIso = reqHeaders.get("x-url-country") ?? "";
@@ -152,7 +152,7 @@ export default async function RootLayout({
   // footer here and every client component via VisibleCategoriesProvider.
   const visibleCategories = await getAllVisibleCategories();
 
-  // Footer nav content — resolved per the active country, not hardcoded.
+  // Footer nav content - resolved per the active country, not hardcoded.
   const popularCategories = getPopularCategories(countryCode, visibleCategories);
   const topLocations = getTopLocations(countryCode);
 
@@ -169,7 +169,7 @@ export default async function RootLayout({
             <VisibleCategoriesProvider categories={visibleCategories} hiddenCountries={hiddenCountries}>
 
               <div className="min-h-screen flex flex-col">
-                {/* No variant prop — both self-derive it from the live
+                {/* No variant prop - both self-derive it from the live
                     pathname (see AppHeader.tsx / AppFooter.tsx), so the
                     simple/default switch is correct on soft navigation too,
                     not just on the first server-rendered request. */}
@@ -195,7 +195,7 @@ export default async function RootLayout({
               <Toaster />
             </>
           ) : (
-            // No country signal yet — client will run IP detection (CountryDetector).
+            // No country signal yet - client will run IP detection (CountryDetector).
             <>
               <CountryDetector hiddenCountries={hiddenCountries} />
               <Toaster />

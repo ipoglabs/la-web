@@ -1,8 +1,8 @@
 # GoodToKnow
 
 Two components for displaying structured selling points on a listing:
-- `GoodToKnowEditor` — seller fills in label/value pairs in an editable table
-- `GoodToKnowUserView` — buyer sees the polished read-only dot-leader display
+- `GoodToKnowEditor` - seller fills in label/value pairs in an editable table
+- `GoodToKnowUserView` - buyer sees the polished read-only dot-leader display
 
 **File:** `components/good-to-know/GoodToKnow.tsx`
 
@@ -46,8 +46,8 @@ const [title,  setTitle]  = useState("Good To Know");
 | `titleOptions` | `string[]` | See below | Preset title choices in the section-title pill menu. |
 | `defaultTitle` | `string` | First titleOption | Initial section title. |
 | `initialPoints` | `{ label: string; value: string }[]` | Sample data | Seed rows on first render. |
-| `onChange` | `(pts: GoodToKnowPoint[]) => void` | — | Called on every row change. |
-| `onTitleChange` | `(title: string) => void` | — | Called when section title changes. |
+| `onChange` | `(pts: GoodToKnowPoint[]) => void` | - | Called on every row change. |
+| `onTitleChange` | `(title: string) => void` | - | Called when section title changes. |
 
 ### Default title options
 
@@ -59,7 +59,7 @@ Good To Know · Key Details · At a Glance · Highlights · Quick Facts
 
 ```ts
 interface GoodToKnowPoint {
-  id:    string;  // stable internal key — strip before sending to API
+  id:    string;  // stable internal key - strip before sending to API
   label: string;
   value: string;
 }
@@ -131,6 +131,6 @@ Long text truncates at `max-w-[42%]` on both sides; the dot-leader shrinks to fi
 
 ## Design notes
 
-- Component uses combined `editorState` (single `useState`) to guarantee `points` and `editingIds` share the same generated IDs — prevents stale ID mismatch across HMR / re-mounts
+- Component uses combined `editorState` (single `useState`) to guarantee `points` and `editingIds` share the same generated IDs - prevents stale ID mismatch across HMR / re-mounts
 - `filledCount` in the footer only counts rows where **both** fields are filled
 - No drag-and-drop (grip handle removed as non-functional decoration)

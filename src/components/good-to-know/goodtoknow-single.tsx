@@ -1,8 +1,8 @@
 /**
- * GoodToKnowSingle — one-line selling points editor (duplicate of
+ * GoodToKnowSingle - one-line selling points editor (duplicate of
  * GoodToKnowEditor in ./GoodToKnow.tsx, which is left as it was).
  *
- * Each point is a single line of text, shown as a ✅ checklist — the way
+ * Each point is a single line of text, shown as a ✅ checklist - the way
  * sellers already write them in chat ads:
  *
  *   ✅ Cooking allowed
@@ -38,7 +38,7 @@ const DEFAULT_EXAMPLES = ["Parking available"];
 /** One point: its text, and whether it shows ❌ instead of ✅. */
 export type GoodToKnowLine = { text: string; cross?: boolean };
 
-/** True for lines that start with "No" or contain "not" — shown with ❌
+/** True for lines that start with "No" or contain "not" - shown with ❌
  *  (e.g. "No smoking", "Pets not allowed"). The seller can still tap the
  *  icon to switch it. */
 export function looksNotAllowed(text: string): boolean {
@@ -211,7 +211,7 @@ export function GoodToKnowSingle({
             <div key={row.id} className="flex items-center gap-2">
               <button
                 type="button"
-                aria-label={row.cross ? `Point ${idx + 1}: not allowed — switch to tick` : `Point ${idx + 1}: yes — switch to cross`}
+                aria-label={row.cross ? `Point ${idx + 1}: not allowed - switch to tick` : `Point ${idx + 1}: yes - switch to cross`}
                 aria-pressed={row.cross}
                 onClick={() => toggleCross(row.id)}
                 className="flex size-9 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white text-base hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"

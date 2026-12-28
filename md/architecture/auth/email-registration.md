@@ -1,4 +1,4 @@
-# Flow 1 — Registration via Email + OTP
+# Flow 1 - Registration via Email + OTP
 
 > User creates a new LokalAds account using email and password.  
 > Email is verified via a 6-digit OTP before the account is activated.
@@ -18,10 +18,10 @@ sequenceDiagram
     participant Email
 
     User->>Browser: Visit /register
-    Browser->>User: Join screen — Google / Apple / Email options
+    Browser->>User: Join screen - Google / Apple / Email options
 
     User->>Browser: Click "Continue with Email"
-    Browser->>User: /register/create — Full Name, Email, Password, DOB, Terms
+    Browser->>User: /register/create - Full Name, Email, Password, DOB, Terms
 
     User->>Browser: Submit form (all fields valid, age ≥ 18, terms checked)
     Browser->>Next.js: POST /api/auth/register
@@ -36,7 +36,7 @@ sequenceDiagram
     Next.js->>Next.js: Generate 6-digit OTP, hash it, set 15min expiry
     Next.js->>DB: INSERT otp_tokens { hash, expiry, email }
     Next.js->>Email: Send OTP email to user
-    Email-->>User: Email — "Your LokalAds code is 123456"
+    Email-->>User: Email - "Your LokalAds code is 123456"
 
     Next.js-->>Browser: 200 { message: "OTP sent" }
     Browser->>User: Redirect /register/verify?email=xxx
@@ -55,7 +55,7 @@ sequenceDiagram
     Next.js-->>Browser: 200 + Set-Cookie: session (HttpOnly, Secure)
 
     Browser->>User: Redirect /register/success
-    Browser->>User: Redirect /register/next — First Goal screen
+    Browser->>User: Redirect /register/next - First Goal screen
     User->>Browser: Pick goal → navigate to product
 ```
 
@@ -70,40 +70,40 @@ sequenceDiagram
     participant Next.js
     participant DB
 
-    Note over User,DB: Scenario A — Email already registered
+    Note over User,DB: Scenario A - Email already registered
 
     User->>Browser: Submit /register/create
     Browser->>Next.js: POST /api/auth/register { email: existing@email.com, ... }
     Next.js->>DB: SELECT user WHERE email = ?
     DB-->>Next.js: User found (status: active)
     Next.js-->>Browser: 409 { error: "EMAIL_EXISTS" }
-    Browser->>User: Inline error on email field — "Already registered. Sign in?"
+    Browser->>User: Inline error on email field - "Already registered. Sign in?"
 
-    Note over User,DB: Scenario B — Under 18
+    Note over User,DB: Scenario B - Under 18
 
     User->>Browser: Submit form with DOB = 2010-05-01
     Browser->>Next.js: POST /api/auth/register { dob: "2010-05-01", ... }
     Next.js->>Next.js: age = today - dob = 15 years → FAIL
     Next.js-->>Browser: 400 { error: "AGE_REQUIREMENT", field: "dob" }
-    Browser->>User: Inline error on DOB — "Must be at least 18 years old"
+    Browser->>User: Inline error on DOB - "Must be at least 18 years old"
 
-    Note over User,DB: Scenario C — Wrong OTP
+    Note over User,DB: Scenario C - Wrong OTP
 
     User->>Browser: Enter wrong 6-digit code
     Browser->>Next.js: POST /api/auth/verify-email-otp { otp: "999999" }
     Next.js->>DB: Compare hash → no match
     Next.js-->>Browser: 401 { error: "INVALID_OTP", attemptsLeft: 2 }
-    Browser->>User: Error — "Incorrect code. 2 attempts remaining."
+    Browser->>User: Error - "Incorrect code. 2 attempts remaining."
 
-    Note over User,DB: Scenario D — OTP expired
+    Note over User,DB: Scenario D - OTP expired
 
     User->>Browser: Enter code after 15 minutes
     Browser->>Next.js: POST /api/auth/verify-email-otp
     Next.js->>DB: SELECT otp WHERE email = ? → found but expired
     Next.js-->>Browser: 410 { error: "OTP_EXPIRED" }
-    Browser->>User: Error — "Code expired. Request a new one."
+    Browser->>User: Error - "Code expired. Request a new one."
 
-    Note over User,DB: Scenario E — Resend OTP
+    Note over User,DB: Scenario E - Resend OTP
 
     User->>Browser: Click "Resend Code"
     Browser->>Next.js: POST /api/auth/send-email-otp { email }
@@ -111,7 +111,7 @@ sequenceDiagram
     Next.js->>Next.js: Generate new OTP, hash, store
     Next.js->>Email: Resend OTP email
     Next.js-->>Browser: 200 { message: "OTP resent" }
-    Browser->>User: "Code resent — check your email"
+    Browser->>User: "Code resent - check your email"
 ```
 
 ---
@@ -183,12 +183,12 @@ sequenceDiagram
 
 | Requirement | Detail |
 |---|---|
-| Password hashing | bcrypt, cost factor 12 — never store plain text |
-| OTP storage | Store SHA-256 hash only — raw OTP sent to email, never stored |
+| Password hashing | bcrypt, cost factor 12 - never store plain text |
+| OTP storage | Store SHA-256 hash only - raw OTP sent to email, never stored |
 | OTP expiry | 15 minutes from generation |
 | OTP attempts | Max 3 wrong attempts → invalidate token, force resend |
-| Rate limiting | `/register` — 5 req / 15 min per IP · `/send-email-otp` — 3 req / 60s per email |
-| Age gate | Validated **server-side** — client check is UX only, not security |
+| Rate limiting | `/register` - 5 req / 15 min per IP · `/send-email-otp` - 3 req / 60s per email |
+| Age gate | Validated **server-side** - client check is UX only, not security |
 | Session cookie | HttpOnly, Secure, SameSite=Lax, 30 day expiry |
 
 ---

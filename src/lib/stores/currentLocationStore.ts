@@ -1,5 +1,5 @@
 /**
- * currentLocationStore — the location the visitor last picked in a
+ * currentLocationStore - the location the visitor last picked in a
  * LocationPicker (landing hero, listings context bar).
  *
  * Shared across pages so the AppHeader can show it next to the Beta badge

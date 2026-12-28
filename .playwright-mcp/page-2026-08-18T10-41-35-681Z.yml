@@ -39,10 +39,10 @@
               - generic [ref=f11e59]:
                 - link [ref=f11e60] [cursor=pointer]:
                   - /url: /listings/test-reported-tabcheck
-                  - img "TEST — Reported listing (My Ads tab check)" [ref=f11e61]
+                  - img "TEST - Reported listing (My Ads tab check)" [ref=f11e61]
                 - generic [ref=f11e64]:
                   - generic [ref=f11e65]: Active
-                  - link "TEST — Reported listing (My Ads tab check)" [ref=f11e67] [cursor=pointer]:
+                  - link "TEST - Reported listing (My Ads tab check)" [ref=f11e67] [cursor=pointer]:
                     - /url: /listings/test-reported-tabcheck
                   - generic [ref=f11e68]:
                     - paragraph [ref=f11e69]: ₹850,000
@@ -68,10 +68,10 @@
               - generic [ref=f11e99]:
                 - link [ref=f11e100] [cursor=pointer]:
                   - /url: /listings/50758155
-                  - img "2020 Honda City VX CVT — Single Owner" [ref=f11e101]
+                  - img "2020 Honda City VX CVT - Single Owner" [ref=f11e101]
                 - generic [ref=f11e104]:
                   - generic [ref=f11e105]: Active
-                  - link "2020 Honda City VX CVT — Single Owner" [ref=f11e107] [cursor=pointer]:
+                  - link "2020 Honda City VX CVT - Single Owner" [ref=f11e107] [cursor=pointer]:
                     - /url: /listings/50758155
                   - generic [ref=f11e108]:
                     - paragraph [ref=f11e109]: ₹850,000

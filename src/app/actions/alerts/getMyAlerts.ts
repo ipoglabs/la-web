@@ -38,7 +38,7 @@ function filterLabels(category: string, sub: string, country: string | undefined
   });
 }
 
-/** The current user's saved-search alerts, newest first — powers /my-alerts. */
+/** The current user's saved-search alerts, newest first - powers /my-alerts. */
 export async function getMyAlerts(): Promise<MyAlertRow[]> {
   const session = await getSession();
   if (!session?.userId) return [];

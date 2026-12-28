@@ -1,4 +1,4 @@
-# Input Validation — LokalAds API
+# Input Validation - LokalAds API
 
 > Validation is the first line of defence. Every input from a client is untrusted.  
 > This file defines where validation happens, what rules apply, and how to implement them.  
@@ -8,7 +8,7 @@
 
 ## The Golden Rule
 
-**Never trust client input. Validate and sanitise everything server-side — regardless of what the frontend already checked.**
+**Never trust client input. Validate and sanitise everything server-side - regardless of what the frontend already checked.**
 
 Frontend validation is UX. Server-side validation is security. Both are required. They serve different purposes.
 
@@ -28,7 +28,7 @@ lib/models/*.ts               ← Mongoose schema enforces type constraints as f
 
 **Rule:** Route-specific validation (field presence, enum values, business rules) lives in the route file or a co-located helper.  
 **Rule:** Reusable validators (email format, E.164 phone, age gate, slug generator) live in `lib/validation.ts`.  
-**Rule:** Never rely solely on Mongoose validation — it runs at DB write time. Reject bad input at the route level first.
+**Rule:** Never rely solely on Mongoose validation - it runs at DB write time. Reject bad input at the route level first.
 
 ---
 
@@ -43,25 +43,25 @@ Run through this list for every incoming request:
 [ ] String lengths within limits?  → 400 validation_error
 [ ] Enum values valid?             → 400 validation_error
 [ ] Business rule checks?          → 400 / 409 with specific error code
-[ ] HTML/script injection removed? → sanitise (do not reject — strip silently)
-[ ] Control characters stripped?   → sanitise (do not reject — strip silently)
+[ ] HTML/script injection removed? → sanitise (do not reject - strip silently)
+[ ] Control characters stripped?   → sanitise (do not reject - strip silently)
 ```
 
 ---
 
-## `lib/validation.ts` — Extend This File
+## `lib/validation.ts` - Extend This File
 
-Current state: `lib/validation.ts` has `isValidEmail`, `isValidPhone`, `normalizePhoneDigits`. Extend it with everything below. All helpers are pure functions — no DB calls, no side effects.
+Current state: `lib/validation.ts` has `isValidEmail`, `isValidPhone`, `normalizePhoneDigits`. Extend it with everything below. All helpers are pure functions - no DB calls, no side effects.
 
 ```ts
-// lib/validation.ts — full production version
+// lib/validation.ts - full production version
 
 // ── String sanitisation ────────────────────────────────────────────────────
 
 /**
  * Strip HTML tags, script injections, null bytes, and ASCII control chars.
  * Returns trimmed string capped at maxLen. Returns null if input is not a string.
- * Use for: names, titles, descriptions, labels — any free text field.
+ * Use for: names, titles, descriptions, labels - any free text field.
  */
 export function sanitizeText(value: unknown, maxLen: number): string | null {
   if (typeof value !== "string") return null;
@@ -103,7 +103,7 @@ export function normalizePhoneDigits(value: string): string {
   return value.replace(/\D/g, "");
 }
 
-/** Age gate — user must be 18 or older. Accepts Date object or ISO string. */
+/** Age gate - user must be 18 or older. Accepts Date object or ISO string. */
 export function isAgeValid(dob: Date | string, minAge = 18): boolean {
   const birth = new Date(dob);
   if (isNaN(birth.getTime())) return false;
@@ -165,9 +165,9 @@ export function validateCreateListing(body: Record<string, unknown>): string[] {
 
 ---
 
-## Field Length Limits — Reference Table
+## Field Length Limits - Reference Table
 
-Enforce these in every route that accepts the field. These are the source of truth — also documented in `01-schema.md` as Mongoose `maxlength` values.
+Enforce these in every route that accepts the field. These are the source of truth - also documented in `01-schema.md` as Mongoose `maxlength` values.
 
 | Field | Max length | Notes |
 |---|---|---|
@@ -175,15 +175,15 @@ Enforce these in every route that accepts the field. These are the source of tru
 | `users.tagline` | 120 chars | |
 | `users.locationLabel` | 200 chars | |
 | `listings.title` | 200 chars | |
-| `listings.description` | 5000 chars | Sanitised HTML — strip dangerous tags |
+| `listings.description` | 5000 chars | Sanitised HTML - strip dangerous tags |
 | `listings.locationLabel` | 200 chars | |
 | `listings.priceLabel` | 50 chars | Formatted display string e.g. "₹45,000" |
-| `listings.priceSuffix` | 20 chars | e.g. "/ mo", "/ hr" — null for outright sale |
+| `listings.priceSuffix` | 20 chars | e.g. "/ mo", "/ hr" - null for outright sale |
 | `saved_alerts.name` | 100 chars | |
 | `reviews.title` | 150 chars | |
 | `reviews.body` | 1000 chars | |
 | `messages.text` | 2000 chars | |
-| `ad_reports.details` | 500 chars | Strip HTML — plain text only |
+| `ad_reports.details` | 500 chars | Strip HTML - plain text only |
 | `notifications.title` | 100 chars | |
 | `notifications.body` | 300 chars | |
 
@@ -210,7 +210,7 @@ if (!isValidCountryCode(body.countryCode)) {
 
 ## Rich Text (Listing Descriptions)
 
-Listing descriptions allow formatted text but must be sanitised. The `sanitizeRichText()` function above is a temporary stub — **install `sanitize-html` before going live**:
+Listing descriptions allow formatted text but must be sanitised. The `sanitizeRichText()` function above is a temporary stub - **install `sanitize-html` before going live**:
 
 ```bash
 npm install sanitize-html
@@ -218,7 +218,7 @@ npm install --save-dev @types/sanitize-html
 ```
 
 ```ts
-// lib/validation.ts — replace the stub:
+// lib/validation.ts - replace the stub:
 import sanitizeHtml from "sanitize-html";
 
 export function sanitizeRichText(value: unknown, maxLen = 5000): string | null {
@@ -233,7 +233,7 @@ export function sanitizeRichText(value: unknown, maxLen = 5000): string | null {
 ```
 
 **Why no `<a>` tags?** Links in listing descriptions are a spam vector. Strip them entirely.  
-**Why no `<img>` tags?** All images go through Cloudflare Images (`/api/upload`) — inline base64 or external image URLs are forbidden.
+**Why no `<img>` tags?** All images go through Cloudflare Images (`/api/upload`) - inline base64 or external image URLs are forbidden.
 
 ---
 
@@ -257,11 +257,11 @@ export function isValidCoordinates(value: unknown): value is [number, number] {
 
 ## What NOT to Validate Server-Side
 
-These are **UX concerns** — handle them in the frontend, not in the API:
+These are **UX concerns** - handle them in the frontend, not in the API:
 
-- Password strength rules (min 8 chars, special char, etc.) — the DB stores `passwordHash`, not the raw password. Frontend enforces password rules before hashing.
+- Password strength rules (min 8 chars, special char, etc.) - the DB stores `passwordHash`, not the raw password. Frontend enforces password rules before hashing.
 - Character limit warnings while typing
 - Real-time field feedback
 - Optional field completeness suggestions ("Your listing is 80% complete")
 
-The API should only reject what would genuinely break the system — not enforce UX niceties.
+The API should only reject what would genuinely break the system - not enforce UX niceties.

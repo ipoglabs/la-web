@@ -28,7 +28,7 @@ export default function Page() {
       <div className="flex flex-col gap-8">
 
         {/* Use Case 1 */}
-        <CaseWrapper label="Use Case 1 — Single country (United Kingdom)">
+        <CaseWrapper label="Use Case 1 - Single country (United Kingdom)">
           <PhoneNumberInput
             defaultCountry="GB"
             onlyCountries={["GB"]}
@@ -37,7 +37,7 @@ export default function Page() {
         </CaseWrapper>
 
         {/* Use Case 2 */}
-        <CaseWrapper label="Use Case 2 — Two countries (United Kingdom, India)">
+        <CaseWrapper label="Use Case 2 - Two countries (United Kingdom, India)">
           <PhoneNumberInput
             defaultCountry="GB"
             onlyCountries={["GB", "IN"]}
@@ -46,7 +46,7 @@ export default function Page() {
         </CaseWrapper>
 
         {/* Use Case 3 */}
-        <CaseWrapper label="Use Case 3 — Three countries (United Kingdom, India, Singapore)">
+        <CaseWrapper label="Use Case 3 - Three countries (United Kingdom, India, Singapore)">
           <PhoneNumberInput
             defaultCountry="GB"
             onlyCountries={["GB", "IN", "SG"]}
@@ -55,7 +55,7 @@ export default function Page() {
         </CaseWrapper>
 
         {/* Use Case 4 */}
-        <CaseWrapper label="Use Case 4 — Six countries (United Kingdom, India, Singapore, Canada, Australia, New Zealand)">
+        <CaseWrapper label="Use Case 4 - Six countries (United Kingdom, India, Singapore, Canada, Australia, New Zealand)">
           <PhoneNumberInput
             defaultCountry="GB"
             onlyCountries={["GB", "IN", "SG", "CA", "AU", "NZ"]}
@@ -64,7 +64,7 @@ export default function Page() {
         </CaseWrapper>
 
         {/* Use Case 5 */}
-        <CaseWrapper label="Use Case 5 — All countries">
+        <CaseWrapper label="Use Case 5 - All countries">
           <PhoneNumberInput
             value={val}
             onChange={(d) => setVal(d)}
@@ -78,7 +78,7 @@ export default function Page() {
         </CaseWrapper>
 
         {/* Use Case 6 */}
-        <CaseWrapper label="Use Case 6 — Disabled with pre-filled number">
+        <CaseWrapper label="Use Case 6 - Disabled with pre-filled number">
           <PhoneNumberInput
             defaultCountry="GB"
             defaultValue="7911123456"

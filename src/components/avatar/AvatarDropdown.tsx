@@ -1,5 +1,5 @@
 /**
- * AvatarDropdown — la design system profile menu
+ * AvatarDropdown - la design system profile menu
  * Click the avatar to open a profile menu.
  * - Desktop (≥ sm): floating popover card, closes on outside click.
  * - Mobile (< sm):  Vaul Drawer slides up from the bottom.
@@ -130,13 +130,13 @@ export interface AvatarDropdownProps {
   status?:      "online" | "busy" | "offline" | "none";
   showChevron?: boolean;
   isLoggedIn?:  boolean;
-  /** Auth/profile data still resolving — render the menu body as a skeleton. */
+  /** Auth/profile data still resolving - render the menu body as a skeleton. */
   loading?:     boolean;
 }
 
 /* ─── "stay logged in" switcher ──────────────────────────────── */
 /**
- * Re-issues the current session via `/api/auth/session-duration` — no
+ * Re-issues the current session via `/api/auth/session-duration` - no
  * logout, same device.
  *
  * An on/off switch controls whether the session persists at all:
@@ -145,7 +145,7 @@ export interface AvatarDropdownProps {
  *          picked from the icon toggle group that appears below the switch.
  *
  * Optimistic: the UI moves immediately, the POST runs in the background, and
- * a failure rolls it back. Deliberately has NO disabled/"saving" lockout — a
+ * a failure rolls it back. Deliberately has NO disabled/"saving" lockout - a
  * hung request must never leave the control un-clickable. Re-clicking aborts
  * the previous in-flight write (last write wins), and the initial GET never
  * overwrites a choice the user has already made.
@@ -251,7 +251,7 @@ function MenuBody({
   const router = useRouter();
   return (
     <div>
-      {/* User identity — pinned to the top of the scroll container (sticky)
+      {/* User identity - pinned to the top of the scroll container (sticky)
            so the name + role stay visible while the menu body scrolls. Text
            column shrinks (min-w-0 + flex-1) so a long name or a full
            multi-role line truncates with an ellipsis instead of forcing the
@@ -279,7 +279,7 @@ function MenuBody({
             {label}
           </Link>
         ))}
-        {/* Switch Country — opens overlay instead of navigating */}
+        {/* Switch Country - opens overlay instead of navigating */}
         <button
           type="button"
           onClick={onOpenCountry}
@@ -318,8 +318,8 @@ function MenuBody({
 
 /* ─── skeleton ───────────────────────────────────────────────── */
 /**
- * Placeholder that mirrors MenuBody's layout — identity row, the six nav
- * rows, Switch Country, the "stay logged in" row and the Sign out button —
+ * Placeholder that mirrors MenuBody's layout - identity row, the six nav
+ * rows, Switch Country, the "stay logged in" row and the Sign out button -
  * shown while auth/profile data is still being fetched.
  */
 const SKELETON_ROW_WIDTHS = ["w-20", "w-24", "w-16", "w-24", "w-32", "w-28"] as const;
@@ -413,7 +413,7 @@ export function AvatarDropdown({
   // picker as an independent overlay rendered below, outside the
   // Drawer/popover's own conditional render. Nesting it inside Vaul's Drawer
   // (or leaving the desktop popover mounted alongside it) meant its portaled
-  // content — always outside that container's own DOM subtree — fought with
+  // content - always outside that container's own DOM subtree - fought with
   // Vaul/Radix's outside-tap dismiss handling and this component's own
   // outside-click listener; unreliable enough to need two rounds of patches
   // that still didn't hold up on real iOS Safari. Closing the menu first
@@ -451,11 +451,11 @@ export function AvatarDropdown({
         )}
       </button>
 
-      {/* Desktop — floating popover. z-[60] clears page content that also
+      {/* Desktop - floating popover. z-[60] clears page content that also
            sits at z-50 (the header itself is unpositioned). max-h + scroll
            keeps a tall menu from running down over the page. Width is sized
            to hold the "Stay logged in upto" duration row (24h / 7d / 14d /
-           1mo) on a single line without wrapping — the fourth pill needs the
+           1mo) on a single line without wrapping - the fourth pill needs the
            full w-96 once the vertical scrollbar eats into the content box. */}
       {!isMobile && open && (
         <div className="absolute right-0 top-full mt-2 z-[60] w-96 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg ring-1 ring-black/5">
@@ -467,7 +467,7 @@ export function AvatarDropdown({
         </div>
       )}
 
-      {/* Mobile — Drawer */}
+      {/* Mobile - Drawer */}
       {isMobile && (
         <Drawer open={open} onOpenChange={setOpen}>
           <DrawerContent className="pt-0 [&>div:first-child]:hidden border-slate-200 max-h-[80svh] overflow-hidden rounded-t-2xl">
@@ -487,7 +487,7 @@ export function AvatarDropdown({
         </Drawer>
       )}
 
-      {/* Country picker — rendered independently of the Drawer/popover above
+      {/* Country picker - rendered independently of the Drawer/popover above
            (not nested inside their conditional content) so its lifecycle
            never competes with Vaul/Radix's outside-tap dismiss handling. */}
       {countryOpen && (

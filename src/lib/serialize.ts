@@ -1,6 +1,6 @@
 /**
  * Converts a Mongoose Post document (or .lean() result) into a plain
- * client-safe object — required whenever a Server Component/Server Action
+ * client-safe object - required whenever a Server Component/Server Action
  * passes data to a Client Component, since Mongoose documents, ObjectIds,
  * and nested Dates aren't serializable across that boundary as-is.
  *

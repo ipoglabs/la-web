@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * RecentSearches — horizontal wrap of dismissible search pills.
+ * RecentSearches - horizontal wrap of dismissible search pills.
  *
  * Each pill shows: category icon · search label · ✕ dismiss button
  * Clicking the pill label navigates to href.
@@ -76,7 +76,7 @@ export default function RecentSearches({ items, title = "Recent Searches", seeAl
           </div>
         </div>
 
-        {/* Pills — 2-row horizontal scroll on mobile, free wrap on desktop */}
+        {/* Pills - 2-row horizontal scroll on mobile, free wrap on desktop */}
         <div className="overflow-x-auto scrollbar-none sm:overflow-visible">
           <div className="grid grid-rows-2 grid-flow-col auto-cols-auto gap-2 w-max sm:w-auto sm:flex sm:flex-wrap">
             {visible.map((item) => (
@@ -87,7 +87,7 @@ export default function RecentSearches({ items, title = "Recent Searches", seeAl
                 {/* Icon */}
                 <span className="shrink-0 text-slate-500">{item.icon}</span>
 
-                {/* Label — navigates to search */}
+                {/* Label - navigates to search */}
                 <Link
                   href={item.href}
                   className="whitespace-nowrap font-medium leading-none hover:text-slate-900 transition-colors"

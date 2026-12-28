@@ -1,4 +1,4 @@
-// Temporary — seeds a spread of ActivityLog entries for the most recently
+// Temporary - seeds a spread of ActivityLog entries for the most recently
 // seeded dev-tools smoke users (see _seed-dev-tools-smoke.ts) so the Audit
 // History tab has real diff/non-diff/actor data to page through across all
 // four range buckets (24h/7d/30d/all).
@@ -24,7 +24,7 @@ async function main() {
   const buyer = smokeUsers.find((u) => u.userId.endsWith("-buyer"));
 
   if (!seller || !buyer) {
-    console.error("No smoke seller/buyer found — run _seed-dev-tools-smoke.ts first.");
+    console.error("No smoke seller/buyer found - run _seed-dev-tools-smoke.ts first.");
     process.exit(1);
   }
 
@@ -33,7 +33,7 @@ async function main() {
   type Entry = { userId: unknown; action: ActivityAction; metadata?: Record<string, unknown>; actorId?: unknown; createdAt: Date };
 
   const entries: Entry[] = [
-    // Buyer — spread across all four range buckets, mix of diff and non-diff actions.
+    // Buyer - spread across all four range buckets, mix of diff and non-diff actions.
     { userId: buyer._id, action: "REGISTERED", metadata: { method: "credentials" }, createdAt: daysAgo(45) },
     { userId: buyer._id, action: "LOGIN", createdAt: daysAgo(20) },
     { userId: buyer._id, action: "EMAIL_CHANGED", metadata: { from: "old.buyer@example.com", to: buyer.email }, createdAt: daysAgo(10) },
@@ -42,7 +42,7 @@ async function main() {
     { userId: buyer._id, action: "MESSAGE_SENT", metadata: { conversationId: "smoke-convo" }, createdAt: hoursAgo(5) },
     { userId: buyer._id, action: "LOGIN", createdAt: hoursAgo(1) },
 
-    // Seller — includes an admin-actor moderation event to exercise the "By" column.
+    // Seller - includes an admin-actor moderation event to exercise the "By" column.
     { userId: seller._id, action: "REGISTERED", metadata: { method: "credentials" }, createdAt: daysAgo(40) },
     { userId: seller._id, action: "POST_CREATED", metadata: { title: "Smoke Test Listing (old bike)" }, createdAt: daysAgo(9) },
     ...(admin
@@ -56,7 +56,7 @@ async function main() {
   console.log(`Inserted ${result.length} ActivityLog entries.`);
   console.log(`Buyer:  ${buyer.userId} (${buyer._id})`);
   console.log(`Seller: ${seller.userId} (${seller._id})`);
-  if (!admin) console.log("(No admin@lokalads.com found — skipped the actor-attributed AD_APPROVED entry.)");
+  if (!admin) console.log("(No admin@lokalads.com found - skipped the actor-attributed AD_APPROVED entry.)");
 }
 
 main()

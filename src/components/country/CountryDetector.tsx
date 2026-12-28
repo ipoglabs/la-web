@@ -11,7 +11,7 @@ import {
 import { commitCountry, commitBlockedCountry } from "@/lib/country-cookie";
 import { OverlayCountrySelect } from "@/components/overlay-country-select";
 
-/** `hiddenCountries`: switched off in the back office — treated like a country we don't serve. */
+/** `hiddenCountries`: switched off in the back office - treated like a country we don't serve. */
 export function CountryDetector({ hiddenCountries = [] }: { hiddenCountries?: string[] }) {
   const router = useRouter();
   const [showPicker, setShowPicker] = useState(false);
@@ -30,14 +30,14 @@ export function CountryDetector({ hiddenCountries = [] }: { hiddenCountries?: st
         clearTimeout(timeout);
         const code = data?.country?.toUpperCase() ?? "";
         if (isAllowedCountry(code) && !hiddenCountries.includes(code)) {
-          // Allowed country — commit and refresh into the app
+          // Allowed country - commit and refresh into the app
           commitCountry(code);
           // TODO(API): When auth is integrated, also POST country to backend session:
           //   fetch("/api/user/preferences", { method: "POST", body: JSON.stringify({ country: code }) })
           //   This ensures the server session stays in sync with the cookie.
           router.refresh();
         } else {
-          // Detected but not served — store code and show contextual picker
+          // Detected but not served - store code and show contextual picker
           if (code) {
             commitBlockedCountry(code);
             setDetectedCountry(code);
@@ -47,7 +47,7 @@ export function CountryDetector({ hiddenCountries = [] }: { hiddenCountries?: st
       })
       .catch(() => {
         clearTimeout(timeout);
-        // Fetch failed or timed out — show plain picker (no detected country)
+        // Fetch failed or timed out - show plain picker (no detected country)
         setShowPicker(true);
       });
 
@@ -58,7 +58,7 @@ export function CountryDetector({ hiddenCountries = [] }: { hiddenCountries?: st
     // eslint-disable-next-line react-hooks/exhaustive-deps -- detect once per mount
   }, [router]);
 
-  // Picker — passes detectedCountry to show contextual banner when available
+  // Picker - passes detectedCountry to show contextual banner when available
   if (showPicker) {
     return <OverlayCountrySelect detectedCountry={detectedCountry} hiddenCountries={hiddenCountries} />;
   }

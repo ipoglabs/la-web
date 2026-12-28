@@ -12,7 +12,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }
 
-    // Deleted accounts don't count as "taken" — matches the same
+    // Deleted accounts don't count as "taken" - matches the same
     // accountStatus exclusion used in the registration duplicate check.
     const existing = await User.findOne({
       email: trimmed,

@@ -54,12 +54,12 @@ export default function FieldPage() {
     setErrors({});
     // mock submit: show alert
     // eslint-disable-next-line no-alert
-    alert("Form valid — next step (mock)");
+    alert("Form valid - next step (mock)");
   }
 
   return (
     <div className="max-w-xl mx-auto p-6">
-      <h2 className="text-2xl font-bold text-slate-800 mb-4">Step 1 — General Information (mock)</h2>
+      <h2 className="text-2xl font-bold text-slate-800 mb-4">Step 1 - General Information (mock)</h2>
       <FormFieldWrapper className="grid grid-cols-1 md:grid-cols-2 md:gap-4" showFocusWithin={!isMobile}>
         <FormField label="First Name" htmlFor="firstName" error={errors.firstName} className="mb-0" showFocusWithin={isMobile}>
           <LaInput id="firstName" name="firstName" value={values.firstName} onChange={handleChange} placeholder="e.g. Johnson" className="w-full" />

@@ -140,7 +140,7 @@ const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
     mapTypeControl: false,      // ⛔ disables Map/Satellite toggle
     streetViewControl: false,   // optional: hides street view pegman
     fullscreenControl: false,   // optional: hides fullscreen button
-    cameraControl: false,       // no pan arrows — only the +/- zoom buttons
+    cameraControl: false,       // no pan arrows - only the +/- zoom buttons
     zoomControl: true,
   }}
   onClick={(e) => {

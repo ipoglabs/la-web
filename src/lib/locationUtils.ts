@@ -1,6 +1,6 @@
 import type { LocationValue } from "@/components/location-picker";
 
-/** Shared cap on saved locations — enforced both client-side (instant feedback
+/** Shared cap on saved locations - enforced both client-side (instant feedback
  *  in LocationPicker/SavedLocationSection) and server-side (addSavedLocation),
  *  so it holds regardless of which surface a save comes from. */
 export const MAX_SAVED_LOCATIONS = 10;
@@ -13,7 +13,7 @@ export const SAVED_LOCATIONS_LIMIT_MESSAGE = `You can save up to ${MAX_SAVED_LOC
  * Normalizes a free-text country token (from a Google Places sublabel, or a
  * raw search string) into a canonical display name + flag code. Shared by
  * every place that turns a `LocationValue` into a real saved-location DB
- * write (see `addSavedLocation.ts`) — originally lived only in
+ * write (see `addSavedLocation.ts`) - originally lived only in
  * `SavedLocationSection.tsx`, pulled out here once `useSavedLocations.ts`
  * needed the same normalizing outside the profile route group.
  */
@@ -30,7 +30,7 @@ export function countryFromToken(token: string): { country: string; flagCode: st
 
 /**
  * Resolves a Places Autocomplete pick's placeId into a real city/state/
- * country breakdown via /api/places/details — the same address_components
+ * country breakdown via /api/places/details - the same address_components
  * parsing api/geo/reverse already uses for GPS picks. Returns null on any
  * failure so callers can fall back to their existing sublabel-parsing
  * instead of blocking the save.
@@ -53,7 +53,7 @@ export async function fetchPlaceDetails(
  * `LocationValue` (whatever LocationPicker just emitted) → the shape
  * addSavedLocation() expects. Prefers a value's own structured city/state/
  * country when present (a GPS pick, or a search pick already upgraded via
- * fetchPlaceDetails) — only falls back to comma-splitting `sublabel` when
+ * fetchPlaceDetails) - only falls back to comma-splitting `sublabel` when
  * neither is available, which mis-parses POI results (e.g. an airport,
  * where the sublabel is the *locality* the airport sits in, not a state).
  */

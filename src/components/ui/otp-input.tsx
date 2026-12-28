@@ -11,12 +11,12 @@ interface Props {
   onComplete: (otp: string) => void;
   onErrorCleared: () => void;
   /**
-   * Focus on mount. Default true — safe for the two current callers
+   * Focus on mount. Default true - safe for the two current callers
    * (TwoFactorAuthEditor, AddPhoneEditor) because this only ever mounts
    * after a user-triggered stage transition inside an already-open,
    * already-settled Drawer/Dialog. Pass `false` (or `!isMobile`) if a
    * future caller ever renders this as a Drawer's *initial* open-mount
-   * stage on mobile — forcing the keyboard open while the sheet's own
+   * stage on mobile - forcing the keyboard open while the sheet's own
    * slide-up transform is still animating is the exact iOS Safari bug
    * fixed in LocationPicker.tsx (content vanishes, only the keyboard shows).
    */

@@ -1,5 +1,5 @@
 /**
- * LaRadio — la design system radio
+ * LaRadio - la design system radio
  * Native <input type="radio"> with custom look-and-feel.
  *
  * ─────────────────────────────────────────────────────────────
@@ -52,7 +52,7 @@ export interface LaRadioProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {
   /** Text label displayed to the right of the radio circle. */
   label?: React.ReactNode;
-  /** Visual status — "error" turns the ring red. Default: "default". */
+  /** Visual status - "error" turns the ring red. Default: "default". */
   status?: LaRadioStatus;
 }
 
@@ -70,7 +70,7 @@ const LaRadio = React.forwardRef<HTMLInputElement, LaRadioProps>(
           className,
         )}
       >
-        {/* Native radio — hidden, drives peer styles */}
+        {/* Native radio - hidden, drives peer styles */}
         <input
           ref={ref}
           id={radioId}
@@ -95,7 +95,7 @@ const LaRadio = React.forwardRef<HTMLInputElement, LaRadioProps>(
         >
           {/*
            * Inner white dot.
-           * Always rendered white — invisible on white bg (unchecked),
+           * Always rendered white - invisible on white bg (unchecked),
            * visible on blue/red bg (checked). Pure CSS, no JS needed.
            */}
           <span className="size-2 rounded-full bg-white" />

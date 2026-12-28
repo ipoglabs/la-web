@@ -7,20 +7,20 @@ name: Batch jobs (cron)
 # plan, which caps cron jobs at 2 and daily-only. GitHub Actions has no such
 # limit (and free unlimited minutes on public repos).
 #
-# IMPORTANT — schedule triggers only run from the DEFAULT branch:
+# IMPORTANT - schedule triggers only run from the DEFAULT branch:
 #   GitHub evaluates `on.schedule` from this file *as it exists on the repo's
 #   default branch*. If the default branch is not the branch this file is
 #   merged to, the schedules never fire. `workflow_dispatch` (manual run)
 #   works from any branch that has the file.
 #
-# Required repo config — Settings → Secrets and variables → Actions:
+# Required repo config - Settings → Secrets and variables → Actions:
 #   secret  CRON_SECRET                     must equal the Vercel env var of the same name
 #   secret  VERCEL_AUTOMATION_BYPASS_SECRET  from Vercel → Settings → Deployment
 #                                           Protection → Protection Bypass for Automation
 #   var     APP_URL                         optional; defaults to https://lokalads.vercel.app
 #
 # Requests go to lokalads.vercel.app (a production alias served directly by
-# Vercel), NOT www.lokalads.com — that custom domain sits behind Cloudflare,
+# Vercel), NOT www.lokalads.com - that custom domain sits behind Cloudflare,
 # whose Free-plan Bot Fight Mode challenges the GitHub runner and can't be
 # skipped by a WAF rule. The Vercel alias is behind Vercel's SSO deployment
 # protection instead, which the x-vercel-protection-bypass header clears.
@@ -29,7 +29,7 @@ name: Batch jobs (cron)
 # SCHEDULE_TO_JOB in src/app/api/jobs/trigger/route.ts and the node-cron
 # schedules in src/lib/jobs/index.ts (the local-dev scheduler).
 #
-# alert-match lives in its own workflow (cron-alert-match.yml), not here —
+# alert-match lives in its own workflow (cron-alert-match.yml), not here -
 # see that file for why (GitHub throttles high-frequency schedules, and
 # bundling it with these five was starving it and dragging these daily
 # jobs later and later each day).
@@ -94,7 +94,7 @@ jobs:
           APP_URL: ${{ vars.APP_URL || 'https://lokalads.vercel.app' }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           # Vercel Deployment Protection is on (SSO for all non-custom domains).
-          # This is the "Protection Bypass for Automation" secret — Settings →
+          # This is the "Protection Bypass for Automation" secret - Settings →
           # Deployment Protection → Protection Bypass for Automation.
           VERCEL_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
@@ -103,7 +103,7 @@ jobs:
             exit 1
           fi
           if [ -z "$VERCEL_BYPASS" ]; then
-            echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET repo secret is not set — generate it in Vercel → Settings → Deployment Protection → Protection Bypass for Automation"
+            echo "::error::VERCEL_AUTOMATION_BYPASS_SECRET repo secret is not set - generate it in Vercel → Settings → Deployment Protection → Protection Bypass for Automation"
             exit 1
           fi
           curl --fail-with-body -sS \

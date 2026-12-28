@@ -98,9 +98,9 @@ export interface ReportAdTarget {
   /** The listing's display ID shown on the page (e.g. "10109") */
   adId:         string;
   title:        string;
-  thumbnail?:   string;   // URL — optional, falls back to placeholder
+  thumbnail?:   string;   // URL - optional, falls back to placeholder
   sellerName:   string;
-  /** Real Mongo User id of the seller, when known — see models/post.ts's `ownerId`. */
+  /** Real Mongo User id of the seller, when known - see models/post.ts's `ownerId`. */
   sellerId?:    string;
   location:     string;
 }
@@ -119,7 +119,7 @@ export interface ReportAdPayload {
   details:      string;          // free text, max 500 chars
   hideIdentity: boolean;
 
-  /** Populated server-side from session — not sent by client. Included here for schema docs. */
+  /** Populated server-side from session - not sent by client. Included here for schema docs. */
   reporterId?:  string | null;
 }
 

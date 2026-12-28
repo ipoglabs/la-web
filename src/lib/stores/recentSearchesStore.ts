@@ -1,5 +1,5 @@
 /**
- * recentSearchesStore — local-first recent searches for signed-out visitors
+ * recentSearchesStore - local-first recent searches for signed-out visitors
  * who have no DB account to persist to.
  *
  * Strategy:

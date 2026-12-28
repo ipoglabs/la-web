@@ -146,7 +146,7 @@ function OtherAmountCard({
         Other Amount
       </span>
       <span className="block text-sm text-slate-500 mt-0.5 leading-snug">
-        Every pound counts — customise your support!
+        Every pound counts - customise your support!
       </span>
       {selected && (
         <span className="absolute top-3 right-3 size-5 rounded-full bg-blue-500 flex items-center justify-center">
@@ -216,7 +216,7 @@ export default function DonationPage() {
         {/* Headline */}
         <div className="text-center mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-800 leading-tight">
-            Support Lokalads — Together, We Build Stronger Communities
+            Support Lokalads - Together, We Build Stronger Communities
           </h1>
           <p className="text-base sm:text-lg text-slate-500 italic mt-2">
             &ldquo;Your contribution keeps Lokalads free and growing, so millions can benefit from our platform.&rdquo;

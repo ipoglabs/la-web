@@ -58,11 +58,11 @@ async function run() {
     if (post.projectType && post.attributes?.jobCategory == null) {
       const category = CATEGORY_BY_PROJECT_TYPE[post.projectType];
       if (category) $set["attributes.jobCategory"] = category;
-      else console.log(`${id}: Project Type "${post.projectType}" has no Job Category — left for the seller to pick`);
+      else console.log(`${id}: Project Type "${post.projectType}" has no Job Category - left for the seller to pick`);
     }
 
     if (post.contractDuration && !DURATIONS.includes(post.contractDuration)) {
-      console.log(`${id}: Contract Duration "${post.contractDuration}" isn't an option — left for the seller to re-pick`);
+      console.log(`${id}: Contract Duration "${post.contractDuration}" isn't an option - left for the seller to re-pick`);
     }
 
     if (!Object.keys($set).length && !Object.keys($unset).length) continue;

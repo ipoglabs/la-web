@@ -36,7 +36,7 @@ function extractUserIdFromDecoded(decoded: any): string | undefined {
 }
 
 /** postId may be a real Post's adsId (MyAdCard's `ad.id`) or a raw Mongo
- *  _id — same dual lookup as getPostByAdsId.ts / setListingLifecycle.ts. */
+ *  _id - same dual lookup as getPostByAdsId.ts / setListingLifecycle.ts. */
 function findByPublicId(postId: string) {
   const query = Types.ObjectId.isValid(postId)
     ? { $or: [{ adsId: postId }, { _id: postId }] }
@@ -95,7 +95,7 @@ export async function bumpPost(postId: string) {
       };
     }
 
-    // Never trust a client-side cooldown check alone — MyAdCard's button
+    // Never trust a client-side cooldown check alone - MyAdCard's button
     // already disables itself, but the server must enforce this too.
     const remainingMs = cooldownRemainingMs(post.lastBumpedAt, post.country);
     if (remainingMs > 0) {

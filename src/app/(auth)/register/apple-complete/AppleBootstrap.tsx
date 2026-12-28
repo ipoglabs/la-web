@@ -2,7 +2,7 @@
 
 /** Mirrors register/google-complete/GoogleBootstrap.tsx, with one
  *  divergence: unlike Google, Apple never gives us a trustworthy email (see
- *  apple-callback/route.ts's header) — `identifier` is left null here
+ *  apple-callback/route.ts's header) - `identifier` is left null here
  *  rather than set to `appleData.appleEmailId` (that's a lookup key, not a
  *  real address). Every Apple sign-up is routed to `/register/apple-email`
  *  next to collect + OTP-verify a real one before Details, instead of

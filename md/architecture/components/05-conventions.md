@@ -26,7 +26,7 @@ All `la/` primitives use CVA (class-variance-authority) for variants.
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
-  // base — always applied
+  // base - always applied
   "inline-flex items-center justify-center rounded-full transition-colors",
   {
     variants: {
@@ -65,7 +65,7 @@ compoundVariants: [
 
 ---
 
-## `cn()` Usage — Non-Negotiable
+## `cn()` Usage - Non-Negotiable
 
 Always use `cn()` from `@/lib/utils` for merging classNames. Never string concatenation.
 
@@ -80,7 +80,7 @@ import { cn } from "@/lib/utils";
 <div className={"base-class " + className} />
 ```
 
-`cn()` uses `clsx` + `tailwind-merge` — it correctly resolves Tailwind class conflicts (e.g. `p-4` + `px-6` → `px-6 py-4`, not both).
+`cn()` uses `clsx` + `tailwind-merge` - it correctly resolves Tailwind class conflicts (e.g. `p-4` + `px-6` → `px-6 py-4`, not both).
 
 ---
 
@@ -107,13 +107,13 @@ These override all other styling decisions.
 
 | Rule | Minimum |
 |---|---|
-| Text size | `text-sm` (14px) — never `text-xs`, `text-[11px]`, `text-[10px]` |
+| Text size | `text-sm` (14px) - never `text-xs`, `text-[11px]`, `text-[10px]` |
 | Body text on white | `text-slate-700` or darker |
 | Placeholder / hint text | `text-slate-500` minimum |
 | Icon colour (meaningful) | `text-slate-500` minimum |
 | Interactive border | `border-slate-300` minimum |
 | Font weight for labels | `font-medium` or `font-semibold` |
-| Focus rings | Always present — never remove `focus-visible:ring-*` |
+| Focus rings | Always present - never remove `focus-visible:ring-*` |
 
 ---
 
@@ -164,7 +164,7 @@ LaInput.displayName = "LaInput";
 
 ### Component display names
 
-Always set `displayName` on `forwardRef` components — React DevTools relies on it.
+Always set `displayName` on `forwardRef` components - React DevTools relies on it.
 
 ---
 
@@ -173,7 +173,7 @@ Always set `displayName` on `forwardRef` components — React DevTools relies on
 Prefer compound component patterns for complex UIs rather than bloated prop lists.
 
 ```tsx
-// ✅ Compound — clear, composable
+// ✅ Compound - clear, composable
 <LaTabs defaultValue="active">
   <LaTabsList>
     <LaTabsTrigger value="active">Active</LaTabsTrigger>
@@ -182,7 +182,7 @@ Prefer compound component patterns for complex UIs rather than bloated prop list
   <LaTabsContent value="active">...</LaTabsContent>
 </LaTabs>
 
-// ❌ Avoid — prop-heavy
+// ❌ Avoid - prop-heavy
 <LaTabs
   tabs={[{ value: "active", label: "Active", content: <...> }]}
   defaultValue="active"

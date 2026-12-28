@@ -1,4 +1,4 @@
-// Which categories use the DB-driven post form — shared by the details
+// Which categories use the DB-driven post form - shared by the details
 // page, the preview, addPost / updatePost (validate against the same schema)
 // and the listing detail table, so the server never enforces rules the user
 // wasn't shown. Every category the picker offers is on it; defaults for each

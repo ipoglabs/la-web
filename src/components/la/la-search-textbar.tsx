@@ -1,5 +1,5 @@
 /**
- * LaSearchTextbar — type-to-search text box (a search bar instead of a dropdown)
+ * LaSearchTextbar - type-to-search text box (a search bar instead of a dropdown)
  * Built on top of `LaInput`.
  *
  * Type a couple of letters and matching options appear under the box, like
@@ -13,7 +13,7 @@
  *   import { LaSearchTextbar } from "@/components/la";
  *
  * ─────────────────────────────────────────────────────────────
- * BASIC — plain string options
+ * BASIC - plain string options
  * ─────────────────────────────────────────────────────────────
  *   const [make, setMake] = useState("");
  *   <LaSearchTextbar
@@ -24,7 +24,7 @@
  *   />
  *
  * ─────────────────────────────────────────────────────────────
- * LABEL / VALUE OPTIONS — stored value differs from what's shown
+ * LABEL / VALUE OPTIONS - stored value differs from what's shown
  * ─────────────────────────────────────────────────────────────
  *   <LaSearchTextbar
  *     options={[{ value: "gsd", label: "German Shepherd", sublabel: "Large" }]}
@@ -85,7 +85,7 @@ const toOption = (o: string | LaSearchTextbarOption): LaSearchTextbarOption =>
 
 /**
  * Options whose label starts with the query, then options with a later word
- * starting with it — each group in its original order. `start` is where the
+ * starting with it - each group in its original order. `start` is where the
  * matched letters begin in the label (for highlighting).
  */
 function findMatches(options: LaSearchTextbarOption[], query: string, max: number): Match[] {
@@ -101,7 +101,7 @@ function findMatches(options: LaSearchTextbarOption[], query: string, max: numbe
   return [...first, ...later].slice(0, max);
 }
 
-/** Typed text as a custom value — trimmed, inner spaces collapsed. */
+/** Typed text as a custom value - trimmed, inner spaces collapsed. */
 const cleanText = (text: string) => text.trim().replace(/\s+/g, " ");
 
 const LaSearchTextbar = React.forwardRef<HTMLInputElement, LaSearchTextbarProps>(
@@ -129,14 +129,14 @@ const LaSearchTextbar = React.forwardRef<HTMLInputElement, LaSearchTextbarProps>
   ) => {
     const all = React.useMemo(() => options.map(toOption), [options]);
     const selected = all.find((o) => o.value === value);
-    // Label of the current value — a custom value shows as itself.
+    // Label of the current value - a custom value shows as itself.
     const valueLabel = selected?.label ?? (allowCustom ? value : "");
 
     // What's in the box: the selected option's label until the user types.
     const [text, setText] = React.useState(valueLabel);
     const [open, setOpen] = React.useState(false);
     const [active, setActive] = React.useState(0);
-    // Follow `value` set from outside — but not the "" we send ourselves when
+    // Follow `value` set from outside - but not the "" we send ourselves when
     // typing unpicks an option, which would wipe what's being typed.
     const unpickedByTyping = React.useRef(false);
     React.useEffect(() => {
@@ -155,7 +155,7 @@ const LaSearchTextbar = React.forwardRef<HTMLInputElement, LaSearchTextbarProps>
     );
     const showList = open && typedEnough && !disabled;
 
-    // Typed text that is exactly an option's label (any case) — picking it
+    // Typed text that is exactly an option's label (any case) - picking it
     // beats saving the same words as a custom value.
     const custom = cleanText(text);
     const exact = all.find((o) => o.label.toLowerCase() === custom.toLowerCase());
@@ -197,7 +197,7 @@ const LaSearchTextbar = React.forwardRef<HTMLInputElement, LaSearchTextbarProps>
       }
     };
 
-    // Leaving the box with half-typed text puts the picked label back —
+    // Leaving the box with half-typed text puts the picked label back -
     // or, with allowCustom, keeps what was typed (an option if it names one).
     const handleBlur = () => {
       setOpen(false);

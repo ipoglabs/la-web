@@ -39,7 +39,7 @@ const CONFIG = {
     noteBg: "#fffbeb", noteBorder: "#fde68a", noteColor: "#92400e",
     note: "You can edit and resubmit your listing. Common reasons include prohibited items, misleading descriptions, or unclear photos.",
     ctaLabel: "Edit & Resubmit", ctaUrl: "/myads", ctaBg: "#d97706",
-    preview: "Your listing was not approved — you can edit and resubmit.",
+    preview: "Your listing was not approved - you can edit and resubmit.",
   },
   edited: {
     icon: "✏️",
@@ -59,7 +59,7 @@ const CONFIG = {
     noteBg: "#fffbeb", noteBorder: "#fde68a", noteColor: "#92400e",
     note: "Once expired, your listing will no longer appear in search results. Renew in one click.",
     ctaLabel: "Renew Listing", ctaUrl: "/myads", ctaBg: "#d97706",
-    preview: "Your LokalAds listing is expiring soon — renew now.",
+    preview: "Your LokalAds listing is expiring soon - renew now.",
   },
   expired: {
     icon: "📅",
@@ -83,7 +83,7 @@ const CONFIG = {
   },
   marked_sold: {
     icon: "🎉",
-    heading: "Congratulations — marked as sold!",
+    heading: "Congratulations - marked as sold!",
     intro: "Your listing has been marked as sold. Well done on the successful sale!",
     badgeBg: "#f0fdf4", badgeColor: "#15803d", badgeBorder: "#bbf7d0", badgeLabel: "Sold",
     noteBg: "#f0fdf4", noteBorder: "#bbf7d0", noteColor: "#15803d",

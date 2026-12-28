@@ -7,7 +7,7 @@ import { signIdentityProof } from "@/lib/auth-proof";
  *
  * Real verification against the Mongo-backed OTP record (same
  * `otpService` used elsewhere). On success mints a short-lived
- * `auth-proof` token — see `lib/auth-proof.ts` — so a subsequent call to
+ * `auth-proof` token - see `lib/auth-proof.ts` - so a subsequent call to
  * `/api/auth/resolve-identity` can prove this exact identifier was just
  * verified, without re-running OTP verification a second time.
  *

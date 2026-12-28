@@ -1,26 +1,26 @@
 "use client";
 
 /**
- * VerifyStep — Step 2 · OTP / magic-link verification
+ * VerifyStep - Step 2 · OTP / magic-link verification
  *
- * Reads method + identifier from `useRegisterStore` (set on `/register`) —
+ * Reads method + identifier from `useRegisterStore` (set on `/register`) -
  * never asks for the identifier again, never carries it in the URL.
  * Guards against direct navigation: bounces back to `/register` if no
  * method was chosen, or if the chosen method doesn't need verification here
  * (google/apple skip straight to `/register/details`).
  *
- * Calls the real verify routes — see `md/api-contracts/auth-register.md`:
- *   phone_otp  → POST /api/auth/phone/verify-otp { phone, otp } — Twilio
+ * Calls the real verify routes - see `md/api-contracts/auth-register.md`:
+ *   phone_otp  → POST /api/auth/phone/verify-otp { phone, otp } - Twilio
  *                Verify (incl. India) when TWILIO_ACCOUNT_SID/AUTH_TOKEN/
  *                VERIFY_SID are set (see lib/twilioVerify.ts), else a
  *                Mongo-generated mock code (dev only).
- *   magic_link → POST /api/auth/verify-magic { email, otp } — always a
+ *   magic_link → POST /api/auth/verify-magic { email, otp } - always a
  *                real Mongo-generated + emailed code.
  * A network failure (distinct from a wrong code) shows its own message
  * rather than being mistaken for "incorrect code".
  *
  * On success, hands off to the shared `resolveIdentity()` helper (mirrors
- * Login's VerifyStep) instead of always continuing to Details —
+ * Login's VerifyStep) instead of always continuing to Details -
  * someone "registering" with an email/phone that already has an account
  * gets signed straight into it, rather than filling in Details only
  * to have `complete-profile` 409 at the very last step.

@@ -14,7 +14,7 @@ export function ResetButton() {
 
   return (
     <LaButton intent="outline" onClick={handleReset}>
-      Reset — clear country cookie
+      Reset - clear country cookie
     </LaButton>
   );
 }

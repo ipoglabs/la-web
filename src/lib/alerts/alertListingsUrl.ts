@@ -2,7 +2,7 @@ import { buildFilterURL } from "@/lib/listing-filters";
 import type { IAlert } from "@/models/Alert";
 
 /**
- * The listings page an alert's matches link to — its category, sub and
+ * The listings page an alert's matches link to - its category, sub and
  * filters, in its market. An alert with no market links to bare /listings,
  * which proxy.ts redirects to the viewer's own. A single keyword rides along
  * as the search bar's `q` (the same substring match); several keywords are

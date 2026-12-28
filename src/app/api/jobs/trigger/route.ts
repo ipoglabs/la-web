@@ -3,19 +3,19 @@
  *
  * Fires a batch job on demand. Callers:
  *
- *  1. Production scheduler — the `.github/workflows/cron-jobs.yml` GitHub
+ *  1. Production scheduler - the `.github/workflows/cron-jobs.yml` GitHub
  *     Actions workflow POSTs here on each job's schedule with
  *     `Authorization: Bearer $CRON_SECRET` and `?job=<name>`. (Vercel Cron
- *     would work identically — it sends the same bearer header plus an
- *     `x-vercel-cron-schedule` header, which SCHEDULE_TO_JOB below maps —
+ *     would work identically - it sends the same bearer header plus an
+ *     `x-vercel-cron-schedule` header, which SCHEDULE_TO_JOB below maps -
  *     but the project is on the Hobby plan, which caps crons at 2/daily.)
- *  2. Manual / local (dev, staging) — GET or POST, authorised with either
+ *  2. Manual / local (dev, staging) - GET or POST, authorised with either
  *     `Authorization: Bearer <secret>` or the legacy `x-cron-secret: <secret>`
  *     header. Job from `?job=` or a JSON body `{ "job": "<name>" }`.
  *
  * The handler AWAITS the job and returns its JobResult. A fire-and-forget
  * 202 would be unsafe on Vercel's serverless runtime, where the function can
- * be frozen the instant the response is sent — killing an unawaited job.
+ * be frozen the instant the response is sent - killing an unawaited job.
  *
  * In local dev / self-hosted deploys the in-process node-cron scheduler
  * (instrumentation.ts -> lib/jobs/index.ts) runs these same jobs. That path
@@ -35,7 +35,7 @@ import { runDormantNudgeJob } from "@/lib/jobs/dormant-nudge.job";
 import { runDraftCleanupJob } from "@/lib/jobs/draft-cleanup.job";
 import type { JobName, JobResult } from "@/lib/jobs/_types";
 
-// The route runs as long as its slowest job — give it headroom over the
+// The route runs as long as its slowest job - give it headroom over the
 // platform default. Vercel clamps this to the project's plan ceiling.
 export const maxDuration = 300;
 
@@ -123,7 +123,7 @@ async function run(request: Request): Promise<Response> {
   }
 
   try {
-    // Awaited, not fire-and-forget — see file header. runJob() catches errors
+    // Awaited, not fire-and-forget - see file header. runJob() catches errors
     // thrown *inside* the job and returns null; the try here also covers the
     // setup it does before that (db connect, JobRun.create) so a cron call
     // never gets a bodiless 500.

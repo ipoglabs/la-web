@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LaImageGallery — full-featured image carousel / gallery block.
+ * LaImageGallery - full-featured image carousel / gallery block.
  *
  * Features:
  *  - Desktop: left/right dark-circle arrow buttons (appear on hover)
@@ -136,7 +136,7 @@ function NavArrow({
   );
 }
 
-// ─── GalleryImageSlot — thumbnail strip slot ─────────────────────────────────
+// ─── GalleryImageSlot - thumbnail strip slot ─────────────────────────────────
 // Module-level: stable identity across parent re-renders.
 function GalleryImageSlot({ item, title }: { item: GalleryImageItem; title: string }) {
   const [status, setStatus] = React.useState<"loading" | "loaded" | "error">("loading");
@@ -167,7 +167,7 @@ function GalleryImageSlot({ item, title }: { item: GalleryImageItem; title: stri
   );
 }
 
-// ─── ImageSlotWithError — main carousel image slot ────────────────────────────
+// ─── ImageSlotWithError - main carousel image slot ────────────────────────────
 // Module-level: stable identity. Each slot owns its own load/error state.
 interface ImageSlotWithErrorProps {
   img: GalleryImageItem;
@@ -236,7 +236,7 @@ interface CarouselViewportProps {
   onSetFullscreen: (v: boolean) => void;
 }
 
-// ─── CarouselViewport — module-level, stable identity ────────────────────────
+// ─── CarouselViewport - module-level, stable identity ────────────────────────
 
 function CarouselViewport({
   images, activeIndex, total, transition, aspectRatio,
@@ -255,7 +255,7 @@ function CarouselViewport({
       tabIndex={0}
       className={cn(
         // isolate: without it, the slides' internal z-10 cross-fade layer has
-        // no local stacking context to contain it — it bubbles past every
+        // no local stacking context to contain it - it bubbles past every
         // ancestor up to <body> (they're all position:static) and can end up
         // painting over unrelated absolutely-positioned content elsewhere on
         // the page (e.g. the header's account dropdown), even though that
@@ -306,7 +306,7 @@ function CarouselViewport({
         })}
       </div>
 
-      {/* ── Prev / Next arrows — desktop hover ── */}
+      {/* ── Prev / Next arrows - desktop hover ── */}
       {total > 1 && (
         <>
           <div className="absolute left-3 top-1/2 z-20 -translate-y-1/2 hidden sm:flex opacity-0 transition-opacity group-hover:opacity-100">
@@ -371,7 +371,7 @@ function CarouselViewport({
         )}
       </div>
 
-      {/* ── Status badge — top-left ── */}
+      {/* ── Status badge - top-left ── */}
       {badge && (
         <div className="absolute left-3 top-3 z-20">
           <span className={cn(
@@ -383,21 +383,21 @@ function CarouselViewport({
         </div>
       )}
 
-      {/* ── Photo counter — inline mode ── */}
+      {/* ── Photo counter - inline mode ── */}
       {showCounter && !fullscreen && (
         <div className="absolute bottom-3 left-3 z-20 rounded-full bg-slate-900/75 px-2.5 py-1 text-xs font-semibold leading-none text-white">
           {activeIndex + 1} / {total}
         </div>
       )}
 
-      {/* ── Photo counter — fullscreen mode ── */}
+      {/* ── Photo counter - fullscreen mode ── */}
       {fullscreen && total > 1 && (
         <div className="absolute bottom-28 left-1/2 z-20 -translate-x-1/2 rounded-full bg-slate-900/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
           {activeIndex + 1} / {total}
         </div>
       )}
 
-      {/* ── Caption — fullscreen only ── */}
+      {/* ── Caption - fullscreen only ── */}
       {fullscreen && images[activeIndex]?.caption && (
         <div className="absolute bottom-36 left-0 right-0 z-20 flex justify-center px-4">
           <div className="max-w-lg rounded-xl bg-slate-900/70 px-4 py-2 text-center text-sm text-white backdrop-blur-sm">
@@ -406,7 +406,7 @@ function CarouselViewport({
         </div>
       )}
 
-      {/* ── Pagination dots — inline, no thumbnails, ≤10 images ── */}
+      {/* ── Pagination dots - inline, no thumbnails, ≤10 images ── */}
       {showDots && !fullscreen && (
         <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5">
           {images.map((_, i) => (
@@ -424,7 +424,7 @@ function CarouselViewport({
         </div>
       )}
 
-      {/* ── Thumbnail strip — fullscreen mode ── */}
+      {/* ── Thumbnail strip - fullscreen mode ── */}
       {fullscreen && total > 1 && (
         <div className="absolute bottom-0 left-0 right-0 z-20 bg-linear-to-t from-slate-950/90 to-transparent px-4 pb-4 pt-8">
           <div ref={thumbsRef} className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
@@ -454,7 +454,7 @@ function CarouselViewport({
   );
 }
 
-// ─── LaImageGallery — main export ────────────────────────────────────────────
+// ─── LaImageGallery - main export ────────────────────────────────────────────
 
 export function LaImageGallery({
   images,
@@ -484,7 +484,7 @@ export function LaImageGallery({
   const carouselRef = React.useRef<HTMLDivElement | null>(null);
   const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // ── Stable navigation — functional setState breaks activeIndex dependency ──
+  // ── Stable navigation - functional setState breaks activeIndex dependency ──
   const goTo = React.useCallback(
     (index: number) => {
       if (total === 0) return;
@@ -534,7 +534,7 @@ export function LaImageGallery({
     if (isFullscreen) setIsPlaying(false);
   }, [isFullscreen]);
 
-  // Body scroll lock — prevent background scroll when fullscreen is open
+  // Body scroll lock - prevent background scroll when fullscreen is open
   React.useEffect(() => {
     if (isFullscreen) {
       const prevOverflow = document.body.style.overflow;
@@ -549,7 +549,7 @@ export function LaImageGallery({
     if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
   }, [activeIndex]);
 
-  // ── Touch handlers — stable refs ─────────────────────────────────────────────
+  // ── Touch handlers - stable refs ─────────────────────────────────────────────
   const onTouchStart = React.useCallback((e: React.TouchEvent) => {
     dragStartX.current = e.changedTouches[0]?.clientX ?? null;
   }, []);
@@ -627,7 +627,7 @@ export function LaImageGallery({
       <div className={cn("flex flex-col gap-3", className)}>
         <CarouselViewport {...viewportProps} fullscreen={false} />
 
-        {/* Thumbnail strip — inline mode */}
+        {/* Thumbnail strip - inline mode */}
         {showThumbnails && total > 1 && (
           <div ref={thumbsRef} className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
             {images.map((img, i) => (

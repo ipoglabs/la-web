@@ -1,4 +1,4 @@
-# Layer 1 — `components/la/` Primitives
+# Layer 1 - `components/la/` Primitives
 
 > Every design system primitive in `components/la/`.  
 > All imports via `@/components/la` barrel.  
@@ -40,11 +40,11 @@
 
 **Import:** `import { LaButton } from "@/components/la"`
 
-### Variants — `intent`
+### Variants - `intent`
 
 | Intent | Use case |
 |---|---|
-| `primary` | Default CTA — uses `--la-primary` CSS var |
+| `primary` | Default CTA - uses `--la-primary` CSS var |
 | `primary-blue` | Blue CTA |
 | `primary-rose` | Destructive/alert CTA |
 | `primary-amber` | Warning CTA |
@@ -54,7 +54,7 @@
 | `ghost` | No border, no background |
 | `link` | Underline text button |
 
-### Variants — `size`
+### Variants - `size`
 
 | Size | Height | Text | When |
 |---|---|---|---|
@@ -70,7 +70,7 @@
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `loading` | `boolean` | `false` | Adds spinner, disables button |
-| `iconOnly` | `boolean` | `false` | Collapses to square — use with icon-only buttons |
+| `iconOnly` | `boolean` | `false` | Collapses to square - use with icon-only buttons |
 | `asChild` | `boolean` | `false` | Renders as child element (Radix Slot) |
 
 ```tsx
@@ -127,13 +127,13 @@
 
 | Intent | soft | solid | outline |
 |---|---|---|---|
-| `neutral` | slate-100 / slate-700 | slate-800 / white | — |
-| `info` | blue-50 / blue-700 | blue-600 / white | — |
-| `success` | green-50 / green-700 | green-600 / white | — |
-| `warning` | yellow-50 / yellow-800 | yellow-400 / yellow-900 | — |
-| `danger` | red-50 / red-700 | red-600 / white | — |
-| `brand` | orange-50 / orange-700 | — | — |
-| `purple` | purple-50 / purple-700 | — | — |
+| `neutral` | slate-100 / slate-700 | slate-800 / white | - |
+| `info` | blue-50 / blue-700 | blue-600 / white | - |
+| `success` | green-50 / green-700 | green-600 / white | - |
+| `warning` | yellow-50 / yellow-800 | yellow-400 / yellow-900 | - |
+| `danger` | red-50 / red-700 | red-600 / white | - |
+| `brand` | orange-50 / orange-700 | - | - |
+| `purple` | purple-50 / purple-700 | - | - |
 
 ```tsx
 <LaBadge intent="success" variant="soft">Active</LaBadge>
@@ -147,8 +147,8 @@
 
 **Import:** `import { LaChip, LaFilterChipStrip } from "@/components/la"`
 
-`LaChip` — single removable filter chip  
-`LaFilterChipStrip` — horizontal scrollable row of chips from an array
+`LaChip` - single removable filter chip  
+`LaFilterChipStrip` - horizontal scrollable row of chips from an array
 
 ```tsx
 <LaChip label="Honda City" onRemove={() => remove('q')} />
@@ -164,7 +164,7 @@
 
 ---
 
-## Form Primitives — `LaField`, `LaInput`, `LaTextarea`, `LaSelect`, `LaRadio`
+## Form Primitives - `LaField`, `LaInput`, `LaTextarea`, `LaSelect`, `LaRadio`
 
 These four always compose together: `LaField` wraps any input with label + error + hint.
 
@@ -217,7 +217,7 @@ Multi-value tag entry. User types and presses Enter/comma to add tags.
 ```
 
 ### `LaMinMax`
-Two linked number inputs — min and max with shared label.
+Two linked number inputs - min and max with shared label.
 ```tsx
 <LaMinMax
   label="Price range"
@@ -250,7 +250,7 @@ On mobile: opens a Drawer bottom sheet. On desktop: standard popover select.
 Use for long option lists where native `<select>` is too cramped.
 
 ### `LaListSelect`
-Full-height scrollable list picker — for overlays and sheets where full height is available.
+Full-height scrollable list picker - for overlays and sheets where full height is available.
 
 ---
 
@@ -292,7 +292,7 @@ Standard card shell with border, shadow, and rounded-2xl.
 ```
 
 ### `LaAvatar`
-Avatar primitive — same as the feature-level `Avatar` but lighter, no status dot, no dropdown.
+Avatar primitive - same as the feature-level `Avatar` but lighter, no status dot, no dropdown.
 ```tsx
 <LaAvatar src="/img/user.jpg" initials="KG" size="md" />
 ```

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LaRelativeDate — smart relative date label with click-to-toggle exact date.
+ * LaRelativeDate - smart relative date label with click-to-toggle exact date.
  *
  * Relative time thresholds (auto-selected based on elapsed time):
  *   < 1 min    →  "just now"
@@ -17,15 +17,15 @@
  *   For values already showing exact date (≥ 91 days), the toggle is a no-op.
  *
  * Props:
- *   value             — timestamp (Date | number | ISO string)
- *   relativeStyle     — "short" (default, e.g. "2w") or "long" (e.g. "2 weeks ago").
+ *   value             - timestamp (Date | number | ISO string)
+ *   relativeStyle     - "short" (default, e.g. "2w") or "long" (e.g. "2 weeks ago").
  *                       "long" is locale-aware via Intl.RelativeTimeFormat.
- *   dateFormatOptions — Intl.DateTimeFormatOptions to customise exact date output.
+ *   dateFormatOptions - Intl.DateTimeFormatOptions to customise exact date output.
  *                       Default: { month: "short", day: "2-digit", year: "numeric" }
  *                       Example long:    { month: "long",  day: "numeric", year: "numeric" }
  *                       Example numeric: { month: "2-digit", day: "2-digit", year: "numeric" }
- *   locale            — BCP 47 locale string. Default: "en-US"
- *   className         — additional Tailwind classes
+ *   locale            - BCP 47 locale string. Default: "en-US"
+ *   className         - additional Tailwind classes
  *
  * Usage:
  *   <LaRelativeDate value={listing.postedAt} />
@@ -65,7 +65,7 @@ const DEFAULT_DATE_FORMAT: Intl.DateTimeFormatOptions = {
 
 // Only the singular forms are ever produced by relativeParts() below.
 // Intl.RelativeTimeFormatUnit also includes plural forms ("years", "months", …)
-// which this lookup table deliberately omits — it is a subset, not the full union.
+// which this lookup table deliberately omits - it is a subset, not the full union.
 type ShortUnit = "year" | "quarter" | "month" | "week" | "day" | "hour" | "minute" | "second";
 
 const SHORT_UNIT_SUFFIX: Record<ShortUnit, string> = {
@@ -103,7 +103,7 @@ function formatRelative(
   return `${parts.value}${SHORT_UNIT_SUFFIX[parts.unit]}`;
 }
 
-// Wraps Date.now() inside a user function — avoids React compiler flagging it
+// Wraps Date.now() inside a user function - avoids React compiler flagging it
 // as an impure direct call during render.
 function computeRelativeLabel(
   value: string | number | Date,

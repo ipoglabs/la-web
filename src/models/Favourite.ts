@@ -3,7 +3,7 @@
  *
  * Server-side persistence for the favourites feature. The client-side
  * source of truth is still `lib/stores/favouritesStore.ts` (Zustand +
- * localStorage, works for guests) — this collection is what lets a signed-in
+ * localStorage, works for guests) - this collection is what lets a signed-in
  * user's favourites follow them across devices/sessions. Denormalized
  * display snapshot (image/price/etc.) mirrors `FavItem` exactly so a
  * `getMyFavourites()` read can feed `syncFromServer()` with zero mapping.
@@ -14,7 +14,7 @@ import type { ListingStatus } from "@/types/listing";
 
 export interface IFavourite extends Document {
   userId: Types.ObjectId;
-  listingId: string; // matches FavItem.id — resolvePostId() output (adsId or Post._id string)
+  listingId: string; // matches FavItem.id - resolvePostId() output (adsId or Post._id string)
   image: { src: string; alt?: string };
   priceLabel: string;
   priceSuffix?: string;
@@ -45,7 +45,7 @@ const FavouriteSchema = new Schema<IFavourite>(
   { timestamps: { createdAt: true, updatedAt: false } }
 );
 
-// One favourite per (user, listing) — addFavourite upserts against this.
+// One favourite per (user, listing) - addFavourite upserts against this.
 FavouriteSchema.index({ userId: 1, listingId: 1 }, { unique: true });
 
 const Favourite: Model<IFavourite> =

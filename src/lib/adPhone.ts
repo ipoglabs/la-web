@@ -6,7 +6,7 @@ import { normalizeTarget } from "@/lib/otpUtils";
  * Whether `phone` may be the contact number on this user's ad. Allowed:
  * one of the account's own verified numbers, the number
  * the ad already had (editing), or a number that passed an SMS code in the
- * last few minutes — the Review page's "Use another number for this ad"
+ * last few minutes - the Review page's "Use another number for this ad"
  * (post/preview/AdPhonePicker.tsx), checked against the same verified Otp
  * record the profile's add-number flow uses.
  */

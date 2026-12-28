@@ -62,7 +62,7 @@ export default function ReviewDetailsSection({
                   ))}
               </ul>
             ) : (
-              <p className="text-gray-900 break-words">{item.value ?? "—"}</p>
+              <p className="text-gray-900 break-words">{item.value ?? "-"}</p>
             )}
           </div>
         ))}

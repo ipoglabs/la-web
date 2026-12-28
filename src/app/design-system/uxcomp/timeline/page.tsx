@@ -22,7 +22,7 @@ export default function TimelinePage() {
       <p className="text-xs font-mono uppercase tracking-[0.2em] text-slate-400">Snippet</p>
       <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Timeline</h1>
       <p className="text-sm text-slate-500 text-center max-w-xs leading-relaxed">
-        Release history, milestones and product journey — last 5&nbsp;years.
+        Release history, milestones and product journey - last 5&nbsp;years.
       </p>
 
       <button

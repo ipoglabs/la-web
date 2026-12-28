@@ -36,7 +36,7 @@ const SEEDS: Seed[] = [
     seller: { name: "Lens & Light Studio", slug: "lens.light.studio", role: "business", phone: "+99800000901" },
     location: { address: "Bandra West, Mumbai", lat: 19.0596, lng: 72.8295 },
     image: "/img/img3.jpg",
-    name: "Wedding Photographer — Candid & Traditional, Mumbai",
+    name: "Wedding Photographer - Candid & Traditional, Mumbai",
     description: "<p>Candid and traditional <strong>wedding photography</strong> by a team of three. Full-day coverage, edited album of 300+ photos, and a highlights reel. Travel across Maharashtra.</p>",
     salePrice: 45000,
     serviceType: "photography",
@@ -49,7 +49,7 @@ const SEEDS: Seed[] = [
     seller: { name: "Ananya Rao Design", slug: "ananya.rao.design", role: "individual", phone: "+99800000902" },
     location: { address: "Indiranagar, Bengaluru", lat: 12.9784, lng: 77.6408 },
     image: "/img/img7.jpg",
-    name: "Logo & Brand Identity Design — Freelance Designer, Bengaluru",
+    name: "Logo & Brand Identity Design - Freelance Designer, Bengaluru",
     description: "<p>Freelance <strong>brand designer</strong> for startups and small shops. Logo, colour palette, business cards and social media kit, with three rounds of revisions.</p>",
     salePrice: 8000,
     serviceType: "graphic_design",
@@ -62,7 +62,7 @@ const SEEDS: Seed[] = [
     seller: { name: "Reel Moments Films", slug: "reel.moments.films", role: "business", phone: "+99800000903" },
     location: { address: "Shoreditch, London", lat: 51.5265, lng: -0.0798 },
     image: "/img/img5.jpg",
-    name: "Wedding & Event Videographer — Cinematic Films, London",
+    name: "Wedding & Event Videographer - Cinematic Films, London",
     description: "<p>Cinematic <strong>wedding and event films</strong> across London and the Home Counties. Two shooters, drone footage, a 5-minute highlights film and the full ceremony edit.</p>",
     salePrice: 1200,
     serviceType: "videography",
@@ -75,7 +75,7 @@ const SEEDS: Seed[] = [
     seller: { name: "Wordsmith Copy Co.", slug: "wordsmith.copy", role: "individual", phone: "+99800000904" },
     location: { address: "Clifton, Bristol", lat: 51.4545, lng: -2.6206 },
     image: "/img/img2.jpg",
-    name: "Freelance Copywriter — Websites, Blogs & Product Copy",
+    name: "Freelance Copywriter - Websites, Blogs & Product Copy",
     description: "<p>Experienced <strong>freelance copywriter</strong> writing website pages, SEO blog posts and product descriptions for UK small businesses. Quick turnaround, plain English.</p>",
     salePrice: 45,
     serviceType: "copywriting",
@@ -88,7 +88,7 @@ const SEEDS: Seed[] = [
     seller: { name: "Northlight Product Studio", slug: "northlight.studio", role: "business", phone: "+99800000905" },
     location: { address: "Northern Quarter, Manchester", lat: 53.4839, lng: -2.2367 },
     image: "/img/img8.jpg",
-    name: "Product Photography for E-commerce — Studio Shoots, Manchester",
+    name: "Product Photography for E-commerce - Studio Shoots, Manchester",
     description: "<p>White-background and lifestyle <strong>product photography</strong> for online shops. Send your products in or drop them off; edited images back within 3 working days.</p>",
     salePrice: 300,
     serviceType: "photography",
@@ -101,7 +101,7 @@ const SEEDS: Seed[] = [
     seller: { name: "Marina Event Photos", slug: "marina.event.photos", role: "individual", phone: "+99800000906" },
     location: { address: "Marina Bay, Singapore", lat: 1.2834, lng: 103.8607 },
     image: "/img/img4.jpg",
-    name: "Corporate Event Photographer — Conferences, Launches & Dinners",
+    name: "Corporate Event Photographer - Conferences, Launches & Dinners",
     description: "<p>Freelance <strong>event photographer</strong> for conferences, product launches and company dinners. Same-day previews for social media and full edited set in 48 hours.</p>",
     salePrice: 150,
     serviceType: "photography",
@@ -114,7 +114,7 @@ const SEEDS: Seed[] = [
     seller: { name: "CutFrame Edits", slug: "cutframe.edits", role: "individual", phone: "+99800000907" },
     location: { address: "Tiong Bahru, Singapore", lat: 1.2847, lng: 103.8325 },
     image: "/img/img6.jpg",
-    name: "Video Editing for YouTube & Reels — Fast Turnaround",
+    name: "Video Editing for YouTube & Reels - Fast Turnaround",
     description: "<p>Remote <strong>video editor</strong> for YouTube videos, Instagram Reels and TikToks. Cuts, captions, colour and music, delivered in 2 to 3 days.</p>",
     salePrice: 80,
     serviceType: "video_editing",
@@ -174,7 +174,7 @@ async function run() {
       attributes: seed.attributes,
     };
     const exists = await Post.exists({ adsId: seed.adsId });
-    console.log(`${seed.adsId} (${seed.country}): ${dryRun ? "would " : ""}${exists ? "update" : "create"} — ${seed.name}`);
+    console.log(`${seed.adsId} (${seed.country}): ${dryRun ? "would " : ""}${exists ? "update" : "create"} - ${seed.name}`);
     if (!dryRun) await Post.updateOne({ adsId: seed.adsId }, { $set: doc }, { upsert: true });
   }
 }

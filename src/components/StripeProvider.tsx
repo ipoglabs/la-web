@@ -19,12 +19,12 @@ interface StripeProviderProps {
 const appearance: Appearance = {
   theme: 'stripe',
   variables: {
-    // Font — matches Inter used across the site
+    // Font - matches Inter used across the site
     fontFamily: '"Inter", ui-sans-serif, system-ui, sans-serif',
     fontSizeBase: '16px',
     fontWeightNormal: '400',
 
-    // Colours — mirroring Tailwind gray-100 / gray-700 / blue-500
+    // Colours - mirroring Tailwind gray-100 / gray-700 / blue-500
     colorBackground:      '#f3f4f6',   // gray-100
     colorText:            '#1e293b',   // slate-800
     colorTextPlaceholder: '#6b7280',   // gray-500
@@ -35,7 +35,7 @@ const appearance: Appearance = {
     borderRadius:  '6px',             // rounded-md
     spacingUnit:   '4px',
 
-    // Input sizing — matches py-3 px-4
+    // Input sizing - matches py-3 px-4
     spacingGridRow: '20px',
   },
   rules: {

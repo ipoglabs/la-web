@@ -27,12 +27,12 @@ export function ReportTicketCreatedEmail(data: ReportTicketCreatedData): string 
 <p style="${s({ ...emailText.body, margin: "0 0 16px", fontSize: 14 })}">We aim to review all reports within 24 hours. You&#39;ll receive an email when the status of your report changes.</p>
 <p style="${s({ ...emailText.disclaimer, margin: 0 })}">Keep your ticket ID <strong>#${esc(data.ticketId)}</strong> for reference. If you need to follow up, contact us at <a href="${APP_URL}/support" style="${s(emailText.link)}">our support page</a>.</p>
 `;
-  return baseEmail(content, `Report received — Ticket #${data.ticketId}. We&#39;ll review it shortly.`);
+  return baseEmail(content, `Report received - Ticket #${data.ticketId}. We&#39;ll review it shortly.`);
 }
 
 export function reportTicketCreatedText(data: ReportTicketCreatedData): string {
   return [
-    "Report received — Thank you",
+    "Report received - Thank you",
     "",
     `Ticket ID:  #${data.ticketId}`,
     `Listing:    ${data.listingTitle}`,

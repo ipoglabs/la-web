@@ -1,6 +1,6 @@
 /**
- * LaAlertDialog — la design system confirmation dialog
- * Wraps @radix-ui/react-alert-dialog directly (not components/ui/alert-dialog —
+ * LaAlertDialog - la design system confirmation dialog
+ * Wraps @radix-ui/react-alert-dialog directly (not components/ui/alert-dialog -
  * that pulls in shadcn's own Button variants, which the la/ layer never
  * delegates to). Action/Cancel render as LaButton so intent/size stay
  * consistent with every other confirm/cancel pair in the product.
@@ -57,7 +57,7 @@ function LaAlertDialogHeader({ className, ...props }: React.HTMLAttributes<HTMLD
 }
 LaAlertDialogHeader.displayName = "LaAlertDialogHeader";
 
-/** Optional icon slot above the title — e.g. a destructive-action glyph. */
+/** Optional icon slot above the title - e.g. a destructive-action glyph. */
 function LaAlertDialogMedia({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div

@@ -27,19 +27,19 @@ export default function TextPage() {
     <>
       {/* ── 1. Headings ──────────────────────────────────────────────────── */}
       <LaSection title="Headings">
-        <SubLabel>h1 — 40px semibold (Inter Display)</SubLabel>
+        <SubLabel>h1 - 40px semibold (Inter Display)</SubLabel>
         <LaText type="h1">The quick brown fox</LaText>
 
-        <SubLabel>h2 — 30px normal (Inter Display)</SubLabel>
+        <SubLabel>h2 - 30px normal (Inter Display)</SubLabel>
         <LaText type="h2">The quick brown fox</LaText>
 
-        <SubLabel>h3 — 24px light (Inter Display)</SubLabel>
+        <SubLabel>h3 - 24px light (Inter Display)</SubLabel>
         <LaText type="h3">The quick brown fox</LaText>
 
-        <SubLabel>h4 — 20px light (Inter Display)</SubLabel>
+        <SubLabel>h4 - 20px light (Inter Display)</SubLabel>
         <LaText type="h4">The quick brown fox</LaText>
 
-        <SubLabel>h5 — 18px light (Inter Display)</SubLabel>
+        <SubLabel>h5 - 18px light (Inter Display)</SubLabel>
         <LaText type="h5">The quick brown fox</LaText>
 
         <Code>{`<LaText type="h1">Page Title</LaText>
@@ -53,17 +53,17 @@ export default function TextPage() {
 
       {/* ── 2. Body copy ─────────────────────────────────────────────────── */}
       <LaSection title="Body Copy">
-        <SubLabel>body — 16px normal, leading-relaxed (default)</SubLabel>
+        <SubLabel>body - 16px normal, leading-relaxed (default)</SubLabel>
         <LaText type="body">
-          Good typography is invisible — it gets out of the way and lets the content speak.
+          Good typography is invisible - it gets out of the way and lets the content speak.
           When set well, body text has a rhythm that pulls the reader forward without effort.
         </LaText>
 
-        <SubLabel>small — 14px normal, slate-500</SubLabel>
+        <SubLabel>small - 14px normal, slate-500</SubLabel>
         <LaText type="small">Helper text, captions, secondary info below a field or image.</LaText>
 
-        <SubLabel>muted — 14px normal, slate-400</SubLabel>
-        <LaText type="muted">Quiet note. Least visual emphasis — timestamps, metadata, fine print.</LaText>
+        <SubLabel>muted - 14px normal, slate-400</SubLabel>
+        <LaText type="muted">Quiet note. Least visual emphasis - timestamps, metadata, fine print.</LaText>
 
         <Code>{`<LaText type="body">Paragraph text.</LaText>
 <LaText type="small">Helper / caption text.</LaText>
@@ -74,7 +74,7 @@ export default function TextPage() {
 
       {/* ── 3. UI types ──────────────────────────────────────────────────── */}
       <LaSection title="UI Types">
-        <SubLabel>label — 14px medium, slate-700 (form labels)</SubLabel>
+        <SubLabel>label - 14px medium, slate-700 (form labels)</SubLabel>
         <LaTokenRow label="default">
           <LaText type="label">Email address</LaText>
         </LaTokenRow>
@@ -83,13 +83,13 @@ export default function TextPage() {
           <LaText type="label" as="label" htmlFor="demo-input">Email address</LaText>
         </LaTokenRow>
 
-        <SubLabel>quote — italic with left border</SubLabel>
+        <SubLabel>quote - italic with left border</SubLabel>
         <LaText type="quote">
           Spacing, size, and weight work together to create hierarchy.
           A well-defined type scale means designers and developers speak the same language.
         </LaText>
 
-        <SubLabel>code — inline monospace chip</SubLabel>
+        <SubLabel>code - inline monospace chip</SubLabel>
         <LaText type="body">
           Call{" "}
           <LaText type="code" as="code">{`router.push('/home')`}</LaText>
@@ -113,17 +113,17 @@ export default function TextPage() {
 
       {/* ── 4. Tag override (as prop) ────────────────────────────────────── */}
       <LaSection title="Tag Override (as prop)">
-        <SubLabel>Visual h2, renders as &lt;p&gt; — no heading in DOM</SubLabel>
+        <SubLabel>Visual h2, renders as &lt;p&gt; - no heading in DOM</SubLabel>
         <LaTokenRow label="h2 as p">
           <LaText type="h2" as="p">Looks like h2, renders as p</LaText>
         </LaTokenRow>
 
-        <SubLabel>Visual h3, renders as &lt;h2&gt; — SEO rank control</SubLabel>
+        <SubLabel>Visual h3, renders as &lt;h2&gt; - SEO rank control</SubLabel>
         <LaTokenRow label="h3 as h2">
           <LaText type="h3" as="h2">Styled as h3, ranked as h2</LaText>
         </LaTokenRow>
 
-        <SubLabel>Visual muted, renders as &lt;span&gt; — inline usage</SubLabel>
+        <SubLabel>Visual muted, renders as &lt;span&gt; - inline usage</SubLabel>
         <LaTokenRow label="muted as span">
           <LaText type="muted" as="span">Inline muted text</LaText>
         </LaTokenRow>
@@ -186,7 +186,7 @@ export default function TextPage() {
           <LaText type="body" className="font-semibold">Bold body for emphasis</LaText>
         </LaTokenRow>
 
-        <Code>{`// className is merged via cn() — override anything safely
+        <Code>{`// className is merged via cn() - override anything safely
 <LaText type="small" className="text-red-500">Error message</LaText>
 <LaText type="muted" className="text-xs">Extra small</LaText>
 <LaText type="body" className="font-semibold">Bold body</LaText>`}</Code>
@@ -219,8 +219,8 @@ export default function TextPage() {
                     ["type", '"h1"…"h5" | "body" | "small" | "muted" | "label" | "quote" | "code"', '"body"', "Controls visual style: size, weight, colour, and default tag."],
                     ["as", "React.ElementType", "per type", "Override the rendered HTML tag. Decouples visual style from DOM semantics."],
                     ["truncate", "boolean", "false", "Adds overflow-hidden whitespace-nowrap text-ellipsis for single-line clamp."],
-                    ["className", "string", "—", "Merged via cn(). Safe to override colour, size, weight, or any Tailwind class."],
-                    ["…rest", "HTMLAttributes", "—", "All standard element props forwarded (id, onClick, style, data-*, aria-*, …)."],
+                    ["className", "string", "-", "Merged via cn(). Safe to override colour, size, weight, or any Tailwind class."],
+                    ["…rest", "HTMLAttributes", "-", "All standard element props forwarded (id, onClick, style, data-*, aria-*, …)."],
                   ] as const).map(([prop, type, def, desc]) => (
                     <tr key={prop}>
                       <td className="px-4 py-2.5 font-mono text-slate-800">{prop}</td>
@@ -277,11 +277,11 @@ export default function TextPage() {
           <div className="space-y-2">
             <SubLabel>Tips</SubLabel>
             <ul className="space-y-1.5 text-sm text-slate-600 list-disc list-inside">
-              <li>Use <code className="text-xs bg-slate-100 rounded px-1 py-0.5">as</code> to decouple visual hierarchy from DOM/SEO semantics — e.g. a card title can look like <code className="text-xs bg-slate-100 rounded px-1 py-0.5">h3</code> but render as <code className="text-xs bg-slate-100 rounded px-1 py-0.5">h2</code>.</li>
+              <li>Use <code className="text-xs bg-slate-100 rounded px-1 py-0.5">as</code> to decouple visual hierarchy from DOM/SEO semantics - e.g. a card title can look like <code className="text-xs bg-slate-100 rounded px-1 py-0.5">h3</code> but render as <code className="text-xs bg-slate-100 rounded px-1 py-0.5">h2</code>.</li>
               <li><code className="text-xs bg-slate-100 rounded px-1 py-0.5">type=&quot;label&quot;</code> defaults to <code className="text-xs bg-slate-100 rounded px-1 py-0.5">&lt;span&gt;</code>. Pass <code className="text-xs bg-slate-100 rounded px-1 py-0.5">as=&quot;label&quot;</code> + <code className="text-xs bg-slate-100 rounded px-1 py-0.5">htmlFor</code> to get a real accessible form label.</li>
               <li>Headings use <code className="text-xs bg-slate-100 rounded px-1 py-0.5">font-display</code> (Inter Display). Body types use Inter variable.</li>
               <li><code className="text-xs bg-slate-100 rounded px-1 py-0.5">truncate</code> only clips to one line. For multi-line clamp, pass <code className="text-xs bg-slate-100 rounded px-1 py-0.5">className=&quot;line-clamp-2&quot;</code> instead.</li>
-              <li>All classes merge via <code className="text-xs bg-slate-100 rounded px-1 py-0.5">cn()</code> — passing <code className="text-xs bg-slate-100 rounded px-1 py-0.5">className</code> is always safe and will override correctly.</li>
+              <li>All classes merge via <code className="text-xs bg-slate-100 rounded px-1 py-0.5">cn()</code> - passing <code className="text-xs bg-slate-100 rounded px-1 py-0.5">className</code> is always safe and will override correctly.</li>
             </ul>
           </div>
         </div>

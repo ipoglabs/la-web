@@ -1,5 +1,5 @@
 /**
- * lib/adContactsServer.ts — server side of an ad's extra contacts
+ * lib/adContactsServer.ts - server side of an ad's extra contacts
  * (see lib/adContacts.ts): read them from the post form and check them.
  */
 
@@ -33,7 +33,7 @@ export function readExtraContacts(formData: FormData): AdContact[] | undefined {
 /**
  * Error message when an extra contact is incomplete or its number wasn't
  * verified; null when all are fine. `previous` are the ad's saved extra
- * contacts (editing) — their numbers stay allowed without a new code.
+ * contacts (editing) - their numbers stay allowed without a new code.
  */
 export async function extraContactsError(
   userId: string,

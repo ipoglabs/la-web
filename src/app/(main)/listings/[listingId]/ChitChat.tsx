@@ -8,13 +8,13 @@ import { LaSkeleton } from "@/components/la";
 import { TriangleAlert } from "lucide-react";
 
 /**
- * ChitChat — inline "message the seller" widget on the listing-detail page.
+ * ChitChat - inline "message the seller" widget on the listing-detail page.
  *
  * Wired to the real chat backend (see `app/api/conversations/**`, added
  * alongside the standalone `/chat` inbox): finds-or-creates a Conversation
  * for (me, seller, this ad) on mount, loads its history, and sends real
- * messages. No realtime here either (same REST-only scope as `/chat` —
- * see that route's file headers) — a message you send appears immediately
+ * messages. No realtime here either (same REST-only scope as `/chat` -
+ * see that route's file headers) - a message you send appears immediately
  * (optimistic), but a reply from the seller only shows up on next visit/
  * refresh, not pushed live.
  *
@@ -23,7 +23,7 @@ import { TriangleAlert } from "lucide-react";
  * widget:
  *   - Not signed in            → prompt to sign in (redirects back here).
  *   - Seller has no real `id`  → most of the 40+ mock seller pools don't
- *     have one yet (see `Seller.id`'s TODO in types/listing.ts) — chat
+ *     have one yet (see `Seller.id`'s TODO in types/listing.ts) - chat
  *     needs a real User document to create a Conversation against, so
  *     there's nothing to wire until that seller is.
  */
@@ -34,7 +34,7 @@ interface ChitChatProps {
   className?: string;
   /** Used as the Conversation's `adId`. */
   listingId: string;
-  /** Real Mongo User id — undefined for most mock seller pools (see header). */
+  /** Real Mongo User id - undefined for most mock seller pools (see header). */
   sellerId?: string;
   sellerName: string;
   adTitle: string;
@@ -65,7 +65,7 @@ export default function ChitChat({ className, listingId, sellerId, sellerName, a
 
   const redirectTarget = `/listings/${listingId}`;
   // Most of the 40+ mock seller pools use human-readable slug ids (e.g.
-  // "seller-bob-harrison"), not a real Mongo ObjectId — chat needs a real
+  // "seller-bob-harrison"), not a real Mongo ObjectId - chat needs a real
   // User document to create a Conversation against, so treat anything that
   // doesn't look like a real id the same as "no id at all" (see header).
   const hasRealSeller = !!sellerId && /^[0-9a-fA-F]{24}$/.test(sellerId);

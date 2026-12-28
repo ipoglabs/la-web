@@ -40,13 +40,13 @@ export function OtpEmail(data: OtpData): string {
 <p style="${s({ fontSize: 14, color: "#64748b", margin: "0 0 16px", lineHeight: 1.5 })}">This code expires in <strong>${data.expiresInMinutes}</strong> minutes. Do not share it with anyone.</p>
 <p style="${s({ ...emailText.disclaimer, margin: 0, borderLeft: "3px solid #e2e8f0", paddingLeft: 12 })}">If you didn&#39;t request this, you can safely ignore this email. Your account is not at risk.</p>
 `;
-  return baseEmail(content, `Your code: ${data.code} — expires in ${data.expiresInMinutes} minutes`);
+  return baseEmail(content, `Your code: ${data.code} - expires in ${data.expiresInMinutes} minutes`);
 }
 
 export function otpText(data: OtpData): string {
   const { heading, body } = COPY[data.purpose];
   return [
-    `LokalAds — ${heading}`,
+    `LokalAds - ${heading}`,
     "",
     body,
     "",

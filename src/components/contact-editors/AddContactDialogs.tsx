@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * AddContactDialogs — add an email or a phone number to the signed-in
+ * AddContactDialogs - add an email or a phone number to the signed-in
  * account from anywhere in the app, without leaving the page.
  *
  * Opens the same popups Account Settings uses (ChangeEmailEditor /
  * AddPhoneEditor: enter → 6-digit code → saved), then saves through the same
  * updateContact() server action, so the new email / number is on the account
- * straight away — not only on whatever the user was doing.
+ * straight away - not only on whatever the user was doing.
  *
  * Phone numbers fill the account's 3 slots in order: primary (when missing
  * or never verified), then secondary 1, then secondary 2. With all 3 taken

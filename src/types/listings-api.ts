@@ -5,7 +5,7 @@
  * requests. Replaces the old bespoke per-category type files (e.g. property-api.ts).
  *
  * subCategoryId / countsBySubcategory are intentionally loosely typed (string,
- * not a per-category union) — the canonical subcategory ID list per category
+ * not a per-category union) - the canonical subcategory ID list per category
  * lives in config/categories/*.ts and lib/mock/listing-map.ts. Validating a
  * request's `sub` against that list happens in the API route, not the type.
  */

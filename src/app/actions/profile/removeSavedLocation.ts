@@ -21,7 +21,7 @@ export async function removeSavedLocation(locationId: string): Promise<{ success
   const title = [target.city, target.country].filter(Boolean).join(", ");
   target.deleteOne();
 
-  // Keep exactly one "primary" location when one remains — mirrors
+  // Keep exactly one "primary" location when one remains - mirrors
   // removePhone's "reassign primary on removal" behaviour.
   if (wasPrimary && user.savedLocations.length > 0) {
     user.savedLocations[0].primary = true;

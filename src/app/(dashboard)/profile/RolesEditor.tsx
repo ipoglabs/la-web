@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * RolesEditor — account-level "Roles" editor (Buyer/Seller/Landlord/Agent
+ * RolesEditor - account-level "Roles" editor (Buyer/Seller/Landlord/Agent
  * etc. hats worn in addition to the implicit BASE_ROLE "Individual"), plus
  * a private "why are you here" intent and one optional free-text custom
  * role. Split out of page.tsx (Golden Rule file-size split, 2026-07-14).
@@ -33,17 +33,17 @@ import {
 /** Shape saved by RolesEditor: an optional private intent, canonical role ids
  * the user picked, an optional specialty per specializable role id, and one
  * optional free-text "say it in your own words" custom role. The implicit
- * `BASE_ROLE` (Individual) is never part of this shape — it's not a choice,
+ * `BASE_ROLE` (Individual) is never part of this shape - it's not a choice,
  * it's always true, and it only renders publicly when no explicit roles exist. */
 export interface RolesValue {
-  /** Required — always set, defaults to "both" (the only option that's never wrong for a new account). */
+  /** Required - always set, defaults to "both" (the only option that's never wrong for a new account). */
   intent: IntentId;
   roleIds: RoleId[];
   specialties: Partial<Record<RoleId, string>>;
   customRole: string | null;
 }
 
-/** Role label, suffixed with its specialty when one is set (e.g. "Skilled Worker / Tradesperson · Plumber"). Ignores a specialty that's just punctuation/whitespace once sanitized — e.g. a lone "-" never shows up. */
+/** Role label, suffixed with its specialty when one is set (e.g. "Skilled Worker / Tradesperson · Plumber"). Ignores a specialty that's just punctuation/whitespace once sanitized - e.g. a lone "-" never shows up. */
 export function formatRoleBadge(id: RoleId, specialties: Partial<Record<RoleId, string>>) {
   const specialty = specialties[id]?.trim();
   return specialty && isMeaningfulText(specialty) ? `${getRoleLabel(id)} · ${specialty}` : getRoleLabel(id);
@@ -112,7 +112,7 @@ export function RolesEditor({
     }
     const isDuplicate = ROLES.some((r) => r.label.toLowerCase() === trimmed.toLowerCase());
     if (isDuplicate) {
-      toast.info("That role is already in the list above — select it instead.");
+      toast.info("That role is already in the list above - select it instead.");
       return;
     }
     if (additionalCount >= MAX_ROLES_PER_ACCOUNT) {
@@ -125,7 +125,7 @@ export function RolesEditor({
 
   const handleSave = () => {
     // Drop any specialty that's empty or just punctuation/whitespace once
-    // sanitized (e.g. a lone "-") — never persist garbage, even though the
+    // sanitized (e.g. a lone "-") - never persist garbage, even though the
     // display layer already guards against showing it.
     const cleanSpecialties: Partial<Record<RoleId, string>> = {};
     for (const [id, value] of Object.entries(draftSpecialties)) {
@@ -150,7 +150,7 @@ export function RolesEditor({
     >
       <div className="space-y-4 px-6 py-5">
 
-        {/* Private intent — deliberately styled neutral/slate, never blue like the
+        {/* Private intent - deliberately styled neutral/slate, never blue like the
             public hat badges below, so it visually reads as "context for us", not
             "credential shown to others". */}
         <div>
@@ -178,11 +178,11 @@ export function RolesEditor({
           </div>
           <p className="mt-1.5 flex items-center gap-1 text-sm text-slate-500">
             <Lock className="size-3.5" />
-            Private — helps us personalize your experience, never shown on your profile
+            Private - helps us personalize your experience, never shown on your profile
           </p>
         </div>
 
-        {/* Live "review" strip — updates as you tap, doubles as the review step */}
+        {/* Live "review" strip - updates as you tap, doubles as the review step */}
         {(draftRoleIds.length > 0 || draftCustomRole) && (
           <div className="rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-3">
             <div className="flex flex-wrap gap-1.5">
@@ -263,7 +263,7 @@ export function RolesEditor({
                     </p>
                     <p className="mt-0.5 text-sm text-slate-500">{role.description}</p>
                   </button>
-                  {/* Inline specialty — surfaced immediately under the role that needs
+                  {/* Inline specialty - surfaced immediately under the role that needs
                       it, so it's impossible to miss (unlike the unrelated free-text box
                       further down, which is only for roles not in this list at all). */}
                   {selected && role.specializable && (

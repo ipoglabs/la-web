@@ -3,10 +3,9 @@
 // Same store keys as older Property posts, options from config/property/<CC>.ts. They are
 // the seed for the `postformschemas` collection (scripts/seed-post-form-schemas.ts)
 // and the fallback the API serves when no DB document exists yet. Once seeded,
-// edit the DB documents — not this file — to change the live form.
+// edit the DB documents - not this file - to change the live form.
 
 import { getPropertyConfig } from "@/config/property";
-import { goodToKnowExamples } from "../goodToKnow";
 import type { FormFieldDef, FormFieldOption, FormSection, PostFormSchemaData } from "../types";
 import { GOOD_TO_KNOW_FIELD } from "./shared";
 
@@ -120,13 +119,56 @@ const CONTRACT_LENGTHS: FormFieldOption[] = [
   { value: "year", label: "1 year" },
   { value: "flexible", label: "Flexible" },
 ];
-const COLLEGE_EXAMPLES: Record<string, string> = {
-  IN: "Delhi University",
-  GB: "University of Manchester",
-  SG: "NUS",
+// The three Good To Know example rows of each form, most common point first.
+const GOOD_TO_KNOW_EXAMPLES: Record<string, Record<string, string[]>> = {
+  "To Rent": {
+    IN: ["Railway station 5 mins walk", "Water supply 24 hrs", "No brokerage fee"],
+    GB: ["Train station 5 mins walk", "Fibre broadband available", "No agency fees"],
+    SG: ["MRT station 5 mins walk", "Cooking allowed", "No agent fee"],
+  },
+  "To Buy": {
+    IN: ["Bank loan approved", "Clear title documents", "Railway station 5 mins walk"],
+    GB: ["New boiler fitted in 2025", "Good schools nearby", "Train station 5 mins walk"],
+    SG: ["MRT station 5 mins walk", "Within 1 km of a primary school", "Newly renovated"],
+  },
+  "Room Rental": {
+    IN: ["Cooking allowed", "Owner does not stay here", "Railway station 5 mins walk"],
+    GB: ["Friendly, quiet house", "Weekly cleaner included", "Train station 5 mins walk"],
+    SG: ["Light cooking allowed", "Owner does not stay here", "MRT station 5 mins walk"],
+  },
+  "For Students": {
+    IN: ["Nearby College / University - Delhi University", "Gate closes at 10 pm", "Railway station 5 mins walk"],
+    GB: ["Nearby College / University - University of Manchester", "No agency fees", "Bus to campus every 10 mins"],
+    SG: ["Nearby College / University - NUS", "Light cooking allowed", "MRT station 5 mins walk"],
+  },
+  "Commercial": {
+    IN: ["Main road frontage", "Railway station 5 mins walk", "Suitable for office or clinic"],
+    GB: ["High street frontage", "Flexible lease terms", "Suitable for office or retail"],
+    SG: ["High foot traffic area", "MRT station 5 mins walk", "Suitable for office or retail"],
+  },
+  "Holiday Rental": {
+    IN: ["Home-cooked meals on request", "Caretaker available 24 hrs", "Airport pickup available"],
+    GB: ["Self check-in with key safe", "Fresh linen and towels included", "Shops and pubs within walking distance"],
+    SG: ["MRT station 5 mins walk", "Fresh linen and towels included", "Self check-in available"],
+  },
+  "New Projects / Off-Plan": {
+    IN: ["Bank loans available", "Payment plan linked to construction", "Railway station 10 mins away"],
+    GB: ["10 year new home warranty", "Reservation fee secures your plot", "Train station 10 mins walk"],
+    SG: ["Progressive payment scheme", "Show flat open daily", "MRT station 5 mins walk"],
+  },
+  "Land for Sale / Lease": {
+    IN: ["Clear title documents", "Bank loan available", "2 km from the highway"],
+    GB: ["Mains water and power nearby", "Direct access from the road", "Suitable for self-build"],
+    SG: ["Main road access", "Utilities already connected", "Suitable for industrial use"],
+  },
+  "Wanted": {
+    IN: ["Need to move within 1 month", "Close to a railway station", "Ground or first floor preferred"],
+    GB: ["Need to move within 1 month", "Close to good schools", "References available"],
+    SG: ["Need to move within 1 month", "Close to an MRT station", "Cooking must be allowed"],
+  },
 };
 // ── Room Rental ─────────────────────────────────────────────────────────────
-/** The building the room is in — HDB and condo rooms price very differently in SG. */
+/** The building the room is in - HDB and condo rooms price very differently in SG. */
 const ROOM_PROPERTY_TYPES: Record<string, FormFieldOption[]> = {
   IN: opts(["Apartment", "House"]),
   GB: opts(["Flat", "House"]),
@@ -191,7 +233,7 @@ const LEASE_DURATIONS: FormFieldOption[] = [
   { value: "30", label: "30+ years" },
 ];
 const LAND_APPROVALS: Record<string, FormFieldOption[]> = {
-  IN: opts(["DTCP", "HMDA", "BDA / BMRDA", "RERA", "Panchayat", "Not approved"]),
+  IN: opts(["Approved", "Not approved"]),
   GB: opts(["Full planning permission", "Outline permission", "No permission"]),
 };
 /** Boundary wall has its own field, so it isn't repeated here. */
@@ -201,7 +243,7 @@ const LAND_FEATURES = opts(["Road Access", "Corner Plot", "Water Connection", "E
 /** New HDB flats are sold by HDB itself, so SG has no HDB option. */
 const NEW_PROJECT_TYPES: Record<string, FormFieldOption[]> = {
   IN: [
-    { value: "Apartment", label: "Apartment" },
+    { value: "Apartment", label: "Apartment / Flat" },
     { value: "Villa", label: "Villa" },
     { value: "Plot", label: "Plot" },
     { value: "RowHouse", label: "Row House" },
@@ -226,10 +268,12 @@ const CONSTRUCTION_STATUSES: FormFieldOption[] = [
   { value: "UnderConstruction", label: "Under construction" },
   { value: "ReadyToMove", label: "Ready to move" },
 ];
-/** Developers announce a month or quarter, not a day. Hidden when the project is ready to move. */
+/** How far off the keys are, counted from when the ad is posted. Hidden when the project is ready to move. */
 const POSSESSION_OPTIONS: FormFieldOption[] = [
   { value: "6months", label: "Within 6 months" },
-  ...["2026", "2027", "2028", "2029", "2030"].map((y) => ({ value: y, label: y })),
+  { value: "1y", label: "1 yr" },
+  { value: "2y", label: "2 yr" },
+  { value: "3y", label: "3 yr" },
 ];
 const PROJECT_EXAMPLES: Record<string, string> = {
   IN: "e.g. Prestige Lakeside",
@@ -244,13 +288,6 @@ const WANTED_TYPE_GROUPS: Record<string, { room: string[]; plot: string[]; comme
   GB: { room: ["Room"], plot: [], commercial: ["Commercial"] },
   SG: { room: ["Room"], plot: [], commercial: ["Commercial"] },
 };
-const MOVE_IN_BY: FormFieldOption[] = [
-  { value: "Immediately", label: "Immediately" },
-  { value: "1month", label: "Within 1 month" },
-  { value: "1-3months", label: "1–3 months" },
-  { value: "3-6months", label: "3–6 months" },
-  { value: "Flexible", label: "Flexible" },
-];
 const wantedFurnishing = (country: string): FormFieldOption[] => [
   { value: "Any", label: "Any" },
   { value: "Furnished", label: "Furnished" },
@@ -311,7 +348,7 @@ const AREA_EXAMPLES: Record<string, string> = {
 
 // ── Count chips ─────────────────────────────────────────────────────────────
 // Small counts are picked from chips, not typed. Values stay numeric strings
-// (the Post paths are Numbers), and the last "n+" chip saves n — search's
+// (the Post paths are Numbers), and the last "n+" chip saves n - search's
 // "5+ BR" / "8+ guests" / "high floor" buckets are all >= ranges.
 const counts = (from: number, to: number, zeroLabel?: string): FormFieldOption[] => [
   ...Array.from({ length: to - from }, (_, i) => {
@@ -325,12 +362,12 @@ const COUNT_0_TO_5 = counts(0, 5, "None");
 
 const BEDS: FormFieldDef = { key: "beds", type: "select", label: "Beds", options: COUNT_1_TO_5 };
 const BATHS: FormFieldDef = { key: "baths", type: "select", label: "Baths", options: counts(1, 3) }; // 1 · 2 · 3+
-// Whole flats to rent/buy can be studios — saved as 0 beds, which is what
+// Whole flats to rent/buy can be studios - saved as 0 beds, which is what
 // search's "Studio" bedrooms filter matches.
 const BEDS_WITH_STUDIO: FormFieldDef = { ...BEDS, options: counts(0, 5, "Studio") };
 const bedsBaths = (opts: { studio?: boolean } = {}): FormFieldDef[] => [opts.studio ? BEDS_WITH_STUDIO : BEDS, BATHS];
 
-// The seller picks a floor band, saved as `attributes.floorLevel` — the same
+// The seller picks a floor band, saved as `attributes.floorLevel` - the same
 // values as search's Floor Level filter (lib/postFilterQuery FLOOR_LEVEL).
 // "Top" can't be worked out from a floor number, so the seller says it.
 // Older posts kept an exact `floor` number (and Total Floors); search still
@@ -351,7 +388,7 @@ const FLOOR_FIELDS: FormFieldDef[] = [
 ];
 
 // ── Listed By ───────────────────────────────────────────────────────────────
-// Who is posting: the owner, or someone listing on the owner's behalf — an
+// Who is posting: the owner, or someone listing on the owner's behalf - an
 // agent, builder or operator, or a Middleman (family, a friend, a caretaker).
 // Shown as the last section of every form that has it; Brokerage (agents
 // only) moves with it.
@@ -359,7 +396,7 @@ const LISTED_BY_KEYS = new Set(["listedBy", "brokerage"]);
 const LISTED_BY_HINT = [
   "Owner: you own this property.",
   "Agent: you're a property agent or broker listing it for the owner.",
-  "Middleman: you're listing for the owner but aren't an agent — e.g. family, a friend or a caretaker.",
+  "Middleman: you're listing for the owner but aren't an agent - e.g. family, a friend or a caretaker.",
 ].join("\n");
 
 function moveListedByLast(sections: FormSection[]): FormSection[] {
@@ -496,7 +533,7 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
             { key: "propertyType", type: "select", label: "Property Type", required: true, options: c.commercial.propertyTypes },
             { key: "listingFor", type: "select", label: "Listing For", required: true, options: opts(["Rent", "Sale"]) },
             { key: "listedBy", type: "select", label: "Listed By", required: true, options: listedByOptions(country) },
-            // Rent — IN rents are always monthly; GB and SG pick how the rent is quoted.
+            // Rent - IN rents are always monthly; GB and SG pick how the rent is quoted.
             ...(rentPeriods
               ? ([
                   { key: "rentPrice", type: "currency", label: "Rent", required: true, min: 1, width: "half", showWhen: forRent },
@@ -517,7 +554,7 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
             // Sale
             { key: "salePrice", type: "currency", label: "Sale Price", required: true, min: 1, width: "half", showWhen: forSale },
             { key: "negotiable", type: "select", label: "Negotiable", options: YES_NO, defaultValue: "No", width: "half", showWhen: forSale },
-            // Running costs — each market names them differently.
+            // Running costs - each market names them differently.
             ...(country === "IN"
               ? ([{ key: "maintenance", type: "currency", label: "Maintenance/mo", min: 0, width: "third", phoneWidth: "narrow" }] satisfies FormFieldDef[])
               : country === "GB"
@@ -582,21 +619,7 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
 
     case "For Students":
       return [
-        // The nearby college is a Good To Know point here, shown as the first row's example.
-        {
-          ...basics,
-          fields: basics.fields.map((f) =>
-            f.type === "goodToKnow"
-              ? {
-                  ...f,
-                  examples: [
-                    `Nearby College / University: ${COLLEGE_EXAMPLES[country] ?? "name of the college"}`,
-                    ...goodToKnowExamples("Property").slice(0, 2),
-                  ],
-                }
-              : f,
-          ),
-        },
+        basics,
         {
           title: "Property",
           fields: [
@@ -654,7 +677,7 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
 
     case "Holiday Rental": {
       // Private homes in Singapore can't be let for under 3 months (URA), so
-      // SG listings are monthly only — no nightly or weekly rates.
+      // SG listings are monthly only - no nightly or weekly rates.
       const monthlyOnly = country === "SG";
       return [
         basics,
@@ -818,7 +841,6 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
               ? ([
                   { key: "plotLength", type: "number", label: "Plot Length", unit: "ft", min: 1, max: 100_000, width: "half" },
                   { key: "plotWidth", type: "number", label: "Plot Width", unit: "ft", min: 1, max: 100_000, width: "half" },
-                  { key: "facing", type: "select", label: "Facing", options: FACING },
                   { key: "roadWidth", type: "number", label: "Road Width", unit: "ft", min: 1, max: 1000, width: "half" },
                 ] satisfies FormFieldDef[])
               : []),
@@ -862,12 +884,6 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
                 { value: "Agent", label: "Agent" },
               ],
             },
-            // Indian law requires the RERA number on every new-project ad.
-            ...(country === "IN"
-              ? ([
-                  { key: "reraNumber", type: "text", label: "RERA Number", required: true, placeholder: "e.g. P51800012345", maxLength: 50 },
-                ] satisfies FormFieldDef[])
-              : []),
             { key: "propertyType", type: "select", label: "Property Type", required: true, options: NEW_PROJECT_TYPES[country] ?? [] },
             { key: "unitConfigs", type: "multiselect", label: "Unit Configurations", required: true, options: unitConfigOptions(country) },
             { key: "constructionStatus", type: "select", label: "Construction Status", required: true, options: CONSTRUCTION_STATUSES },
@@ -909,8 +925,6 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
       const toBuy = { field: "wantTo", in: ["Buy"] };
       const toRent = { field: "wantTo", in: ["Rent"] };
       const types = WANTED_TYPE_GROUPS[country] ?? { room: [], plot: [], commercial: [] };
-      // Room, plot and commercial seekers can't answer bed counts.
-      const hasBeds = { field: "propertyType", notIn: [...types.room, ...types.plot, ...types.commercial] };
       return [
         basics,
         {
@@ -932,15 +946,6 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
               width: "half",
               showWhen: toRent,
             },
-            // No area for a room; land is asked for in the market's own units.
-            {
-              key: "minArea",
-              type: "number",
-              label: "Min Area",
-              unit: area,
-              min: 1,
-              showWhen: { field: "propertyType", notIn: [...types.room, ...types.plot] },
-            },
             ...(types.plot.length
               ? ([
                   { key: "minPlotArea", type: "number", label: "Min Plot Area", min: 0.01, width: "half", showWhen: { field: "propertyType", in: types.plot } },
@@ -954,8 +959,6 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
                   },
                 ] satisfies FormFieldDef[])
               : []),
-            ...bedsBaths({ studio: true }).map((f) => ({ ...f, showWhen: hasBeds })),
-            { key: "moveInBy", type: "select", label: "Move-in By", options: MOVE_IN_BY },
             { key: "furnishing", type: "select", label: "Furnishing", options: wantedFurnishing(country), showWhen: toRent },
             ...(country === "GB"
               ? []
@@ -989,17 +992,11 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
               type: "tags",
               label: "Preferred Locations",
               placeholder: AREA_EXAMPLES[country] ?? "e.g. your preferred area…",
-              hint: "Type an area and press Enter — add up to 5",
+              hint: "Type an area and press Enter - add up to 5",
               format: "place",
               maxItems: 5,
             },
-            // Seekers often want owners only.
-            { key: "agentsMayContact", type: "select", label: "Agents May Contact", options: YES_NO },
           ],
-        },
-        {
-          title: "Features",
-          fields: [{ key: "amenities", type: "multiselect", label: "Preferred Amenities", options: opts(c.wanted.amenities) }],
         },
       ];
     }
@@ -1024,10 +1021,10 @@ export const PROPERTY_SUBCATEGORIES = [
 // ── Limits ───────────────────────────────────────────────────────────────────
 // Sanity caps applied to a field wherever it appears, in every subcategory.
 // They exist to catch typos and junk (999 beds, a 10-page title), not to make
-// pricing decisions — so price caps are deliberately generous and the same
+// pricing decisions - so price caps are deliberately generous and the same
 // in every currency.
-const PRICE_MAX = 10_000_000_000; // 1,000 crore INR — well above any real listing
-const AREA_MAX = 10_000_000; // sq ft (~230 acres) — covers large land parcels
+const PRICE_MAX = 10_000_000_000; // 1,000 crore INR - well above any real listing
+const AREA_MAX = 10_000_000; // sq ft (~230 acres) - covers large land parcels
 
 const FIELD_LIMITS: Record<string, Partial<FormFieldDef>> = {
   name: { maxLength: 100 },
@@ -1052,7 +1049,11 @@ function applyLimits(field: FormFieldDef): FormFieldDef {
 export function getDefaultPropertySchema(subcategory: string, country: string): PostFormSchemaData | null {
   const built = buildSections(subcategory, country);
   if (!built) return null;
-  const sections = moveListedByLast(built);
+  const examples = GOOD_TO_KNOW_EXAMPLES[subcategory]?.[country];
+  const sections = moveListedByLast(built).map((section) => ({
+    ...section,
+    fields: section.fields.map((f) => (f.type === "goodToKnow" ? { ...f, examples } : f)),
+  }));
   return {
     category: CATEGORY,
     subcategory,

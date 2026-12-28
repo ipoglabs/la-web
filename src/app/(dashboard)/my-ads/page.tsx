@@ -1,5 +1,5 @@
 /**
- * /my-ads — Manage Ads (seller dashboard)
+ * /my-ads - Manage Ads (seller dashboard)
  *
  * UI ported from ipoglabs/la-design-aug14's /myads (see the plan for the
  * full mock → real mapping). This server component owns auth + the real

@@ -28,7 +28,7 @@ export default function ListingDetailLoading() {
                 <LaSkeleton shape="block" className="aspect-4/3 w-full" />
               </section>
 
-              {/* Seller card — mobile */}
+              {/* Seller card - mobile */}
               <section className={`${card} md:hidden flex items-center gap-3`}>
                 <LaSkeleton shape="circle" className="size-12 shrink-0" />
                 <div className="flex-1 space-y-2">

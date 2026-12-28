@@ -156,7 +156,7 @@ function Case7() {
       // "All" just deselected → clear everything
       setSelected([]);
     } else {
-      // Individual item toggled — strip "all", then re-add if all items now selected
+      // Individual item toggled - strip "all", then re-add if all items now selected
       const withoutAll = next.filter((v) => v !== "all");
       const allSelected = CASE7_ITEMS.every((v) => withoutAll.includes(v));
       setSelected(allSelected ? ["all", ...CASE7_ITEMS] : withoutAll);
@@ -290,7 +290,7 @@ export default function ToggleGroupPage() {
         
         {/* 1. Multi-select */}
         <Section
-            title="1 — Multi-select (default)"
+            title="1 - Multi-select (default)"
             hint="Multiple items toggleable simultaneously. No selection limit."
           >
           <Case1 />
@@ -298,7 +298,7 @@ export default function ToggleGroupPage() {
 
         {/* 2. Single-select */}
         <Section
-            title="2 — Single-select"
+            title="2 - Single-select"
             hint="Only one item active at a time. Clicking the active item deselects it."
           >
           <Case2 />
@@ -306,15 +306,15 @@ export default function ToggleGroupPage() {
 
         {/* 3. Single-select + requireSelection */}
         <Section
-            title="3 — Single-select, mandatory"
-            hint="Cannot deselect the last active item — always one is selected."
+            title="3 - Single-select, mandatory"
+            hint="Cannot deselect the last active item - always one is selected."
           >
           <Case3 />
         </Section>
 
         {/* 4. Validation */}
         <Section
-            title="4 — Mandatory with validation"
+            title="4 - Mandatory with validation"
             hint="Error appears on submit with nothing selected. Auto-clears on first pick."
           >
           <Case4 />
@@ -322,23 +322,23 @@ export default function ToggleGroupPage() {
 
         {/* 5. Disabled items (from parent) */}
         <Section
-            title="5 — Disabled items (from parent)"
-            hint="Parent passes disabledItems[] — no changes needed per button. Good for API-driven availability."
+            title="5 - Disabled items (from parent)"
+            hint="Parent passes disabledItems[] - no changes needed per button. Good for API-driven availability."
           >
           <Case5 />
         </Section>
 
         {/* 6. Per-button disabled */}
           <Section
-            title="6 — Per-button disabled"
-            hint="Each button owns its disabled state directly — for static or conditional cases."
+            title="6 - Per-button disabled"
+            hint="Each button owns its disabled state directly - for static or conditional cases."
           >
             <Case6 />
           </Section>
 
           {/* 7. With icons */}
           <Section
-            title="7 — With icons"
+            title="7 - With icons"
             hint="Normal icon shown unselected; selected icon swaps in on pick. Icon-mode uses a mild blue highlight instead of dark stone."
           >
             <Case7 />
@@ -346,24 +346,24 @@ export default function ToggleGroupPage() {
 
           {/* 8. Pre-selected (uncontrolled) */}
           <Section
-            title="8 — Pre-selected (seeded via defaultValue)"
-            hint="Seeded via defaultValue — component manages state after mount, no external wiring needed."
+            title="8 - Pre-selected (seeded via defaultValue)"
+            hint="Seeded via defaultValue - component manages state after mount, no external wiring needed."
           >
             <Case8 />
           </Section>
 
           {/* 9. Controlled */}
           <Section
-            title="9 — Controlled mode"
-            hint="State lives outside — reset from API, sync with forms, or pre-populate."
+            title="9 - Controlled mode"
+            hint="State lives outside - reset from API, sync with forms, or pre-populate."
           >
             <Case9 />
           </Section>
 
           {/* 10. Mini pills */}
           <Section
-            title={`10 — Mini size (size="mini")`}
-            hint="Compact pills for dense UIs — radius selectors, tag lists, inline filters."
+            title={`10 - Mini size (size="mini")`}
+            hint="Compact pills for dense UIs - radius selectors, tag lists, inline filters."
           >
             <Case10 />
           </Section>
@@ -430,14 +430,14 @@ const [selected, setSelected] = useState<string[]>(["pro"]);
                 </thead>
                 <tbody className="text-slate-700">
                   {[
-                    ["title", "string", "—", "Label rendered above the buttons"],
+                    ["title", "string", "-", "Label rendered above the buttons"],
                     ["singleSelect", "boolean", "false", "Limits selection to one item at a time"],
                     ["requireSelection", "boolean", "false", "Prevents deselecting the last selected item"],
                     ["defaultValue", "string[]", "[]", "Pre-selected values on mount (uncontrolled)"],
-                    ["value", "string[]", "—", "Controlled selection — pair with onChange"],
-                    ["onChange", "(v: string[]) => void", "—", "Fires on every selection change"],
-                    ["isMandatory", "boolean", "—", "Shows * next to title"],
-                    ["errorMessage", "string", "—", "Error text shown when showError is true"],
+                    ["value", "string[]", "-", "Controlled selection - pair with onChange"],
+                    ["onChange", "(v: string[]) => void", "-", "Fires on every selection change"],
+                    ["isMandatory", "boolean", "-", "Shows * next to title"],
+                    ["errorMessage", "string", "-", "Error text shown when showError is true"],
                     ["showError", "boolean", "false", "Whether the error message is visible"],
                     ["disabledItems", "string[]", "[]", "Values to disable from the parent level"],
                   ].map(([prop, type, def, desc]) => (
@@ -468,10 +468,10 @@ const [selected, setSelected] = useState<string[]>(["pro"]);
                 </thead>
                 <tbody className="text-slate-700">
                   {[
-                    ["value", "string", "—", "Unique identifier; tracked by the parent group"],
+                    ["value", "string", "-", "Unique identifier; tracked by the parent group"],
                     ["size", '"mini" | "compact" | "default" | "lg"', '"default"', "Controls pill height, padding, and text size"],
-                    ["icon", "ElementType", "—", "Lucide or any icon component, rendered right of label"],
-                    ["disabled", "boolean", "—", "Disables this specific button individually"],
+                    ["icon", "ElementType", "-", "Lucide or any icon component, rendered right of label"],
+                    ["disabled", "boolean", "-", "Disables this specific button individually"],
                   ].map(([prop, type, def, desc]) => (
                     <tr key={prop} className="border-b border-slate-100">
                       <td className="py-2 pr-4 font-mono text-slate-800">{prop}</td>
@@ -490,15 +490,15 @@ const [selected, setSelected] = useState<string[]>(["pro"]);
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Behaviour Notes</p>
             <ul className="flex flex-col gap-2 text-xs text-slate-600">
               {[
-                ["singleSelect + requireSelection", "Clicking the active item does nothing — value is never empty."],
+                ["singleSelect + requireSelection", "Clicking the active item does nothing - value is never empty."],
                 ["requireSelection in multi-select", "Once one item remains, clicking it is a no-op. All other items toggle freely."],
-                ["disabledItems vs disabled", "disabledItems is driven from the parent — ideal for API-driven availability. Per-button disabled is for static cases."],
+                ["disabledItems vs disabled", "disabledItems is driven from the parent - ideal for API-driven availability. Per-button disabled is for static cases."],
                 ["Controlled vs Uncontrolled", "Pass value + onChange to go controlled. Use defaultValue to seed state without owning it. Never mix both."],
-                ["showError ownership", "The component does not self-manage showError — the parent owns timing (on submit, on blur, etc)."],
+                ["showError ownership", "The component does not self-manage showError - the parent owns timing (on submit, on blur, etc)."],
               ].map(([term, desc]) => (
                 <li key={term} className="flex gap-2">
                   <code className="font-mono text-violet-600 flex-none shrink-0">{term}</code>
-                  <span>— {desc}</span>
+                  <span>- {desc}</span>
                 </li>
               ))}
             </ul>

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LegalDrawer — loads country-specific legal HTML content (privacy policy,
+ * LegalDrawer - loads country-specific legal HTML content (privacy policy,
  * terms & conditions, cookie policy) into a responsive overlay.
  *
  * Mobile  → bottom Sheet (Drawer)

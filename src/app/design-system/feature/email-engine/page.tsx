@@ -1,7 +1,7 @@
-// ── Email Engine — Design System Demo ────────────────────────────────────────
-// Server Component — displays all email templates via /api/email-preview iframes.
+// ── Email Engine - Design System Demo ────────────────────────────────────────
+// Server Component - displays all email templates via /api/email-preview iframes.
 // react-dom/server is isolated in the API route; this page only imports
-// preview-data (mock events) and subjects (pure function) — no react-dom/server
+// preview-data (mock events) and subjects (pure function) - no react-dom/server
 // in the import chain.
 
 import { PREVIEW_DATA } from "@/lib/email/preview-data";
@@ -19,7 +19,7 @@ export default function EmailEngineDemoPage() {
             Feature Engine
           </p>
           <LaText type="h2" className="text-2xl font-bold tracking-tight text-foreground">
-            Email Engine — Template Preview
+            Email Engine - Template Preview
           </LaText>
           <LaText type="body" className="text-sm text-slate-600">
             All {PREVIEW_DATA.length} transactional email templates rendered server-side via{" "}
@@ -84,7 +84,7 @@ export default function EmailEngineDemoPage() {
                 </span>
               </div>
 
-              {/* iframe — loaded from /api/email-preview?index=N */}
+              {/* iframe - loaded from /api/email-preview?index=N */}
               <iframe
                 src={`/api/email-preview?index=${index}`}
                 title={`Email preview: ${label}`}

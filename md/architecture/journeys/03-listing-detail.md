@@ -1,6 +1,6 @@
 # Journey: Listing Detail
 
-> Buyer views a listing — inspects, saves, contacts seller, or reports.  
+> Buyer views a listing - inspects, saves, contacts seller, or reports.  
 > Last updated: 2026-07-07
 
 ---
@@ -124,19 +124,19 @@ Buyer                      Client
 | Good to know | `ListingUserFacts` | `listing.goodToKnow[]` |
 | Map | `ListingMap` | `listing.coordinates` |
 | Seller card + contact | `SellerCard` + `ChitChat` | `listing.sellerSnapshot` |
-| Report button | `ListingReportButton` | — |
+| Report button | `ListingReportButton` | - |
 | Similar listings | `FeaturedListings` | `getSimilarListings()` |
 
 ---
 
 ## Key Rules
 
-- Page is **Server Component** — initial render needs no JS for SEO
-- `sellerSnapshot` is frozen — shows seller at time of posting (not live profile)
-- `viewCount` increment is fire-and-forget — never block page render on it
-- `viewCount` deduplication: session-based — same user within 24h counts as 1 view (tracked in `view_events` or Redis set per `userId+listingId`)
-- Buyer cannot contact seller on their own listing — hide ChitChat if `session.id === listing.sellerId`
-- Listing with `status !== active` still renders for SEO — shows "This listing has expired / removed" banner; ChitChat and contact actions are hidden
+- Page is **Server Component** - initial render needs no JS for SEO
+- `sellerSnapshot` is frozen - shows seller at time of posting (not live profile)
+- `viewCount` increment is fire-and-forget - never block page render on it
+- `viewCount` deduplication: session-based - same user within 24h counts as 1 view (tracked in `view_events` or Redis set per `userId+listingId`)
+- Buyer cannot contact seller on their own listing - hide ChitChat if `session.id === listing.sellerId`
+- Listing with `status !== active` still renders for SEO - shows "This listing has expired / removed" banner; ChitChat and contact actions are hidden
 
 ---
 
@@ -157,7 +157,7 @@ Buyer         Seller Profile      POST /api/follows            DB
 
 - Follow entry point: seller card on listing detail + seller public profile page
 - No notification to seller on follow (V1)
-- Follow count shown on seller profile — not per-listing
+- Follow count shown on seller profile - not per-listing
 
 ---
 
@@ -184,5 +184,5 @@ Buyer         /chat/[id]          POST /api/reviews            DB
   │◄── "Review submitted" ──────│                             │
 ```
 
-- Reviews are public — visible on seller profile
-- Seller cannot review the buyer (V1 — seller-to-buyer reviews are V2)
+- Reviews are public - visible on seller profile
+- Seller cannot review the buyer (V1 - seller-to-buyer reviews are V2)

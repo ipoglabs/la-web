@@ -3,7 +3,7 @@
 //
 // Repairs Post.ownerId references broken by a later rerun of
 // migrate-mock-to-db.ts, which wipes and recreates the User collection
-// (see that script's own header comment) — the mock-seller users
+// (see that script's own header comment) - the mock-seller users
 // migrate-mock-to-posts.ts originally linked posts to got recreated with
 // new _ids, orphaning every Post.ownerId that pointed at the old ones.
 //
@@ -11,15 +11,15 @@
 //   - Never touches a Post whose ownerId already resolves to a real,
 //     currently-existing User.
 //   - Only relinks a Post whose `adsId` matches a listing still present in
-//     lib/mock/ (i.e. provably came from migrate-mock-to-posts.ts) — a
+//     lib/mock/ (i.e. provably came from migrate-mock-to-posts.ts) - a
 //     handful of orphaned posts belong to real users whose accounts were
 //     later deleted (soft/hard-delete keeps a user's posts, unlinked, by
-//     design — see project memory on account deletion). Those are left
+//     design - see project memory on account deletion). Those are left
 //     alone; this script only reports their adsIds.
 //   - Creates new mock-seller Users (never reuses/overwrites an existing
 //     User document), same shape migrate-mock-to-db.ts used, with a fresh
 //     `mock-NNNNNN` userId sequence and synthetic @mock.lokalads.test
-//     emails — cannot collide with real accounts.
+//     emails - cannot collide with real accounts.
 //
 // Idempotent: rerunning after a successful pass finds zero orphaned posts
 // left to relink (their ownerId now resolves to the just-created users).
@@ -36,7 +36,7 @@ import type { CountryCode } from "../src/config";
 
 const COUNTRIES: CountryCode[] = ["in", "gb", "sg"];
 
-// Mirrors migrate-mock-to-db.ts's classifyRole — kept identical so a
+// Mirrors migrate-mock-to-db.ts's classifyRole - kept identical so a
 // relinked seller's publicRole matches what the original migration would
 // have produced.
 function classifyRole(role: string): "individual" | "business" | "agency" | "other" {
@@ -82,7 +82,7 @@ async function main() {
   console.log(`Posts with an ownerId: ${posts.length}`);
   console.log(`Orphaned: ${orphaned.length} (relinkable via mock catalog: ${inCatalog.length}, left alone: ${notInCatalog.length})`);
   if (notInCatalog.length > 0) {
-    console.log("Left alone (not in lib/mock/ — likely a real, since-deleted account):");
+    console.log("Left alone (not in lib/mock/ - likely a real, since-deleted account):");
     for (const p of notInCatalog) console.log(`  - adsId=${p.adsId} seller_info.name=${p.seller_info?.name ?? "(none)"}`);
   }
   if (inCatalog.length === 0) {
@@ -107,7 +107,7 @@ async function main() {
       locality: seller.location,
       email: `${emailSlug}.${seq}@mock.lokalads.test`,
       isEmailVerified: seller.verified,
-      primaryNumber: `+998${String(seq).padStart(8, "0")}`, // +998 (not +999) — migrate-mock-to-db.ts's prefix, avoids colliding if that script's users ever come back
+      primaryNumber: `+998${String(seq).padStart(8, "0")}`, // +998 (not +999) - migrate-mock-to-db.ts's prefix, avoids colliding if that script's users ever come back
       isPrimaryNumberVerified: seller.verified,
       password: hashedPassword,
       publicRole: classifyRole(seller.role),

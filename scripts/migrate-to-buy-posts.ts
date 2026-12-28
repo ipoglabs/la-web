@@ -42,7 +42,7 @@ async function run() {
     if (post.age && !AGE_VALUES.has(post.age)) {
       const bucket = ageBucket(post.age);
       if (bucket) $set.age = bucket;
-      else console.log(`${post.adsId ?? post._id}: age "${post.age}" isn't a number — left as is`);
+      else console.log(`${post.adsId ?? post._id}: age "${post.age}" isn't a number - left as is`);
     }
     if (!Object.keys($set).length) continue;
 

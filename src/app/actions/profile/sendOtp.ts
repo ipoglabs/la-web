@@ -20,7 +20,7 @@ export async function sendOtp(data: {
   });
 
   // devCode is only ever present for phone OTPs outside production (see
-  // otpService.ts) — surfaced so the UI can display it in place of a real
+  // otpService.ts) - surfaced so the UI can display it in place of a real
   // SMS until an SMS provider is wired up.
   return { success: true, devCode: (result as { devCode?: string }).devCode };
 }

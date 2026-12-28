@@ -33,7 +33,7 @@ async function run() {
     if (post.salary == null || post.attributes?.salaryMax != null) continue;
     const range = splitRange(post.salary);
     if (!range) {
-      if (post.salary >= 1_000_000) console.log(`${id}: salary ${post.salary} looks wrong but doesn't split — left as it is`);
+      if (post.salary >= 1_000_000) console.log(`${id}: salary ${post.salary} looks wrong but doesn't split - left as it is`);
       continue;
     }
 

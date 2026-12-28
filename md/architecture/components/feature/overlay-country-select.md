@@ -2,8 +2,8 @@
 
 Full-screen blocking overlay for country selection. Used in two contexts:
 
-1. **Automatic** — triggered by `CountryDetector` when IP detection fails or returns an unsupported country
-2. **Manual** — triggered by user action (e.g. "Switch Country" button) via the snippet at `/snippets/switch-country`
+1. **Automatic** - triggered by `CountryDetector` when IP detection fails or returns an unsupported country
+2. **Manual** - triggered by user action (e.g. "Switch Country" button) via the snippet at `/snippets/switch-country`
 
 ---
 
@@ -27,7 +27,7 @@ All props are optional. When used with no props (e.g. inside `CountryDetector`),
 
 ## Behaviour
 
-- Renders as `fixed inset-0 z-50` — blocks all content underneath
+- Renders as `fixed inset-0 z-50` - blocks all content underneath
 - Dark backdrop: `bg-black/50 backdrop-blur-sm`
 - `currentCode` → pre-selected tile highlighted in blue on open
 - Selecting a tile: validates via `isSupportedCountry()`, writes cookie via `commitCountry()`, calls `onSelect` or `router.refresh()`
@@ -79,15 +79,15 @@ All props are optional. When used with no props (e.g. inside `CountryDetector`),
 
 ## Usage
 
-### 1 — Blocking (no props) — inside CountryDetector
+### 1 - Blocking (no props) - inside CountryDetector
 ```tsx
 import { OverlayCountrySelect } from "@/components/overlay-country-select";
 
-// Shown when IP detection fails — non-dismissible, refreshes page on pick
+// Shown when IP detection fails - non-dismissible, refreshes page on pick
 <OverlayCountrySelect />
 ```
 
-### 2 — Controlled (with props) — manual switch flow
+### 2 - Controlled (with props) - manual switch flow
 ```tsx
 const [show, setShow] = useState(false);
 const [code, setCode] = useState("SG");
@@ -137,7 +137,7 @@ function handleSelect(selected: string) {
 | DE | Germany | +49 |
 | AT | Austria | +43 |
 
-> Malaysia flag (`my.svg`) was hand-generated — no upstream source available.
+> Malaysia flag (`my.svg`) was hand-generated - no upstream source available.
 
 ---
 
@@ -150,5 +150,5 @@ Shows the controlled usage pattern:
 - Card displays current flag (96×72), country name, dial code
 - "Switch Country" button opens the overlay with `currentCode` pre-highlighted
 - On selection: card updates, emerald green flash ("✓ Country updated") for 2.5s
-- Output panel below shows `code`, `flag`, `name`, `dial` — the raw data output
+- Output panel below shows `code`, `flag`, `name`, `dial` - the raw data output
 - Flash timer uses `useRef` + cleanup on unmount to prevent memory leaks

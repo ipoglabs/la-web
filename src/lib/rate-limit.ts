@@ -7,10 +7,10 @@
  * reset on redeploy/cold start and are NOT shared across multiple serverless
  * instances or regions. This is enough to blunt basic scripted abuse against
  * the routes it protects (autocomplete, handle checks, a paid external API
- * proxy) — it is NOT a substitute for a real distributed limiter before
+ * proxy) - it is NOT a substitute for a real distributed limiter before
  * production traffic at scale.
  *
- * TODO [INTEGRATION — BEFORE PRODUCTION]: swap for a distributed limiter
+ * TODO [INTEGRATION - BEFORE PRODUCTION]: swap for a distributed limiter
  * (e.g. Upstash Redis + @upstash/ratelimit) once deployed across more than
  * one serverless instance.
  */
@@ -37,7 +37,7 @@ function cleanupExpired(now: number): void {
 }
 
 /**
- * Best-effort client IP — trusts the platform's forwarded-for header
+ * Best-effort client IP - trusts the platform's forwarded-for header
  * (set by Vercel, Cloudflare, and most reverse proxies). `NextRequest` has
  * no built-in `.ip` in this Next.js version, so this is read manually.
  */
@@ -71,7 +71,7 @@ export function checkRateLimit(key: string, limit: number, windowMs: number): bo
 /** Standard 429 JSON response with a Retry-After hint. */
 export function rateLimitResponse(retryAfterSeconds: number): NextResponse {
   return NextResponse.json(
-    { error: "rate_limited", message: "Too many requests — please slow down." },
+    { error: "rate_limited", message: "Too many requests - please slow down." },
     { status: 429, headers: { "Retry-After": String(retryAfterSeconds) } },
   );
 }

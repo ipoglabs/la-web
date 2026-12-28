@@ -5,13 +5,13 @@
  * switcher (see `components/avatar/AvatarDropdown.tsx` and
  * `app/api/auth/session-duration/route.ts`).
  *
- * Kept in its own module — no `next/headers`, `jsonwebtoken` or db imports —
+ * Kept in its own module - no `next/headers`, `jsonwebtoken` or db imports -
  * so the client dropdown and the server route can share the same list.
  * `lib/auth.ts` still owns the default length applied at login (MAX_AGE = 7d).
  */
 
 /**
- * `seconds: 0` is the "Off" sentinel — "don't keep me logged in". Not one of
+ * `seconds: 0` is the "Off" sentinel - "don't keep me logged in". Not one of
  * the selectable presets below: it's driven by the on/off switch in the
  * avatar menu, not the duration pills. The server issues a session-only
  * cookie (no `maxAge`, cleared when the browser closes) and caps the JWT at
@@ -19,7 +19,7 @@
  */
 export const SESSION_OFF = 0;
 
-/** Hard cap on an "Off" (session-only) JWT — a safety ceiling, not a maxAge. */
+/** Hard cap on an "Off" (session-only) JWT - a safety ceiling, not a maxAge. */
 export const SESSION_OFF_JWT_SECONDS = 60 * 60 * 12;
 
 /** The selectable "stay logged in up to" presets (shown only when the switch is on). */

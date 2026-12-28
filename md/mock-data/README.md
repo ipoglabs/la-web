@@ -1,15 +1,15 @@
-# LokalAds — Mock Data Backbone
+# LokalAds - Mock Data Backbone
 
 > **This is the authoritative reference for all mock listing data in the project.**
 > Every developer adding, editing, or consuming listings must read this document first.
 >
 > ⚠️ **PARTIALLY STALE (as of 2026-07-11).** This doc pre-dates the IN/GB/SG country
 > architecture (the internal country key was originally `"uk"`, corrected to `"gb"`
-> app-wide on 2026-07-13 for ISO 3166-1 compliance — see `md/architecture/database/01-schema.md`).
+> app-wide on 2026-07-13 for ISO 3166-1 compliance - see `md/architecture/database/01-schema.md`).
 > Section 2 (Directory Structure) below has been corrected to match reality.
 > Sections 3–13 (schema contract, taxonomy, ID conventions, keyDetails/goodToKnow keys,
 > "Adding a New Listing/Subcategory") still describe the per-listing authoring contract
-> correctly — that part hasn't changed — but any snippet referencing `index.ts` central
+> correctly - that part hasn't changed - but any snippet referencing `index.ts` central
 > barrel, `ALL_LISTINGS`, or `mock-listings.ts` is talking about deleted files. See
 > `md/context.md` § Data Layer and [ListingDetail.md](../features/ListingDetail.md) for
 > the current resolver architecture (`country-map.ts` / `COUNTRY_OVERRIDES`).
@@ -24,12 +24,12 @@
    - [MockListingSeller](#mocklistingseller)
    - [MockListing](#mocklisting)
    - [Field Rules (all 16)](#field-rules)
-4. [Seller Pool — `shared-sellers.ts`](#4-seller-pool)
+4. [Seller Pool - `shared-sellers.ts`](#4-seller-pool)
 5. [Category Taxonomy](#5-category-taxonomy)
 6. [Mock Data Quality Standard](#6-mock-data-quality-standard)
 7. [ID & advId Conventions](#7-id--advid-conventions)
-8. [keyDetails Keys — Per Category](#8-keydetails-keys--per-category)
-9. [goodToKnow Keys — Per Category](#9-goodtoknow-keys--per-category)
+8. [keyDetails Keys - Per Category](#8-keydetails-keys--per-category)
+9. [goodToKnow Keys - Per Category](#9-goodtoknow-keys--per-category)
 10. [Adding a New Listing](#10-adding-a-new-listing)
 11. [Adding a New Subcategory](#11-adding-a-new-subcategory)
 12. [Proposed Future Schema Fields](#12-proposed-future-schema-fields)
@@ -39,16 +39,16 @@
 
 ## 1. Why This Exists
 
-LokalAds is a **multi-category classifieds platform** — think a modern, localised Gumtree.
+LokalAds is a **multi-category classifieds platform** - think a modern, localised Gumtree.
 The mock data system serves three equally important purposes:
 
 | Purpose | What it enables |
 |---|---|
-| **UI development** | Every component (thumbnail card, detail page, map, seller card) renders from this data — no API needed during dev |
+| **UI development** | Every component (thumbnail card, detail page, map, seller card) renders from this data - no API needed during dev |
 | **Use-case coverage** | Each subcategory entry demonstrates a specific real-world scenario so designers and PMs can evaluate UX flows |
-| **Schema freeze** | Acts as the authoritative type contract — when the real API arrives, it must satisfy `MockListing` |
+| **Schema freeze** | Acts as the authoritative type contract - when the real API arrives, it must satisfy `MockListing` |
 
-The data is deliberately **realistic and specific**, not lorem ipsum. A listing that says `"2022 Toyota Camry Hybrid — 22,000 miles, Full FSH"` is infinitely more useful for UI testing than `"Car Title Here"`.
+The data is deliberately **realistic and specific**, not lorem ipsum. A listing that says `"2022 Toyota Camry Hybrid - 22,000 miles, Full FSH"` is infinitely more useful for UI testing than `"Car Title Here"`.
 
 ---
 
@@ -57,7 +57,7 @@ The data is deliberately **realistic and specific**, not lorem ipsum. A listing 
 ```
 lib/mock/
 │
-├── mock-listing-schema.ts     ← TypeScript interfaces + skeletons (source of truth — unchanged)
+├── mock-listing-schema.ts     ← TypeScript interfaces + skeletons (source of truth - unchanged)
 ├── mock-searches.tsx          ← Search suggestion data
 ├── country-map.ts             ← Country-aware resolver (the real entry point for pages):
 │                                  COUNTRY_OVERRIDES registry, getListingsForMarket(),
@@ -68,30 +68,30 @@ lib/mock/
 │                                  used for any category not yet in COUNTRY_OVERRIDES,
 │                                  and as the network-failure fallback in useListingSearch.ts
 │
-├── in/                        ← India market — one folder per category
+├── in/                        ← India market - one folder per category
 │   ├── property/
 │   │   ├── sellers.ts (or shared-sellers.ts, per category)
 │   │   ├── <subcategory>.ts   ← e.g. to-rent.ts, to-buy.ts, room-rental.ts
 │   │   └── index.ts           ← Category barrel: exports subcats + ALL_<CATEGORY>_LISTINGS
 │   └── … (21 categories total)
 │
-├── uk/                        ← United Kingdom market — same per-category shape
+├── uk/                        ← United Kingdom market - same per-category shape
 │   ├── shared-sellers.ts      ← Shared seller pool used across ~20 UK category files
 │   └── … (21 categories)
 │
-└── sg/                        ← Singapore market — same per-category shape
+└── sg/                        ← Singapore market - same per-category shape
     └── … (21 categories)
 ```
 
-**Superseded / deleted files — do not re-create these:**
-- ~~`index.ts` central barrel~~ — deleted. There is no single barrel re-exporting every listing; consumers go through `country-map.ts`'s resolver functions instead.
-- ~~`ALL_LISTINGS`~~ — deleted along with the barrel above.
-- ~~`mock-listings.ts` (`RECENT_POSTS`, `TOP_PICKS`)~~ — deleted 2026-07-11. Homepage featured content is now generated per-market by `getFeaturedForMarket(country, offset, limit)` in `country-map.ts`, which pulls live from `COUNTRY_OVERRIDES` instead of a hand-curated array.
+**Superseded / deleted files - do not re-create these:**
+- ~~`index.ts` central barrel~~ - deleted. There is no single barrel re-exporting every listing; consumers go through `country-map.ts`'s resolver functions instead.
+- ~~`ALL_LISTINGS`~~ - deleted along with the barrel above.
+- ~~`mock-listings.ts` (`RECENT_POSTS`, `TOP_PICKS`)~~ - deleted 2026-07-11. Homepage featured content is now generated per-market by `getFeaturedForMarket(country, offset, limit)` in `country-map.ts`, which pulls live from `COUNTRY_OVERRIDES` instead of a hand-curated array.
 
 ### Why does `property/` (in some markets) have its own `sellers.ts`?
 
-Property listings were the first category built — before the shared sellers pool was designed.
-Where a category folder has its own `sellers.ts`, keep it separate rather than merging into `shared-sellers.ts` — this is a legacy split, not a bug.
+Property listings were the first category built - before the shared sellers pool was designed.
+Where a category folder has its own `sellers.ts`, keep it separate rather than merging into `shared-sellers.ts` - this is a legacy split, not a bug.
 
 ---
 
@@ -113,8 +113,8 @@ interface MockListingSeller {
   likes:          string;   // Formatted: "3.1K" | "0.2K" | "0"
   followers:      string;   // Formatted: "1.2K" | "0.1K" | "0"
   verified:       boolean;  // true = blue tick; false = no tick
-  cover:          string;   // "/img/img{1-9}.jpg" — use img() helper
-  avatar:         string;   // "/img/img{1-9}.jpg" — use img() helper
+  cover:          string;   // "/img/img{1-9}.jpg" - use img() helper
+  avatar:         string;   // "/img/img{1-9}.jpg" - use img() helper
 }
 ```
 
@@ -157,24 +157,24 @@ interface MockListing extends FeaturedListingItem {
 
 ### Field Rules
 
-All 16 fields are **required** — no gaps, no `undefined`, no empty strings.
+All 16 fields are **required** - no gaps, no `undefined`, no empty strings.
 
 | # | Field | Rule |
 |---|---|---|
 | 1 | `id` | Kebab-case, URL-safe, unique across ALL listings. Pattern: `{cat}-{subcat}-{nn}` e.g. `prop-rent-01` |
-| 2 | `href` | Always `"/listings/{id}"` — matches the `id` exactly |
+| 2 | `href` | Always `"/listings/{id}"` - matches the `id` exactly |
 | 3 | `advId` | 5-digit string. Unique across all listings. Category ranges defined in §7 |
 | 4 | `images` | Min 1 item. `images[0]` = cover shown in thumbnail grid. Use `img(n)` helper |
 | 5 | `priceLabel` | Currency + formatted number e.g. `"£2,400"`, `"£45/hr"`, `"POA"`, `"Free"`. Never a raw integer |
-| 6 | `priceSuffix` | `"/ mo"` \| `"/ wk"` \| `"/ night"` \| `"/ hr"` \| `"/ yr"` \| `"/ day"` \| `"/ session"` — omit entirely for one-off sales/purchases |
-| 7 | `title` | Sentence case. Format: `"Key Noun — Distinguishing Detail, Feature"`. Max ~80 chars |
+| 6 | `priceSuffix` | `"/ mo"` \| `"/ wk"` \| `"/ night"` \| `"/ hr"` \| `"/ yr"` \| `"/ day"` \| `"/ session"` - omit entirely for one-off sales/purchases |
+| 7 | `title` | Sentence case. Format: `"Key Noun - Distinguishing Detail, Feature"`. Max ~80 chars |
 | 8 | `detailsLabel` | ALL CAPS. Pipe `"•"` separator. 2–4 tokens. Category-specific format (see §8) |
 | 9 | `locationLabel` | `"Area, City"` or `"City, Region"` e.g. `"Canary Wharf, London"` |
 | 10 | `postedAt` | ISO 8601 string. Use `hrsAgo(n)` or `daysAgo(n)` helpers at runtime |
 | 11 | `status` | `"active"` (default) \| `"closed"` \| `"off-market"`. Most listings = `"active"` |
 | 12 | `description` | Sanitised HTML only: `<p>` `<strong>` `<em>` `<ul>` `<li>`. Min 2 paragraphs. No `<div>`, `<span>`, `<br>` |
-| 13 | `keyDetails` | 4–6 rows. Keys must match the **subcategory** — never copy property keys into a vehicles listing |
-| 14 | `goodToKnow` | 4–6 rows. Factual policy/availability info only — not feature descriptions |
+| 13 | `keyDetails` | 4–6 rows. Keys must match the **subcategory** - never copy property keys into a vehicles listing |
+| 14 | `goodToKnow` | 4–6 rows. Factual policy/availability info only - not feature descriptions |
 | 15 | `coordinates` | Must be realistic and geographically consistent with `locationLabel` |
 | 16 | `seller` | MUST reference a named constant from the SELLERS pool. Never inline an anonymous object |
 
@@ -186,7 +186,7 @@ All 16 fields are **required** — no gaps, no `undefined`, no empty strings.
 
 All sellers are accessed via `SELLERS.<key>` e.g. `SELLERS.dave`, `SELLERS.apex`.
 
-### Current Pool — by category group
+### Current Pool - by category group
 
 | Key | Name | Role | Used in |
 |---|---|---|---|
@@ -291,16 +291,16 @@ Every subcategory **must** have a minimum of **3 entries**, each covering a dist
 
 | Entry | Scenario | Seller type |
 |---|---|---|
-| `*-01` | **Typical private individual** — realistic person, realistic mid-range price | Private seller (unverified) |
-| `*-02` | **Professional / business** — dealer, agency, recruiter, or registered company | Verified business seller |
-| `*-03` | **Edge case or variant** — premium/budget extreme, unusual arrangement, niche variant, or "wanted" perspective | Either |
+| `*-01` | **Typical private individual** - realistic person, realistic mid-range price | Private seller (unverified) |
+| `*-02` | **Professional / business** - dealer, agency, recruiter, or registered company | Verified business seller |
+| `*-03` | **Edge case or variant** - premium/budget extreme, unusual arrangement, niche variant, or "wanted" perspective | Either |
 
 ### What makes a listing high quality
 
-- **Title**: Specific. `"2022 Toyota Camry Hybrid — Full FSH, 1 Owner"` not `"Nice car for sale"`.
+- **Title**: Specific. `"2022 Toyota Camry Hybrid - Full FSH, 1 Owner"` not `"Nice car for sale"`.
 - **Description**: 2 proper `<p>` tags. First paragraph = what it is + key highlights. Second = context / why selling / availability. Optional `<ul>` for specs.
-- **keyDetails**: 4–6 rows. Keys are **subcategory-specific** — never paste property keys into a vehicle listing.
-- **goodToKnow**: 4–6 rows. Policy and availability only — not feature descriptions that belong in `keyDetails`.
+- **keyDetails**: 4–6 rows. Keys are **subcategory-specific** - never paste property keys into a vehicle listing.
+- **goodToKnow**: 4–6 rows. Policy and availability only - not feature descriptions that belong in `keyDetails`.
 - **Seller**: Matched to the listing's tone. A private car seller uses `SELLERS.dave`. A dealership uses `SELLERS.apex`.
 - **Coordinates**: Must geographically match `locationLabel`. Use [latlong.net](https://www.latlong.net) to verify.
 - **Price**: Format matches the category convention exactly (see §8).
@@ -311,8 +311,8 @@ Every subcategory **must** have a minimum of **3 entries**, each covering a dist
 - ❌ Identical `keyDetails` keys between unrelated categories
 - ❌ `seller: SELLERS.generic` except as a last resort
 - ❌ HTML in `description` beyond the allowed tags
-- ❌ `postedAt` as a hardcoded date string — always use `hrsAgo()` or `daysAgo()`
-- ❌ `coordinates` of `{ lat: 51.5074, lng: -0.1278 }` (Trafalgar Square) — that is the skeleton placeholder; replace it
+- ❌ `postedAt` as a hardcoded date string - always use `hrsAgo()` or `daysAgo()`
+- ❌ `coordinates` of `{ lat: 51.5074, lng: -0.1278 }` (Trafalgar Square) - that is the skeleton placeholder; replace it
 
 ---
 
@@ -358,7 +358,7 @@ Every subcategory **must** have a minimum of **3 entries**, each covering a dist
 | Health & Beauty | 74001–74999 |
 | Food & Dining | 75001–75999 |
 | Travel & Stays | 76001–76999 |
-| Baby & Kids | 77001–77999 |  ← Note: current files use 150xx — migrate to this range |
+| Baby & Kids | 77001–77999 |  ← Note: current files use 150xx - migrate to this range |
 | Sports & Outdoors | 78001–78999 |
 | Electronics & Tech | 79001–79999 |
 | Home & Furniture | 80001–80999 |
@@ -366,9 +366,9 @@ Every subcategory **must** have a minimum of **3 entries**, each covering a dist
 
 ---
 
-## 8. keyDetails Keys — Per Category
+## 8. keyDetails Keys - Per Category
 
-These are the **standard keys** for `keyDetails` per subcategory group. Use these — don't invent new labels that mean the same thing.
+These are the **standard keys** for `keyDetails` per subcategory group. Use these - don't invent new labels that mean the same thing.
 
 ### Property
 | Subcat | Standard keys |
@@ -418,9 +418,9 @@ These are the **standard keys** for `keyDetails` per subcategory group. Use thes
 
 ---
 
-## 9. goodToKnow Keys — Per Category
+## 9. goodToKnow Keys - Per Category
 
-`goodToKnow` is for **policy, logistics, and availability** — not feature specs.
+`goodToKnow` is for **policy, logistics, and availability** - not feature specs.
 
 | Category type | Typical goodToKnow keys |
 |---|---|
@@ -443,11 +443,11 @@ These are the **standard keys** for `keyDetails` per subcategory group. Use thes
 1. Open the relevant subcategory file e.g. `lib/mock/vehicles/cars.ts`
 2. Copy the skeleton from `mock-listing-schema.ts` (`MOCK_VEHICLE_LISTING_SKELETON`)
 3. Assign the next sequential `id` and `advId` in the appropriate range
-4. Fill **every field** — no gaps
-5. Use `SELLERS.<key>` — never inline an object
+4. Fill **every field** - no gaps
+5. Use `SELLERS.<key>` - never inline an object
 6. Use `hrsAgo(n)` or `daysAgo(n)` for `postedAt`
 7. Check `coordinates` are realistic for the `locationLabel`
-8. Run `npx tsc --noEmit` — should be 0 errors
+8. Run `npx tsc --noEmit` - should be 0 errors
 
 ---
 
@@ -469,9 +469,9 @@ These are the **standard keys** for `keyDetails` per subcategory group. Use thes
    - Export statement
    - Import + spread into `ALL_{CATEGORY}_LISTINGS`
 4. Confirm the category is registered in `COUNTRY_OVERRIDES` in `lib/mock/country-map.ts`
-   for that market — this is what makes it show up via `getListingsForMarket()`,
+   for that market - this is what makes it show up via `getListingsForMarket()`,
    `resolveListingContext()`, `getSimilarListings()`, and `getFeaturedForMarket()`.
-   (There is no separate central barrel/`ALL_LISTINGS` to update — that was removed
+   (There is no separate central barrel/`ALL_LISTINGS` to update - that was removed
    2026-07-11 in favour of the country-aware resolver.)
 5. Document `keyDetails` keys in this README (§8) and in the category doc
 
@@ -508,7 +508,7 @@ status: "active" | "closed" | "off-market" | "sold" | "filled" | "found";
 |---|---|
 | `"sold"` | Vehicle / item sold but kept visible for reference |
 | `"filled"` | Job position filled |
-| `"found"` | Lost pet / item found — community closure |
+| `"found"` | Lost pet / item found - community closure |
 
 ---
 

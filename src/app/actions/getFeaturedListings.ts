@@ -17,7 +17,7 @@ export async function getFeaturedListings(
     ...publicPostFilter(),
     // Country-scoped via the real `country` field (models/post.ts), set at
     // creation from the country cookie. Posts predating that field (or
-    // created without a resolved cookie) have none — treat those as
+    // created without a resolved cookie) have none - treat those as
     // visible in every market rather than nowhere.
     $or: [{ country: countryCode.toLowerCase() }, { country: { $exists: false } }],
   };

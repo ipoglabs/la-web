@@ -213,7 +213,7 @@ export function servicesSections(subcategory: string, country: string): FormSect
         basics,
         {
           title: "Tutoring",
-          // Subjects / Levels are lists, saved in attributes — Post.subject and
+          // Subjects / Levels are lists, saved in attributes - Post.subject and
           // Post.level are single strings.
           fields: [
             {
@@ -352,7 +352,7 @@ export function servicesSections(subcategory: string, country: string): FormSect
                 ["other", "Other"],
               ]),
             },
-            // A list, saved in attributes — Post.cuisineType is a single string.
+            // A list, saved in attributes - Post.cuisineType is a single string.
             { key: "cuisines", type: "tags", label: "Cuisine Type", placeholder: "Type a cuisine and press Enter", maxItems: 5 },
             { key: "dietaryOptions", type: "multiselect", label: "Dietary Options", options: pairs(DIETARY_OPTIONS[country] ?? DIETARY_OPTIONS.IN) },
             { key: "occasions", type: "multiselect", label: "Occasions", options: pairs([["daily", "Daily Meals"], ["wedding", "Wedding"], ["corporate", "Corporate"], ["birthday", "Birthday"], ["party", "Party"]]) },

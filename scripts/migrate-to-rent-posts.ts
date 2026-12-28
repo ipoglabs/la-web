@@ -7,7 +7,7 @@
 // - "Pets Allowed" left the GB amenities for its own Pets Allowed field, so
 //   that tick becomes petsAllowed = "Yes".
 // - "Studio" left Property Type (Beds = Studio covers it). Such posts are
-//   only reported — the seller re-picks the type on their next edit.
+//   only reported - the seller re-picks the type on their next edit.
 
 import mongoose from "mongoose";
 import dbConnect from "../src/lib/db";
@@ -23,7 +23,7 @@ async function run() {
 
   for (const post of posts) {
     const id = post.adsId || String(post._id);
-    if (post.propertyType === "Studio") console.log(`${id}: property type "Studio" — left for the seller to re-pick`);
+    if (post.propertyType === "Studio") console.log(`${id}: property type "Studio" - left for the seller to re-pick`);
 
     const $set: Record<string, unknown> = {};
     let amenities = [...new Set([...(post.amenities ?? []), ...(post.facilities ?? [])])];

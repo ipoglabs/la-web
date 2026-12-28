@@ -1,20 +1,20 @@
 "use client";
 
 /**
- * SavedLocationSection — user's list of saved locations (used to scope
+ * SavedLocationSection - user's list of saved locations (used to scope
  * local listing search), with add (via hidden LocationPicker trigger) and
  * remove (with confirm dialog). Split out of page.tsx (Golden Rule
  * file-size split, 2026-07-14).
  *
  * Real, DB-backed (see models/user.ts's savedLocations subdocuments and
- * app/actions/profile/{add,remove}SavedLocation.ts) — ProfilePageScreen
+ * app/actions/profile/{add,remove}SavedLocation.ts) - ProfilePageScreen
  * seeds `locations` from getCurrentUser(), and this component persists
  * every add/remove through those server actions itself before touching
  * local state, so a failed request never silently diverges from the DB.
  *
  * Country-name normalizing + LocationValue mapping now live in
  * `@/lib/locationUtils` (moved out 2026-07-29 so `useSavedLocations.ts` can
- * share them outside this route group) — ResidenceEditor.tsx imports
+ * share them outside this route group) - ResidenceEditor.tsx imports
  * `countryFromToken` from there directly now too.
  */
 

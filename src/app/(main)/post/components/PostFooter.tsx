@@ -26,14 +26,14 @@ interface PostFooterProps {
   savingDraft?: boolean;
 
   isNextDisabled?: boolean;
-  /** Submit can't be used yet (e.g. the form is still loading) — shows "Loading…". */
+  /** Submit can't be used yet (e.g. the form is still loading) - shows "Loading…". */
   isSubmitDisabled?: boolean;
   submitting?: boolean;
 
   showProgress?: boolean;
 }
 
-/** The "Step X / 5 · <step>" bar above Back / Next. Hidden for now — set to
+/** The "Step X / 5 · <step>" bar above Back / Next. Hidden for now - set to
  *  true to bring it back on every post step (a page can still pass
  *  showProgress={false} to hide it on its own). */
 const STEP_PROGRESS_ENABLED = false;

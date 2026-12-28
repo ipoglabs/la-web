@@ -81,7 +81,7 @@ export async function GET(
     // Post.category/subcategory are stored as whatever the post wizard
     // submitted, which in the sample data seen so far is the display LABEL
     // ("Vehicles", "Food & Dining") rather than the canonical id this route
-    // receives ("vehicles", "food_dining") — match either so real posts
+    // receives ("vehicles", "food_dining") - match either so real posts
     // aren't silently invisible regardless of which convention a given
     // category's form step actually used.
     const categoryLabel = CATEGORY_LABELS[category];
@@ -94,7 +94,7 @@ export async function GET(
       $or: [{ country }, { country: { $exists: false } }],
     };
 
-    // Real per-subcategory counts for the filter sidebar — same category/
+    // Real per-subcategory counts for the filter sidebar - same category/
     // visibility/country scope as baseQuery (grouped BEFORE `sub` narrows
     // baseQuery below, so every subcategory gets a count, not just the
     // selected one). Post.subcategory can hold either the canonical id or
@@ -139,7 +139,7 @@ export async function GET(
       baseQuery.subcategory = values.length > 1 ? { $in: values } : values[0];
 
       // Cars › Electric: electric cars posted under Electric Vehicles count
-      // too (only cars — the filter query below keeps out EV bikes and vans).
+      // too (only cars - the filter query below keeps out EV bikes and vans).
       if (carsAlsoSearchEv(category, sub, parseFilterValues(searchParams))) {
         const evLabel = SUBCATEGORY_LABELS[category]?.electric_vehicles;
         baseQuery.subcategory = { $in: [...values, "electric_vehicles", ...(evLabel ? [evLabel] : [])] };
@@ -173,7 +173,7 @@ export async function GET(
       mapPostToListing(post, ownerId ?? null, ownerId?._id ? activeCounts.get(String(ownerId._id)) ?? 1 : 1),
     );
 
-    // "Near me" search — see lib/geo.ts. Applied post-fetch/post-map since
+    // "Near me" search - see lib/geo.ts. Applied post-fetch/post-map since
     // Post.location isn't stored in Mongo's geospatial shape (no 2dsphere
     // index); fine at this data volume (same POC-scale limit(50) above).
     const sortParam = searchParams.get("sort");

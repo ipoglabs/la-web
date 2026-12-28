@@ -10,11 +10,11 @@ const SECTIONS = [
     items: [
       {
         q: "Is LokalAds free to use?",
-        a: "Yes — completely. Posting ads, browsing listings, messaging sellers, and setting alerts are all free. There are no listing fees, no hidden charges, and no premium tiers. Free means free.",
+        a: "Yes - completely. Posting ads, browsing listings, messaging sellers, and setting alerts are all free. There are no listing fees, no hidden charges, and no premium tiers. Free means free.",
       },
       {
         q: "Which countries does LokalAds support?",
-        a: "LokalAds currently operates in India, the United Kingdom, and Singapore. Each country has its own localised experience — categories, currency, and location search are all tailored to where you are.",
+        a: "LokalAds currently operates in India, the United Kingdom, and Singapore. Each country has its own localised experience - categories, currency, and location search are all tailored to where you are.",
       },
       {
         q: "Do I need an account to browse listings?",
@@ -22,7 +22,7 @@ const SECTIONS = [
       },
       {
         q: "Is LokalAds available as a mobile app?",
-        a: "Not yet — but the website is fully responsive and works great on any phone or tablet. A dedicated app is on the roadmap.",
+        a: "Not yet - but the website is fully responsive and works great on any phone or tablet. A dedicated app is on the roadmap.",
       },
     ],
   },
@@ -31,7 +31,7 @@ const SECTIONS = [
     items: [
       {
         q: "How many ads can I post?",
-        a: "As many as you like. There is no cap on the number of active listings per account. Post your full inventory, all your services, or everything in your garage — no limits.",
+        a: "As many as you like. There is no cap on the number of active listings per account. Post your full inventory, all your services, or everything in your garage - no limits.",
       },
       {
         q: "How long does my ad stay live?",
@@ -43,7 +43,7 @@ const SECTIONS = [
       },
       {
         q: "Why was my ad removed or rejected?",
-        a: "Ads are removed if they violate our community guidelines — this includes prohibited items, misleading descriptions, duplicate listings, or suspected fraud. If you believe your ad was removed in error, contact our support team and we'll review it.",
+        a: "Ads are removed if they violate our community guidelines - this includes prohibited items, misleading descriptions, duplicate listings, or suspected fraud. If you believe your ad was removed in error, contact our support team and we'll review it.",
       },
     ],
   },
@@ -56,15 +56,15 @@ const SECTIONS = [
       },
       {
         q: "Can I negotiate the price?",
-        a: "That's between you and the seller — LokalAds doesn't control pricing. Most sellers are open to reasonable offers. Just send a message through ChitChat and ask.",
+        a: "That's between you and the seller - LokalAds doesn't control pricing. Most sellers are open to reasonable offers. Just send a message through ChitChat and ask.",
       },
       {
         q: "What if the item is no longer available?",
-        a: "If an ad is still visible, it may still be available — the seller just hasn't marked it as sold yet. Send a message to check. If you get no response within a few days, the item is likely gone.",
+        a: "If an ad is still visible, it may still be available - the seller just hasn't marked it as sold yet. Send a message to check. If you get no response within a few days, the item is likely gone.",
       },
       {
         q: "How do search alerts work?",
-        a: "A search alert saves your search — keywords, category, filters, and location — and notifies you by email or WhatsApp the moment a matching listing goes live. Set one up from the bell icon on the home screen or any search result page.",
+        a: "A search alert saves your search - keywords, category, filters, and location - and notifies you by email or WhatsApp the moment a matching listing goes live. Set one up from the bell icon on the home screen or any search result page.",
       },
     ],
   },
@@ -73,11 +73,11 @@ const SECTIONS = [
     items: [
       {
         q: "Is my phone number visible to other users?",
-        a: "No. Your contact details are hidden by default. You control when and whether to share them. All initial communication happens through ChitChat — your number stays private unless you choose to give it out.",
+        a: "No. Your contact details are hidden by default. You control when and whether to share them. All initial communication happens through ChitChat - your number stays private unless you choose to give it out.",
       },
       {
         q: "How do I report a suspicious ad or seller?",
-        a: "Open the listing and tap the Report button. Choose a reason — scam, prohibited item, misleading info, or other — and submit. Our trust and safety team reviews every report, usually within 24 hours.",
+        a: "Open the listing and tap the Report button. Choose a reason - scam, prohibited item, misleading info, or other - and submit. Our trust and safety team reviews every report, usually within 24 hours.",
       },
       {
         q: "What are the signs of a scam?",
@@ -85,7 +85,7 @@ const SECTIONS = [
       },
       {
         q: "Does LokalAds verify sellers?",
-        a: "We offer optional profile verification — a verified badge shows that a seller's identity has been checked. Verification is not required to post, but verified sellers tend to attract more responses. Always check a seller's profile, reviews, and listing history before transacting.",
+        a: "We offer optional profile verification - a verified badge shows that a seller's identity has been checked. Verification is not required to post, but verified sellers tend to attract more responses. Always check a seller's profile, reviews, and listing history before transacting.",
       },
     ],
   },
@@ -102,7 +102,7 @@ const SECTIONS = [
       },
       {
         q: "How do I delete my account?",
-        a: "Go to your Profile, scroll to the Danger Zone section, and tap Delete Account. You'll go through a short eligibility check — active listings must be closed first. Deletion is permanent and cannot be undone.",
+        a: "Go to your Profile, scroll to the Danger Zone section, and tap Delete Account. You'll go through a short eligibility check - active listings must be closed first. Deletion is permanent and cannot be undone.",
       },
       {
         q: "What does my public profile show?",
@@ -120,7 +120,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
         <span className="text-base font-semibold text-slate-900 group-open:text-blue-700 transition-colors">
           {q}
         </span>
-        {/* Chevron — rotates on open */}
+        {/* Chevron - rotates on open */}
         <svg
           viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
           strokeLinecap="round" strokeLinejoin="round"
@@ -185,7 +185,7 @@ export default function FaqPage() {
                 Still can&apos;t find what you&apos;re looking for?
               </h2>
               <p className="text-base text-slate-700">
-                Our support team is here to help — usually within a few hours.
+                Our support team is here to help - usually within a few hours.
               </p>
             </div>
             <Link

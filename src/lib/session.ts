@@ -19,7 +19,7 @@ function getInitials(name: string): string {
  * if not logged in. Safe to call from Server Components and root layouts.
  *
  * Named distinctly from lib/auth.ts's `getSession()` (which returns the raw
- * re-verified JWT payload, `SessionPayload`) — this one always hits the DB
+ * re-verified JWT payload, `SessionPayload`) - this one always hits the DB
  * for fresh display fields (name/avatar/role), returning the UI-ready
  * `AuthUser` shape instead.
  */

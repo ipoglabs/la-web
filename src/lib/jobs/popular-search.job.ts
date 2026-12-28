@@ -1,16 +1,16 @@
 /**
  * lib/jobs/popular-search.job.ts
  *
- * Runs nightly at 00:00 — cron: daily (0 0 * * *).
+ * Runs nightly at 00:00 - cron: daily (0 0 * * *).
  *
  * 1. Aggregate SearchEvent docs from the last AGGREGATION_WINDOW_DAYS,
  *    grouped by (keyword, category, country, city).
  * 2. Bucket each group into every locationKey it feeds:
- *      - "<COUNTRY>"          — every event in that country, city-tagged or not (tier 0.6)
- *      - "<COUNTRY>:<City>"   — only events tagged with that city (tier 1.0)
- *      - "GLOBAL"             — every event, any country (tier 0.6)
+ *      - "<COUNTRY>"          - every event in that country, city-tagged or not (tier 0.6)
+ *      - "<COUNTRY>:<City>"   - only events tagged with that city (tier 1.0)
+ *      - "GLOBAL"             - every event, any country (tier 0.6)
  *    A country bucket is never empty just because most searches lack a city
- *    — see md/features/popular-searches.md Section 3.2.
+ *    - see md/features/popular-searches.md Section 3.2.
  * 3. Score = count × recencyDecay(daysAgo since last seen) × locationTier,
  *    rank descending, keep top TOP_N, upsert one PopularSearch doc per key.
  * 4. Prune SearchEvent docs older than RETENTION_DAYS.

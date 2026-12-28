@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
 
       // Require at least one non-empty field per row (server-side policy)
       if (!label && !value) {
-        // allow empty rows but mark them (optional) — we won't treat as hard error
+        // allow empty rows but mark them (optional) - we won't treat as hard error
       }
 
       cleaned.push({ label, value });

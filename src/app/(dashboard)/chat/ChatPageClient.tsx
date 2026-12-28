@@ -153,7 +153,7 @@ function sanitizeMessage(raw: string): SanitizeResult {
   if (!trimmed)               return { ok: false, reason: "Message cannot be empty." };
   if (trimmed.length > 1000)  return { ok: false, reason: "Message is too long (max 1000 characters)." };
   for (const p of BLOCKED_PATTERNS) {
-    if (p.test(trimmed)) { p.lastIndex = 0; return { ok: false, reason: "Plain text only — no HTML or scripts allowed." }; }
+    if (p.test(trimmed)) { p.lastIndex = 0; return { ok: false, reason: "Plain text only - no HTML or scripts allowed." }; }
     p.lastIndex = 0;
   }
   return { ok: true, text: trimmed };
@@ -263,7 +263,7 @@ function ConversationRow({
             </span>
           </div>
 
-          {/* Last message or typing indicator — Slack style */}
+          {/* Last message or typing indicator - Slack style */}
           {isTyping ? (
             <p className="text-sm text-emerald-500 mt-0.5 flex items-center gap-1.5">
               <TypingDots /> typing…
@@ -292,7 +292,7 @@ function ConversationRow({
 }
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// CHAT HEADER — WhatsApp style: "Online" / "typing..." below name
+// CHAT HEADER - WhatsApp style: "Online" / "typing..." below name
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 function ChatHeader({ conv, otherOnline, isTyping, onBack }: {
@@ -339,7 +339,7 @@ function ChatHeader({ conv, otherOnline, isTyping, onBack }: {
       </div>
 
       {/* "direct" = a conversation not tied to any specific listing (e.g. a
-          public-profile "Send a message") — nothing real to view. */}
+          public-profile "Send a message") - nothing real to view. */}
       {conv.adId !== "direct" && (
         <Link
           href={`/listings/${conv.adId}`}
@@ -418,7 +418,7 @@ function ChatInput({ onSend, blocked, otherDeleted, onUnblock, onTyping }: {
     const r = sanitizeMessage(text);
     if (!r.ok) { setError(r.reason); return; }
 
-    // Contact info is allowed — MessageBubble shows a scam warning under it.
+    // Contact info is allowed - MessageBubble shows a scam warning under it.
     doSend(r.text);
   };
 
@@ -685,7 +685,7 @@ function ChatView({ conv, myId, onBack, onUnblock, onConvoUpdate, onTypingChange
     }
   };
 
-  // ── Typing — direct socket emit (no API) ───────────────────────────────────
+  // ── Typing - direct socket emit (no API) ───────────────────────────────────
   const handleTyping = useCallback((typing: boolean) => {
     getSocket().then((sock: Socket) => sock.emit(typing ? "typing:start" : "typing:stop", conv.id)).catch(() => {});
   }, [conv.id]);
@@ -773,7 +773,7 @@ function ChatPageContent() {
   // Refs so socket handlers always see the latest value without stale closures
   const selectedRef  = useRef<Convo | null>(null);
   const convosRef    = useRef<Convo[]>([]);
-  const autoOpened   = useRef(false); // guard — only auto-open once per mount
+  const autoOpened   = useRef(false); // guard - only auto-open once per mount
   useEffect(() => { selectedRef.current = selected; }, [selected]);
   useEffect(() => { convosRef.current   = convos;   }, [convos]);
 
@@ -815,7 +815,7 @@ function ChatPageContent() {
     getSocket().then((sock: Socket) => {
       if (cancelled) return;
 
-      // conversation:updated — new message arrived while browsing other tab
+      // conversation:updated - new message arrived while browsing other tab
       // Uses selectedRef so this handler never needs to be re-registered on selection change
       const onUpdated = (data: { conversationId: string; lastMessage: string; lastMessageAt: string }) => {
         setConvos((prev) => prev.map((c) => {
@@ -858,7 +858,7 @@ function ChatPageContent() {
     }).catch(() => {});
 
     return () => { cancelled = true; cleanup?.(); };
-  // selected?.id removed — selectedRef keeps it fresh without re-running this effect
+  // selected?.id removed - selectedRef keeps it fresh without re-running this effect
   }, [myId]);
 
   // ── Watch presence for all conversation participants in the list ───────────
@@ -933,7 +933,7 @@ function ChatPageContent() {
     .filter((c) => !searchNorm || c.name.toLowerCase().includes(searchNorm) || c.ad.title.toLowerCase().includes(searchNorm));
 
   return (
-    // AppHeader is a fixed h-16 (+ 1px border) above this — subtract it so
+    // AppHeader is a fixed h-16 (+ 1px border) above this - subtract it so
     // this fills exactly the remaining viewport instead of stacking a full
     // 100dvh box below the header (which pushed content past one screen).
     // AppFooter is suppressed for this route entirely (see layout-routes.ts's

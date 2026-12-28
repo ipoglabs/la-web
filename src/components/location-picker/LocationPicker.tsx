@@ -25,7 +25,7 @@ export type LocationValue = {
   radius?: number;
   unit?: RadiusUnit;
   /** Google Place ID, present when this value came from an Autocomplete
-   *  pick — lets a caller resolve a real city/state/country breakdown via
+   *  pick - lets a caller resolve a real city/state/country breakdown via
    *  /api/places/details instead of guessing from the display sublabel. */
   placeId?: string;
   /** Structured city/state/country, when already known (e.g. a GPS pick
@@ -49,14 +49,14 @@ export type LocationPickerProps = {
   placeholder?: string;
   disabled?: boolean;
   className?: string;
-  /** Render variant: "pill" (default glass split-pill) or "link" (plain <a> — style freely via triggerClassName) */
+  /** Render variant: "pill" (default glass split-pill) or "link" (plain <a> - style freely via triggerClassName) */
   trigger?: "pill" | "link";
-  /** Extra classes applied directly to the <a> when trigger="link". No default styles — full developer control. */
+  /** Extra classes applied directly to the <a> when trigger="link". No default styles - full developer control. */
   triggerClassName?: string;
   /**
    * Real per-account saved locations to seed the panel's "Saved" tab with
    * (e.g. from `models/user.ts`'s `savedLocations`, via `getCurrentUser()`).
-   * When omitted, the Saved tab is simply empty — no placeholder data.
+   * When omitted, the Saved tab is simply empty - no placeholder data.
    */
   savedLocations?: (SearchSuggestion & { id?: string })[];
   /** Persist a location the user bookmarks from the recent/search rows (not necessarily the one they select as current). No-ops silently if omitted (e.g. logged-out visitors). */
@@ -67,7 +67,7 @@ export type LocationPickerProps = {
 
 export type SavedSuggestion = SearchSuggestion & { id?: string };
 
-/** Stable identity for a suggestion regardless of source — used to match saved/saving state. */
+/** Stable identity for a suggestion regardless of source - used to match saved/saving state. */
 function suggestionKey(s: SearchSuggestion): string {
   return `${s.label}||${s.sublabel ?? ""}`;
 }
@@ -78,7 +78,7 @@ const RADIUS_OPTIONS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
 
 // ─── Scope labels ─────────────────────────────────────────────────────────────
 
-// Shown in pill when no location is set — displays scoped country name as hint
+// Shown in pill when no location is set - displays scoped country name as hint
 const SCOPE_LABELS: Record<string, string> = {
   UK: "United Kingdom", SG: "Singapore", IN: "India",
   US: "United States", AU: "Australia", AE: "UAE", CA: "Canada",
@@ -348,7 +348,7 @@ function PanelContent({
     return () => el.removeEventListener("wheel", onWheel);
   }, []);
 
-  // Auto-focus search input when panel mounts — desktop (Dialog) only. On
+  // Auto-focus search input when panel mounts - desktop (Dialog) only. On
   // mobile this panel renders inside a vaul Drawer that's still mid-slide-up
   // when this fires; forcing the iOS keyboard open while that CSS transform
   // animation is in flight makes Safari's fixed-position recalculation lose
@@ -486,7 +486,7 @@ function PanelContent({
           )}
         </div>
       ) : (
-        /* ── Desktop: GPS icon + search input — single combined row ── */
+        /* ── Desktop: GPS icon + search input - single combined row ── */
         <div className="flex items-center gap-2 border-t border-b border-blue-100 bg-blue-50 px-3 py-2" role="search">
           <button
             type="button"
@@ -544,11 +544,11 @@ function PanelContent({
         </div>
       )}
 
-      {/* Error messages — shown below the combined row */}
+      {/* Error messages - shown below the combined row */}
       {gpsError && <p className="px-4 pt-1.5 pb-0 text-sm text-red-500">{gpsError}</p>}
       {fetchError && <p className="px-4 pt-1.5 pb-0 text-sm text-red-500">{fetchError}</p>}
 
-      {/* Main scrollable area — results when typing, grouped list otherwise */}
+      {/* Main scrollable area - results when typing, grouped list otherwise */}
       <div className="min-h-0 flex-1 overflow-y-auto [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-slate-300 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-500">
         {isTyping ? (
           results.length === 0 && !loading ? (
@@ -620,7 +620,7 @@ function PanelContent({
               </div>
             )}
 
-            {/* Clear all — clears the recents list */}
+            {/* Clear all - clears the recents list */}
             <div className="border-t border-slate-100 px-4 py-3 flex justify-center">
               <button
                 type="button"
@@ -634,7 +634,7 @@ function PanelContent({
         )}
       </div>
 
-      {/* Confirm dialog — remove saved location */}
+      {/* Confirm dialog - remove saved location */}
       <Dialog
         open={confirmDelete !== null}
         onOpenChange={(open) => { if (!open) setConfirmDelete(null); }}
@@ -683,7 +683,7 @@ function PanelContent({
         </DialogContent>
       </Dialog>
 
-      {/* Radius selector — pinned at bottom */}
+      {/* Radius selector - pinned at bottom */}
       {showRadius && (
         <div className="bg-slate-100 border-t border-slate-300 py-3">
           <p className={cn("mb-2 px-4 truncate", current ? "text-sm font-medium text-slate-700" : "text-sm text-slate-400")}>
@@ -763,7 +763,7 @@ function PanelContent({
 // ─── Pill helpers ───────────────────────────────────────────────────────────────
 
 // Strips the trailing country segment from sublabel so pill reads "Birmingham, West Midlands"
-// rather than "Birmingham, West Midlands, UK" — user already knows their country context.
+// rather than "Birmingham, West Midlands, UK" - user already knows their country context.
 function buildPillText(label: string, sublabel?: string): string {
   if (!sublabel) return label;
   const parts = sublabel.split(", ");
@@ -801,7 +801,7 @@ export function LocationPicker({
   const [outOfScopeAlert, setOutOfScopeAlert] = React.useState(false);
   const [savingKey, setSavingKey] = React.useState<string | null>(null);
 
-  // Recents — persisted to localStorage so they survive across sessions,
+  // Recents - persisted to localStorage so they survive across sessions,
   // not just while this picker instance stays mounted. Starts empty (no
   // demo/mock cities) until the user actually searches or picks something.
   const [recentItems, setRecentItems] = React.useState<SearchSuggestion[]>(() => {
@@ -821,7 +821,7 @@ export function LocationPicker({
     try {
       localStorage.setItem("la-location-recents", JSON.stringify(recentItems));
     } catch {
-      // localStorage unavailable (private browsing, quota) — recents just
+      // localStorage unavailable (private browsing, quota) - recents just
       // won't persist across sessions; the picker itself still works.
     }
   }, [recentItems]);
@@ -835,7 +835,7 @@ export function LocationPicker({
 
   // Real saved-location data (savedLocations prop) can change after mount
   // (e.g. the account's list loads async, or an add/remove happens while
-  // this picker instance stays mounted) — keep the panel in sync instead of
+  // this picker instance stays mounted) - keep the panel in sync instead of
   // only ever reflecting whatever was passed in on first render.
   React.useEffect(() => {
     if (!savedLocations) return;
@@ -909,12 +909,12 @@ export function LocationPicker({
         const { latitude: lat, longitude: lng } = pos.coords;
         // Reverse-geocode the coordinates into the same neighborhood/locality/
         // district breakdown Google Places Autocomplete itself returns for a
-        // searched-and-selected result — without this, every GPS pick landed
+        // searched-and-selected result - without this, every GPS pick landed
         // on whatever component Google happened to call "locality" (often a
         // small town/taluk name), reading far less precise than a real search.
         let label = "Current Location";
         let sublabel: string | undefined;
-        // Structured breakdown — carried straight into the emitted value so
+        // Structured breakdown - carried straight into the emitted value so
         // any caller that persists a real address (ResidenceEditor, saved
         // locations) doesn't have to re-derive city/state/country by
         // guessing from the display sublabel.
@@ -934,12 +934,12 @@ export function LocationPicker({
             label = data.address;
           }
         } catch {
-          // Fall back to the plain "Current Location" label below — GPS
+          // Fall back to the plain "Current Location" label below - GPS
           // coordinates were still captured, just not resolved to an address.
         }
         setGpsLoading(false);
 
-        // Scope check — show the iOS-style alert instead of silently
+        // Scope check - show the iOS-style alert instead of silently
         // emitting a location outside the markets this picker supports.
         if (countryScope?.length && !isWithinScope(sublabel, countryScope)) {
           setOutOfScopeAlert(true);
@@ -982,7 +982,7 @@ export function LocationPicker({
   const pillLabel = current
     ? buildPillText(current.label, current.sublabel)
     : (scopeDefault ?? "Set location");
-  // Full tooltip — shows complete sublabel including country on hover
+  // Full tooltip - shows complete sublabel including country on hover
   const pillTitle = current?.sublabel
     ? `${current.label}, ${current.sublabel}`
     : pillLabel;
@@ -991,7 +991,7 @@ export function LocationPicker({
       ? `±${current.radius} ${current.unit ?? radiusUnit}`
       : null;
 
-  // Shared panel props — spread into a fresh <PanelContent> per surface
+  // Shared panel props - spread into a fresh <PanelContent> per surface
   // (Dialog for desktop, Drawer for mobile) so each can set its own isMobile/onClose.
   const panelProps = {
     current,
@@ -1029,7 +1029,7 @@ export function LocationPicker({
     <>
 
       {trigger === "link" ? (
-        /* ── Link trigger — bare <a> tag, no default styles ── */
+        /* ── Link trigger - bare <a> tag, no default styles ── */
         <a
           href="#"
           onClick={(e) => { e.preventDefault(); !disabled && setOpen(true); }}
@@ -1044,7 +1044,7 @@ export function LocationPicker({
           {pillLabel}{pillRadius ? ` \u00b7 ${pillRadius}` : ""}
         </a>
       ) : (
-      /* ── Split pill — GPS (left) + Location (right) joined as one unit ── */
+      /* ── Split pill - GPS (left) + Location (right) joined as one unit ── */
       <div className={cn("flex min-w-0 items-center", className)}>
       <div className={cn(
         "flex min-w-0 items-center rounded-full border border-white/20 bg-white/10 backdrop-blur-sm shadow-md overflow-hidden",
@@ -1098,7 +1098,7 @@ export function LocationPicker({
       </div>
       )}
 
-      {/* Responsive overlay — avoids SSR hydration mismatch */}
+      {/* Responsive overlay - avoids SSR hydration mismatch */}
       {mounted && (
         isTablet ? (
           <Dialog open={open} onOpenChange={setOpen}>
@@ -1119,7 +1119,7 @@ export function LocationPicker({
         ) : (
           <Drawer open={open} onOpenChange={setOpen}>
             <DrawerContent className="flex max-h-[85dvh] flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
-              {/* Grab handle — signals a draggable bottom sheet, not a full page */}
+              {/* Grab handle - signals a draggable bottom sheet, not a full page */}
               <div className="mx-auto mt-2.5 h-1.5 w-10 flex-none rounded-full bg-slate-300" aria-hidden="true" />
               {/* Visually hidden title for screen readers */}
               <DrawerTitle className="sr-only">Set Location</DrawerTitle>

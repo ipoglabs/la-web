@@ -1,10 +1,10 @@
 /**
- * /unsupported — Browser not supported page
+ * /unsupported - Browser not supported page
  *
  * ⚠️  IMPORTANT: This page must NEVER use Tailwind CSS classes.
  *     If the browser can't render Tailwind v4 CSS, this page will also break.
- *     All styling is done with inline `style` props only — intentionally.
- *     System fonts only — no custom font loading.
+ *     All styling is done with inline `style` props only - intentionally.
+ *     System fonts only - no custom font loading.
  */
 
 import type { Metadata } from "next";
@@ -292,7 +292,7 @@ export default function UnsupportedBrowserPage() {
   return (
     <div style={s.page}>
       {/*
-        Inject hover styles via a <style> tag — the ONLY way to do hover on a
+        Inject hover styles via a <style> tag - the ONLY way to do hover on a
         Server Component without JS event handlers. CSS :hover works in IE8+
         so this is safe for every browser that might land on this page.
       */}

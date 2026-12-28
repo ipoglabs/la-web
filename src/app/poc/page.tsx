@@ -45,7 +45,7 @@ export default function PocIndexPage() {
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-foreground">LokalAds</h1>
             <p className="text-sm text-muted-foreground mt-1">
-              UI/UX playground — components and experiments
+              UI/UX playground - components and experiments
             </p>
           </div>
           <CountryBadge />
@@ -57,7 +57,7 @@ export default function PocIndexPage() {
             <NavCard
               href="/design-system"
               label="la · Design System"
-              description="Living reference — Button, Input, Field, Badge, Avatar, Card, Separator, Tabs"
+              description="Living reference - Button, Input, Field, Badge, Avatar, Card, Separator, Tabs"
             />
           </div>
         </div>

@@ -3,7 +3,7 @@ import dbConnect from "@/lib/db";
 import ActivityLog, { type ActivityAction } from "@/models/ActivityLog";
 
 /**
- * Fire-and-forget activity log — swallows its own errors so a logging
+ * Fire-and-forget activity log - swallows its own errors so a logging
  * failure can never break the feature it's attached to (login, profile
  * edits, posting, chat). See models/ActivityLog.ts for why this is a
  * separate collection rather than User.audit[].

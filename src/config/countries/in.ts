@@ -1,5 +1,5 @@
 /**
- * config/countries/in.ts — India country configuration.
+ * config/countries/in.ts - India country configuration.
  *
  * This file is the single source of truth for everything India-specific.
  * To disable India: remove it from COUNTRY_CONFIGS in config/index.ts.
@@ -23,7 +23,7 @@ export const IN_CONFIG: CountryConfig = {
   currency:       "INR",
   currencySymbol: "₹",
   locale:         "en-IN",
-  // dateFormat not set — inherits GLOBAL_CONFIG.dateFormat (DD/MM/YYYY)
+  // dateFormat not set - inherits GLOBAL_CONFIG.dateFormat (DD/MM/YYYY)
 
   // ── Legal ───────────────────────────────────────────────────────────────────
   companyName:  "Lokalads India Pvt. Ltd.",
@@ -32,8 +32,8 @@ export const IN_CONFIG: CountryConfig = {
   // ── Features ────────────────────────────────────────────────────────────────
   features: {
     donationFooter: true, // Active donation campaign in India
-    donateScanPayEnabled: false, // Scan & Pay currently settles to a different (non-Lokalads) account — hidden until corrected
-    donateRazorpayEnabled: false, // Server-side RAZORPAY_KEY_ID is unset ("Missing Razorpay env vars") — Wallet Pay & Razorpay card flow are broken; India falls back to Stripe card payment until fixed
+    donateScanPayEnabled: false, // Scan & Pay currently settles to a different (non-Lokalads) account - hidden until corrected
+    donateRazorpayEnabled: false, // Server-side RAZORPAY_KEY_ID is unset ("Missing Razorpay env vars") - Wallet Pay & Razorpay card flow are broken; India falls back to Stripe card payment until fixed
   },
 
   // ── Listings source switch by deployment stage ───────────────────────────

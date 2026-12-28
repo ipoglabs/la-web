@@ -223,7 +223,7 @@ export function businessSections(subcategory: string, country: string): FormSect
             ]),
             { key: "coverage", type: "text", label: "Coverage", placeholder: COVERAGE_EXAMPLE[country] ?? COVERAGE_EXAMPLE.GB, width: "half" },
             { key: "minimumContract", type: "text", label: "Minimum Contract", placeholder: "e.g. 12 months, 20 parcels a week", width: "half" },
-            { key: "accreditations", type: "tags", label: "Accreditations", placeholder: "e.g. ISO 9001 — press Enter", maxItems: 10 },
+            { key: "accreditations", type: "tags", label: "Accreditations", placeholder: "e.g. ISO 9001 - press Enter", maxItems: 10 },
             yesNo("insured", "Insured"),
             link("Website"),
           ],

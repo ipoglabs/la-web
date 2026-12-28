@@ -19,7 +19,7 @@ export default function WhatsNext({ heading, data }: WhatsNextProps) {
       <p className="text-sm font-semibold text-slate-700 mb-3">{heading}</p>
 
       <div className="relative">
-        {/* Dashed line — centred on the icons (icon is w-6, so centre = left-3 = 12px) */}
+        {/* Dashed line - centred on the icons (icon is w-6, so centre = left-3 = 12px) */}
         <span className="absolute left-2.75 top-6 bottom-2 border-l border-dashed border-slate-500" />
 
         <ul>

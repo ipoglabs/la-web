@@ -50,7 +50,7 @@ const listedBy = (entries: [string, string][], required = true): FormFieldDef =>
 });
 const yesNo = (key: string, label: string): FormFieldDef => ({ key, type: "select", label, options: YES_NO, width: "half" });
 
-/** The animal itself — shared by For Sale and Adoption. */
+/** The animal itself - shared by For Sale and Adoption. */
 const petProfile: FormFieldDef[] = [
   { key: "petType", type: "select", label: "Pet Type", required: true, options: PET_TYPES },
   { key: "breed", type: "text", label: "Breed", width: "half" },

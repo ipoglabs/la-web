@@ -38,13 +38,13 @@
             - generic [ref=f12e361]:
               - link [ref=f12e362] [cursor=pointer]:
                 - /url: /listings/test-reported-tabcheck
-                - img "TEST — Reported listing (My Ads tab check)" [ref=f12e363]
+                - img "TEST - Reported listing (My Ads tab check)" [ref=f12e363]
               - generic [ref=f12e366]:
                 - generic [ref=f12e367]: Reported
                 - generic [ref=f12e369]:
                   - paragraph [ref=f12e370]: A buyer reported this ad. We're reviewing it now, no action needed from you yet.
                   - button "View Listing Policy →" [ref=f12e371]
-                - link "TEST — Reported listing (My Ads tab check)" [ref=f12e372] [cursor=pointer]:
+                - link "TEST - Reported listing (My Ads tab check)" [ref=f12e372] [cursor=pointer]:
                   - /url: /listings/test-reported-tabcheck
                 - generic [ref=f12e373]:
                   - paragraph [ref=f12e374]: ₹850,000

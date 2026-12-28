@@ -1,4 +1,4 @@
-// Mirrors the taxonomy in "LokalAds — Mock Data Backbone" §5 and the
+// Mirrors the taxonomy in "LokalAds - Mock Data Backbone" §5 and the
 // 2026-07-13 country-key correction (uk -> gb, ISO 3166-1).
 
 export const COUNTRIES = ["in", "gb", "sg"] as const;
@@ -6,7 +6,7 @@ export type Country = (typeof COUNTRIES)[number];
 
 // Ids mirror the canonical taxonomy in src/config/categories/ (snake_case).
 // "for-sale" was a stray entry here with no corresponding top-level category
-// in config/categories — removed. (Pets/Business each have their own
+// in config/categories - removed. (Pets/Business each have their own
 // "for_sale"/"biz_for_sale" *subcategory*, unrelated to this list.)
 export const CATEGORIES = [
   "property",
@@ -33,7 +33,7 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-// advId ranges from §7 — used for validation, not generation.
+// advId ranges from §7 - used for validation, not generation.
 // Generation should use a per-category counter (see Listing.ts pre-save hook).
 export const ADV_ID_RANGES: Record<Category, [number, number]> = {
   property: [10001, 10999],
@@ -87,7 +87,7 @@ export const STATUS_VALUES = [
   "active",
   "closed",
   "off-market",
-  // Proposed future values from §12 — included now since the schema
+  // Proposed future values from §12 - included now since the schema
   // is easier to extend before real data exists than after.
   "sold",
   "filled",

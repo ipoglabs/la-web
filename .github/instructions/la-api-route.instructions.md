@@ -2,22 +2,22 @@
 applyTo: "app/api/**"
 ---
 
-# API Route Rules — poc-next
+# API Route Rules - poc-next
 
 All backend logic in this project lives in `app/api/` route handlers.
 These rules are non-negotiable and apply to every route, every time.
 
 ---
 
-## Rule 1 — Never Call External APIs from Pages or Components
+## Rule 1 - Never Call External APIs from Pages or Components
 
 Pages and components must **never** call external services directly.
 
 ```ts
-// ❌ WRONG — external API call in a component
+// ❌ WRONG - external API call in a component
 const res = await fetch("https://api.ipinfo.io/...");
 
-// ✅ CORRECT — component calls internal proxy route
+// ✅ CORRECT - component calls internal proxy route
 const res = await fetch("/api/places?q=singapore");
 ```
 
@@ -26,7 +26,7 @@ The route handler owns: auth headers, error handling, rate limiting, data saniti
 
 ---
 
-## Rule 2 — Response Shape Convention
+## Rule 2 - Response Shape Convention
 
 All routes return `Response.json()` with consistent shapes:
 
@@ -41,7 +41,7 @@ return Response.json({ error: "Not found" }, { status: 404 });
 return Response.json({ error: "Already exists" }, { status: 409 });
 return Response.json({ error: "Rate limit exceeded" }, { status: 429 });
 
-// Server error — never expose internals
+// Server error - never expose internals
 return Response.json({ error: "Something went wrong" }, { status: 500 });
 ```
 
@@ -50,7 +50,7 @@ Log them server-side, return a generic message to the caller.
 
 ---
 
-## Rule 3 — Always Sanitise Input at the Boundary
+## Rule 3 - Always Sanitise Input at the Boundary
 
 Validate and sanitise **all** incoming request data before touching the DB or any service.
 
@@ -74,7 +74,7 @@ Use `NextRequest` (not `Request`) when you need access to headers, cookies, or I
 
 ---
 
-## Rule 4 — Dev-Only Routes Must Be Guarded
+## Rule 4 - Dev-Only Routes Must Be Guarded
 
 Any route that must not exist in production:
 
@@ -91,7 +91,7 @@ Examples: `/api/email-preview`, any seed/reset endpoint.
 
 ---
 
-## Rule 5 — Rate Limiting
+## Rule 5 - Rate Limiting
 
 For any write route (POST, PATCH, DELETE) that is publicly accessible:
 
@@ -118,7 +118,7 @@ Always add a `TODO [INTEGRATION]` comment to replace in-memory limiter before pr
 
 ---
 
-## Rule 6 — DB Connection via Singleton
+## Rule 6 - DB Connection via Singleton
 
 Always use the Mongoose singleton, never instantiate a new connection:
 
@@ -133,7 +133,7 @@ export async function POST(request: NextRequest) {
 
 ---
 
-## Rule 7 — Sending Emails From Routes
+## Rule 7 - Sending Emails From Routes
 
 Use the email engine's single public function. Never import templates or renderer directly.
 
@@ -147,14 +147,14 @@ const result = await sendEmail({
 });
 
 if (!result.success) {
-  // Log it — but don't fail the whole request just because email failed
+  // Log it - but don't fail the whole request just because email failed
   console.error("[email]", result.error);
 }
 ```
 
 ---
 
-## Rule 8 — Route File Header Comment
+## Rule 8 - Route File Header Comment
 
 Every route file must have a JSDoc-style header:
 
@@ -162,12 +162,12 @@ Every route file must have a JSDoc-style header:
 /**
  * app/api/[resource]/route.ts
  *
- * POST /api/[resource] — brief description
+ * POST /api/[resource] - brief description
  *
  * Responses:
- *   201 { ... }   — success
- *   400 { error } — validation error
- *   500 { error } — server error
+ *   201 { ... }   - success
+ *   400 { error } - validation error
+ *   500 { error } - server error
  *
  * TODO [INTEGRATION]: auth, rate limit, or other production items
  */

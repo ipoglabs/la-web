@@ -14,14 +14,14 @@ export interface ListingDetailsTableProps {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 /**
- * ListingDetailsTable — stacked label/value cells in a CSS grid with dotted borders.
+ * ListingDetailsTable - stacked label/value cells in a CSS grid with dotted borders.
  *
  * Layout:
- *   Mobile        — 2-column grid
- *   md+ (tablet+) — 3-column grid
+ *   Mobile        - 2-column grid
+ *   md+ (tablet+) - 3-column grid
  *
  * Each cell: label (small, muted) stacked above value (bold).
- * Dotted borders separate rows and columns — no background fills.
+ * Dotted borders separate rows and columns - no background fills.
  */
 export default function ListingDetailsTable({ title, rows, className }: ListingDetailsTableProps) {
   return (

@@ -9,13 +9,13 @@ import { CircleArrowLeft } from "lucide-react";
 import { useCountryConfig } from "@/lib/hooks/useCountryConfig";
 
 interface ListingDetailNavBandProps {
-  /** Raw category key — e.g. "property" — used to build breadcrumb URLs */
+  /** Raw category key - e.g. "property" - used to build breadcrumb URLs */
   cat?: string;
-  /** Raw subcategory key — e.g. "to_rent" — used to build breadcrumb URLs */
+  /** Raw subcategory key - e.g. "to_rent" - used to build breadcrumb URLs */
   sub?: string;
-  /** Display label for category — e.g. "Property" */
+  /** Display label for category - e.g. "Property" */
   catLabel?: string;
-  /** Display label for subcategory — e.g. "To Rent" */
+  /** Display label for subcategory - e.g. "To Rent" */
   subLabel?: string;
 }
 
@@ -48,7 +48,7 @@ export default function ListingDetailNavBand({
           <span className="max-sm:hidden">Back to results</span>
         </LaButton>
 
-        {/* Pipe divider — desktop only */}
+        {/* Pipe divider - desktop only */}
         <span className="hidden sm:block text-slate-600 select-none" aria-hidden="true">|</span>
 
         {/* ── Breadcrumb ───────────────────────────────────────────────── */}

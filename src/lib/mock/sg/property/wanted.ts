@@ -5,14 +5,14 @@ export const SG_PROPERTY_WANTED: MockListing[] = [
   {
     id: "prop-sg-want-01", href: "/listings/prop-sg-want-01", advId: "30701",
     images: [
-      { src: img(4), alt: "Wanted — HDB flat" },
+      { src: img(4), alt: "Wanted - HDB flat" },
     ],
     priceLabel: "Up to S$550,000",
-    title: "WANTED: 3-Room HDB Flat in Bishan — Move-In Ready",
+    title: "WANTED: 3-Room HDB Flat in Bishan - Move-In Ready",
     detailsLabel: "3 ROOM • HDB",
     locationLabel: "Bishan (preferred)",
     postedAt: hrsAgo(9),
-    description: "<p>Young couple seeking a <strong>move-in ready 3-room HDB flat</strong> in Bishan or nearby Ang Mo Kio. Budget capped at S$550,000 — HDB loan pre-approved.</p><p>Prefer a mid-to-high floor with good remaining lease. Can proceed to OTP quickly once a suitable flat is found.</p>",
+    description: "<p>Young couple seeking a <strong>move-in ready 3-room HDB flat</strong> in Bishan or nearby Ang Mo Kio. Budget capped at S$550,000 - HDB loan pre-approved.</p><p>Prefer a mid-to-high floor with good remaining lease. Can proceed to OTP quickly once a suitable flat is found.</p>",
     keyDetails: [
       { key: "Max Budget",   value: "S$550,000"              },
       { key: "Timeline",     value: "Within 2 months"        },
@@ -30,10 +30,10 @@ export const SG_PROPERTY_WANTED: MockListing[] = [
   {
     id: "prop-sg-want-02", href: "/listings/prop-sg-want-02", advId: "30702",
     images: [
-      { src: img(5), alt: "Wanted — office space" },
+      { src: img(5), alt: "Wanted - office space" },
     ],
     priceLabel: "Up to S$9,000 / mo",
-    title: "WANTED: Office Space in Raffles Place — 1,500–2,000 sq ft",
+    title: "WANTED: Office Space in Raffles Place - 1,500–2,000 sq ft",
     detailsLabel: "1,500–2,000 SQ FT • OFFICE",
     locationLabel: "Raffles Place / CBD",
     postedAt: daysAgo(3),

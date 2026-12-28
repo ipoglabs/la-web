@@ -4,7 +4,7 @@ import Post from "@/models/post";
 import { getSession } from "@/lib/auth";
 
 /**
- * The signed-in seller's own post (by `_id` or `adsId`), as stored — including their phone and email,
+ * The signed-in seller's own post (by `_id` or `adsId`), as stored - including their phone and email,
  * so nothing may read a whole post for the client except through this. Null
  * when the post doesn't exist, was deleted, or belongs to someone else. Posts
  * from before `ownerId` are matched on the contact email, as updatePost does.

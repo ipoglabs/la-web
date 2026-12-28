@@ -19,7 +19,7 @@ export type FormFieldType =
   | "tags"        // free-text list of strings
   | "goodToKnow"; // seller-written label/value points (components/good-to-know)
 
-/** Stored value of a "goodToKnow" field — the section title the seller
+/** Stored value of a "goodToKnow" field - the section title the seller
  *  picked plus their label/value points (empty rows dropped). */
 export interface GoodToKnowValue {
   title: string;
@@ -35,7 +35,7 @@ export const GOOD_TO_KNOW = {
   textMax: 80,
 } as const;
 
-/** Allowed characters and length for a "place" tag — shared by the form and the server. */
+/** Allowed characters and length for a "place" tag - shared by the form and the server. */
 export const PLACE_TAG = { pattern: /^[a-zA-Z0-9 .'&-]*$/, maxLength: 40 } as const;
 
 /** A value typed into a dropdown that isn't one of its options (e.g. a car
@@ -43,7 +43,7 @@ export const PLACE_TAG = { pattern: /^[a-zA-Z0-9 .'&-]*$/, maxLength: 40 } as co
  *  to add to the form (models/OptionRequest.ts). Shared by the form and the server. */
 export const CUSTOM_OPTION = { pattern: /^[\p{L}\p{N} .,'&()/+-]+$/u, maxLength: 40 } as const;
 
-/** Whether a select field takes typed values that aren't options — a dropdown with `allowCustom`. */
+/** Whether a select field takes typed values that aren't options - a dropdown with `allowCustom`. */
 export const acceptsCustomOption = (field: FormFieldDef) =>
   field.type === "select" && field.display === "dropdown" && field.allowCustom === true;
 
@@ -63,7 +63,7 @@ export interface FormFieldDef {
   options?: FormFieldOption[];
   /** Numeric lower bound (number / currency). */
   min?: number;
-  /** Numeric upper bound (number / currency) — catches typos like 999 beds. */
+  /** Numeric upper bound (number / currency) - catches typos like 999 beds. */
   max?: number;
   /** Numeric or date: value must be >= this other field's value (e.g.
    *  maxBudget ≥ minBudget, End Date on or after Start Date). */
@@ -71,7 +71,7 @@ export interface FormFieldDef {
   /** Numeric: value must be <= this other field's value (e.g. floor ≤ totalFloors). */
   lteField?: string;
   /** Numeric: value must be strictly < this other field's value (e.g. a deal
-   *  price below the Was price — an equal price isn't a deal). */
+   *  price below the Was price - an equal price isn't a deal). */
   ltField?: string;
   /** Text / textarea / richtext: max characters of visible text (HTML tags not counted).
    *  Good To Know: max characters per point. */
@@ -79,7 +79,7 @@ export interface FormFieldDef {
   /** Text rules: "adTitle" = letters, digits, spaces and . , - & ' ( ) / + only
    *  (Good To Know: the same rule for each point)
    *  (stripped while typing, rejected by the server).
-   *  Tags rules: "place" = each tag is a place name — letters, digits,
+   *  Tags rules: "place" = each tag is a place name - letters, digits,
    *  spaces and . ' & - (e.g. "Stoke-on-Trent", "St. John's Wood").
    *  Text rules: "url" = a web link starting with http:// or https://. */
   format?: "adTitle" | "place" | "url";
@@ -89,11 +89,11 @@ export interface FormFieldDef {
   /** Good To Know: example points shown as the empty rows' placeholders. */
   examples?: string[];
   /** Select: "dropdown" shows a type-to-search box (LaSearchTextbar) instead
-   *  of chips — for long lists (car makes, states) that would be a wall of
+   *  of chips - for long lists (car makes, states) that would be a wall of
    *  chips. Default chips. */
   display?: "chips" | "dropdown";
   /** Dropdown: also take a typed value that isn't an option (see
-   *  CUSTOM_OPTION) — for open-ended lists like makes and brands, not for
+   *  CUSTOM_OPTION) - for open-ended lists like makes and brands, not for
    *  fixed ones that search filters match on (job category, deal type). */
   allowCustom?: boolean;
   /** Grid width from sm/md up (half from md, third from sm); full width on phones. */
@@ -111,7 +111,7 @@ export interface FormFieldDef {
   dateLimit?: "notPast" | "notFuture";
   /** Value a new post starts with (e.g. Negotiable = "No"). Not applied when editing. */
   defaultValue?: string;
-  /** Show the field only while another field's value matches — e.g. Tenure
+  /** Show the field only while another field's value matches - e.g. Tenure
    *  Remaining only for a leasehold. A hidden field isn't validated or saved. */
   showWhen?: FieldCondition;
 }

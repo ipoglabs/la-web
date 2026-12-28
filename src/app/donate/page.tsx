@@ -60,7 +60,7 @@ const StepProgress = ({ step }: { step: number }) => (
 
 // ─── Amount Card ──────────────────────────────────────────────────────────
 
-// Payment keys in .env.local are LIVE (Razorpay/Stripe) — every donation here
+// Payment keys in .env.local are LIVE (Razorpay/Stripe) - every donation here
 // is a real charge. NEXT_PUBLIC_DONATE_TEST_MODE adds an extra 1-unit preset
 // (on top of the real presets) so QA can run the full live payment flow
 // end-to-end for the smallest possible real charge, without touching the
@@ -68,7 +68,7 @@ const StepProgress = ({ step }: { step: number }) => (
 const DONATE_TEST_MODE = process.env.NEXT_PUBLIC_DONATE_TEST_MODE === 'true'
 
 // India's presets are expressed in INR directly (₹500/1,000/2,000/5,000/10,000)
-// rather than the raw 10/30/50/100/500 used elsewhere — those raw numbers are
+// rather than the raw 10/30/50/100/500 used elsewhere - those raw numbers are
 // too small in INR to be a meaningful ask.
 type AmountPreset = { value: number; tagline: string; isTest: boolean }
 
@@ -94,7 +94,7 @@ function getAmounts(countryCode: string): AmountPreset[] {
   if (!DONATE_TEST_MODE) return presets
 
   return [
-    { value: 1, tagline: 'Test mode — smallest real charge, for payment flow QA only.', isTest: true },
+    { value: 1, tagline: 'Test mode - smallest real charge, for payment flow QA only.', isTest: true },
     ...presets,
   ]
 }
@@ -175,7 +175,7 @@ function OtherAmountCard({
         Other Amount
       </span>
       <span className="block text-sm text-slate-500 mt-0.5 leading-snug">
-        Every contribution counts — customise your support and make a difference!
+        Every contribution counts - customise your support and make a difference!
       </span>
       {selected && (
         <span className="absolute top-3 right-3 size-5 rounded-full bg-blue-500 flex items-center justify-center">
@@ -276,7 +276,7 @@ export default function DonatePage() {
             />
           </div>
 
-          {/* Custom amount input — only shown when "Other" is selected */}
+          {/* Custom amount input - only shown when "Other" is selected */}
           {selAmt === 'other' && (
             <div className="border-l-4 border-blue-400 bg-blue-50 rounded-r-lg px-4 py-3 mt-1">
               <label htmlFor="customAmt" className="block text-sm font-medium text-slate-700 mb-1.5">

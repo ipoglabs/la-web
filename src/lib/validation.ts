@@ -12,7 +12,7 @@ export function isValidPhone(value: string, minLen = 6) {
   return digits.length >= minLen;
 }
 
-/** E.164-ish check for a fully-formatted number like "+65 9123 4567" — strips
+/** E.164-ish check for a fully-formatted number like "+65 9123 4567" - strips
  *  separators first, then requires a leading "+" and 7-15 digits total. */
 export function isValidE164Phone(value: string) {
   const digits = normalizePhoneDigits(value);
@@ -34,7 +34,7 @@ export function sanitizeText(value: unknown, maxLen: number): string | null {
   return cleaned || null;
 }
 
-/** Age gate — subject must be `minAge` or older. Accepts an ISO date string (YYYY-MM-DD). */
+/** Age gate - subject must be `minAge` or older. Accepts an ISO date string (YYYY-MM-DD). */
 export function isAgeValid(dobIso: string, minAge = 18) {
   const birth = new Date(`${dobIso}T00:00:00`);
   if (Number.isNaN(birth.getTime())) return false;
@@ -46,7 +46,7 @@ export function isAgeValid(dobIso: string, minAge = 18) {
 /**
  * Strips anything that can't appear in a real person's name as the user types:
  * keeps letters (any language/script), spaces, apostrophes, hyphens, and
- * periods (for initials like "J.K."). Blocks digits and symbols entirely —
+ * periods (for initials like "J.K."). Blocks digits and symbols entirely -
  * garbage like "????1234" can never be typed in the first place.
  */
 export function sanitizeFullNameInput(value: string) {
@@ -70,7 +70,7 @@ export function sanitizeFreeTextInput(value: string) {
   return value.replace(/[^\p{L}\p{N}\p{M} &/,.'-]/gu, "");
 }
 
-/** True if `value` contains at least one real letter once trimmed — rejects empty/whitespace-only or pure punctuation/digit strings. */
+/** True if `value` contains at least one real letter once trimmed - rejects empty/whitespace-only or pure punctuation/digit strings. */
 export function isMeaningfulText(value: string) {
   const trimmed = value.trim();
   if (!trimmed) return false;
@@ -79,7 +79,7 @@ export function isMeaningfulText(value: string) {
 
 export const PASSWORD_MIN_LENGTH = 8;
 
-/** Minimum viable password strength: at least 8 chars, one letter, one digit. Server must still enforce this independently — never trust client-side validation alone. */
+/** Minimum viable password strength: at least 8 chars, one letter, one digit. Server must still enforce this independently - never trust client-side validation alone. */
 export function isValidPassword(value: string) {
   if (value.length < PASSWORD_MIN_LENGTH) return false;
   return /[A-Za-z]/.test(value) && /\d/.test(value);

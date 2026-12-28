@@ -4,7 +4,7 @@
  * Derived label lookup tables for category + subcategory navigation.
  * Used by: LaSearchBar, useListingSearch, listings pages, search-keywords.
  *
- * SOURCE OF TRUTH: config/categories/  — add/rename categories there.
+ * SOURCE OF TRUTH: config/categories/  - add/rename categories there.
  * This file derives CATEGORY_LABELS and SUBCATEGORY_LABELS automatically.
  * Zero manual maintenance required here.
  */
@@ -30,12 +30,12 @@ export const SUBCATEGORY_LABELS: Record<string, Record<string, string>> = Object
 
 /**
  * Post.category/subcategory are stored as whatever the post wizard
- * submitted — in the data seen so far that's the display LABEL
+ * submitted - in the data seen so far that's the display LABEL
  * ("Vehicles"), not the canonical id ("vehicles") the rest of the app
  * (breadcrumbs, CATEGORY_LABELS/SUBCATEGORY_LABELS lookups, similar-listings)
  * expects. Resolve whichever form is present back to a canonical id;
  * falls back to a best-effort slug if genuinely unrecognized rather than
- * throwing — a real but unmapped category shouldn't 404 the whole page.
+ * throwing - a real but unmapped category shouldn't 404 the whole page.
  */
 export function resolveCategoryId(raw: string): string {
   if (raw in CATEGORY_LABELS) return raw;

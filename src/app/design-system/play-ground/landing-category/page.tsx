@@ -44,7 +44,7 @@ export default function LandingCategoryPage() {
 
   return (
     <main className="p-8">
-      <h1 className="text-2xl font-bold mb-4">Landing Category — 2‑stop Tiles</h1>
+      <h1 className="text-2xl font-bold mb-4">Landing Category - 2‑stop Tiles</h1>
       <p className="text-gray-600 mb-6">Each tile uses a mild 2-stop gradient (top: mid, bottom: darker). Titles are white with a 1px non-blur shadow for crisp separation.</p>
 
       <div className="flex flex-wrap gap-4 mb-6">
@@ -63,7 +63,7 @@ export default function LandingCategoryPage() {
         ))}
       </div>
 
-      {/* Title dark shades removed — titles remain white with a subtle 1px shadow */}
+      {/* Title dark shades removed - titles remain white with a subtle 1px shadow */}
 
       {/* Additional proposed tones removed */}
 

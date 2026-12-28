@@ -1,6 +1,6 @@
 // ── Contact Changed Template ──────────────────────────────────────────────────
 // Sent when a user updates their email address or phone number.
-// Security notification — always sent to the OLD contact point.
+// Security notification - always sent to the OLD contact point.
 // Plain text fallback: contactChangedText()
 
 import { baseEmail, s, esc, APP_URL, emailText, emailButton } from "../_base";

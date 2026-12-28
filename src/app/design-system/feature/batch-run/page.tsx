@@ -1,5 +1,5 @@
-// ── Batch Run Engine — Design System Demo ────────────────────────────────────
-// Server Component — no DB, no external imports with side effects.
+// ── Batch Run Engine - Design System Demo ────────────────────────────────────
+// Server Component - no DB, no external imports with side effects.
 // Mirrors the email-engine demo: one card per job, each showing inputs,
 // listing evaluations, simulated trace log, and the JobRun DB record.
 
@@ -19,7 +19,7 @@ export default function BatchRunDemoPage() {
             Feature Engine
           </p>
           <LaText type="h2" className="text-2xl font-bold tracking-tight text-foreground">
-            Batch Run Engine — Simulated Preview
+            Batch Run Engine - Simulated Preview
           </LaText>
           <LaText type="body" className="text-slate-600">
             {JOB_PREVIEW_DATA.length} cron jobs registered via{" "}
@@ -49,7 +49,7 @@ export default function BatchRunDemoPage() {
             3 email types wired
           </span>
           <span className="rounded-md bg-amber-50 px-3 py-1.5 text-sm font-medium text-amber-700">
-            POC — needs MONGODB_URI to run
+            POC - needs MONGODB_URI to run
           </span>
         </div>
 
@@ -71,7 +71,7 @@ export default function BatchRunDemoPage() {
             <li className="flex gap-3">
               <span className="shrink-0 flex h-6 w-6 items-center justify-center rounded-full bg-blue-200 font-semibold text-blue-700">1</span>
               <span>
-                <span className="font-medium">Add env vars</span> — set{" "}
+                <span className="font-medium">Add env vars</span> - set{" "}
                 <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">MONGODB_URI</code>,{" "}
                 <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">RESEND_API_KEY</code>, and{" "}
                 <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">CRON_SECRET</code> in{" "}
@@ -81,7 +81,7 @@ export default function BatchRunDemoPage() {
             <li className="flex gap-3">
               <span className="shrink-0 flex h-6 w-6 items-center justify-center rounded-full bg-blue-200 font-semibold text-blue-700">2</span>
               <span>
-                <span className="font-medium">Start the dev server</span> —{" "}
+                <span className="font-medium">Start the dev server</span> -{" "}
                 <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">npm run dev</code>{" "}
                 from the project root. Wait for{" "}
                 <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">✓ Ready on http://localhost:3000</code>.
@@ -90,7 +90,7 @@ export default function BatchRunDemoPage() {
             <li className="flex gap-3">
               <span className="shrink-0 flex h-6 w-6 items-center justify-center rounded-full bg-blue-200 font-semibold text-blue-700">3</span>
               <span>
-                <span className="font-medium">Trigger a job manually</span> — send a POST request with your{" "}
+                <span className="font-medium">Trigger a job manually</span> - send a POST request with your{" "}
                 <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">CRON_SECRET</code>:
                 <pre className="mt-2 rounded-lg bg-slate-800 px-4 py-3 font-mono text-sm text-slate-100 overflow-x-auto whitespace-pre-wrap break-all">
 {`curl -X POST http://localhost:3000/api/jobs/trigger \\
@@ -103,10 +103,10 @@ export default function BatchRunDemoPage() {
             <li className="flex gap-3">
               <span className="shrink-0 flex h-6 w-6 items-center justify-center rounded-full bg-blue-200 font-semibold text-blue-700">4</span>
               <span>
-                <span className="font-medium">Check the terminal</span> — job logs print to the Next.js server console.
+                <span className="font-medium">Check the terminal</span> - job logs print to the Next.js server console.
                 Each run writes a{" "}
                 <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">JobRun</code>{" "}
-                record to MongoDB — query{" "}
+                record to MongoDB - query{" "}
                 <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">JobRun.find().sort(&#123;startedAt:-1&#125;)</code>{" "}
                 to see results.
               </span>
@@ -114,11 +114,11 @@ export default function BatchRunDemoPage() {
             <li className="flex gap-3">
               <span className="shrink-0 flex h-6 w-6 items-center justify-center rounded-full bg-blue-200 font-semibold text-blue-700">5</span>
               <span>
-                <span className="font-medium">Cron auto-runs in production</span> — jobs are scheduled via{" "}
+                <span className="font-medium">Cron auto-runs in production</span> - jobs are scheduled via{" "}
                 <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">node-cron</code>{" "}
                 inside{" "}
                 <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">instrumentation.ts</code>.{" "}
-                No extra setup needed — they fire automatically once env vars are in place.
+                No extra setup needed - they fire automatically once env vars are in place.
               </span>
             </li>
           </ol>
@@ -132,7 +132,7 @@ export default function BatchRunDemoPage() {
             <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">JobRun.find()</code>{" "}
             query once{" "}
             <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">MONGODB_URI</code>{" "}
-            is wired — see the{" "}
+            is wired - see the{" "}
             <code className="rounded bg-blue-100 px-1 py-0.5 font-mono text-slate-700">TODO [integration]</code>{" "}
             comment at the top of that file.
           </p>
@@ -148,7 +148,7 @@ function JobCard({ job, index }: { job: JobPreviewEntry; index: number }) {
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
 
-      {/* Header bar — mirrors email-engine style */}
+      {/* Header bar - mirrors email-engine style */}
       <div className="flex items-start justify-between gap-4 border-b border-border bg-slate-50 px-4 py-3">
         <div className="min-w-0 space-y-1">
           <div className="flex items-center gap-2">
@@ -181,7 +181,7 @@ function JobCard({ job, index }: { job: JobPreviewEntry; index: number }) {
 
         {/* Mock alerts */}
         <div className="px-4 py-4 space-y-3">
-          <SectionLabel>Mock Input — Saved Alerts ({job.alerts.length})</SectionLabel>
+          <SectionLabel>Mock Input - Saved Alerts ({job.alerts.length})</SectionLabel>
           <div className="space-y-2">
             {job.alerts.map((alert) => (
               <div key={alert.id} className="rounded-lg border border-border bg-slate-50 px-4 py-3 font-mono text-sm text-slate-700 space-y-0.5">
@@ -311,7 +311,7 @@ function TraceLog({ lines }: { lines: TraceLine[] }) {
   );
 }
 
-// Full static class strings — required so Tailwind JIT can detect and include them
+// Full static class strings - required so Tailwind JIT can detect and include them
 const TRACE_COLOR: Record<TraceLine["level"], string> = {
   info:    "text-slate-400",
   match:   "text-green-400",

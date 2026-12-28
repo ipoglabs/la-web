@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 // Right-slide sheet built on Radix Dialog.
 // Open/close animations use CSS keyframes defined in globals.css: sheetIn / sheetOut.
-// Radix waits for animationend before unmounting — no forceMount needed.
+// Radix waits for animationend before unmounting - no forceMount needed.
 
 const Sheet = DialogPrimitive.Root;
 const SheetTrigger = DialogPrimitive.Trigger;
@@ -47,7 +47,7 @@ const SheetContent = React.forwardRef<
         side === "left" ? "left" : undefined,
         "bg-white shadow-2xl flex flex-col",
         "outline-none",
-        // Same iPhone home-indicator safe-area reservation as Drawer — this
+        // Same iPhone home-indicator safe-area reservation as Drawer - this
         // panel is full-height (top-0 + h-full), so its bottom-anchored
         // footer (Apply/Clear buttons) needs the same protection.
         "pb-[env(safe-area-inset-bottom)]",
@@ -99,7 +99,7 @@ const SheetDescription = React.forwardRef<
 ));
 SheetDescription.displayName = "SheetDescription";
 
-// Convenience close button — pre-styled, drop inside SheetHeader
+// Convenience close button - pre-styled, drop inside SheetHeader
 function SheetCloseButton({ className }: { className?: string }) {
   return (
     <SheetClose

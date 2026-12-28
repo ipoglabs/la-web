@@ -1,12 +1,12 @@
-// ── Email Engine — Renderer ───────────────────────────────────────────────────
+// ── Email Engine - Renderer ───────────────────────────────────────────────────
 // Turns an EmailEvent into { subject, html, text }.
 // Owns all subject line copy and template selection.
-// Testable independently — no provider, no network, no side effects.
+// Testable independently - no provider, no network, no side effects.
 
 import type { EmailEvent, EmailRenderResult } from "./types";
 import { getSubject } from "./subjects";
 
-// ── Template imports — account/ ───────────────────────────────────────────────
+// ── Template imports - account/ ───────────────────────────────────────────────
 import { OtpEmail, otpText } from "./templates/account/otp";
 import { AccountCreatedEmail, accountCreatedText } from "./templates/account/account-created";
 import { EmailVerifiedEmail, emailVerifiedText } from "./templates/account/email-verified";
@@ -21,7 +21,7 @@ import { AccountDeletionPendingEmail, accountDeletionPendingText } from "./templ
 import { SecurityNoticeEmail, securityNoticeText } from "./templates/account/security-notice";
 import { LoginSecurityEmail, loginSecurityText } from "./templates/account/login-security";
 import { IdVerificationEmail, idVerificationText } from "./templates/account/id-verification";
-// ── Template imports — listings/ ─────────────────────────────────────────────
+// ── Template imports - listings/ ─────────────────────────────────────────────
 import { ListingLiveEmail, listingLiveText } from "./templates/listings/listing-live";
 import { ListingStatusEmail, listingStatusText } from "./templates/listings/listing-status";
 import { ListingInquiryEmail, listingInquiryText } from "./templates/listings/listing-inquiry";
@@ -30,17 +30,17 @@ import { ListingReportedEmail, listingReportedText } from "./templates/listings/
 import { ListingAppealEmail, listingAppealText } from "./templates/listings/listing-appeal";
 import { ListingRenewedEmail, listingRenewedText } from "./templates/listings/listing-renewed";
 import { FavouriteUpdateEmail, favouriteUpdateText } from "./templates/listings/favourite-update";
-// ── Template imports — alerts/ ────────────────────────────────────────────────
+// ── Template imports - alerts/ ────────────────────────────────────────────────
 import { AlertMatchEmail, alertMatchText } from "./templates/alerts/alert-match";
 import { AlertDigestEmail, alertDigestText } from "./templates/alerts/alert-digest";
 import { AlertNoMatchesEmail, alertNoMatchesText } from "./templates/alerts/alert-no-matches";
 import { AlertCreatedEmail, alertCreatedText } from "./templates/alerts/alert-created";
-// ── Template imports — reports/ ───────────────────────────────────────────────
+// ── Template imports - reports/ ───────────────────────────────────────────────
 import { ReportTicketCreatedEmail, reportTicketCreatedText } from "./templates/reports/report-ticket-created";
 import { ReportTicketUpdatedEmail, reportTicketUpdatedText } from "./templates/reports/report-ticket-updated";
 import { CounterReportEmail, counterReportText } from "./templates/reports/counter-report";
 import { ChatNotificationEmail, chatNotificationText } from "./templates/reports/chat-notification";
-// ── Template imports — engagement/ ───────────────────────────────────────────
+// ── Template imports - engagement/ ───────────────────────────────────────────
 import { OnboardingNudgeEmail, onboardingNudgeText } from "./templates/engagement/onboarding-nudge";
 import { SellerDigestEmail, sellerDigestText } from "./templates/engagement/seller-digest";
 import { WinBackEmail, winBackText } from "./templates/engagement/win-back";
@@ -48,7 +48,7 @@ import { DormantNudgeEmail, dormantNudgeText } from "./templates/engagement/dorm
 import { MilestoneEmail, milestoneText } from "./templates/engagement/milestone";
 import { DonationReceiptEmail, donationReceiptText } from "./templates/engagement/donation-receipt";
 import { DonationFailedEmail, donationFailedText } from "./templates/engagement/donation-failed";
-// ── Template imports — platform/ ─────────────────────────────────────────────
+// ── Template imports - platform/ ─────────────────────────────────────────────
 import { GdprNoticeEmail, gdprNoticeText } from "./templates/platform/gdpr-notice";
 import { PlatformNoticeEmail, platformNoticeText } from "./templates/platform/platform-notice";
 import { AdminMessageEmail, adminMessageText } from "./templates/platform/admin-message";

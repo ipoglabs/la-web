@@ -71,7 +71,7 @@ export async function runAlertNoMatchJob(): Promise<JobResult> {
         else result.errors++;
       }
 
-      // $unset clears the field in MongoDB — setting to undefined would be silently ignored
+      // $unset clears the field in MongoDB - setting to undefined would be silently ignored
       await Alert.findByIdAndUpdate(alert._id, { $unset: { noMatchSince: 1 } });
     } catch (err) {
       console.error(`[alert-no-match] error processing alert ${alert._id}:`, err);

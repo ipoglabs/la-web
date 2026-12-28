@@ -21,7 +21,7 @@ export interface IPost {
   /**
    * Market this post belongs to (lowercase ISO code, e.g. "in" | "gb" | "sg").
    * Set from the country cookie at creation time (see app/actions/addPost.ts).
-   * Optional because posts created before this field existed have none — the
+   * Optional because posts created before this field existed have none - the
    * public listings read paths (getFeaturedListings, /api/listings/[category])
    * treat a missing country as visible in every market rather than nowhere.
    */
@@ -60,7 +60,7 @@ export interface IPost {
     name: string;
     phone: string;
     email: string;
-    /** Seller chose to show the number to buyers. Off (missing) = hidden — buyers reach them via Chat. */
+    /** Seller chose to show the number to buyers. Off (missing) = hidden - buyers reach them via Chat. */
     showPhone?: boolean;
     /** Up to 2 more people buyers can reach (lib/adContacts.ts). */
     extraContacts?: { name: string; phone: string; showPhone?: boolean }[];
@@ -226,7 +226,7 @@ export interface IPost {
   suspendedAt?: Date;
   suspendedBy?: mongoose.Types.ObjectId;
 
-  /** Real page-view counter — incremented on each listing-detail page load
+  /** Real page-view counter - incremented on each listing-detail page load
    *  (see app/(main)/listings/[listingId]/page.tsx). Backs MyAdCard's view
    *  stat on /my-ads. */
   viewCount?: number;
@@ -283,7 +283,7 @@ const PostSchema = new Schema<IPost>(
       email: { type: String, default: "", lowercase: true, trim: true, index: true },
       // Off by default, like the profile's per-number "Visible to buyers" switch.
       showPhone: { type: Boolean, default: false },
-      // More contacts for this ad (name + verified phone), max 2 — lib/adContacts.ts.
+      // More contacts for this ad (name + verified phone), max 2 - lib/adContacts.ts.
       extraContacts: {
         type: [
           {
@@ -450,7 +450,7 @@ const PostSchema = new Schema<IPost>(
     // DB-driven form fields without a dedicated path above
     attributes: { type: Schema.Types.Mixed },
 
-/* 🔴 Moderation — real ad reports live on the separate AdReport collection
+/* 🔴 Moderation - real ad reports live on the separate AdReport collection
    (src/components/report-ad/model.ts). Suspending, approving and
    reviewing reports is done in the back office (lokalads-bo). */
 
@@ -477,10 +477,10 @@ const PostSchema = new Schema<IPost>(
 PostSchema.index({ ownerId: 1, updatedAt: -1 });
 
 // Primary public read path (getFeaturedListings.ts, api/listings/[category])
-// — every public query filters status:"active" + country, often + category,
+// - every public query filters status:"active" + country, often + category,
 // sorted newest-first. Replaces the old { status, updatedAt } index, which
 // didn't match any real query (nothing filters status while sorting by
-// updatedAt — getMyPosts.ts sorts by updatedAt but filters by ownerId, not
+// updatedAt - getMyPosts.ts sorts by updatedAt but filters by ownerId, not
 // status, already covered by the index above).
 PostSchema.index({ status: 1, country: 1, category: 1, createdAt: -1 });
 

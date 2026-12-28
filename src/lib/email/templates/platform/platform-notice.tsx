@@ -44,7 +44,7 @@ const CONFIG = {
     note: "We apologise for any inconvenience. Maintenance windows are kept as short as possible.",
     ctaLabel: "View Status Page", ctaUrl: "/support", ctaBg: "#475569",
     noteBg: "#fffbeb", noteBorder: "#fde68a", noteColor: "#92400e",
-    preview: "LokalAds scheduled maintenance coming up — plan ahead.",
+    preview: "LokalAds scheduled maintenance coming up - plan ahead.",
     dateLabel: "Date",
   },
 } as const;

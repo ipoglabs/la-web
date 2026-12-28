@@ -3,7 +3,7 @@ import { getSession } from "@/lib/auth";
 import { getVerificationStatus } from "@/lib/verification";
 
 /**
- * `/post` is the wizard's entry point — every "+ POST" click lands here
+ * `/post` is the wizard's entry point - every "+ POST" click lands here
  * before the first real step. Verification is checked right here rather
  * than only at final submit (addPost.ts has the same check) so an
  * unverified user isn't let through 5 steps of category/details/photos/

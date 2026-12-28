@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * BasicInfoEditor — full name / date of birth / gender editor.
+ * BasicInfoEditor - full name / date of birth / gender editor.
  * Split out of page.tsx (Golden Rule file-size split, 2026-07-14).
  *
  * Exports formatDobLabel + getInitials since ProfilePage's identity card and
@@ -20,9 +20,9 @@ import { LaResponsiveEditor } from "@/components/la";
 import type { BasicInfoValues } from "./types";
 
 export function formatDobLabel(iso: string): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const date = new Date(`${iso}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return "—";
+  if (Number.isNaN(date.getTime())) return "-";
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
@@ -76,7 +76,7 @@ export function BasicInfoEditor({
     if (!canSave) return;
     // TODO [INTEGRATION]: PATCH /api/users/me
     //   body: { fullName: trimmedName, dateOfBirthIso: draft.dateOfBirthIso, gender: draft.gender }
-    //   Server must re-validate (never trust client input) — see md/architecture/api/08-profile-api-contract.md
+    //   Server must re-validate (never trust client input) - see md/architecture/api/08-profile-api-contract.md
     onSave({ ...draft, fullName: trimmedName });
     onOpenChange(false);
   };

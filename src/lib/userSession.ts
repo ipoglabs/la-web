@@ -20,7 +20,7 @@ import { parseDeviceLabel } from "@/lib/deviceLabel";
 
 // Legacy tokens minted before this feature existed carry no `sid` claim.
 // Throttle window below re-used as the "how stale can lastActiveAt be
-// before we bother writing it again" cutoff — avoids a DB write on every
+// before we bother writing it again" cutoff - avoids a DB write on every
 // single session-read (root layout renders on every page load).
 const ACTIVITY_UPDATE_INTERVAL_MS = 5 * 60_000;
 
@@ -46,7 +46,7 @@ export async function createUserSession(userId: string, req: Request): Promise<s
   });
 
   // Every auth path (resolve-identity, complete-profile, google-callback,
-  // apple-callback) reaches here on a successful login — the single chokepoint
+  // apple-callback) reaches here on a successful login - the single chokepoint
   // for recording "last logged in". Stamp it on the user and clear any stale
   // dormant-nudge marker so a returning user starts a fresh 180-day clock.
   // Best-effort: a failure here must never block the sign-in itself.
@@ -63,7 +63,7 @@ export async function createUserSession(userId: string, req: Request): Promise<s
 }
 
 /**
- * True if this `sid` has been revoked (or never existed) — callers must
+ * True if this `sid` has been revoked (or never existed) - callers must
  * treat the token as logged out. A missing `sid` (legacy token, or a JWT
  * minted by a path that hasn't been wired to session tracking) is
  * grandfathered in as valid rather than mass-logging-out existing sessions.
@@ -81,7 +81,7 @@ export async function isSessionRevoked(sid: string | undefined, userId: string):
   const isStale = !record.lastActiveAt || Date.now() - new Date(record.lastActiveAt).getTime() > ACTIVITY_UPDATE_INTERVAL_MS;
   if (isStale) {
     // Fire-and-forget-ish, but awaited to keep Mongoose connection handling
-    // simple — this is a single indexed update, not worth backgrounding.
+    // simple - this is a single indexed update, not worth backgrounding.
     await Session.updateOne({ sessionId: sid }, { $set: { lastActiveAt: new Date() } });
   }
 

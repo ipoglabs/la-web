@@ -12,9 +12,9 @@ interface ListingReportButtonProps {
 }
 
 /**
- * ListingReportButton — opens the full ReportAdPopup 3-screen journey and
+ * ListingReportButton - opens the full ReportAdPopup 3-screen journey and
  * submits real reports to POST /api/reports (reporterId is derived
- * server-side from the session there — never sent from here). Anonymous/
+ * server-side from the session there - never sent from here). Anonymous/
  * guest reporting is intentionally allowed (models/report-ad's `reporterId:
  * string | null // null for guest/anonymous`), so this doesn't gate opening
  * the popup behind auth.

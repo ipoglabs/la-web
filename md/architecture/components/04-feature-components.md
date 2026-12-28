@@ -1,4 +1,4 @@
-# Feature Components — Index
+# Feature Components - Index
 
 > Self-contained feature components in `components/`.  
 > Each has an `index.ts` barrel. Each has a design-system or snippets demo.  
@@ -32,13 +32,13 @@ These exist in `components/` but have no standalone documentation yet:
 
 | Component | Folder | Status |
 |---|---|---|
-| Browser Guard | `browser-guard/` | No doc — see `proxy.ts` for UA-block logic |
+| Browser Guard | `browser-guard/` | No doc - see `proxy.ts` for UA-block logic |
 | Collapsible Panel | `collapsible/` | No doc |
 | Country Provider + Badge | `country/` | See `state/01-principles.md` |
 | Error Page | `error-page/` | No doc |
 | Feedback | `feedback/` | No doc |
-| Icons | `icons/` | No doc — use `lucide-react` directly for standard icons |
-| Report Ad | `report-ad/` | No doc — API wired to `app/api/reports/` |
+| Icons | `icons/` | No doc - use `lucide-react` directly for standard icons |
+| Report Ad | `report-ad/` | No doc - API wired to `app/api/reports/` |
 | Responsive Dialog | `responsive-dialog/` | No doc |
 | LA Search Bar | `la-search-bar/` | [feature/la-search-bar.md](feature/la-search-bar.md) |
 
@@ -49,9 +49,9 @@ These exist in `components/` but have no standalone documentation yet:
 A feature component:
 
 1. Has a named folder in `components/[feature-name]/`
-2. Exports everything via `index.ts` — pages import from the barrel, never from internal files
+2. Exports everything via `index.ts` - pages import from the barrel, never from internal files
 3. Owns its own types, sub-components, and internal hooks
-4. Has a demo page — either `/design-system/` or `/snippets/`
+4. Has a demo page - either `/design-system/` or `/snippets/`
 5. Registered in `lib/design-system-menu.ts` if it has a design-system demo
 
 ---

@@ -12,7 +12,7 @@
 |---|---|
 | `/listings/[listingId]` | "Report this ad" → report-ad component opens |
 | `/chat` | "Report user" from conversation overflow menu |
-| Admin panel | `/api/admin/reports` — review queue |
+| Admin panel | `/api/admin/reports` - review queue |
 
 ---
 
@@ -111,7 +111,7 @@ Seller        Notifications       GET /api/notifications       DB
   │◄── push / in-app alert ─────│                             │
   │── opens notification ──────►│── GET /api/notifications ──►│
   │◄── "Your listing was removed│                             │
-  │    — [reason]" ─────────────│                             │
+  │    - [reason]" ─────────────│                             │
   │                             │                             │
   │   [if listing_removed only] │                             │
   │── "Appeal" button ─────────►│── POST /api/reports/[id]   │
@@ -132,7 +132,7 @@ Admin         Admin Panel         PATCH /api/admin/reports/[id]
   │                             │   report.status: dismissed  │
   │                             │   no listing change         │
   │◄── removed from queue ──────│                             │
-  │   [reportCount stays — used │                             │
+  │   [reportCount stays - used │                             │
   │    for pattern detection]   │                             │
 ```
 
@@ -142,17 +142,17 @@ Admin         Admin Panel         PATCH /api/admin/reports/[id]
 
 - Any authenticated user can report any listing (not their own)
 - Duplicate reports from same user on same listing → 409 (no double-count)
-- `reportCount` on listing is a running tally — never decremented
-- Auto-flag threshold (default 5) is a server constant — not a DB setting
-- Only admins can action reports — `role: "admin"` checked server-side
+- `reportCount` on listing is a running tally - never decremented
+- Auto-flag threshold (default 5) is a server constant - not a DB setting
+- Only admins can action reports - `role: "admin"` checked server-side
 - Blocked/rejected listings → removed from Atlas Search index via `status` filter
-- Admin resolution is final — appeals go into a second review cycle, not auto-resolved
+- Admin resolution is final - appeals go into a second review cycle, not auto-resolved
 
 ---
 
 ## Report a User
 
-Same `POST /api/reports` endpoint — `targetType: "user"` distinguishes from listing reports.
+Same `POST /api/reports` endpoint - `targetType: "user"` distinguishes from listing reports.
 
 ```
 User          /chat/[id]          POST /api/reports            DB
@@ -171,9 +171,9 @@ User          /chat/[id]          POST /api/reports            DB
   │◄── "Thanks for your report" │                             │
 ```
 
-- Auto-flag threshold (`reportCount >= 5`) applies to users — same as listings
+- Auto-flag threshold (`reportCount >= 5`) applies to users - same as listings
 - Duplicate reports from same reporter on same user → 409
-- Admin sees user reports in the same queue — filtered by `targetType`
+- Admin sees user reports in the same queue - filtered by `targetType`
 
 ---
 
@@ -200,5 +200,5 @@ Admin         Admin Panel         PATCH /api/admin/reports/[id]/appeal
   │◄── appeal resolved ─────────│                             │
 ```
 
-- Each listing gets one appeal — `appeal.submittedAt` blocks a second submission
-- Admin overturn reinstates the listing — no automatic penalty to original reporter
+- Each listing gets one appeal - `appeal.submittedAt` blocks a second submission
+- Admin overturn reinstates the listing - no automatic penalty to original reporter

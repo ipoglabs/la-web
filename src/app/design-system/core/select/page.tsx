@@ -86,7 +86,7 @@ export default function SelectPage() {
           <LaSelect aria-label="Disabled select" title="Disabled select" defaultValue="apple" disabled>
             {fruitsOptions}
           </LaSelect>
-          <p className="mt-1 text-xs text-slate-400">disabled — interaction blocked</p>
+          <p className="mt-1 text-xs text-slate-400">disabled - interaction blocked</p>
         </Row>
 
         <Row label="Status: error">
@@ -185,12 +185,12 @@ export default function SelectPage() {
                 <tr>
                   <td className="py-1.5 pr-4 font-mono">className</td>
                   <td className="py-1.5 pr-4 text-slate-500">string</td>
-                  <td className="py-1.5">Merged via cn() — tailwind-merge safe.</td>
+                  <td className="py-1.5">Merged via cn() - tailwind-merge safe.</td>
                 </tr>
                 <tr>
                   <td className="py-1.5 pr-4 font-mono">ref</td>
                   <td className="py-1.5 pr-4 text-slate-500">Ref&lt;HTMLSelectElement&gt;</td>
-                  <td className="py-1.5">forwardRef — direct access to the &lt;select&gt; node.</td>
+                  <td className="py-1.5">forwardRef - direct access to the &lt;select&gt; node.</td>
                 </tr>
               </tbody>
             </table>
@@ -199,7 +199,7 @@ export default function SelectPage() {
           <div>
             <LaText type="label" as="p" className="mb-1">Tips</LaText>
             <ul className="list-disc pl-4 space-y-1 text-slate-600">
-              <li>Always add a visible <code>&lt;label&gt;</code> or <code>aria-label</code> — required for accessibility.</li>
+              <li>Always add a visible <code>&lt;label&gt;</code> or <code>aria-label</code> - required for accessibility.</li>
               <li>Use <code>value + onChange</code> for controlled; <code>defaultValue</code> for uncontrolled.</li>
               <li>Wrap in a <code>&lt;LaFormField&gt;</code> to get label, hint, and error text automatically.</li>
             </ul>

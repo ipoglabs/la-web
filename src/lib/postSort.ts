@@ -4,7 +4,7 @@
  * and getFeaturedListings.ts so "Top Picks" means the same ranking
  * everywhere it's shown.
  *
- * Only newest/oldest/top-picks are backed by a real Post field today —
+ * Only newest/oldest/top-picks are backed by a real Post field today -
  * relevance and price_asc/price_desc fall back to newest since there's no
  * relevance score or a canonical numeric price field shared across every
  * category yet (property/vehicles use rentPrice/salePrice, most other

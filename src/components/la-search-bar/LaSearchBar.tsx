@@ -4,20 +4,20 @@
  * Composite smart search bar for classifieds.
  *
  * Features:
- *   B1 — On focus: show recent search history (localStorage)
- *   B2 — While typing: suggest best-match category from keyword map
- *   B3 — Scope chip: pre-set or user-selected category scope
- *   B4 — Scope chip: category / subcategory selector with two independent dropdown targets
+ *   B1 - On focus: show recent search history (localStorage)
+ *   B2 - While typing: suggest best-match category from keyword map
+ *   B3 - Scope chip: pre-set or user-selected category scope
+ *   B4 - Scope chip: category / subcategory selector with two independent dropdown targets
  *
- * TODO (API Integration — developer checklist before production):
+ * TODO (API Integration - developer checklist before production):
  *   1. Connect onSearch → router.push(buildSearchUrl(query)) in consuming page
  *   2. Build buildSearchUrl(q: SearchQuery): string → encode keyword, scope.cat, lat/lng/radius as URL params
  *   3. Persist selected location to user cookie/session (see country-cookie pattern)
- *   4. Logged-in users: sync recent searches with BE (POST /api/search/recents) — merge with localStorage
+ *   4. Logged-in users: sync recent searches with BE (POST /api/search/recents) - merge with localStorage
  *   5. Analytics: track search_submit event with { keyword, scope.cat, location, source: "bar" }
  *   6. Optional: replace/augment KEYWORD_CATEGORY_MAP with a server-side autocomplete API
  *
- * Output — onSearch(query: SearchQuery):
+ * Output - onSearch(query: SearchQuery):
  *   { keyword, location, scope }
  *
  * Usage:
@@ -55,9 +55,9 @@ export interface SearchScope {
   cat:      string;
   /** Category display label, e.g. "Property" */
   label:    string;
-  /** Subcategory key, e.g. "to_rent" — only set when inside a sub */
+  /** Subcategory key, e.g. "to_rent" - only set when inside a sub */
   sub?:     string;
-  /** Subcategory display label, e.g. "To Rent" — only set when inside a sub */
+  /** Subcategory display label, e.g. "To Rent" - only set when inside a sub */
   subLabel?: string;
 }
 
@@ -68,21 +68,21 @@ export interface SearchQuery {
 }
 
 export interface LaSearchBarProps {
-  /** Pre-fill scope — e.g. pass current category when on a listings page */
+  /** Pre-fill scope - e.g. pass current category when on a listings page */
   initialScope?: SearchScope | null;
-  /** Pre-fill keyword — e.g. restore from URL `q` param on listings page */
+  /** Pre-fill keyword - e.g. restore from URL `q` param on listings page */
   initialKeyword?: string;
   /** Called when user submits (Enter or Search button) */
   onSearch?: (query: SearchQuery) => void;
-  /** default — listings/details bar (32px); lg — hero/landing bar (44px, 18px text) */
+  /** default - listings/details bar (32px); lg - hero/landing bar (44px, 18px text) */
   size?: "default" | "lg";
   placeholder?: string;
   className?: string;
-  /** ISO country code, e.g. "IN" — enables the dropdown's popular-searches
+  /** ISO country code, e.g. "IN" - enables the dropdown's popular-searches
    *  fallback (shown when the visitor has zero recents of their own). Omit
    *  to skip that fetch entirely (e.g. the design-system demo page). */
   country?: string;
-  /** City, if the visitor has one set — narrows the popular-searches fallback. */
+  /** City, if the visitor has one set - narrows the popular-searches fallback. */
   city?: string;
 }
 
@@ -150,7 +150,7 @@ function IconSparkle({ className }: { className?: string }) {
 //   Cat only:    [Vehicles ▾ | ×]         → left half opens picker, right clears
 //   Cat + Sub:   [Room Rental ▾ | ×]      → shows subLabel only; left opens picker, right clears
 //
-// Selecting in the dropdown only sets scope — never auto-submits.
+// Selecting in the dropdown only sets scope - never auto-submits.
 
 function ScopeChip({
   scope,
@@ -175,7 +175,7 @@ function ScopeChip({
     return () => document.removeEventListener("mousedown", h);
   }, [catOpen]);
 
-  // Shared category dropdown panel — main + subcategories inline, only those
+  // Shared category dropdown panel - main + subcategories inline, only those
   // shown in this country (config + back-office ticks).
   // Anchored to the trigger's RIGHT edge (not left): this chip sits near the
   // right end of the search bar (after the keyword input, before the arrow
@@ -267,7 +267,7 @@ function ScopeChip({
       {/* ── Scope set: single combined chip opens cat+sub picker ── */}
       {scope && (
         <div ref={catRef} className="relative flex items-center">
-          {/* Chip label + chevron — opens picker */}
+          {/* Chip label + chevron - opens picker */}
           <button
             type="button"
             onMouseDown={(e) => { e.preventDefault(); setCatOpen(v => !v); }}
@@ -284,7 +284,7 @@ function ScopeChip({
             <IconChevron className={cn("shrink-0 size-3 text-slate-400 transition-transform", catOpen && "rotate-180")} />
           </button>
 
-          {/* × clear — right half of pill */}
+          {/* × clear - right half of pill */}
           <button
             type="button"
             aria-label="Clear scope"
@@ -348,7 +348,7 @@ function RecentRow({
 }
 
 // ── popular search row ────────────────────────────────────────────────────────
-// Same layout as RecentRow, minus the remove button — these aren't a
+// Same layout as RecentRow, minus the remove button - these aren't a
 // personal list the visitor owns, so there's nothing to dismiss.
 
 function PopularRow({
@@ -467,7 +467,7 @@ export function LaSearchBar({
     return () => clearTimeout(t);
   }, [keyword, scope]);
 
-  // ── outside click — close dropdown ───────────────────────────────────────
+  // ── outside click - close dropdown ───────────────────────────────────────
   useEffect(() => {
     if (!focused) return;
     function handler(e: MouseEvent) {
@@ -484,7 +484,7 @@ export function LaSearchBar({
   // bypassing the async state update so the submitted query is always correct.
   const handleSubmit = useCallback((scopeOverride?: SearchScope | null) => {
     const resolvedScope = scopeOverride !== undefined ? scopeOverride : scope;
-    // location removed from bar — lives in ContextBar on the listings page
+    // location removed from bar - lives in ContextBar on the listings page
     const query: SearchQuery = { keyword: keyword.trim(), location: null, scope: resolvedScope };
     save({ keyword: keyword.trim(), location: null, scope: resolvedScope });
     setFocused(false);
@@ -496,19 +496,19 @@ export function LaSearchBar({
     setKeyword(item.keyword);
     setScope(item.scope ?? null);
     setFocused(false);
-    // location not restored — user's current location context is in the ContextBar
+    // location not restored - user's current location context is in the ContextBar
     onSearch?.({ keyword: item.keyword, location: null, scope: item.scope ?? null });
   }, [onSearch]);
 
   // ── what to show in dropdown ──────────────────────────────────────────────
   const showRecents = focused && keyword.trim() === "" && recents.length > 0;
-  // A brand-new visitor's dropdown is blank until they search once — fall
+  // A brand-new visitor's dropdown is blank until they search once - fall
   // back to popular searches so it isn't empty (Section 4.6, Q4). Only when
   // the visitor has zero recents of their own; never replaces them.
   const showPopular = focused && keyword.trim() === "" && recents.length === 0 && popularSearches.length > 0;
   // Show suggestions whenever user has typed ≥2 chars
   const showSuggestion = focused && keyword.trim().length >= 2;
-  // Best category to offer — detected from keyword, or fall back to page scope
+  // Best category to offer - detected from keyword, or fall back to page scope
   const scopeForSuggestion = suggestion ?? scope;
   const showDropdown   = showRecents || showPopular || showSuggestion;
   const isLg           = size === "lg";
@@ -523,7 +523,7 @@ export function LaSearchBar({
           : "bg-white border-slate-200",
       )}>
 
-        {/* Top row — keyword input (always) */}
+        {/* Top row - keyword input (always) */}
         <div className="flex items-center">
 
           {/* Search icon */}
@@ -547,7 +547,7 @@ export function LaSearchBar({
             )}
           />
 
-          {/* Clear keyword only — just left of scope chip, never clears scope */}
+          {/* Clear keyword only - just left of scope chip, never clears scope */}
           {keyword && (
             <button
               type="button"
@@ -562,7 +562,7 @@ export function LaSearchBar({
             </button>
           )}
 
-          {/* Scope chip — all breakpoints: current category or "All Categories" */}
+          {/* Scope chip - all breakpoints: current category or "All Categories" */}
           <div className={cn("flex items-center", isLg ? "px-2 h-11" : "px-1.5 h-8")}>
             <ScopeChip
               scope={scope}
@@ -571,7 +571,7 @@ export function LaSearchBar({
             />
           </div>
 
-          {/* Arrow button — all breakpoints */}
+          {/* Arrow button - all breakpoints */}
           <span className="flex shrink-0 items-center pt-0.5 pr-0.5 pb-0.5">
             <button
               type="button"
@@ -595,10 +595,10 @@ export function LaSearchBar({
       {showDropdown && (
         <DropdownPanel>
 
-          {/* Suggestions — shown whenever user has typed ≥2 chars */}
+          {/* Suggestions - shown whenever user has typed ≥2 chars */}
           {showSuggestion && (
             <div className="px-2 py-1">
-              {/* Option 1 — in detected/scope category (only if we have one) */}
+              {/* Option 1 - in detected/scope category (only if we have one) */}
               {scopeForSuggestion && (
                 <SuggestionRow
                   icon={<IconSparkle className="size-5" />}
@@ -613,7 +613,7 @@ export function LaSearchBar({
                   }}
                 />
               )}
-              {/* Option 2 — search all categories */}
+              {/* Option 2 - search all categories */}
               <SuggestionRow
                 icon={<IconSearch className="size-4" />}
                 primary={
@@ -651,7 +651,7 @@ export function LaSearchBar({
             </div>
           )}
 
-          {/* Popular searches — fallback when the visitor has no recents */}
+          {/* Popular searches - fallback when the visitor has no recents */}
           {showPopular && (
             <div className="px-2">
               <div className="px-2 pt-2 pb-1">

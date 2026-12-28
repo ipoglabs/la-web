@@ -17,7 +17,7 @@ export type PhoneNumberInputProps = {
   className?: string;
   /** forwarded ref alternative for the input element */
   inputRef?: React.Ref<HTMLInputElement>;
-  /** id for the inner input — useful for label association */
+  /** id for the inner input - useful for label association */
   id?: string;
   /** visible label text for the input */
   label?: string;

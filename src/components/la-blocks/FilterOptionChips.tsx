@@ -10,7 +10,7 @@ import {
 } from "@/components/icons/la-icons";
 import type { FilterConfig } from "@/components/create-alert/types";
 
-// ── Options filter — toggle buttons ───────────────────────────────────────────
+// ── Options filter - toggle buttons ───────────────────────────────────────────
 // Used by the listings filters and the create-alert journey. A long list (the
 // Brand filters run to ~50) shows its first few buttons plus the picked ones,
 // a "Show all" button and a search box that narrows the buttons as you type.

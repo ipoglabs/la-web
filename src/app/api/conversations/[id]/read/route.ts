@@ -1,16 +1,16 @@
 /**
  * app/api/conversations/[id]/read/route.ts
  *
- * POST /api/conversations/[id]/read — marks every unread message in this
+ * POST /api/conversations/[id]/read - marks every unread message in this
  * conversation (sent by the other participant) as read by the caller.
  * Called by chat/page.tsx on open and whenever a new message arrives.
  *
  * Responses:
  *   200 { ok: true }
- *   400 { error }   — invalid id
- *   401 { error }   — not signed in
- *   404 { error }   — not found / not a participant
- *   500 { error }   — server error
+ *   400 { error }   - invalid id
+ *   401 { error }   - not signed in
+ *   404 { error }   - not found / not a participant
+ *   500 { error }   - server error
  */
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";

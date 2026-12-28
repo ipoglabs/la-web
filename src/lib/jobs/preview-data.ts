@@ -2,7 +2,7 @@
  * lib/jobs/preview-data.ts
  *
  * Static mock data for the /design-system/feature/batch-run demo page.
- * Pure data file — no DB imports, no side effects. Safe to import in Server Components.
+ * Pure data file - no DB imports, no side effects. Safe to import in Server Components.
  *
  * Each entry simulates one full job run:
  *  - The alert(s) that would be processed
@@ -187,25 +187,25 @@ export const JOB_PREVIEW_DATA: JobPreviewEntry[] = [
     ],
 
     trace: [
-      { level: "info",    text: "[alert-match] started — 09:00:02" },
+      { level: "info",    text: "[alert-match] started - 09:00:02" },
       { level: "db",      text: "→ DB: Alert.find({ isActive: true, frequency: 'instant' })" },
       { level: "info",    text: "→ 2 active instant alerts found" },
       { level: "info",    text: "" },
-      { level: "info",    text: "Processing alert 'alert-001' — 2-bed flat London" },
+      { level: "info",    text: "Processing alert 'alert-001' - 2-bed flat London" },
       { level: "db",      text: "  → DB: Listing.find({ status:'live', category:'property', subCategory:'rent', location:/London/i, price:{$lte:2000}, _id:{$nin:[...2 ids]} })" },
       { level: "match",   text: "  → 1 match found" },
-      { level: "match",   text: "    ✓ prop-rent-09 'Modern 2-bed flat – Zone 2, London' — all criteria met" },
-      { level: "nomatch", text: "    ✗ prop-rent-11 'Studio apartment' — keyword miss (no '2-bed' or 'flat')" },
+      { level: "match",   text: "    ✓ prop-rent-09 'Modern 2-bed flat – Zone 2, London' - all criteria met" },
+      { level: "nomatch", text: "    ✗ prop-rent-11 'Studio apartment' - keyword miss (no '2-bed' or 'flat')" },
       { level: "email",   text: "  → sendEmail({ type:'ALERT_MATCH', alertName:'2-bed flat London', count:1 })" },
       { level: "email",   text: "  ✓ email queued" },
       { level: "db",      text: "  → DB: Alert.findByIdAndUpdate('alert-001', { $set:{ lastMatchedListingIds:[...3 ids], lastNotifiedAt:now }, $unset:{ noMatchSince:1 } })" },
       { level: "info",    text: "" },
-      { level: "info",    text: "Processing alert 'alert-002' — Used Honda Civic" },
+      { level: "info",    text: "Processing alert 'alert-002' - Used Honda Civic" },
       { level: "db",      text: "  → DB: Listing.find({ status:'live', category:'vehicles', subCategory:'cars', location:/Manchester/i, price:{$lte:12000}, _id:{$nin:[]} })" },
       { level: "nomatch", text: "  → 0 matches" },
-      { level: "db",      text: "  → noMatchSince already set (2026-07-07) — no update" },
+      { level: "db",      text: "  → noMatchSince already set (2026-07-07) - no update" },
       { level: "info",    text: "" },
-      { level: "result",  text: "[alert-match] completed — 2 processed / 1 match / 1 email / 0 errors" },
+      { level: "result",  text: "[alert-match] completed - 2 processed / 1 match / 1 email / 0 errors" },
     ],
 
     jobRun: {
@@ -226,7 +226,7 @@ export const JOB_PREVIEW_DATA: JobPreviewEntry[] = [
     emailType: "ALERT_DIGEST (daily)",
     file: "lib/jobs/alert-digest.job.ts",
     description:
-      "Runs every day at 08:00. Same match logic as alert-match, but batched — all new matches for a daily alert since the last run are grouped into a single ALERT_DIGEST email.",
+      "Runs every day at 08:00. Same match logic as alert-match, but batched - all new matches for a daily alert since the last run are grouped into a single ALERT_DIGEST email.",
 
     alerts: [
       {
@@ -288,20 +288,20 @@ export const JOB_PREVIEW_DATA: JobPreviewEntry[] = [
     ],
 
     trace: [
-      { level: "info",    text: "[alert-digest-daily] started — 08:00:01" },
+      { level: "info",    text: "[alert-digest-daily] started - 08:00:01" },
       { level: "db",      text: "→ DB: Alert.find({ isActive: true, frequency: 'daily' })" },
       { level: "info",    text: "→ 1 active daily alert found" },
       { level: "info",    text: "" },
-      { level: "info",    text: "Processing alert 'alert-003' — Sofa under £300 London" },
+      { level: "info",    text: "Processing alert 'alert-003' - Sofa under £300 London" },
       { level: "db",      text: "  → DB: Listing.find({ status:'live', category:'furniture', location:/London/i, price:{$lte:300}, _id:{$nin:['furn-001']} })" },
       { level: "match",   text: "  → 1 match found" },
-      { level: "match",   text: "    ✓ furn-004 '3-seater sofa' — all criteria met" },
-      { level: "nomatch", text: "    ✗ furn-005 'Dining table' — keyword miss (no 'sofa' or 'couch')" },
+      { level: "match",   text: "    ✓ furn-004 '3-seater sofa' - all criteria met" },
+      { level: "nomatch", text: "    ✗ furn-005 'Dining table' - keyword miss (no 'sofa' or 'couch')" },
       { level: "email",   text: "  → sendEmail({ type:'ALERT_DIGEST', frequency:'daily', alertName:'Sofa under £300 London', count:1 })" },
       { level: "email",   text: "  ✓ email queued" },
       { level: "db",      text: "  → DB: Alert.findByIdAndUpdate('alert-003', { $set:{ lastMatchedListingIds:['furn-001','furn-004'], lastNotifiedAt:now }, $unset:{ noMatchSince:1 } })" },
       { level: "info",    text: "" },
-      { level: "result",  text: "[alert-digest-daily] completed — 1 processed / 1 match / 1 email / 0 errors" },
+      { level: "result",  text: "[alert-digest-daily] completed - 1 processed / 1 match / 1 email / 0 errors" },
     ],
 
     jobRun: {
@@ -365,19 +365,19 @@ export const JOB_PREVIEW_DATA: JobPreviewEntry[] = [
     ],
 
     trace: [
-      { level: "info",    text: "[alert-digest-weekly] started — Monday 08:00:02" },
+      { level: "info",    text: "[alert-digest-weekly] started - Monday 08:00:02" },
       { level: "db",      text: "→ DB: Alert.find({ isActive: true, frequency: 'weekly' })" },
       { level: "info",    text: "→ 1 active weekly alert found" },
       { level: "info",    text: "" },
-      { level: "info",    text: "Processing alert 'alert-004' — Graphic design jobs" },
+      { level: "info",    text: "Processing alert 'alert-004' - Graphic design jobs" },
       { level: "db",      text: "  → DB: Listing.find({ status:'live', category:'jobs', subCategory:'design', location:/Singapore/i, _id:{$nin:[]} })" },
       { level: "match",   text: "  → 1 match found" },
-      { level: "match",   text: "    ✓ job-sg-031 'Senior Graphic Designer' — all criteria met" },
+      { level: "match",   text: "    ✓ job-sg-031 'Senior Graphic Designer' - all criteria met" },
       { level: "email",   text: "  → sendEmail({ type:'ALERT_DIGEST', frequency:'weekly', alertName:'Graphic design jobs', count:1 })" },
       { level: "email",   text: "  ✓ email queued" },
       { level: "db",      text: "  → DB: Alert.findByIdAndUpdate('alert-004', { $set:{ lastMatchedListingIds:['job-sg-031'], lastNotifiedAt:now }, $unset:{ noMatchSince:1 } })" },
       { level: "info",    text: "" },
-      { level: "result",  text: "[alert-digest-weekly] completed — 1 processed / 1 match / 1 email / 0 errors" },
+      { level: "result",  text: "[alert-digest-weekly] completed - 1 processed / 1 match / 1 email / 0 errors" },
     ],
 
     jobRun: {
@@ -420,18 +420,18 @@ export const JOB_PREVIEW_DATA: JobPreviewEntry[] = [
     listings: [],
 
     trace: [
-      { level: "info",    text: "[alert-no-match] started — 09:00:01" },
+      { level: "info",    text: "[alert-no-match] started - 09:00:01" },
       { level: "db",      text: "→ DB: Alert.find({ isActive:true, noMatchSince:{ $lte: '2026-06-24T09:00:00Z' } })" },
       { level: "info",    text: "→ 1 alert with 14+ days of no matches found" },
       { level: "info",    text: "" },
-      { level: "info",    text: "Processing alert 'alert-005' — Vintage record player" },
+      { level: "info",    text: "Processing alert 'alert-005' - Vintage record player" },
       { level: "info",    text: "  → noMatchSince: 2026-06-24 (14 days ago)" },
       { level: "email",   text: "  → sendEmail({ type:'ALERT_NO_MATCHES', alertName:'Vintage record player', alertId:'alert-005' })" },
       { level: "email",   text: "  ✓ email queued" },
       { level: "db",      text: "  → DB: Alert.findByIdAndUpdate('alert-005', { $unset: { noMatchSince: 1 } })" },
-      { level: "db",      text: "  → noMatchSince cleared — 14-day clock reset" },
+      { level: "db",      text: "  → noMatchSince cleared - 14-day clock reset" },
       { level: "info",    text: "" },
-      { level: "result",  text: "[alert-no-match] completed — 1 processed / 0 matches / 1 email / 0 errors" },
+      { level: "result",  text: "[alert-no-match] completed - 1 processed / 0 matches / 1 email / 0 errors" },
     ],
 
     jobRun: {

@@ -14,16 +14,16 @@ export interface DonorInfo {
 }
 
 export interface DonationState {
-  // Step 1 — amount & method
+  // Step 1 - amount & method
   amount: string           // e.g. "£30"
   amountRaw: number        // e.g. 30  (pence/number, no symbol)
   currency: string         // "GBP" | "INR" etc.
   method: PaymentMethod
 
-  // Step 1 — donor info
+  // Step 1 - donor info
   donor: DonorInfo
 
-  // Step 2 / 3 — payment result
+  // Step 2 / 3 - payment result
   status: DonationStatus
   transactionId: string
   errorMessage: string

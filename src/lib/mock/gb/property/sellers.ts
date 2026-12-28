@@ -10,20 +10,20 @@ export const hrsAgo  = (n: number) => new Date(Date.now() - n *  3_600_000).toIS
 // All seller fields in every listing MUST reference one of these constants.
 // Never use an inline anonymous seller object.
 //
-// `id`, `avgRating`, `reviewCount`, `accountType` added 2026-07-13 — ratings
+// `id`, `avgRating`, `reviewCount`, `accountType` added 2026-07-13 - ratings
 // are hand-computed from the review arrays in
 // app/(main)/u/[handle]/PublicProfileClient.tsx's REVIEWS_BY_HANDLE so the
 // two stay consistent (public profile page average === this pool's mock
 // value) until a real reviews API replaces both.
 // `id` values are distinct synthetic strings, deliberately NOT matching the
-// mock session's "mock-user-001" (see lib/session.ts) — none of these
+// mock session's "mock-user-001" (see lib/session.ts) - none of these
 // sellers is "you" in the current POC, so the own-listing guard in
 // listings/[listingId]/page.tsx correctly never fires yet. Wire a real id
 // once auth ships and a logged-in user can actually own a listing.
 export const SELLERS: Record<string, MockListingSeller> = {
   alice: {
     name: "Alice Chen", role: "Private Landlord", location: "East London",
-    tagline: "Long-term landlord since 2015 — no agency fees, quick responses",
+    tagline: "Long-term landlord since 2015 - no agency fees, quick responses",
     memberSince: "2019", activeListings: 4,  lastActive: "2h ago",
     likes: "3.1K", followers: "1.2K", verified: true,
     cover: img(1), avatar: img(4), handle: "alice-chen",
@@ -39,7 +39,7 @@ export const SELLERS: Record<string, MockListingSeller> = {
   },
   sarah: {
     name: "Sarah Patel", role: "Letting Agent", location: "North London",
-    tagline: "Award-winning agency — transparent fees, no surprises",
+    tagline: "Award-winning agency - transparent fees, no surprises",
     memberSince: "2020", activeListings: 18, lastActive: "30m ago",
     likes: "5.2K", followers: "2.7K", verified: true,
     cover: img(3), avatar: img(6), handle: "sarah-patel",
@@ -55,7 +55,7 @@ export const SELLERS: Record<string, MockListingSeller> = {
   },
   james: {
     name: "James O'Brien", role: "Owner", location: "West London",
-    tagline: "Selling my family home — no chain, flexible on completion",
+    tagline: "Selling my family home - no chain, flexible on completion",
     memberSince: "2023", activeListings: 1,  lastActive: "5h ago",
     likes: "0.2K", followers: "0.1K", verified: false,
     cover: img(9), avatar: img(2), handle: "james-obrien",

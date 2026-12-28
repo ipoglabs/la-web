@@ -3,7 +3,7 @@
  *
  * Backs the "Stay signed in up to" switcher in the avatar menu. Lets a
  * signed-in user re-issue their OWN session for a different lifetime
- * (Off / 24h / 7d / 14d / 1mo) without logging out — same device, same
+ * (Off / 24h / 7d / 14d / 1mo) without logging out - same device, same
  * `sid`, only the JWT `exp` and the `session` cookie `maxAge` change.
  *
  * "Off" (`seconds: 0`) means "don't keep me signed in": the cookies are
@@ -18,8 +18,8 @@
  *   POST { seconds } → re-signs the session JWT and rewrites the `session`
  *          (+ `uinfo`) cookies with the matching `maxAge` (omitted for Off).
  *          200 { data: { seconds } }
- *          400 { error }  — value not one of the presets
- *          401 { error }  — not signed in
+ *          400 { error }  - value not one of the presets
+ *          401 { error }  - not signed in
  */
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";

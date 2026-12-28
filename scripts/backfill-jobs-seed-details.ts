@@ -52,7 +52,7 @@ function levelForYears(text: string): string | null {
   return n <= 1 ? "entry" : n <= 4 ? "mid" : n <= 9 ? "senior" : "lead";
 }
 
-/** "Remote / Hybrid" → ["remote", "hybrid"]. A vague row ("Any — flexible on shifts") gives none, so the label decides. */
+/** "Remote / Hybrid" → ["remote", "hybrid"]. A vague row ("Any - flexible on shifts") gives none, so the label decides. */
 function workModesIn(text: string): string[] {
   return [
     ...(/on-?site/i.test(text) ? ["onsite"] : []),

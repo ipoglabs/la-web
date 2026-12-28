@@ -3,10 +3,10 @@
 //   npx tsx --env-file=.env.local scripts/restore-db.ts <backupDir> [options]
 //
 // Loads a backup made by scripts/backup-db.ts back into MongoDB.
-// Dry run by default — prints what it would do and writes nothing.
+// Dry run by default - prints what it would do and writes nothing.
 //
 // Options:
-//   --db=<name>           target database (default: the DB in MONGODB_URI —
+//   --db=<name>           target database (default: the DB in MONGODB_URI -
 //                         which is the LIVE site's database)
 //   --only=a,b            restore just these collections
 //   --drop                replace collections that already have data
@@ -78,14 +78,14 @@ async function main() {
     const blocked = names.filter((n) => (existing.get(n) ?? 0) > 0);
     for (const n of names) {
       const have = existing.get(n) ?? 0;
-      const action = have === 0 ? "load" : drop ? `drop ${have} live docs, then load` : `BLOCKED — already has ${have} docs`;
+      const action = have === 0 ? "load" : drop ? `drop ${have} live docs, then load` : `BLOCKED - already has ${have} docs`;
       console.log(`  ${n}: ${manifest.collections[n].docs} docs → ${action}`);
     }
     if (blocked.length && !drop) {
       throw new Error(`\n${blocked.length} collection(s) already have data. Add --drop to replace them, or use --only / --db.`);
     }
     if (!write) {
-      console.log("\nDry run only — nothing written.");
+      console.log("\nDry run only - nothing written.");
       return;
     }
 
@@ -135,7 +135,7 @@ async function main() {
       if (count !== meta.docs) mismatches++;
       console.log(`${count === meta.docs ? "ok      " : "MISMATCH"} ${n}: ${count}/${meta.docs} docs, ${idx.length} indexes`);
     }
-    console.log(mismatches ? `\n${mismatches} collection(s) did not match the backup count.` : "\nRestore complete — every count matches the backup.");
+    console.log(mismatches ? `\n${mismatches} collection(s) did not match the backup count.` : "\nRestore complete - every count matches the backup.");
     if (mismatches) process.exitCode = 1;
   } finally {
     await client.close();

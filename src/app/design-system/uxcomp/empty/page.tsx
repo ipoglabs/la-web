@@ -22,8 +22,8 @@ export default function EmptyPage() {
   return (
     <div className="space-y-14">
 
-      {/* ── Default (md) — full showcase grid ── */}
-      <LaSection title="Empty State — Categories">
+      {/* ── Default (md) - full showcase grid ── */}
+      <LaSection title="Empty State - Categories">
         <p className="text-sm text-slate-500 -mt-2">
           Used when a category or search result has zero listings. Each intent maps to a category colour.
         </p>
@@ -37,7 +37,7 @@ export default function EmptyPage() {
               category="Cars & Vehicles"
               subcategory="Sedans"
               title="No cars listed yet"
-              description="Be the first seller in this category. Buyers are already searching — your listing could be the first they see."
+              description="Be the first seller in this category. Buyers are already searching - your listing could be the first they see."
               action={{ label: "Post a Car", onClick: () => {} }}
               secondaryAction={{ label: "Browse Other Vehicles", onClick: () => {} }}
             />
@@ -117,7 +117,7 @@ export default function EmptyPage() {
       <LaSeparator />
 
       {/* ── Small size ── */}
-      <LaSection title="Small Size — Compact Contexts">
+      <LaSection title="Small Size - Compact Contexts">
         <p className="text-sm text-slate-500 -mt-2">
           Use <code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">size="sm"</code> inside sidebars, panels, or widget cards.
         </p>
@@ -179,9 +179,9 @@ export default function EmptyPage() {
       <LaSeparator />
 
       {/* ── No action variant ── */}
-      <LaSection title="No Action — Read-only States">
+      <LaSection title="No Action - Read-only States">
         <p className="text-sm text-slate-500 -mt-2">
-          When the user has no action to take — e.g. admin views, archived sections.
+          When the user has no action to take - e.g. admin views, archived sections.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

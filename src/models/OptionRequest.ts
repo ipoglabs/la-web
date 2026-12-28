@@ -2,13 +2,13 @@
  * models/OptionRequest.ts
  *
  * Back-office queue of dropdown values sellers typed that aren't options in
- * their post form (e.g. a car make we don't list) — see CUSTOM_OPTION in
+ * their post form (e.g. a car make we don't list) - see CUSTOM_OPTION in
  * posting/form-schema/types.ts. One document per
  * (category, subcategory, country, field, value); every post that uses the
  * value is added to `postIds`. Recorded by addPost / updatePost, reviewed in
  * /admin → Option requests: "added" puts the value into that form's options
  * in `postformschemas` (and sync-form-schema.ts re-applies it after a sync),
- * "dismissed" leaves the form alone — the posts keep the typed value either way.
+ * "dismissed" leaves the form alone - the posts keep the typed value either way.
  */
 
 import mongoose, { Schema, Document, Model, Types } from "mongoose";
@@ -21,7 +21,7 @@ export interface IOptionRequest extends Document {
   country: string;
   fieldKey: string;
   fieldLabel: string;
-  /** As the first seller typed it — becomes the option's value and label. */
+  /** As the first seller typed it - becomes the option's value and label. */
   value: string;
   /** Lower-cased `value`, so "bmw" and "BMW" are one request. */
   valueKey: string;

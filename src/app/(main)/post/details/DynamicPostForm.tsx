@@ -1,6 +1,6 @@
 "use client";
 
-// One form for every subcategory — fields come from the DB schema
+// One form for every subcategory - fields come from the DB schema
 // (models/PostFormSchema.ts via /api/post-form-schema), values go into the
 // same post form store keys the rest of the post flow reads,
 // so upload → preview → submit → edit work unchanged.
@@ -45,7 +45,7 @@ const PICK_DATE = "__pick-date__";
 
 export default function DynamicPostForm({ schema, currencySymbol, errors, onFieldChange }: DynamicPostFormProps) {
   // A new post starts with each field's defaultValue (e.g. Negotiable = No).
-  // Only unanswered fields — a value the seller already chose, or cleared, stays.
+  // Only unanswered fields - a value the seller already chose, or cleared, stays.
   React.useEffect(() => {
     const state = usePostFormStore.getState();
     if (state.editMode) return;
@@ -131,7 +131,7 @@ interface DynamicFieldProps {
 function DynamicField({ field, currencySymbol, error, onFieldChange, hideLabel }: DynamicFieldProps) {
   const value = usePostFormStore((s) => (s as unknown as Record<string, unknown>)[field.key]);
   const setField = usePostFormStore((s) => s.setField);
-  // Ad titles drop disallowed characters as they're typed — say so, rather
+  // Ad titles drop disallowed characters as they're typed - say so, rather
   // than letting "(", "&" or "/" vanish without a word.
   const [titleStripped, setTitleStripped] = React.useState(false);
   // Date fields: digits typed in the box, so a half-typed date gets its own error.
@@ -193,7 +193,7 @@ function DynamicField({ field, currencySymbol, error, onFieldChange, hideLabel }
     </p>
   ) : null;
 
-  // Seller-written label/value points — the editor renders its own title pill.
+  // Seller-written label/value points - the editor renders its own title pill.
   if (field.type === "goodToKnow") {
     return (
       <div data-field={field.key} className="flex flex-col gap-2">
@@ -281,7 +281,7 @@ function DynamicField({ field, currencySymbol, error, onFieldChange, hideLabel }
           minChars={0}
           maxResults={field.options?.length}
           allowCustom={allowCustom}
-          customHint={allowCustom ? "Not in our list — we'll ask our team to add it" : undefined}
+          customHint={allowCustom ? "Not in our list - we'll ask our team to add it" : undefined}
           maxLength={allowCustom ? CUSTOM_OPTION.maxLength : undefined}
           status={error ? "error" : "default"}
           aria-describedby={describedBy}
@@ -309,7 +309,7 @@ function DynamicField({ field, currencySymbol, error, onFieldChange, hideLabel }
       break;
 
     // Same tag input as Create Alert's Keywords: chips, helper line and an
-    // "n/max" counter — the hint renders inside it, so the footer below only
+    // "n/max" counter - the hint renders inside it, so the footer below only
     // shows errors for this type.
     case "tags": {
       const place = field.format === "place";
@@ -362,7 +362,7 @@ function DynamicField({ field, currencySymbol, error, onFieldChange, hideLabel }
     case "date": {
       const immediate = field.immediateOption !== undefined && value === field.immediateOption;
       // A half-typed date (e.g. 20/08/26) saves nothing, so the check sees an
-      // empty field — tell the seller to finish the date, not that it's required.
+      // empty field - tell the seller to finish the date, not that it's required.
       const dateError = error && dateDigits > 0 && !value ? DATE_FORMAT_ERROR : error;
       const dateInput = (
         <DateInput
@@ -451,8 +451,8 @@ function DynamicField({ field, currencySymbol, error, onFieldChange, hideLabel }
 
 // ── Good To Know ─────────────────────────────────────────────────────────────
 // One line per point (GoodToKnowSingle, shown as a ✅ checklist), seeded once
-// from the store — edit mode brings saved points back, older label + value
-// points as "Label - value" — and every change is written back as
+// from the store - edit mode brings saved points back, older label + value
+// points as "Label - value" - and every change is written back as
 // { title, points } with each line in `label` and an empty `value`.
 
 const toPoint = (l: GoodToKnowLine) => ({ label: l.text, value: "", ...(l.cross ? { cross: true } : {}) });
@@ -494,7 +494,7 @@ function GoodToKnowField({
       examples={field.examples?.length ? field.examples : goodToKnowExamples(category)}
       onTitleChange={(title) => emit({ title })}
       onChange={(lines) => emit({ points: lines.map(toPoint) })}
-      // "adTitle" = same characters as Adv Title — no emoji or other symbols.
+      // "adTitle" = same characters as Adv Title - no emoji or other symbols.
       sanitize={limits.adTitleChars ? sanitizeAdTitle : undefined}
       sanitizeNote="Points can only use letters, numbers, spaces and . , - & ' ( ) / + (other characters were removed)."
     />

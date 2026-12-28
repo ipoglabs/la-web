@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `Buy & Sell Locally in ${label}`,
-    description: `Browse classified listings in ${label} — property, jobs, vehicles, and more on LokalAds.`,
+    description: `Browse classified listings in ${label} - property, jobs, vehicles, and more on LokalAds.`,
     alternates: {
       canonical: path(country),
       languages: {

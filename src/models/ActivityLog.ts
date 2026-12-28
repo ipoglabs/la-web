@@ -1,11 +1,11 @@
 import mongoose, { Schema, type HydratedDocument, type Model } from "mongoose";
 
 /**
- * Per-event user activity — separate from User.audit[] (kept for
+ * Per-event user activity - separate from User.audit[] (kept for
  * infrequent account-level milestones like ACCOUNT_DELETED). Some of these
  * actions (MESSAGE_SENT in particular) are high-frequency, and an array
  * embedded in the User document would risk hitting Mongo's 16MB document
- * cap for an active user — a dedicated, indexed collection scales to any
+ * cap for an active user - a dedicated, indexed collection scales to any
  * volume and supports counting/filtering per user.
  */
 export type ActivityAction =
@@ -54,7 +54,7 @@ export interface IActivityLog {
   action: ActivityAction;
   metadata?: Record<string, unknown>;
   /** Who performed the action, when different from `userId` (the subject
-   * whose feed this entry shows up in) — e.g. an admin moderating someone
+   * whose feed this entry shows up in) - e.g. an admin moderating someone
    * else's ad. Unset for ordinary self-service events. */
   actorId?: mongoose.Types.ObjectId;
   createdAt: Date;
@@ -73,7 +73,7 @@ const ActivityLogSchema = new Schema<IActivityLog>(
 );
 
 // Primary access pattern: "this user's activity, newest first" (optionally
-// filtered by action) — see getUserAuditDetail.ts in dev-tools.
+// filtered by action) - see getUserAuditDetail.ts in dev-tools.
 ActivityLogSchema.index({ userId: 1, createdAt: -1 });
 ActivityLogSchema.index({ userId: 1, action: 1, createdAt: -1 });
 

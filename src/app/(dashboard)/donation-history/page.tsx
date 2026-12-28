@@ -58,7 +58,7 @@ export default async function DonationHistoryPage() {
   await dbConnect();
 
   // donorUserId is the reliable match (set server-side at donation time,
-  // see POST /api/donations) — donorEmail is only kept as a fallback for
+  // see POST /api/donations) - donorEmail is only kept as a fallback for
   // donations made before that field existed, and only when the account
   // actually has an email (phone-only accounts never will).
   const donations = await Donation.find({

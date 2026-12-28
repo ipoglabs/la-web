@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * HandleEditor — sets the user's public @handle (lokalads.com/{handle}),
+ * HandleEditor - sets the user's public @handle (lokalads.com/{handle}),
  * with debounced live availability checking against /api/profile/check-handle.
  * Split out of page.tsx (Golden Rule file-size split, 2026-07-14).
  *
@@ -66,7 +66,7 @@ export function HandleEditor({
     setDraft(cleaned);
   };
 
-  // Auto-check availability as the user types (debounced) — no manual button.
+  // Auto-check availability as the user types (debounced) - no manual button.
   useEffect(() => {
     if (!open || !isValidFormat || isUnchanged) {
       setCheckState("idle");
@@ -102,12 +102,12 @@ export function HandleEditor({
 
   const form = (
     <div className="space-y-2 px-6 py-5">
-      {/* Live URL preview — read-only, sits above the input */}
+      {/* Live URL preview - read-only, sits above the input */}
       <p className="break-all text-xl text-slate-500">
         lokalads.com/<span className="font-semibold text-slate-800">{draft || "your-handle"}</span>
       </p>
 
-      {/* Plain input — nothing but the handle itself, unambiguous to edit */}
+      {/* Plain input - nothing but the handle itself, unambiguous to edit */}
       <div
         className={cn(
           "flex items-stretch overflow-hidden rounded-md border-[1.5px] border-gray-700/55 bg-white",
@@ -136,7 +136,7 @@ export function HandleEditor({
           {checkState === "available" ? (
             <span className="font-medium text-emerald-700">Available</span>
           ) : checkState === "taken" ? (
-            <span className="font-medium text-rose-700">Already taken — try another</span>
+            <span className="font-medium text-rose-700">Already taken - try another</span>
           ) : (
             "3–20 characters · lowercase letters, numbers, underscores"
           )}

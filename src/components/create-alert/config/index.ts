@@ -1,5 +1,5 @@
 /**
- * config/index.ts — assembles all category configs into ALERT_CONFIG.
+ * config/index.ts - assembles all category configs into ALERT_CONFIG.
  * Import from this barrel, not from individual category files.
  */
 import type { MainCategory } from "../types";

@@ -1,6 +1,6 @@
-# State — Custom Hooks
+# State - Custom Hooks
 
-> Every hook in `lib/hooks/` — purpose, inputs, outputs, store dependencies.  
+> Every hook in `lib/hooks/` - purpose, inputs, outputs, store dependencies.  
 > Last updated: 2026-07-07
 
 ---
@@ -10,11 +10,11 @@
 | Hook | File | Touches store | Category |
 |---|---|---|---|
 | `useCountryConfig` | `useCountryConfig.ts` | `CountryProvider` context | Country awareness |
-| `useListingFilters` | `useListingFilters.ts` | None — URL only | URL-backed state |
-| `useListingSearch` | `useListingSearch.ts` | None — local state | Data fetching |
+| `useListingFilters` | `useListingFilters.ts` | None - URL only | URL-backed state |
+| `useListingSearch` | `useListingSearch.ts` | None - local state | Data fetching |
 | `useMediaQuery` | `useMediaQuery.ts` | None | Responsive layout |
 | `useResendTimer` | `useResendTimer.ts` | None | OTP UX |
-| `useRecentSearches` | `use-recent-searches.ts` | None — localStorage direct | Search history |
+| `useRecentSearches` | `use-recent-searches.ts` | None - localStorage direct | Search history |
 
 ---
 
@@ -44,20 +44,20 @@ const { isoCode, countryCode, config } = useCountryConfig();
 ### Rules
 
 - **Always use this hook** when a component needs country-specific labels, currency, or location scope
-- **Never hardcode** `COUNTRY_CONFIGS["in"]` directly — breaks multi-country
-- Throws if the active country ISO code has no matching config — this is intentional (fail loud)
-- Reads from `CountryProvider` context — must be a descendant of `CountryProvider`
+- **Never hardcode** `COUNTRY_CONFIGS["in"]` directly - breaks multi-country
+- Throws if the active country ISO code has no matching config - this is intentional (fail loud)
+- Reads from `CountryProvider` context - must be a descendant of `CountryProvider`
 
 ---
 
 ## `useListingFilters`
 
-**Purpose:** URL-backed filter state for the `/listings` page. URL is the single source of truth — this hook never writes to a store.
+**Purpose:** URL-backed filter state for the `/listings` page. URL is the single source of truth - this hook never writes to a store.
 
 ```ts
 const {
-  filterValues,     // committed — always mirrors URL
-  draftValues,      // pending — used by mobile sheet before Apply
+  filterValues,     // committed - always mirrors URL
+  draftValues,      // pending - used by mobile sheet before Apply
   filters,          // resolved filter config for current cat + sub
   activeChips,      // derived chip array for LaFilterChipStrip
   hasActiveFilters,
@@ -94,7 +94,7 @@ Desktop panel                    Mobile sheet
 ### Dependencies
 
 - `useSearchParams`, `useRouter`, `usePathname` (Next.js)
-- `lib/listing-filters.ts` — `resolveFilters`, `parseFilterValues`, `buildFilterURL`, `deriveActiveChips`
+- `lib/listing-filters.ts` - `resolveFilters`, `parseFilterValues`, `buildFilterURL`, `deriveActiveChips`
 
 ---
 
@@ -110,10 +110,10 @@ const {
   totalPages,
   currentPage,
   loadingContext,  // human-readable string shown while loading (e.g. "Finding Honda City near Delhi...")
-  cachedPages,     // Set<number> — pages currently pre-fetched; navigating to these is instant
+  cachedPages,     // Set<number> - pages currently pre-fetched; navigating to these is instant
 } = useListingSearch();
-// ⚠️  No "error" field — failed fetches are logged but not surfaced in the return shape (V1)
-// ⚠️  No "breadcrumb" field — build from URL params + CATEGORY_LABELS / SUBCATEGORY_LABELS directly
+// ⚠️  No "error" field - failed fetches are logged but not surfaced in the return shape (V1)
+// ⚠️  No "breadcrumb" field - build from URL params + CATEGORY_LABELS / SUBCATEGORY_LABELS directly
 ```
 
 ### Behaviour
@@ -130,22 +130,22 @@ URL changes (any param)
 ### Pagination cache
 
 - Pre-fetches pages `N-3` to `N+3` around the current page
-- Cache lives in `useRef` — cleared when filter/sort/search params change
+- Cache lives in `useRef` - cleared when filter/sort/search params change
 - Does NOT survive full page navigation (component unmount)
 
 ### Current state (POC)
 
-- Uses `resolveListings()` from mock data — no real API call
+- Uses `resolveListings()` from mock data - no real API call
 - Replace with `fetch('/api/listings?' + params)` for production
 - See inline `TODO [INTEGRATION]` comments in the file
 
 ### Dependencies
 
-- `useSearchParams` — reads all URL params
+- `useSearchParams` - reads all URL params
 - `lib/mock/listing-map.ts` → replace with API call
 - `PAGE_SIZE = 12` constant (exported)
 
-> `lib/category-map.ts` (`CATEGORY_LABELS`, `SUBCATEGORY_LABELS`) is used **inside** the hook to build `loadingContext` — not exposed as a return field. Build your own breadcrumb from URL params + those maps if needed.
+> `lib/category-map.ts` (`CATEGORY_LABELS`, `SUBCATEGORY_LABELS`) is used **inside** the hook to build `loadingContext` - not exposed as a return field. Build your own breadcrumb from URL params + those maps if needed.
 
 ---
 
@@ -166,7 +166,7 @@ const isTablet  = useMediaQuery("(min-width: 640px) and (max-width: 1023px)");
 
 ### Why `skipHydration` pattern
 
-Starting as `false` matches the server render — no hydration mismatch. `useEffect` then sets the real value after mount. This is the only safe pattern for SSR + media query.
+Starting as `false` matches the server render - no hydration mismatch. `useEffect` then sets the real value after mount. This is the only safe pattern for SSR + media query.
 
 ### Usage
 
@@ -191,7 +191,7 @@ const { seconds, enabled, reset } = useResendTimer(60); // 60s default
 | Field | Type | Description |
 |---|---|---|
 | `seconds` | `number` | Seconds remaining in countdown |
-| `enabled` | `boolean` | `true` when countdown finishes — button can be clicked |
+| `enabled` | `boolean` | `true` when countdown finishes - button can be clicked |
 | `reset()` | `() => void` | Restarts the countdown (call after each resend) |
 
 ### Usage pattern
@@ -213,13 +213,13 @@ return (
 
 - Default duration: `30` seconds (constructor param)
 - Used in `/register/verify` OTP screen
-- No store dependency — purely local timer state
+- No store dependency - purely local timer state
 
 ---
 
 ## `useRecentSearches`
 
-**Purpose:** localStorage-backed hook for saving and reading recent search history. Separate from `useRecentSearchesStore` — this version reads/writes localStorage directly without Zustand.
+**Purpose:** localStorage-backed hook for saving and reading recent search history. Separate from `useRecentSearchesStore` - this version reads/writes localStorage directly without Zustand.
 
 ```ts
 const { recents, save, remove, clear } = useRecentSearches();

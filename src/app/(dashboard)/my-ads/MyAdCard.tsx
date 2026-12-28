@@ -7,8 +7,8 @@
  * action row (Edit, status action, Preview, Delete) filtered to only
  * the actions valid for the ad's current status.
  *
- * Real actions — setListingLifecycle.ts (pause/resume/renew/close/delete)
- * and bumpPost.ts — replace the ported-from mock store's synchronous
+ * Real actions - setListingLifecycle.ts (pause/resume/renew/close/delete)
+ * and bumpPost.ts - replace the ported-from mock store's synchronous
  * mutations. `onChanged` (router.refresh(), owned by the parent) re-fetches
  * real data after every successful action instead of a local store update.
  */
@@ -90,7 +90,7 @@ function daysUntil(ts: number): number {
   return Math.ceil((ts - Date.now()) / DAY_MS);
 }
 
-// Wraps Date.now() inside a module-level function — avoids the React
+// Wraps Date.now() inside a module-level function - avoids the React
 // compiler flagging a direct Date.now() call in the component body as an
 // impure render read (same pattern as LaRelativeDate.tsx's computeRelativeLabel).
 function cooldownRemainingMs(bumpedAt: number | null, cooldownMs: number): number {
@@ -107,7 +107,7 @@ function formatCooldownRemaining(ms: number): string {
 
 export interface MyAdCardProps {
   ad: MyAd;
-  /** Called after any action succeeds — parent re-fetches real data (router.refresh()). */
+  /** Called after any action succeeds - parent re-fetches real data (router.refresh()). */
   onChanged: () => void;
 }
 
@@ -354,7 +354,7 @@ export function MyAdCard({ ad, onChanged }: MyAdCardProps) {
                 ? "Actions unavailable while suspended"
                 : ad.status === "pending"
                 ? "Actions unavailable while awaiting approval"
-                : "Actions unavailable — this ad was rejected"}
+                : "Actions unavailable - this ad was rejected"}
             </span>
           )}
           {ad.status !== "blocked" && (

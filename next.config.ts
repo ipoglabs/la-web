@@ -9,13 +9,13 @@ import type { NextConfig } from "next";
  *   - Works even if the HTML is never parsed
  *
  * When SITE_INDEXABLE isn't "true" (pre-launch default), this header is also
- * added to every route site-wide — mirrors app/robots.ts and the `robots`
+ * added to every route site-wide - mirrors app/robots.ts and the `robots`
  * field on metadata in app/layout.tsx. Flip SITE_INDEXABLE=true to go live.
  *
- * noindex     — don't add to search index
- * nofollow    — don't follow links on these pages
- * noarchive   — don't cache / show a cached version
- * noimageindex — don't index images on these pages
+ * noindex     - don't add to search index
+ * nofollow    - don't follow links on these pages
+ * noarchive   - don't cache / show a cached version
+ * noimageindex - don't index images on these pages
  */
 const NOINDEX_HEADER = {
   key: "X-Robots-Tag",

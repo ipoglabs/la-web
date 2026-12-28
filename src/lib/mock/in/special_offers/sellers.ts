@@ -4,7 +4,7 @@ export const img     = (n: number) => `/img/img${((n - 1) % 9) + 1}.jpg`;
 export const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 export const hrsAgo  = (n: number) => new Date(Date.now() - n *  3_600_000).toISOString();
 
-// ─── Sellers pool — India special offers ─────────────────────────────────────
+// ─── Sellers pool - India special offers ─────────────────────────────────────
 export const SELLERS: Record<string, MockListingSeller> = {
   hdfcOffersDesk: {
     name: "HDFC Bank Offers Desk", role: "Banking Partner", location: "Nariman Point, Mumbai",

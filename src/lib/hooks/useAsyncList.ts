@@ -16,7 +16,7 @@ export function useAsyncList<T>(
 
   // Ref so the effect below only re-runs on `deps`/`tick`, not on every
   // render caused by an inline fetcher function identity changing. Assigned
-  // in its own effect (not during render) — it always runs before the effect
+  // in its own effect (not during render) - it always runs before the effect
   // further down, since effects commit in declaration order.
   const fetcherRef = useRef(fetcher);
   useEffect(() => {

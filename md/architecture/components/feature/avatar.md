@@ -1,8 +1,8 @@
 # Avatar & AvatarDropdown
 
 Two components that work together:
-- `Avatar` — displays a user image with initials fallback, status dot, and shape variant
-- `AvatarDropdown` — clickable avatar that opens a profile navigation menu (popover on desktop, drawer on mobile)
+- `Avatar` - displays a user image with initials fallback, status dot, and shape variant
+- `AvatarDropdown` - clickable avatar that opens a profile navigation menu (popover on desktop, drawer on mobile)
 
 **Files:**
 - `components/avatar/Avatar.tsx`
@@ -35,13 +35,13 @@ import { Avatar } from "@/components/avatar/Avatar";
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `src` | `string` | — | Image URL. Falls back to initials on load error. |
+| `src` | `string` | - | Image URL. Falls back to initials on load error. |
 | `alt` | `string` | `""` | Alt text for the image. |
 | `initials` | `string` | `"?"` | 1–2 characters shown when no image available. |
 | `size` | `"xs"` `"sm"` `"md"` `"lg"` `"xl"` | `"md"` | Visual size. |
 | `status` | `"online"` `"busy"` `"offline"` `"none"` | `"none"` | Status dot shown at bottom-right. |
 | `shape` | `"circle"` `"rounded"` | `"circle"` | `circle` = `rounded-full`, `rounded` = `rounded-xl`. |
-| `className` | `string` | — | Extra classes on the root element. |
+| `className` | `string` | - | Extra classes on the root element. |
 
 ### Size reference
 
@@ -93,9 +93,9 @@ import { AvatarDropdown } from "@/components/avatar/AvatarDropdown";
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `name` | `string` | required | User's display name shown in the menu header. |
-| `subtitle` | `string` | `"Member"` | Secondary line — role, email, plan, etc. |
+| `subtitle` | `string` | `"Member"` | Secondary line - role, email, plan, etc. |
 | `initials` | `string` | `"?"` | Fallback for the avatar when no image. |
-| `src` | `string` | — | Avatar image URL. |
+| `src` | `string` | - | Avatar image URL. |
 
 ### Menu items
 
@@ -111,7 +111,7 @@ import { AvatarDropdown } from "@/components/avatar/AvatarDropdown";
 
 | Breakpoint | Behaviour |
 |---|---|
-| Mobile (`< sm`) | Vaul Drawer slides up from bottom — native feel on touch devices |
+| Mobile (`< sm`) | Vaul Drawer slides up from bottom - native feel on touch devices |
 | Desktop (`≥ sm`) | Floating popover card (`w-56`) positioned below the avatar, closes on outside click |
 
 The component detects breakpoint via `window.matchMedia("(min-width: 640px)")` on mount and updates on resize.

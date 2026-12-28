@@ -1,5 +1,5 @@
 /**
- * LaEmpty — Classifieds empty state block
+ * LaEmpty - Classifieds empty state block
  *
  * Use whenever a category, search result, or list has no content yet.
  *
@@ -35,7 +35,7 @@
  *   />
  *
  * ─────────────────────────────────────────────────────────────
- * INTENT — changes the icon background tint
+ * INTENT - changes the icon background tint
  * ─────────────────────────────────────────────────────────────
  *   "default" | "blue" | "amber" | "rose" | "green" | "purple"
  *
@@ -47,7 +47,7 @@
  * ─────────────────────────────────────────────────────────────
  * PROPS REFERENCE
  * ─────────────────────────────────────────────────────────────
- *   icon              LucideIcon              Lucide icon component (not JSX — pass the ref).
+ *   icon              LucideIcon              Lucide icon component (not JSX - pass the ref).
  *   category?         string                  Main category label (shown as badge).
  *   subcategory?      string                  Optional sub-category (appended to badge).
  *   title?            string                  Bold headline. Defaults to "Nothing here yet".

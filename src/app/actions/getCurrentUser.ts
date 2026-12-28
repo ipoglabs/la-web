@@ -33,12 +33,12 @@ export async function getCurrentUser(): Promise<ProfileUser | null> {
   if (!userId) return null;
 
   // Per-device revocation check (Devices list in account-settings) needs a
-  // DB round-trip, so this is no longer JWT-only — see lib/userSession.ts.
+  // DB round-trip, so this is no longer JWT-only - see lib/userSession.ts.
   if (await isSessionRevoked(payload.sid, userId)) return null;
 
   await connectDB();
 
-  // ONE query — fetch full doc and check status in the same round-trip
+  // ONE query - fetch full doc and check status in the same round-trip
   const user: any = await User.findById(userId)
     .select(
       "userId username fullName dateOfBirth gender nationality residency email isEmailVerified primaryNumber isPrimaryNumberVerified secondaryNumber1 secondaryNumber2 publicRole roleTitle roleDescription roles roleSpecialties customRole intent image marketingOptIn locality address savedLocations recentSearches isDeleted isSuspended accountStatus createdAt"

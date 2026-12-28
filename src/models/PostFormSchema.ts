@@ -2,7 +2,7 @@
  * models/PostFormSchema.ts
  *
  * DB-driven post-ad form definitions. One document per
- * (category, subcategory, country) — e.g. ("Property", "To Rent", "IN").
+ * (category, subcategory, country) - e.g. ("Property", "To Rent", "IN").
  * Served by app/api/post-form-schema/route.ts and rendered by
  * app/(main)/post/details/DynamicPostForm.tsx. Seed/refresh with
  * scripts/seed-post-form-schemas.ts. Shape: posting/form-schema/types.ts.

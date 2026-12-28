@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * AddPhoneEditor — 2-stage OTP flow for adding OR editing a phone number in
+ * AddPhoneEditor - 2-stage OTP flow for adding OR editing a phone number in
  * Contact Information on /profile.
  *
  * Stage 1 "enter-phone": country + number entry (PhoneNumberInput, scoped to
@@ -11,15 +11,15 @@
  * Pass `initialValue` (the current stored number) to switch this into edit
  * mode: stage 1 prefills with that number, and if the user saves without
  * changing it, no OTP is required (it's already verified). Any different
- * number — new or edited — must always pass OTP before onVerified fires.
+ * number - new or edited - must always pass OTP before onVerified fires.
  *
- * On success: calls onVerified(fullNumber) — the parent applies the number
+ * On success: calls onVerified(fullNumber) - the parent applies the number
  * (append for add, replace for edit) and closes this dialog. Cancel/close at
  * either stage discards everything; nothing is saved until verification
  * succeeds.
  *
  * Send/verify goes through the real sendOtp/verifyOtp server actions
- * (channel: "phone") — DB-backed via the Otp collection, same as email OTP.
+ * (channel: "phone") - DB-backed via the Otp collection, same as email OTP.
  * No SMS provider is wired up yet (see otpService.ts), so instead of a real
  * text message the code is shown via toast/on-screen until one is added.
  */
@@ -38,16 +38,16 @@ import { checkPhoneAvailable } from "@/app/actions/profile/checkPhoneAvailable";
 import { cn } from "@/lib/utils";
 import { LaResponsiveEditor, LaSkeleton } from "@/components/la";
 
-// Countries shown in the picker — same 3 active markets as everywhere else
+// Countries shown in the picker - same 3 active markets as everywhere else
 export const ALLOWED_COUNTRIES = ["SG", "IN", "GB"];
 const MIN_DIGITS = 5;
 
 /**
- * `isoCode` is the app-wide active market (useCountry() — cookie/geo-IP
+ * `isoCode` is the app-wide active market (useCountry() - cookie/geo-IP
  * resolved by the country gate, see proxy.ts) and takes priority since it's
  * always resolved for a logged-in session. `hint` (residence.country, a
  * free-text address field) is a fallback for when it's more specific than
- * the market — e.g. it's often just plain empty since address is optional.
+ * the market - e.g. it's often just plain empty since address is optional.
  */
 function defaultCountryFor(isoCode: string | undefined, hint: string | undefined): Country {
   const isoMatch = COUNTRIES.find((c) => c.code === (isoCode ?? "").toUpperCase());
@@ -90,11 +90,11 @@ export function AddPhoneEditor({
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Full formatted numbers already on the account — used for duplicate check */
+  /** Full formatted numbers already on the account - used for duplicate check */
   existingNumbers: string[];
-  /** Residence country name (e.g. "India") — used to preselect the dial code */
+  /** Residence country name (e.g. "India") - used to preselect the dial code */
   defaultCountryHint?: string;
-  /** Present when editing an existing number — prefills stage 1 with it, and
+  /** Present when editing an existing number - prefills stage 1 with it, and
    *  OTP is skipped only if the user saves without changing it. */
   initialValue?: string;
   onVerified: (fullNumber: string) => void;
@@ -142,10 +142,10 @@ export function AddPhoneEditor({
       return;
     }
     if (!isValidPhone(digits, MIN_DIGITS)) {
-      setPhoneError(`That number's too short — enter at least ${MIN_DIGITS} digits.`);
+      setPhoneError(`That number's too short - enter at least ${MIN_DIGITS} digits.`);
       return;
     }
-    // Compare normalized digits (not raw formatted strings) — stored numbers
+    // Compare normalized digits (not raw formatted strings) - stored numbers
     // and freshly-typed numbers can have different spacing for the same value.
     const isDuplicate = existingNumbers.some(
       (n) => normalizePhoneDigits(n) === normalizePhoneDigits(fullNumber)
@@ -154,7 +154,7 @@ export function AddPhoneEditor({
       setPhoneError("That number's already on your account.");
       return;
     }
-    // Editing but the number didn't actually change — it's already verified.
+    // Editing but the number didn't actually change - it's already verified.
     if (isEditing && normalizePhoneDigits(fullNumber) === normalizePhoneDigits(initialValue ?? "")) {
       onOpenChange(false);
       return;
@@ -278,7 +278,7 @@ export function AddPhoneEditor({
               <p className="text-center text-sm text-slate-500">Checking your code&hellip;</p>
             </div>
           ) : otpError ? (
-            <p className="text-center text-sm font-medium text-red-600">That code didn&apos;t match — give it another try.</p>
+            <p className="text-center text-sm font-medium text-red-600">That code didn&apos;t match - give it another try.</p>
           ) : devCode ? (
             <p className="text-center text-sm text-slate-500">
               Demo code (no SMS provider yet): <span className="font-bold tracking-widest text-slate-700">{devCode}</span>

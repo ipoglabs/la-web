@@ -100,7 +100,7 @@ function StepCategory({
     <>
       <div className="flex-1 overflow-y-auto pb-2 bg-slate-100">
 
-        {/* ── Phase A: no selection yet — icon card grid ── */}
+        {/* ── Phase A: no selection yet - icon card grid ── */}
         {!mainCategory && (
           <div className="flex flex-col items-center px-3 pt-3 pb-2 gap-3">
             <p className="text-base font-semibold text-slate-700 text-center self-center">Select a category</p>
@@ -119,7 +119,7 @@ function StepCategory({
                     }}
                     className="relative bg-white rounded-2xl border border-slate-300 px-2 pt-3 pb-2.5 flex flex-col items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-1 active:scale-[0.97] transition-transform"
                   >
-                    {/* Tiny arrow — top right */}
+                    {/* Tiny arrow - top right */}
                     <ChevronRight className="absolute top-2 right-2 w-3 h-3 text-slate-400" />
 
                     {/* Coloured circle + icon */}
@@ -150,11 +150,11 @@ function StepCategory({
           </div>
         )}
 
-        {/* ── Phase B: category chosen — strip + sub-category ── */}
+        {/* ── Phase B: category chosen - strip + sub-category ── */}
         {mainCategory && (
           <div className="flex flex-col pt-5 gap-6">
 
-            {/* Selected category chip — tap to go back */}
+            {/* Selected category chip - tap to go back */}
             <div className="px-5 flex justify-center">
               <LaButton
                 intent="ghost"
@@ -167,7 +167,7 @@ function StepCategory({
               </LaButton>
             </div>
 
-            {/* Sub-category — default size, centre aligned */}
+            {/* Sub-category - default size, centre aligned */}
             <div className="flex flex-col gap-3 px-5">
               <p className="text-base font-semibold text-slate-700 text-center">
                 Which type of {mainCategory.label}?
@@ -197,7 +197,7 @@ function StepCategory({
 
       </div>
 
-      {/* Footer — Next enables only when both are selected */}
+      {/* Footer - Next enables only when both are selected */}
       <div
         className={cn(
           "shrink-0 border-t border-slate-200 bg-slate-50 px-5 pt-3.5 pb-6",
@@ -240,7 +240,7 @@ function DynamicFilterRow({ filter, value, onChange }: DynamicFilterRowProps) {
 
 interface StepFiltersProps {
   subCategory: SubCategory;
-  /** The market's listing filters (resolveFilters) — what the listings page offers */
+  /** The market's listing filters (resolveFilters) - what the listings page offers */
   filters: ListingFilterConfig[];
   keywords: string[];
   locationValue: LocationValue | null;
@@ -482,7 +482,7 @@ function StepDone({
 
         </div>
 
-        {/* Notify card — compact, label only */}
+        {/* Notify card - compact, label only */}
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white divide-y divide-slate-100">
           {/* Hint row */}
           <div className="px-4 pt-3 pb-1">
@@ -565,13 +565,13 @@ export default function CreateAlertJourney({
   onComplete,
   layout = "default",
 }: CreateAlertJourneyProps) {
-  // TODO [INTEGRATION]: Auth guard — if user is not logged in, redirect to login
+  // TODO [INTEGRATION]: Auth guard - if user is not logged in, redirect to login
   // before opening this journey. Check session on mount and abort if unauthenticated.
 
   // Max-alerts limit (5/user) is enforced server-side in actions/createAlert.ts;
   // useSubmitAlert.ts surfaces the "limit_reached" error with a link to /my-alerts.
 
-  // TODO [INTEGRATION]: Duplicate alert detection — after Step 1 (category +
+  // TODO [INTEGRATION]: Duplicate alert detection - after Step 1 (category +
   // subcategory selected), check GET /api/alerts?cat=X&sub=Y to warn the user if
   // they already have an identical or overlapping alert.
   const [step, setStep]                     = useState(1);
@@ -584,7 +584,7 @@ export default function CreateAlertJourney({
   const [isSubmitting, setIsSubmitting]     = useState(false);
   // Optimistically assume both channels are available until the real
   // verification status loads, to avoid a disabled-then-enabled flicker for
-  // the common case (verified users) — only ever gets stricter, never looser.
+  // the common case (verified users) - only ever gets stricter, never looser.
   const [notifyAvailability, setNotifyAvailability] = useState<NotifyChannelAvailability>({
     emailAvailable: true,
     whatsappAvailable: true,
@@ -650,12 +650,12 @@ export default function CreateAlertJourney({
     setIsSubmitting(true);
     try {
       // onSubmit is wired to createAlert (actions/createAlert.ts) at every
-      // render site via useSubmitAlert() — see components/create-alert/
+      // render site via useSubmitAlert() - see components/create-alert/
       // useSubmitAlert.ts, which also shows the success/error toast.
       await onSubmit?.(payload);
       setStep(3);
     } catch {
-      // Error toast already shown by useSubmitAlert before it re-threw —
+      // Error toast already shown by useSubmitAlert before it re-threw -
       // just stay on this step so the user can retry.
       return;
     } finally {
@@ -692,7 +692,7 @@ export default function CreateAlertJourney({
       {/* Progress bar */}
       {step < 3 && <ProgressBar step={step} />}
 
-      {/* Step 1 — combined category + sub-category */}
+      {/* Step 1 - combined category + sub-category */}
       {step === 1 && (
         <StepCategory
           mainCategory={mainCategory}
@@ -705,7 +705,7 @@ export default function CreateAlertJourney({
         />
       )}
 
-      {/* Step 2 — filters */}
+      {/* Step 2 - filters */}
       {step === 2 && subCategory && (
         <StepFilters
           subCategory={subCategory}
@@ -723,7 +723,7 @@ export default function CreateAlertJourney({
         />
       )}
 
-      {/* Step 3 — confirmation */}
+      {/* Step 3 - confirmation */}
       {step === 3 && mainCategory && subCategory && (
         <StepDone
           mainCategory={mainCategory}

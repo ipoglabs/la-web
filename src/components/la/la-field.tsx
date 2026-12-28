@@ -1,15 +1,15 @@
 /**
- * LaField — la design system field wrapper
+ * LaField - la design system field wrapper
  * Extends: components/ui/field
  *
  * Unified label + input + hint + error in one component.
  * Wires htmlFor → input id automatically via `name` prop.
  *
  * Adds:
- *   - `label`    — field label text
- *   - `hint`     — helper text below input
- *   - `error`    — error message (shown red, overrides hint)
- *   - `required` — appends * to label
+ *   - `label`    - field label text
+ *   - `hint`     - helper text below input
+ *   - `error`    - error message (shown red, overrides hint)
+ *   - `required` - appends * to label
  */
 import * as React from "react";
 import {

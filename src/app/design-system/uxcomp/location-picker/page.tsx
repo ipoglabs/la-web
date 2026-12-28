@@ -50,9 +50,9 @@ function CountryGatedCase() {
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm font-medium text-slate-700">Use Case 1 — Country-gated (no scope set)</p>
+      <p className="text-sm font-medium text-slate-700">Use Case 1 - Country-gated (no scope set)</p>
       <p className="text-xs text-slate-400 -mt-1">
-        No <code className="bg-slate-100 px-0.5 rounded">countryScope</code> configured —
+        No <code className="bg-slate-100 px-0.5 rounded">countryScope</code> configured -
         prompt user to pick a country first. LocationPicker only activates after selection.
       </p>
 
@@ -114,17 +114,17 @@ function LinkTriggerCase() {
   const [val, setVal] = React.useState<LocationValue | null>(null);
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm font-medium text-slate-700">Use Case 7 — Link Trigger</p>
+      <p className="text-sm font-medium text-slate-700">Use Case 7 - Link Trigger</p>
       <p className="text-xs text-slate-400 -mt-1">
-        <code className="bg-slate-100 px-0.5 rounded">trigger=&quot;link&quot;</code> — renders as a plain{" "}
+        <code className="bg-slate-100 px-0.5 rounded">trigger=&quot;link&quot;</code> - renders as a plain{" "}
         <code className="bg-slate-100 px-0.5 rounded">&lt;a&gt;</code> tag with no default styles.
         Use <code className="bg-slate-100 px-0.5 rounded">triggerClassName</code> to style it for any context.
       </p>
 
       <div className="flex flex-col gap-3">
-        {/* Form row — label + link on same line */}
+        {/* Form row - label + link on same line */}
         <div className="rounded-2xl border border-slate-200 bg-white px-5 py-4 flex flex-col gap-3">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Light bg — form row</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Light bg - form row</p>
           <div className="flex items-center justify-between">
             <span className="text-sm text-slate-500">Location</span>
             <LocationPicker
@@ -150,7 +150,7 @@ function LinkTriggerCase() {
 
         {/* Dark bg */}
         <div className="rounded-2xl bg-slate-800 px-5 py-4 flex flex-col gap-1.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Dark bg — muted white</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Dark bg - muted white</p>
           <LocationPicker
             countryScope={["IN"]}
             trigger="link"
@@ -182,7 +182,7 @@ export default function Page() {
 
       {/* Design Pattern note */}
       <div className="mb-10 rounded-2xl border border-blue-100 bg-blue-50 px-5 py-4 flex flex-col gap-1.5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-blue-400">Design Pattern — Country first</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-blue-400">Design Pattern - Country first</p>
         <p className="text-sm text-slate-700 leading-relaxed">
           Since <code className="bg-white/70 px-1 rounded text-xs">LocationPicker</code> is country-scoped, always
           resolve the country <em>before</em> mounting the picker. Without a{" "}
@@ -198,35 +198,35 @@ export default function Page() {
         <CountryGatedCase />
 
         <LocationCase
-          label="Use Case 2 — UK scope, empty start"
+          label="Use Case 2 - UK scope, empty start"
           hint="Pill shows country name until user picks a location. GPS + radius in km."
           countryScope={["UK"]}
         />
 
         <LocationCase
-          label="Use Case 3 — Singapore scope, prefilled"
-          hint="defaultValue pre-seeds a location on mount. Demonstrates an edit flow — user can adjust or clear."
+          label="Use Case 3 - Singapore scope, prefilled"
+          hint="defaultValue pre-seeds a location on mount. Demonstrates an edit flow - user can adjust or clear."
           countryScope={["SG"]}
           defaultValue={{ label: "Orchard Road", sublabel: "Central, Singapore", lat: 1.3047, lng: 103.8318, radius: 1, unit: "km" }}
         />
 
         <LocationCase
-          label="Use Case 4 — UK scope, radius in miles"
-          hint='radiusUnit="mi" — radius pills and output unit both switch to miles.'
+          label="Use Case 4 - UK scope, radius in miles"
+          hint='radiusUnit="mi" - radius pills and output unit both switch to miles.'
           countryScope={["UK"]}
           radiusUnit="mi"
         />
 
         <LocationCase
-          label="Use Case 5 — Google Places mock (SG)"
-          hint='searchProvider="google" — simulates API with 300ms latency. Try "sin", "orchard".'
+          label="Use Case 5 - Google Places mock (SG)"
+          hint='searchProvider="google" - simulates API with 300ms latency. Try "sin", "orchard".'
           countryScope={["SG"]}
           searchProvider="google"
         />
 
         <LocationCase
-          label="Use Case 6 — Disabled"
-          hint="disabled=true — crosshair and pill are non-interactive."
+          label="Use Case 6 - Disabled"
+          hint="disabled=true - crosshair and pill are non-interactive."
           countryScope={["UK"]}
           defaultValue={{ label: "London", sublabel: "Greater London, UK", radius: 2, unit: "km" }}
           disabled
@@ -248,7 +248,7 @@ import { OverlayCountrySelect } from "@/components/overlay-country-select";`}</p
         </div>
 
         <div className="flex flex-col gap-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Recommended — Country-gated pattern</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Recommended - Country-gated pattern</p>
           <pre className="rounded-xl bg-slate-900 px-4 py-3 text-xs text-slate-100 overflow-x-auto">{`const [countryCode, setCountryCode] = useState<string | null>(null);
 const [showPicker, setShowPicker] = useState(false);
 const [location, setLocation] = useState<LocationValue | null>(null);
@@ -272,19 +272,19 @@ const scope = countryCode === "GB" ? "UK" : countryCode;
 
         <div className="flex flex-col gap-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Quick Usage</p>
-          <pre className="rounded-xl bg-slate-900 px-4 py-3 text-xs text-slate-100 overflow-x-auto">{`// Uncontrolled — UK scope, GPS + search + radius (km)
+          <pre className="rounded-xl bg-slate-900 px-4 py-3 text-xs text-slate-100 overflow-x-auto">{`// Uncontrolled - UK scope, GPS + search + radius (km)
 <LocationPicker countryScope={["UK"]} onChange={setLocation} />
 
 // Miles unit
 <LocationPicker countryScope={["UK"]} radiusUnit="mi" onChange={setLocation} />
 
-// Controlled — Singapore, pre-filled
+// Controlled - Singapore, pre-filled
 <LocationPicker countryScope={["SG"]} value={location} onChange={setLocation} />
 
 // No radius
 <LocationPicker countryScope={["IN"]} showRadius={false} onChange={setLocation} />
 
-// Link trigger — plain <a> tag, style freely via triggerClassName
+// Link trigger - plain <a> tag, style freely via triggerClassName
 <LocationPicker
   countryScope={["UK"]}
   trigger="link"
@@ -319,18 +319,18 @@ const scope = countryCode === "GB" ? "UK" : countryCode;
               </thead>
               <tbody className="text-slate-700">
                 {[
-                  ["value", "LocationValue | null", "—", "Controlled value"],
+                  ["value", "LocationValue | null", "-", "Controlled value"],
                   ["defaultValue", "LocationValue | null", "null", "Uncontrolled initial value"],
-                  ["onChange", "(v) => void", "—", "Fires on every pick"],
-                  ["countryScope", "string[]", "—", 'Filter to country codes e.g. ["UK","SG","IN"]'],
+                  ["onChange", "(v) => void", "-", "Fires on every pick"],
+                  ["countryScope", "string[]", "-", 'Filter to country codes e.g. ["UK","SG","IN"]'],
                   ["showRadius", "boolean", "true", "Show radius pills at bottom of panel"],
                   ["radiusUnit", '"km" | "mi"', '"km"', "Unit on radius pills and in output"],
                   ["searchProvider", '"none" | "google"', '"none"', "Static list or Google Places (proxy-ready)"],
                   ["placeholder", "string", '"Search location..."', "Search input placeholder"],
                   ["disabled", "boolean", "false", "Disables GPS button and pill"],
-                  ["className", "string", "—", "Outer wrapper styles"],
-                  ["trigger", '"pill" | "link"', '"pill"', "Trigger variant — pill (glass split-pill) or link (plain <a>)"],
-                  ["triggerClassName", "string", "—", "Classes on the <a> when trigger=\"link\". No default styles"],
+                  ["className", "string", "-", "Outer wrapper styles"],
+                  ["trigger", '"pill" | "link"', '"pill"', "Trigger variant - pill (glass split-pill) or link (plain <a>)"],
+                  ["triggerClassName", "string", "-", "Classes on the <a> when trigger=\"link\". No default styles"],
                 ].map(([prop, type, def, desc]) => (
                   <tr key={prop} className="border-b border-slate-100">
                     <td className="py-2 pr-4 font-mono text-slate-800">{prop}</td>

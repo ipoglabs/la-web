@@ -17,9 +17,9 @@ interface Props {
   /**
    * Controls how the email is displayed in the verify-otp stage.
    *
-   * - `"local-first"` (Option A): `j***@gmail.com`      — first char only + domain
-   * - `"partial"`     (Option B): `jo***ne@gmail.com`    — first 2 + last 1 of local part
-   * - `"full"`        (Option C): `johndoe@gmail.com`    — unmasked (default)
+   * - `"local-first"` (Option A): `j***@gmail.com`      - first char only + domain
+   * - `"partial"`     (Option B): `jo***ne@gmail.com`    - first 2 + last 1 of local part
+   * - `"full"`        (Option C): `johndoe@gmail.com`    - unmasked (default)
    *
    * @default "full"
    */
@@ -33,17 +33,17 @@ interface Props {
  * Supports a single email address only.
  *
  * ## API integration points
- * 1. `handleSend`        — call your "send OTP" endpoint here
- * 2. `handleOtpComplete` — call your "verify OTP" endpoint here
+ * 1. `handleSend`        - call your "send OTP" endpoint here
+ * 2. `handleOtpComplete` - call your "verify OTP" endpoint here
  *
  * @example
- * // Default — full email shown, no masking
+ * // Default - full email shown, no masking
  * <EmailOtpCard />
  *
- * // Option A — j***@gmail.com
+ * // Option A - j***@gmail.com
  * <EmailOtpCard maskMode="local-first" />
  *
- * // Option B — jo***ne@gmail.com
+ * // Option B - jo***ne@gmail.com
  * <EmailOtpCard maskMode="partial" />
  */
 export function EmailOtpCard({ maskMode = "full" }: Props) {
@@ -68,7 +68,7 @@ export function EmailOtpCard({ maskMode = "full" }: Props) {
     const trimmed = email.trim();
     if (!trimmed) { setEmailError("Please enter your email address."); return; }
     if (!EMAIL_REGEX.test(trimmed)) { setEmailError("Please enter a valid email address."); return; }
-    setEmail(trimmed); // normalise — strip any accidental surrounding whitespace
+    setEmail(trimmed); // normalise - strip any accidental surrounding whitespace
     setEmailError("");
     setStage("verify-otp"); // TODO: [API] call send-OTP endpoint before advancing
   }

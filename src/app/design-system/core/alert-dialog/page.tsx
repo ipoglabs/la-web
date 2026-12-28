@@ -22,7 +22,7 @@ export default function AlertDialogPage() {
         <LaText type="small" as="p" className="text-sm text-slate-500">
           Confirmation dialog for destructive or hard-to-reverse actions.
           Action/Cancel render as LaButton, so intent follows the same rules
-          as everywhere else — danger for destructive, primary/outline for
+          as everywhere else - danger for destructive, primary/outline for
           neutral confirmations.
         </LaText>
 

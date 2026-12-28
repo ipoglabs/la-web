@@ -3,14 +3,14 @@
 /**
  * use-popular-searches.ts
  *
- * Reads the nightly-materialized "Popular Searches" list for a location —
+ * Reads the nightly-materialized "Popular Searches" list for a location -
  * GET /api/search/popular?country=&city= (see app/api/search/popular/route.ts).
  * Pure read, no client-side aggregation. Used by:
- *   - app/page.tsx           — landing page "Popular Searches" section
- *   - LaSearchBar.tsx        — dropdown fallback when the visitor has no
+ *   - app/page.tsx           - landing page "Popular Searches" section
+ *   - LaSearchBar.tsx        - dropdown fallback when the visitor has no
  *                              recents of their own (Section 4.6, Q4)
  *
- * country is required — the hook no-ops (returns []) until one is passed,
+ * country is required - the hook no-ops (returns []) until one is passed,
  * so callers without a resolved country (e.g. the design-system demo page)
  * degrade to an empty list instead of fetching.
  */

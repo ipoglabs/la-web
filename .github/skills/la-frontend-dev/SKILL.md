@@ -4,14 +4,14 @@ description: "Use when building UI in LokalAds poc-next: creating components, st
 argument-hint: "What you are building or the question you have (e.g. 'New card component', 'How to style this', 'Where does this component live')"
 ---
 
-# LokalAds — Frontend Developer Guide
+# LokalAds - Frontend Developer Guide
 
 > For: Any dev working on the UI layer.
 > Also used by Copilot to enforce conventions during every coding session.
 
 ---
 
-## The 3-Layer Component System — Understand This First
+## The 3-Layer Component System - Understand This First
 
 ```
 Layer 1  →  src/components/la/          LokalAds Design System Primitives
@@ -19,7 +19,7 @@ Layer 2  →  src/components/la-blocks/   Product Page Sections + Blocks
 Layer 3  →  src/components/ui/          Raw shadcn/Radix wrappers (DO NOT use directly in pages)
 ```
 
-### The Import Rule — Non-Negotiable (with a carved-out icon/Radix exception)
+### The Import Rule - Non-Negotiable (with a carved-out icon/Radix exception)
 
 ```
 Pages + feature components  →  import from @/components/la/  or  @/components/la-blocks/
@@ -27,7 +27,7 @@ Never import vaul or shadcn-styled primitives directly in a page or feature comp
 Always wrap in components/ui/ first if a new styled primitive is needed
 
 Exception: lucide-react icons and bare @radix-ui/* primitives may be imported
-directly — they ship unstyled, so there's nothing to wrap until classes are applied.
+directly - they ship unstyled, so there's nothing to wrap until classes are applied.
 Still move to components/ui/ once the same pattern is reused in 2+ places.
 ```
 
@@ -37,33 +37,33 @@ Still move to components/ui/ once the same pattern is reused in 2+ places.
 |---|---|
 | A button, text, badge, chip, field, input | `@/components/la` |
 | A header, footer, listing card, category grid | `@/components/la-blocks` |
-| A dialog, sheet, drawer, tabs | `@/components/ui` (wrapped — never import styled Radix/vaul directly) |
-| An icon | `lucide-react` directly is fine — no wrapping needed |
-| Something that doesn't exist in `la/` | **STOP — tell the owner. Do not invent a one-off.** |
+| A dialog, sheet, drawer, tabs | `@/components/ui` (wrapped - never import styled Radix/vaul directly) |
+| An icon | `lucide-react` directly is fine - no wrapping needed |
+| Something that doesn't exist in `la/` | **STOP - tell the owner. Do not invent a one-off.** |
 
 ---
 
-## Tailwind v4 — Key Differences from v3
+## Tailwind v4 - Key Differences from v3
 
 This project uses **Tailwind CSS v4**. It is CSS-first. There is no `tailwind.config.js`.
 
 **What changed:**
-- No `tailwind.config.js` — configuration lives in `src/app/globals.css` via `@theme`
-- No `theme.extend` — add custom tokens directly in CSS vars
+- No `tailwind.config.js` - configuration lives in `src/app/globals.css` via `@theme`
+- No `theme.extend` - add custom tokens directly in CSS vars
 - Arbitrary values still work: `w-[320px]`, `text-[15px]`
 - All design tokens (colors, radius, fonts) are CSS variables
 
 **What stays the same:**
 - All utility classes work as expected: `flex`, `gap-4`, `text-slate-700`, etc.
-- `cn()` from `@/lib/utils` for conditional classes — always use this, never string concat
+- `cn()` from `@/lib/utils` for conditional classes - always use this, never string concat
 
 **In practice:** You write Tailwind exactly as before. The only difference is you never touch `tailwind.config.js` because it doesn't exist.
 
 ---
 
-## Color System — Use These, Only These
+## Color System - Use These, Only These
 
-### Structural (CSS vars — for layout)
+### Structural (CSS vars - for layout)
 ```
 bg-background      text-foreground
 bg-card            text-card-foreground
@@ -71,12 +71,12 @@ bg-muted           text-muted-foreground
 border-border
 ```
 
-### Content (slate scale — for component detail)
+### Content (slate scale - for component detail)
 ```
 text-slate-900    headings, primary labels
 text-slate-700    body text, secondary labels     ← minimum for readable text
 text-slate-500    placeholder, hint text          ← minimum for hint/placeholder
-text-slate-400    decorative only — NEVER for readable text
+text-slate-400    decorative only - NEVER for readable text
 bg-slate-50       subtle backgrounds
 bg-slate-100      code blocks, chip backgrounds
 border-slate-200  dividers
@@ -94,13 +94,13 @@ blue-*     action / CTA / links
 
 ---
 
-## Accessibility — Hard Rules (Low-Vision Owner — These Override Everything)
+## Accessibility - Hard Rules (Low-Vision Owner - These Override Everything)
 
 ```
-✗  text-xs, text-[10px], text-[11px], text-[12px]  — BANNED everywhere
+✗  text-xs, text-[10px], text-[11px], text-[12px]  - BANNED everywhere
 ✓  text-sm (14px) is the absolute minimum
 
-✗  text-slate-300, text-slate-400 for readable text  — BANNED
+✗  text-slate-300, text-slate-400 for readable text  - BANNED
 ✓  text-slate-700 minimum for text on white
 
 ✗  border-slate-100 as only visual boundary
@@ -112,11 +112,11 @@ blue-*     action / CTA / links
 ✓  Every image: meaningful alt text (not empty unless decorative)
 ```
 
-If you are ever unsure — go larger, go darker, go bolder.
+If you are ever unsure - go larger, go darker, go bolder.
 
 ---
 
-## Typography — Two Fonts Only
+## Typography - Two Fonts Only
 
 ```
 font-sans      →  Inter Variable (body, labels, UI text)
@@ -129,7 +129,7 @@ No other font families. Ever.
 
 ## Co-location Rule
 
-**If a component is only used by one page — it lives next to that page, not in `components/`.**
+**If a component is only used by one page - it lives next to that page, not in `components/`.**
 
 ```
 app/(main)/listings/[listingId]/
@@ -149,20 +149,20 @@ components/
 ## TypeScript Conventions
 
 ```typescript
-// Types from canonical sources — never redefine locally what's already in types/
+// Types from canonical sources - never redefine locally what's already in types/
 import type { Listing, ListingStatus, Seller } from "@/types/listing";
 
-// Component props — always explicit interfaces
+// Component props - always explicit interfaces
 interface MyComponentProps {
   title: string;
   status?: ListingStatus;   // use canonical type, not "active" | "closed"
 }
 
-// Avoid `any` — if you must cast, use `unknown` first then narrow
-// Avoid non-null assertion (!) unless you are certain — document why
+// Avoid `any` - if you must cast, use `unknown` first then narrow
+// Avoid non-null assertion (!) unless you are certain - document why
 
-// Server Components — async functions, can await
-// Client Components — must have "use client" at top, cannot be async
+// Server Components - async functions, can await
+// Client Components - must have "use client" at top, cannot be async
 ```
 
 ---
@@ -192,7 +192,7 @@ If it's not demoed, it doesn't officially exist for future contributors.
 
 ## Form Handling
 
-Forms in this codebase submit via `fetch()` to `/api/` routes. **Server Actions are not used for data mutations** — all writes go through API routes (auth, rate limiting, and validation live there).
+Forms in this codebase submit via `fetch()` to `/api/` routes. **Server Actions are not used for data mutations** - all writes go through API routes (auth, rate limiting, and validation live there).
 
 ### Basic controlled form pattern
 ```tsx
@@ -241,15 +241,15 @@ export function ContactForm() {
 }
 ```
 
-### Error display — always via `LaField`
+### Error display - always via `LaField`
 ```tsx
-// Pass error string to LaField — it renders below the input in rose-600
+// Pass error string to LaField - it renders below the input in rose-600
 <LaField label="Email" error={errors.email}>
   <LaInput type="email" value={email} onChange={...} />
 </LaField>
 ```
 
-### `src/lib/validation.ts` — use these utilities
+### `src/lib/validation.ts` - use these utilities
 ```typescript
 import { isValidEmail, isValidPhone, normalizePhoneDigits } from "@/lib/validation";
 
@@ -259,34 +259,34 @@ normalizePhoneDigits("+44 770") // → "44770" (strips spaces, +, dashes)
 ```
 
 **Rules:**
-- Client-side validation is for UX only — always re-validate in the API route
-- Never put form submission logic in a Server Component — forms must be client components
+- Client-side validation is for UX only - always re-validate in the API route
+- Never put form submission logic in a Server Component - forms must be client components
 - Multi-step forms: use `useState` for step tracking, Zustand only if data must persist across page navigations
 
 ---
 
-## Images — `next/image` Rules
+## Images - `next/image` Rules
 
 Always use `<Image>` from `next/image`. Never use `<img>` directly.
 
 ```tsx
 import Image from "next/image";
 
-// Above-fold hero image — add priority to prevent LCP penalty
+// Above-fold hero image - add priority to prevent LCP penalty
 <Image
   src={listing.images[0].src}
-  alt={listing.title}             // always meaningful — never empty for content images
-  priority                        // preloads — use ONLY on the first visible image per page
+  alt={listing.title}             // always meaningful - never empty for content images
+  priority                        // preloads - use ONLY on the first visible image per page
   fill                            // use inside a positioned container with explicit aspect ratio
-  sizes="(max-width: 768px) 100vw, 60vw"  // always include — prevents oversized downloads
+  sizes="(max-width: 768px) 100vw, 60vw"  // always include - prevents oversized downloads
 />
 
-// Container for fill images — always set aspect ratio to prevent CLS
+// Container for fill images - always set aspect ratio to prevent CLS
 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
   <Image src={...} alt={...} fill sizes="..." />
 </div>
 
-// Below-fold thumbnail — no priority
+// Below-fold thumbnail - no priority
 <Image
   src={card.image}
   alt={card.title}
@@ -298,16 +298,16 @@ import Image from "next/image";
 
 **Rules:**
 - `priority` → only the first visible image per page (listing hero, listing card row 1)
-- `sizes` → always provide — without it Next.js downloads full-width images on mobile
+- `sizes` → always provide - without it Next.js downloads full-width images on mobile
 - `alt` → required and meaningful for all content images; `alt=""` only for purely decorative
 - Image containers → always set explicit dimensions or `aspect-*` class to prevent CLS
-- Cloudflare image URLs → pass directly as `src` — Next.js `<Image>` handles optimisation
+- Cloudflare image URLs → pass directly as `src` - Next.js `<Image>` handles optimisation
 
 ---
 
 ## Responsive Breakpoints
 
-Tailwind v4 default breakpoints — mobile-first (no prefix = all sizes):
+Tailwind v4 default breakpoints - mobile-first (no prefix = all sizes):
 
 | Prefix | Min-width | Typical target |
 |---|---|---|
@@ -319,10 +319,10 @@ Tailwind v4 default breakpoints — mobile-first (no prefix = all sizes):
 | `2xl:` | 1536px | Large desktop |
 
 ```tsx
-// Mobile-first pattern — start with mobile, add breakpoints for wider
+// Mobile-first pattern - start with mobile, add breakpoints for wider
 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
 
-// Text sizing — never go below text-sm
+// Text sizing - never go below text-sm
 <p className="text-sm md:text-base">
 
 // Stack → row on tablet+
@@ -333,13 +333,13 @@ Tailwind v4 default breakpoints — mobile-first (no prefix = all sizes):
 ```
 
 **Rules:**
-- Always design mobile-first — base styles for mobile, breakpoint prefixes for wider
+- Always design mobile-first - base styles for mobile, breakpoint prefixes for wider
 - Never use `max-*:` breakpoints unless absolutely necessary (they invert the pattern)
-- Use `md:` as the primary layout break — most filter panels and sidebars appear at `md:`
+- Use `md:` as the primary layout break - most filter panels and sidebars appear at `md:`
 
 ---
 
-## Quick Reference — Where Things Live
+## Quick Reference - Where Things Live
 
 ```
 src/components/la/              Design system primitives (LaButton, LaText, LaField…)
@@ -351,8 +351,8 @@ src/app/(about)/                About section pages
 src/app/(dashboard)/            User dashboard pages (chat, favourites, myads, profile)
 src/app/(resources)/            FAQ, support, tutorials
 src/app/(auth)/                 Login, register, signup
-src/app/design-system/          Living component reference — demo pages only
-src/app/snippets/               UX playground — self-contained feature demos
+src/app/design-system/          Living component reference - demo pages only
+src/app/snippets/               UX playground - self-contained feature demos
 src/lib/                        Utilities, hooks, stores, mock data, email engine
 src/config/                     App config (countries, categories, global settings)
 src/types/                      TypeScript types (listing.ts, auth.ts)
@@ -366,11 +366,11 @@ src/types/                      TypeScript types (listing.ts, auth.ts)
 
 ---
 
-## How This Skill Evolves — Self-Update Protocol
+## How This Skill Evolves - Self-Update Protocol
 
-> **This file is a living document. Copilot updates it automatically — no instruction from the owner needed.**
+> **This file is a living document. Copilot updates it automatically - no instruction from the owner needed.**
 
-### Triggers — update this file when any of these happen
+### Triggers - update this file when any of these happen
 - A new component pattern or styling convention is established during a coding session
 - An existing rule is found to be wrong, incomplete, or superseded
 - A new `la/` primitive or `la-blocks/` component is added to the design system
@@ -381,12 +381,12 @@ src/types/                      TypeScript types (listing.ts, auth.ts)
 - A new reusable pattern emerges from a feature build (form, image, layout, etc.)
 
 ### How to update
-1. Edit the relevant section directly — keep it concise
-2. Replace outdated patterns — never leave contradictions
-3. Add a `> Updated: YYYY-MM-DD — [what changed and why]` note at the top of the changed section
+1. Edit the relevant section directly - keep it concise
+2. Replace outdated patterns - never leave contradictions
+3. Add a `> Updated: YYYY-MM-DD - [what changed and why]` note at the top of the changed section
 4. If a new section is needed, add it before this one
 
 ### What NOT to add
-- Unconfirmed decisions — mark as `[PROPOSED]` if uncertain, confirm before merging into rules
-- One-off patterns that don't generalise — if it happened once, it's not a convention yet
+- Unconfirmed decisions - mark as `[PROPOSED]` if uncertain, confirm before merging into rules
+- One-off patterns that don't generalise - if it happened once, it's not a convention yet
 - Anything the owner has explicitly said NOT to do

@@ -6,7 +6,7 @@ interface SendDeleteAccountEmailArgs {
 }
 
 /**
- * Confirms an immediate, final account deletion (ACCOUNT_DELETED) — matches
+ * Confirms an immediate, final account deletion (ACCOUNT_DELETED) - matches
  * softDeleteAccount, which anonymizes the account right away with no
  * cancellation window.
  */

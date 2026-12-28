@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * AdPhonePicker — which phone number buyers reach for one contact on the
+ * AdPhonePicker - which phone number buyers reach for one contact on the
  * Review page's Contact Details.
  *
  * The choices are the account's own verified numbers (up to 3, primary
@@ -84,7 +84,7 @@ export function AdPhonePicker({
       ) : (
         choices.length > 0 && (
           <p className="text-sm text-slate-600">
-            Your account has 3 phone numbers — the most it can hold. Change them in Account Settings.
+            Your account has 3 phone numbers - the most it can hold. Change them in Account Settings.
           </p>
         )
       )}
@@ -93,7 +93,7 @@ export function AdPhonePicker({
 }
 
 /**
- * PhoneSlots — the account's phone numbers as a table, one per line, each with
+ * PhoneSlots - the account's phone numbers as a table, one per line, each with
  * a radio to pick it for this ad: "Contact 1 (Primary)", then "Contact 2
  * (Secondary)" and "Contact 3 (Secondary)" ONLY when those numbers exist.
  * "+ Add another phone number" sits under the table while the account has

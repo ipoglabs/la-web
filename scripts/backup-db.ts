@@ -8,7 +8,7 @@
 //     <collection>.json.gz   one document per line, canonical EJSON (keeps
 //                            ObjectId / Date / Decimal128 types exactly)
 //     manifest.json          doc counts, indexes and collection options
-// outDir defaults to ~/lokalads-db-backups — keep it OUTSIDE the repo: the
+// outDir defaults to ~/lokalads-db-backups - keep it OUTSIDE the repo: the
 // dump holds users' personal data, sessions and messages.
 // Restore with scripts/restore-db.ts.
 
@@ -69,7 +69,7 @@ async function main() {
 
     fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest, null, 2));
     console.log(`\nBackup written to ${out}`);
-    if (problems) console.log(`${problems} collection(s) changed while backing up — the dump is still valid, just not a single point in time.`);
+    if (problems) console.log(`${problems} collection(s) changed while backing up - the dump is still valid, just not a single point in time.`);
   } finally {
     await client.close();
   }

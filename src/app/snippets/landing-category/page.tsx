@@ -24,13 +24,13 @@ function CategoryCard({ category }: { category: CategoryItem }) {
   return (
     <div className="rounded-xl overflow-hidden shadow-sm border border-stone-300 bg-white">
 
-      {/* Header — [icon] [title / description] */}
+      {/* Header - [icon] [title / description] */}
       <div className={cn("relative flex items-center gap-2.5 px-2.5 py-2", style.header)}>
         {/* Subtle dark fade overlay */}
         <div className="absolute inset-0 bg-linear-to-b from-transparent to-white/10 pointer-events-none" />
         {Icon && <Icon className={cn("relative z-10 size-9 shrink-0", style.text)} />}
         <div className="relative z-10 flex-1 min-w-0">
-          {/* Title — full width, no truncation risk */}
+          {/* Title - full width, no truncation risk */}
           <p className={cn("text-sm font-semibold leading-tight truncate", style.text)}>
             {category.label}
           </p>
@@ -61,7 +61,7 @@ function CategoryCard({ category }: { category: CategoryItem }) {
         ))}
       </ul>
 
-      {/* Footer — expand / collapse + See all */}
+      {/* Footer - expand / collapse + See all */}
       <div className="border-t border-stone-300 bg-stone-50 flex items-stretch divide-x divide-stone-300">
         {hasMore && (
           <button

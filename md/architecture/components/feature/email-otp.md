@@ -1,10 +1,10 @@
-# Email OTP — Component Documentation
+# Email OTP - Component Documentation
 
 ## Overview
 
 A single-card email address verification flow. One email, no country picker, clean 3-stage card. Everything happens inside one card that morphs between three stages.
 
-**Philosophy:** Mirrors phone-otp conventions exactly — same patterns, same hooks, same OTP widget. A developer familiar with one immediately understands the other.
+**Philosophy:** Mirrors phone-otp conventions exactly - same patterns, same hooks, same OTP widget. A developer familiar with one immediately understands the other.
 
 ---
 
@@ -25,17 +25,17 @@ A single-card email address verification flow. One email, no country picker, cle
 ## Usage
 
 ```tsx
-// Default — full email shown (Option C)
+// Default - full email shown (Option C)
 <EmailOtpCard />
 
-// Option A — j***@gmail.com
+// Option A - j***@gmail.com
 <EmailOtpCard maskMode="local-first" />
 
-// Option B — jo***ne@gmail.com
+// Option B - jo***ne@gmail.com
 <EmailOtpCard maskMode="partial" />
 ```
 
-Drop into any page — no other props or wiring needed.
+Drop into any page - no other props or wiring needed.
 
 ---
 
@@ -47,7 +47,7 @@ Drop into any page — no other props or wiring needed.
 │        ✉  [ you@example.com              ]          │
 │                 [ Send code ]                       │
 └──────────────────────┬──────────────────────────────┘
-                       │ handleSend() — validates format + trims
+                       │ handleSend() - validates format + trims
                        ▼
 ┌─────────────────────────────────────────────────────┐
 │                   verify-otp                        │
@@ -94,15 +94,15 @@ lib/
 |------------|-----------------|----------|------------------------------------------|
 | `maskMode` | `EmailMaskMode` | `"full"` | How the email is displayed in verify + verified stages |
 
-### `EmailMaskMode` — defined in `lib/utils.ts`
+### `EmailMaskMode` - defined in `lib/utils.ts`
 
 | Value          | Label    | Example output          | When to use                        |
 |----------------|----------|-------------------------|------------------------------------|
-| `"full"`       | Option C | `johndoe@gmail.com`     | Default — no masking, most readable |
-| `"local-first"`| Option A | `j***@gmail.com`        | Light masking — hides most of local part |
+| `"full"`       | Option C | `johndoe@gmail.com`     | Default - no masking, most readable |
+| `"local-first"`| Option A | `j***@gmail.com`        | Light masking - hides most of local part |
 | `"partial"`    | Option B | `jo***ne@gmail.com`     | Shows first 2 + last 1 of local part |
 
-> **Default is `"full"` (Option C).** Change the prop to switch mode — no other code changes needed.
+> **Default is `"full"` (Option C).** Change the prop to switch mode - no other code changes needed.
 
 ---
 
@@ -131,7 +131,7 @@ type Stage = "enter-email" | "verify-otp" | "verified";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 ```
 
-Checks: non-empty, contains `@`, has a domain with a `.`. Intentionally simple — avoids false negatives on valid but unusual addresses. Real validation happens server-side when the email is actually delivered to.
+Checks: non-empty, contains `@`, has a domain with a `.`. Intentionally simple - avoids false negatives on valid but unusual addresses. Real validation happens server-side when the email is actually delivered to.
 
 ### Key Handlers
 
@@ -152,10 +152,10 @@ Checks: non-empty, contains `@`, has a domain with a `.`. Intentionally simple �
 #### `handleChangeEmail()`
 - Clears OTP error state
 - **Resets the resend timer** (so the next send always starts fresh at 30s)
-- Returns to `"enter-email"` — preserves the email value so user can edit, not retype
+- Returns to `"enter-email"` - preserves the email value so user can edit, not retype
 
 #### `handleReset()`
-- Clears everything — email, all errors, resend timer
+- Clears everything - email, all errors, resend timer
 - Returns to `"enter-email"` for a completely fresh flow
 - Triggered by the "Done" button on the verified screen
 
@@ -165,7 +165,7 @@ Checks: non-empty, contains `@`, has a domain with a `.`. Intentionally simple �
 
 ### Two integration points, clearly marked with `// TODO: [API]`
 
-#### 1. Send OTP — inside `handleSend()`
+#### 1. Send OTP - inside `handleSend()`
 
 Replace:
 ```ts
@@ -177,7 +177,7 @@ await api.sendEmailOtp({ email });
 setStage("verify-otp");
 ```
 
-#### 2. Verify OTP — inside `handleOtpComplete()`
+#### 2. Verify OTP - inside `handleOtpComplete()`
 
 Replace the entire `setTimeout` block:
 ```ts
@@ -193,11 +193,11 @@ try {
 }
 ```
 
-The `setVerifying(true/false)` wrapper stays — it drives the disabled state on the OTP input and the "Verifying…" text below it.
+The `setVerifying(true/false)` wrapper stays - it drives the disabled state on the OTP input and the "Verifying…" text below it.
 
 ---
 
-## Email Masking — `maskEmail()` in `lib/utils.ts`
+## Email Masking - `maskEmail()` in `lib/utils.ts`
 
 ```ts
 maskEmail("johndoe@gmail.com", "full")         // → "johndoe@gmail.com"
@@ -214,7 +214,7 @@ Masking applies in two places:
 1. The "Sent to ___" line in `verify-otp` stage
 2. The confirmed email on the `verified` screen
 
-The input itself is always shown unmasked — user must see what they're typing.
+The input itself is always shown unmasked - user must see what they're typing.
 
 ---
 
@@ -222,15 +222,15 @@ The input itself is always shown unmasked — user must see what they're typing.
 
 | Decision                            | Rationale                                                                  |
 |-------------------------------------|----------------------------------------------------------------------------|
-| `maskMode` prop, default `"full"`   | PO/designer can choose — no change to component internals                  |
-| Auto-submit OTP on 6th digit        | Consistent with phone-otp — eliminates one tap                         |
-| 700ms verifying delay               | Avoids jarring instant transitions — same as phone-otp                  |
-| `handleChangeEmail` preserves email | User can edit spelling — not forced to retype the whole address            |
-| `reset()` called in `handleChangeEmail` | Fresh 30s timer on every new send — stale timer on re-send would confuse |
-| `setEmail(trimmed)` in `handleSend` | Persists clean value — API, masking, and verified screen all use same string |
+| `maskMode` prop, default `"full"`   | PO/designer can choose - no change to component internals                  |
+| Auto-submit OTP on 6th digit        | Consistent with phone-otp - eliminates one tap                         |
+| 700ms verifying delay               | Avoids jarring instant transitions - same as phone-otp                  |
+| `handleChangeEmail` preserves email | User can edit spelling - not forced to retype the whole address            |
+| `reset()` called in `handleChangeEmail` | Fresh 30s timer on every new send - stale timer on re-send would confuse |
+| `setEmail(trimmed)` in `handleSend` | Persists clean value - API, masking, and verified screen all use same string |
 | Mail icon inside input (left)       | Visually signals email field type at a glance                              |
-| Error border on input + ring        | Double signal — border colour + focus ring both go destructive on error    |
-| Single email only, no add/delete    | Simpler than phone-otp by design — email verification is a one-time act |
+| Error border on input + ring        | Double signal - border colour + focus ring both go destructive on error    |
+| Single email only, no add/delete    | Simpler than phone-otp by design - email verification is a one-time act |
 
 ---
 

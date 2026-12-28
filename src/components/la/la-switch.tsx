@@ -1,5 +1,5 @@
 /**
- * LaSwitch — la design system switch
+ * LaSwitch - la design system switch
  * Thin wrapper around the shadcn `Switch` primitive (components/ui/switch)
  * so pages/features never import ui/ directly (Import Rule).
  *

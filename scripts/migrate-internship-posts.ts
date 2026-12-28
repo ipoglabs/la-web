@@ -55,13 +55,13 @@ async function run() {
     if (!post.duration) {
       const months = /(\d+)[\s-]*months?/i.exec(post.name ?? "")?.[1];
       if (months && DURATIONS.includes(months)) $set.duration = months;
-      else console.log(`${id}: no Duration in the title — left for the seller to pick`);
+      else console.log(`${id}: no Duration in the title - left for the seller to pick`);
     }
 
     if (post.attributes?.jobCategory == null) {
       const category = CATEGORY_BY_WORD.find(([word]) => word.test(post.name ?? ""))?.[1];
       if (category) $set["attributes.jobCategory"] = category;
-      else console.log(`${id}: "${post.name}" has no clear Job Category — left for the seller to pick`);
+      else console.log(`${id}: "${post.name}" has no clear Job Category - left for the seller to pick`);
     }
 
     if (!Object.keys($set).length && !Object.keys($unset).length) continue;

@@ -1,4 +1,4 @@
-# Feature Spec Doc — [FEATURE NAME]
+# Feature Spec Doc - [FEATURE NAME]
 
 > **How to use this template:**
 > Copy this file → rename to `[feature-slug].md` → fill section by section.
@@ -20,7 +20,7 @@
 | **Phase History** | DISCOVERY → |
 
 ### Phase Reference
-| # | Phase | Emoji | Gate — do not advance until... |
+| # | Phase | Emoji | Gate - do not advance until... |
 |---|---|---|---|
 | 1 | DISCOVERY | 🔵 | Problem statement written, all use cases listed, out-of-scope explicit |
 | 2 | REFINEMENT | 🟣 | Scope agreed, constraints locked, all open questions answered |
@@ -31,13 +31,13 @@
 | 7 | TESTING | 🧪 | All checklists ticked (functional + a11y + responsive + browser), sign-off by owner |
 | 8 | CODE FREEZE | 🧊 | Final scope locked, known limitations documented |
 | 9 | DEPLOYMENT | 🚀 | Env vars confirmed, smoke test passed, rollback plan noted |
-| 10 | HOTFIX | 🐛 | Post-deployment fixes only — each logged with root cause |
+| 10 | HOTFIX | 🐛 | Post-deployment fixes only - each logged with root cause |
 | 11 | ENHANCEMENT | ✨ | Each addition scoped + agreed before work starts |
 | 12 | MAINTENANCE | 🔧 | Stable, ongoing watch items noted |
 
 ---
 
-## 🔵 Phase 1 — DISCOVERY
+## 🔵 Phase 1 - DISCOVERY
 
 > Goal: Understand the problem deeply before touching any code or design.
 
@@ -46,7 +46,7 @@
 Plain English. What pain does this solve? Who experiences it? Why now?
 Bad: "We need an email system."
 Good: "Users need to receive OTPs, alerts, and notifications reliably. Currently nothing is wired.
-As we build auth and alerts, every feature will need email — so we need one shared engine
+As we build auth and alerts, every feature will need email - so we need one shared engine
 before any feature ships, not after."
 -->
 
@@ -59,7 +59,7 @@ before any feature ships, not after."
 
 ### All Use Cases
 <!--
-Number every scenario. Be exhaustive — better to list 30 and scope out 10 than miss something.
+Number every scenario. Be exhaustive - better to list 30 and scope out 10 than miss something.
 -->
 
 | # | Use Case | Trigger | Recipient |
@@ -74,7 +74,7 @@ Explicit exclusions prevent scope creep. If it is not listed here or in use case
 
 ---
 
-## 🟣 Phase 2 — REFINEMENT
+## 🟣 Phase 2 - REFINEMENT
 
 > Goal: Agree on scope, constraints, and non-negotiables before design or architecture.
 
@@ -110,17 +110,17 @@ Each must be answered and dated before moving to DESIGN.
 
 ---
 
-## 🎨 Phase 3 — DESIGN
+## 🎨 Phase 3 - DESIGN
 
 > Goal: Agree on user flows, screen behaviour, and interaction details BEFORE architecture is locked.
 > This phase exists so the designer hat is worn fully before the developer hat goes on.
 
 ### User Flows
 <!--
-Describe each flow as a numbered step sequence. No wireframes required — clear words are enough.
+Describe each flow as a numbered step sequence. No wireframes required - clear words are enough.
 -->
 
-**Flow 1 — [Name]**
+**Flow 1 - [Name]**
 1. User does X
 2. System responds with Y
 3. User sees Z
@@ -136,7 +136,7 @@ List every screen / state / modal / drawer that this feature introduces or modif
 
 ### Interaction & Behaviour Notes
 <!--
-Edge cases in UX — loading states, empty states, error states, disabled states.
+Edge cases in UX - loading states, empty states, error states, disabled states.
 -->
 -
 
@@ -156,19 +156,19 @@ Made here, not discovered during testing. Decisions recorded upfront.
 
 ---
 
-## 🟠 Phase 4 — ARCHITECTURE
+## 🟠 Phase 4 - ARCHITECTURE
 
 > Goal: Lock the architecture. Every decision recorded with rationale. No code until signed off.
 
 ### Approaches Considered
 
-#### Option A — [Name]
+#### Option A - [Name]
 **Description:**
 **Pros:**
 **Cons:**
 **Verdict:** Rejected / Selected / Deferred
 
-#### Option B — [Name]
+#### Option B - [Name]
 **Description:**
 **Pros:**
 **Cons:**
@@ -207,7 +207,7 @@ Every file that will be created. Agreed before implementation starts.
 
 ---
 
-## 🟡 Phase 5 — PLANNING
+## 🟡 Phase 5 - PLANNING
 
 > Goal: Break the agreed architecture into numbered, sequenced, actionable tasks.
 > No task gets built without being listed here first.
@@ -216,11 +216,11 @@ Every file that will be created. Agreed before implementation starts.
 
 Legend: [ ] = todo  [~] = in progress  [x] = done  [!] = blocked
 
-**Milestone 1 — [Name]**
+**Milestone 1 - [Name]**
 - [ ] 1.
 - [ ] 2.
 
-**Milestone 2 — [Name]**
+**Milestone 2 - [Name]**
 - [ ] 3.
 - [ ] 4.
 
@@ -229,7 +229,7 @@ Legend: [ ] = todo  [~] = in progress  [x] = done  [!] = blocked
 
 ---
 
-## 🔨 Phase 6 — IMPLEMENTATION
+## 🔨 Phase 6 - IMPLEMENTATION
 
 > Updated as work progresses. One entry per task completed.
 
@@ -252,7 +252,7 @@ Legend: [ ] = todo  [~] = in progress  [x] = done  [!] = blocked
 
 ---
 
-## 🧪 Phase 7 — TESTING
+## 🧪 Phase 7 - TESTING
 
 > Nothing moves to CODE FREEZE until every applicable checkbox is ticked and signed off.
 
@@ -268,8 +268,8 @@ Legend: [ ] = todo  [~] = in progress  [x] = done  [!] = blocked
 |---|---|---|---|
 | 1 | | | [ ] |
 
-### Accessibility Checklist (non-negotiable — owner has low vision)
-- [ ] All text is text-sm minimum (14px) — no text-xs anywhere in this feature
+### Accessibility Checklist (non-negotiable - owner has low vision)
+- [ ] All text is text-sm minimum (14px) - no text-xs anywhere in this feature
 - [ ] All readable text is text-slate-700 minimum on white backgrounds
 - [ ] Placeholder / hint text is text-slate-500 minimum
 - [ ] All interactive elements have a visible focus ring
@@ -280,9 +280,9 @@ Legend: [ ] = todo  [~] = in progress  [x] = done  [!] = blocked
 - [ ] Logical DOM order matches visual order
 
 ### Responsive Checklist
-- [ ] 375px (small mobile) — no overflow, no broken layout
-- [ ] 768px (tablet) — layout switches correctly if applicable
-- [ ] 1280px (desktop) — correct max-width and spacing
+- [ ] 375px (small mobile) - no overflow, no broken layout
+- [ ] 768px (tablet) - layout switches correctly if applicable
+- [ ] 1280px (desktop) - correct max-width and spacing
 - [ ] Bottom sheet (mobile) behaves correctly if applicable
 - [ ] Dialog (tablet+) behaves correctly if applicable
 
@@ -299,7 +299,7 @@ Legend: [ ] = todo  [~] = in progress  [x] = done  [!] = blocked
 
 ---
 
-## 🧊 Phase 8 — CODE FREEZE
+## 🧊 Phase 8 - CODE FREEZE
 
 > Scope is locked. Any new work goes into ENHANCEMENT, not here.
 
@@ -320,7 +320,7 @@ YYYY-MM-DD
 
 ---
 
-## 🚀 Phase 9 — DEPLOYMENT
+## 🚀 Phase 9 - DEPLOYMENT
 
 > Gate before MAINTENANCE. Confirms the feature is safely live.
 
@@ -346,9 +346,9 @@ YYYY-MM-DD
 
 ---
 
-## 🐛 Phase 10 — HOTFIX
+## 🐛 Phase 10 - HOTFIX
 
-> Post-deployment hotfixes only. Append-only — never edit or delete an entry.
+> Post-deployment hotfixes only. Append-only - never edit or delete an entry.
 
 | # | Date | Bug Description | Root Cause | Fix Applied | Files Changed |
 |---|---|---|---|---|---|
@@ -356,7 +356,7 @@ YYYY-MM-DD
 
 ---
 
-## ✨ Phase 11 — ENHANCEMENT
+## ✨ Phase 11 - ENHANCEMENT
 
 > Agreed additions after code freeze. Each must be scoped and agreed before implementation starts.
 
@@ -366,7 +366,7 @@ YYYY-MM-DD
 
 ---
 
-## 🔧 Phase 12 — MAINTENANCE
+## 🔧 Phase 12 - MAINTENANCE
 
 > Stable and ongoing. Things to watch, monitor, or revisit.
 -

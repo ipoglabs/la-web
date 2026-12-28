@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * LaAvatar — la design system avatar
- * Pure visual primitive — no Radix dependency.
+ * LaAvatar - la design system avatar
+ * Pure visual primitive - no Radix dependency.
  *
  * Sizes:   "xs" | "sm" | "md" | "lg" | "xl"
  * Shape:   "circle" | "rounded"
@@ -89,7 +89,7 @@ function LaAvatar({ src, name, alt, size = "md", shape, className, ...props }: L
   );
 }
 
-// Intentionally using <img> here — avatar src is runtime/user-supplied so Next Image
+// Intentionally using <img> here - avatar src is runtime/user-supplied so Next Image
 // optimisation isn't applicable. Suppress lint warning at usage site if needed.
 
 export { LaAvatar };

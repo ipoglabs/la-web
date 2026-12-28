@@ -1,6 +1,6 @@
 // ── Password Reset Email Template ─────────────────────────────────────────────
 // Sent when user triggers password reset flow.
-// Contains a time-limited reset link — never a plain OTP code.
+// Contains a time-limited reset link - never a plain OTP code.
 // Plain text fallback: passwordResetText()
 
 import { baseEmail, s, esc, APP_URL, emailText, emailButton } from "../_base";
@@ -24,7 +24,7 @@ export function PasswordResetEmail(data: PasswordResetData): string {
 <p style="${s({ ...emailText.disclaimer, margin: "0 0 4px" })}">If the button doesn&#39;t work, copy and paste this link into your browser:</p>
 <p style="${s({ ...emailText.disclaimer, margin: 0, wordBreak: "break-all" })}">${esc(data.resetUrl)}</p>
 `;
-  return baseEmail(content, `Reset your LokalAds password — link expires in ${data.expiresInMinutes} minutes.`);
+  return baseEmail(content, `Reset your LokalAds password - link expires in ${data.expiresInMinutes} minutes.`);
 }
 
 export function passwordResetText(data: PasswordResetData): string {

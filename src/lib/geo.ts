@@ -43,8 +43,8 @@ interface HasCoordinates {
 }
 
 /**
- * Filters to items within `radiusKm` of (lat, lng). No-op — returns items
- * unchanged — unless lat, lng, AND radiusKm are all present, so a bare
+ * Filters to items within `radiusKm` of (lat, lng). No-op - returns items
+ * unchanged - unless lat, lng, AND radiusKm are all present, so a bare
  * "near me" point with no chosen radius (LocationPicker's lat/lng-only
  * state) constrains nothing, only informs sortByDistance below.
  */
@@ -58,7 +58,7 @@ export function filterByRadius<T extends HasCoordinates>(
   return items.filter((item) => distanceKm(lat, lng, item.coordinates.lat, item.coordinates.lng) <= radiusKm);
 }
 
-/** Ascending distance from (lat, lng) — nearest first. */
+/** Ascending distance from (lat, lng) - nearest first. */
 export function sortByDistance<T extends HasCoordinates>(items: T[], lat: number, lng: number): T[] {
   return [...items].sort(
     (a, b) =>
@@ -75,7 +75,7 @@ export interface GeoParams {
 }
 
 /** Reads raw lat/lng/radius/unit strings (an API route's searchParams.get()
- *  results, or useListingSearch.ts's ListingSearchParams fields — both are
+ *  results, or useListingSearch.ts's ListingSearchParams fields - both are
  *  string | null | undefined) into normalized, ready-to-filter values. */
 export function parseGeoParams(raw: {
   lat?: string | null;
@@ -92,7 +92,7 @@ export function parseGeoParams(raw: {
 }
 
 /**
- * True when a distance sort should override the requested `sort` — only
+ * True when a distance sort should override the requested `sort` - only
  * when the visitor has a location set AND hasn't asked for a specific
  * non-distance ordering (newest/oldest/price/top-picks all still win over
  * "near me" if explicitly chosen; "relevance"/unset is where distance is

@@ -7,7 +7,7 @@
  * compatibility check. Runs on the first client-side render and redirects
  * to /unsupported if any critical feature is missing.
  *
- * Placement: wrap the <body> content in RootLayout — outside CountryProvider
+ * Placement: wrap the <body> content in RootLayout - outside CountryProvider
  * and all app logic, so nothing boots in an unsupported browser.
  *
  * Behaviour:
@@ -28,7 +28,7 @@ interface BrowserGuardProps {
 export function BrowserGuard({ children }: BrowserGuardProps) {
   const pathname = usePathname();
 
-  // Never gate the unsupported page — would cause an infinite redirect loop.
+  // Never gate the unsupported page - would cause an infinite redirect loop.
   // Also skip for any internal Next.js paths.
   const shouldSkip = pathname === "/unsupported" || pathname.startsWith("/_next");
 

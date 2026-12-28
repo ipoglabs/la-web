@@ -1,18 +1,18 @@
 /**
  * app/api/reports/[ticketId]/route.ts
  *
- * GET /api/reports/:ticketId — fetch report status by ticket ID
+ * GET /api/reports/:ticketId - fetch report status by ticket ID
  *
  * Guest reports (reporterId === null) remain readable by anyone who knows the
- * ticket ID — the ticket ID itself acts as a bearer token, same model as a
+ * ticket ID - the ticket ID itself acts as a bearer token, same model as a
  * courier tracking number. Reports filed by a logged-in user (reporterId set)
  * additionally require the requester's session to match that reporterId.
  *
  * Responses:
  *   200 { ticketId, status, priority, createdAt }
- *   403 { error }   — ticket belongs to a different logged-in reporter
- *   404 { error }   — ticket not found
- *   500 { error }   — unexpected server error
+ *   403 { error }   - ticket belongs to a different logged-in reporter
+ *   404 { error }   - ticket not found
+ *   500 { error }   - unexpected server error
  *
  * Reviewing reports (the old admin PATCH) moved to the back office
  * (lokalads-bo), which audit-logs every decision and emails the reporter

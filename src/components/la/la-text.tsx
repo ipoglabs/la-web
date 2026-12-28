@@ -1,5 +1,5 @@
 /**
- * LaText — la design system typography primitive
+ * LaText - la design system typography primitive
  *
  * ─────────────────────────────────────────────────────────────
  * IMPORT
@@ -10,23 +10,23 @@
  * TYPES
  * ─────────────────────────────────────────────────────────────
  *   Headings (font-display, Inter Display):
- *     "h1"    — text-4xl  font-semibold  tracking-tight  text-slate-700
- *     "h2"    — text-3xl  font-normal    tracking-tight  text-slate-800
- *     "h3"    — text-2xl  font-light                     text-slate-900
- *     "h4"    — text-xl   font-light                     text-slate-900
- *     "h5"    — text-lg   font-light                     text-slate-900
+ *     "h1"    - text-4xl  font-semibold  tracking-tight  text-slate-700
+ *     "h2"    - text-3xl  font-normal    tracking-tight  text-slate-800
+ *     "h3"    - text-2xl  font-light                     text-slate-900
+ *     "h4"    - text-xl   font-light                     text-slate-900
+ *     "h5"    - text-lg   font-light                     text-slate-900
  *
  *   Body copy:
- *     "body"  — text-base font-normal  leading-relaxed   text-slate-900  [default]
- *     "small" — text-sm   font-normal  leading-normal    text-slate-500
- *     "muted" — text-sm   font-normal  leading-normal    text-slate-400
+ *     "body"  - text-base font-normal  leading-relaxed   text-slate-900  [default]
+ *     "small" - text-sm   font-normal  leading-normal    text-slate-500
+ *     "muted" - text-sm   font-normal  leading-normal    text-slate-400
  *
  *   UI:
- *     "label" — text-sm  font-medium                     text-slate-700
+ *     "label" - text-sm  font-medium                     text-slate-700
  *
  *   Special:
- *     "quote" — text-base italic border-l-4 border-slate-300 pl-4  text-slate-600
- *     "code"  — text-sm  font-mono bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded
+ *     "quote" - text-base italic border-l-4 border-slate-300 pl-4  text-slate-600
+ *     "code"  - text-sm  font-mono bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded
  *
  * ─────────────────────────────────────────────────────────────
  * PROPS
@@ -34,7 +34,7 @@
  *   type?     TextType          Visual style. Default: "body".
  *   as?       React.ElementType Override rendered HTML tag while keeping the style.
  *   truncate? boolean           Single-line clamp with ellipsis. Default: false.
- *   className?                  Merged via cn() — safe to override any style.
+ *   className?                  Merged via cn() - safe to override any style.
  *   + all standard HTML element props
  *
  * ─────────────────────────────────────────────────────────────
@@ -70,7 +70,7 @@ const defaultTag: Record<TextType, React.ElementType> = {
   code:  "code",
 };
 
-// Base styles per type — override any of these via className
+// Base styles per type - override any of these via className
 const typeStyles: Record<TextType, string> = {
   h1:    "font-display text-4xl font-semibold tracking-tight text-slate-700",
   h2:    "font-display text-3xl font-normal tracking-tight text-slate-800",
@@ -91,7 +91,7 @@ export interface LaTextProps extends React.HTMLAttributes<HTMLElement> {
   /** Override the rendered HTML tag while keeping the type's visual style */
   as?:       React.ElementType;
   truncate?: boolean;
-  /** Forwarded to the underlying element — useful when as="label" */
+  /** Forwarded to the underlying element - useful when as="label" */
   htmlFor?:  string;
 }
 

@@ -1,7 +1,7 @@
 /**
  * app/api/ads/[id]/email/route.ts
  *
- * POST /api/ads/{adsId or Mongo id}/email { message } — a buyer's "Email seller".
+ * POST /api/ads/{adsId or Mongo id}/email { message } - a buyer's "Email seller".
  *
  * The seller's address is never revealed and neither is the buyer's: the
  * message is saved as a message in a LokalAds chat about the ad (found or
@@ -13,13 +13,13 @@
  * not the ad's owner. Rate-limited per account and per account+ad.
  *
  * Responses:
- *   201 { conversationId, emailed }   — saved in chat; `emailed` is false when
+ *   201 { conversationId, emailed }   - saved in chat; `emailed` is false when
  *                                       the seller has no verified email (chat only)
- *   400 { error }                      — message too short / too long
+ *   400 { error }                      - message too short / too long
  *   401 { error: "sign_in" }
  *   403 { error: "not_verified" | "own_ad" | "blocked" | "seller_deleted" }
  *   404 { error: "not_found" }
- *   429                                — too many messages
+ *   429                                - too many messages
  */
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
@@ -87,7 +87,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     ]);
     if (!owner || owner.isDeleted) return NextResponse.json({ error: "seller_deleted" }, { status: 403 });
 
-    // Chat first — the same find-or-create ChitChat does.
+    // Chat first - the same find-or-create ChitChat does.
     const buyerId = new mongoose.Types.ObjectId(session.userId);
     const adId = resolvePostId(post);
     let conv = await Conversation.findOne({ participants: { $all: [buyerId, post.ownerId] }, adId });

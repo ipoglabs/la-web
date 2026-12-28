@@ -1,6 +1,6 @@
 import { LaSkeleton } from "@/components/la";
 
-// Covers the gap while the server component awaits getPostById(id) — this
+// Covers the gap while the server component awaits getPostById(id) - this
 // route immediately redirects into the post wizard once hydrated, so this
 // only needs to hold the shape of a form page for a moment, not match it exactly.
 export default function EditPostLoading() {

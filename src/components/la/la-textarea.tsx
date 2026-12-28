@@ -1,6 +1,6 @@
 /**
- * LaTextarea — la design system textarea
- * Same visual language as LaInput — border, bg, focus ring.
+ * LaTextarea - la design system textarea
+ * Same visual language as LaInput - border, bg, focus ring.
  *
  * ─────────────────────────────────────────────────────────────
  * IMPORT

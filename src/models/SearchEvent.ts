@@ -1,7 +1,7 @@
 /**
  * models/SearchEvent.ts
  *
- * Append-only log — one document per search submission (guest or signed-in).
+ * Append-only log - one document per search submission (guest or signed-in).
  * Deliberately thin; exists only to feed the nightly popular-search
  * aggregation (lib/jobs/popular-search.job.ts), not for user-facing display.
  * See md/features/popular-searches.md Section 3.1.

@@ -1,8 +1,8 @@
-# Owner-Bible.md — LokalAds / poc-next
+# Owner-Bible.md - LokalAds / poc-next
 
 > Last updated: 2026-07-09 · Owner: Gopi
 
-This is your personal operating manual for this workspace. Written for you — not for the AI. Come here when you need to understand how the system is set up, what to maintain, and how to keep things clean for the long haul.
+This is your personal operating manual for this workspace. Written for you - not for the AI. Come here when you need to understand how the system is set up, what to maintain, and how to keep things clean for the long haul.
 
 ---
 
@@ -24,26 +24,26 @@ It just knows.
 
 ---
 
-### Step 1 — Open VS Code, open a new chat
+### Step 1 - Open VS Code, open a new chat
 
 That's it. Everything is already loaded. No preamble needed.
 
 ---
 
-### Step 2 — Pick your next task from the gap tracker
+### Step 2 - Pick your next task from the gap tracker
 
 Your open work lives in `/memories/repo/poc-tracker.md`. Natural order to work through:
 
 | Say this | What it builds |
 |---|---|
-| `"Let's build the /profile page, wire it from /snippets/private-profile"` | Gap #6 — already has a snippet, lowest effort |
-| `"Let's build the /login page, wire it from /snippets/login"` | Gap #2 — auth entry point |
-| `"Let's build the /favourites page"` | Gap #4 — store already built |
-| `"New feature: Post an Ad"` | Gap #1 — core seller flow, uses full ritual |
+| `"Let's build the /profile page, wire it from /snippets/private-profile"` | Gap #6 - already has a snippet, lowest effort |
+| `"Let's build the /login page, wire it from /snippets/login"` | Gap #2 - auth entry point |
+| `"Let's build the /favourites page"` | Gap #4 - store already built |
+| `"New feature: Post an Ad"` | Gap #1 - core seller flow, uses full ritual |
 
 ---
 
-### Step 3 — The phrases you use day-to-day
+### Step 3 - The phrases you use day-to-day
 
 **Starting a new feature (complex, multi-page):**
 > "New feature: [name]"
@@ -71,23 +71,23 @@ Copilot runs the full 12-step ritual. Asks you the right questions. Won't write 
 
 ---
 
-### Step 4 — Trust the STOPs
+### Step 4 - Trust the STOPs
 
-When Copilot pauses and says **"STOP — before I build this..."** — always read it.
+When Copilot pauses and says **"STOP - before I build this..."** - always read it.
 It caught something that would cost you an hour later.
 
 Always either:
-- **"Yes, do it right"** — let it follow the rule
-- **"No, skip this time because..."** — override consciously
+- **"Yes, do it right"** - let it follow the rule
+- **"No, skip this time because..."** - override consciously
 
 Common STOP triggers:
-- "This component doesn't exist in the design system — should I build it in `la/` first?"
-- "This would be used on 2+ pages — should we make it reusable?"
-- "This calls an external API from a component — should I create an `/api/` proxy first?"
+- "This component doesn't exist in the design system - should I build it in `la/` first?"
+- "This would be used on 2+ pages - should we make it reusable?"
+- "This calls an external API from a component - should I create an `/api/` proxy first?"
 
 ---
 
-### Step 5 — End of session (30 seconds)
+### Step 5 - End of session (30 seconds)
 
 Say: **`Update session log`**
 
@@ -98,7 +98,7 @@ Copilot writes what was built into `/memories/repo/poc-next.md`. Next session it
 ### The one-line rule
 
 > **You are the Product Owner. Copilot is the senior developer who already read every doc.**
-> Say *what* you want. It figures out *how* — correctly, following all your rules.
+> Say *what* you want. It figures out *how* - correctly, following all your rules.
 
 ---
 
@@ -106,10 +106,10 @@ Copilot writes what was built into `/memories/repo/poc-next.md`. Next session it
 
 ## 1. What This Workspace Is
 
-**LokalAds** is a classifieds marketplace — Craigslist + OLX, done with real intentional UX. This workspace (`poc-next`) serves two purposes simultaneously:
+**LokalAds** is a classifieds marketplace - Craigslist + OLX, done with real intentional UX. This workspace (`poc-next`) serves two purposes simultaneously:
 
-1. **The product** — real, working product pages (home, listings, about, resources, etc.)
-2. **The playground** — self-contained UX snippets and a living design system for proving patterns before they go into the product
+1. **The product** - real, working product pages (home, listings, about, resources, etc.)
+2. **The playground** - self-contained UX snippets and a living design system for proving patterns before they go into the product
 
 Both live in the same Next.js app. Product pages are under `app/` directly. Snippets under `app/snippets/`. Design system under `app/design-system/`.
 
@@ -117,7 +117,7 @@ Both live in the same Next.js app. Product pages are under `app/` directly. Snip
 
 ## 2. The Documentation System (3 Layers + 1 Rule File)
 
-This workspace uses a structured documentation system so that Copilot always arrives with full context — no re-explaining every session.
+This workspace uses a structured documentation system so that Copilot always arrives with full context - no re-explaining every session.
 
 | Layer | File | Who uses it | When loaded |
 |---|---|---|---|
@@ -126,7 +126,7 @@ This workspace uses a structured documentation system so that Copilot always arr
 | **Session log** | `/memories/repo/poc-next.md` | Copilot | When Copilot needs session history |
 | **Styling rules** | `.github/instructions/component-styling.instructions.md` | Copilot | **Auto-applied to every .tsx file** |
 
-Plus this file: `md/Owner-Bible.md` — for you only, never auto-loaded by Copilot.
+Plus this file: `md/Owner-Bible.md` - for you only, never auto-loaded by Copilot.
 
 ### What Copilot knows from the first message (no reading required):
 - What LokalAds is, what the workspace is for
@@ -150,9 +150,9 @@ Plus this file: `md/Owner-Bible.md` — for you only, never auto-loaded by Copil
 
 ## 3. Session Start Ritual (15 seconds)
 
-1. Just open the workspace and start talking — Copilot already knows the project
+1. Just open the workspace and start talking - Copilot already knows the project
 2. If working on something complex or architecture-related, say: **"Read md/context.md before we start"**
-3. At the end of a productive session, say: **"Update memory"** — Copilot logs what was built
+3. At the end of a productive session, say: **"Update memory"** - Copilot logs what was built
 
 That's it. No preamble, no setup, no re-explaining every time.
 
@@ -161,17 +161,17 @@ That's it. No preamble, no setup, no re-explaining every time.
 ## 4. Manual Maintenance Checklist
 
 ### After each significant work session
-- [ ] Say **"Update memory"** — Copilot adds an entry to `/memories/repo/poc-next.md`
-- [ ] If you added a new route → say **"Update route map"** — Copilot updates both `copilot-instructions.md` AND `md/context.md` Section 5, and bumps the "Last verified" date
-- [ ] If you added a new `la/` component → say **"Update component list"** — Copilot updates `copilot-instructions.md` la/ section AND `md/context.md` Section 4
-- [ ] If architecture changed (middleware, env var, new store, new hook) → say **"Update context"** — Copilot updates `md/context.md` Sections 3/6 then mirrors summary to `copilot-instructions.md`
+- [ ] Say **"Update memory"** - Copilot adds an entry to `/memories/repo/poc-next.md`
+- [ ] If you added a new route → say **"Update route map"** - Copilot updates both `copilot-instructions.md` AND `md/context.md` Section 5, and bumps the "Last verified" date
+- [ ] If you added a new `la/` component → say **"Update component list"** - Copilot updates `copilot-instructions.md` la/ section AND `md/context.md` Section 4
+- [ ] If architecture changed (middleware, env var, new store, new hook) → say **"Update context"** - Copilot updates `md/context.md` Sections 3/6 then mirrors summary to `copilot-instructions.md`
 
 ### Monthly / Periodically
 - Condense old detailed session entries in `/memories/repo/poc-next.md` into the History Snapshot table
-- Compare `copilot-instructions.md` "Last synced" date vs actual last change — if gap > 30 days, do a sync pass
-- Check `md/context.md` Known Tech Debt section — anything resolved or newly discovered?
+- Compare `copilot-instructions.md` "Last synced" date vs actual last change - if gap > 30 days, do a sync pass
+- Check `md/context.md` Known Tech Debt section - anything resolved or newly discovered?
 
-### The Sync Rule — never break this
+### The Sync Rule - never break this
 These two files must always say the same thing about routes and components:
 
 | When you change | Update these files | Say this to Copilot |
@@ -197,7 +197,7 @@ These two files must always say the same thing about routes and components:
 2. Components go in `components/[name]/` with an `index.ts` barrel
 3. Add entry to your snippets landing/index page so it's navigable
 4. `/snippets` is Basic Auth protected, no country gate, no AppHeader/AppFooter needed
-5. Note: `lib/design-system-menu.ts` is for the `/design-system/*` nav — not for snippets
+5. Note: `lib/design-system-menu.ts` is for the `/design-system/*` nav - not for snippets
 
 ### New Product Page
 1. Create under the right route group: `app/(about)/`, `app/(dashboard)/`, `app/(main)/`, etc.
@@ -215,7 +215,7 @@ These two files must always say the same thing about routes and components:
 1. Create folder `components/[feature-name]/`
 2. Include: main component + `types.ts` + `index.ts` barrel
 3. If it has an API: create `app/api/[feature-name]/route.ts`
-4. If it has a Mongoose model: put `model.ts` inside the component folder (not in `lib/`) — keeps the feature self-contained
+4. If it has a Mongoose model: put `model.ts` inside the component folder (not in `lib/`) - keeps the feature self-contained
 
 ### New la-block (Page Section)
 1. Create `components/la-blocks/[BlockName].tsx`
@@ -223,7 +223,7 @@ These two files must always say the same thing about routes and components:
 
 ---
 
-## 6. Route Map — Current State (July 2026)
+## 6. Route Map - Current State (July 2026)
 
 ### Product Routes
 
@@ -241,7 +241,7 @@ These two files must always say the same thing about routes and components:
 | `/(about)/why` | ✅ Built | |
 | `/(about)/career` | ✅ Built | Disability-first hiring copy |
 | `/(about)/contact` | ✅ Built | Press / Partnerships / Careers + team location band |
-| `/(about)/our-locations` | ⚠️ Frozen | Tab pattern built but visually not finalised — do not touch until asked |
+| `/(about)/our-locations` | ⚠️ Frozen | Tab pattern built but visually not finalised - do not touch until asked |
 | `/(resources)/faq` | ✅ Built | 5 sections · 20 questions · native `<details>` accordion |
 | `/(resources)/support` | ✅ Built | Contact form · 6 topics · conditional fields · simulated submit |
 | `/(resources)/tutorials` | ✅ Built | 11 cards · audience pills · detail pages are 404 (not built yet) |
@@ -250,9 +250,9 @@ These two files must always say the same thing about routes and components:
 | `/(dashboard)/myads` | 🚧 Stub | |
 | `/(dashboard)/profile` | 🚧 Stub | Real pattern is `/snippets/private-profile` |
 | `/(dashboard)/switch-country` | 🚧 Stub | |
-| `/(common)/cookie` | ⚠️ Unknown | Exists — not reviewed |
-| `/(common)/privacy` | ⚠️ Unknown | Exists — not reviewed |
-| `/(common)/terms` | ⚠️ Unknown | Exists — not reviewed |
+| `/(common)/cookie` | ⚠️ Unknown | Exists - not reviewed |
+| `/(common)/privacy` | ⚠️ Unknown | Exists - not reviewed |
+| `/(common)/terms` | ⚠️ Unknown | Exists - not reviewed |
 | `/unsupported` | ✅ Built | Bare layout · inline styles only · 4 browser cards |
 
 ### Snippet Routes (`/snippets/*`)
@@ -276,7 +276,7 @@ All protected by Basic Auth. No country gate.
 | `icons` | ✅ Full |
 | `typography` | ✅ Full |
 | `security-blocked` | ✅ Full |
-| `button-variants` | 🚧 Scaffolded — empty |
+| `button-variants` | 🚧 Scaffolded - empty |
 | `app-shell` | 🚧 Stub |
 | `donate` | 🚧 Stub |
 | `feedback-feature` | 🚧 Stub |
@@ -295,28 +295,28 @@ These 3 rules protect accessibility for your own vision. They override everythin
 | **No invisible borders** | Interactive elements (inputs, buttons, cards with actions) must have `border-slate-300` minimum |
 
 ### Color system (what's allowed):
-- `slate-*` scale — fine-grained UI control
-- CSS vars (`bg-background`, `text-foreground`, `bg-card`, etc.) — structural layout
-- `rose-*` — errors / destructive actions
-- `amber-*` — warnings
-- `blue-*` — primary actions / CTAs
+- `slate-*` scale - fine-grained UI control
+- CSS vars (`bg-background`, `text-foreground`, `bg-card`, etc.) - structural layout
+- `rose-*` - errors / destructive actions
+- `amber-*` - warnings
+- `blue-*` - primary actions / CTAs
 - Nothing else unless explicitly asked for
 
 ### Fonts (only these two, always):
-- `font-sans` — Inter Variable — all body text and UI labels
-- `font-display` — InterDisplay — headings and hero text
+- `font-sans` - Inter Variable - all body text and UI labels
+- `font-display` - InterDisplay - headings and hero text
 - Self-hosted from `/public/assets/fonts/`
 
 ---
 
-## 8. Architecture Decisions — The "Why" Behind Key Choices
+## 8. Architecture Decisions - The "Why" Behind Key Choices
 
 | Decision | Why |
 |---|---|
 | `x-bare-layout` stripped in middleware | Security. Prevents client from spoofing the header to bypass app shell |
 | `/snippets` exits middleware before country gate | Snippets are dev tools. They don't need country context |
 | `model.ts` in `components/report-ad/` not `lib/` | Keeps the feature self-contained. Only API routes import it. Client never touches it |
-| `window.location.replace()` in BrowserGuard | Removes from browser history — back button can't return to unsupported state |
+| `window.location.replace()` in BrowserGuard | Removes from browser history - back button can't return to unsupported state |
 | `our-locations` frozen | Gopi wasn't happy with the feel on last review. Leave it until fresh-eyes session |
 | Mongoose `globalThis` cache in `lib/db.ts` | Prevents duplicate connections on Next.js hot-reload |
 
@@ -326,12 +326,12 @@ These 3 rules protect accessibility for your own vision. They override everythin
 
 | Item | What needs doing |
 |---|---|
-| Dashboard pages | All stubs — need building |
+| Dashboard pages | All stubs - need building |
 | Auth pages | All stubs |
 | Post Ad page | Stub |
 | `our-locations` | Visual feel not finalised |
-| `report-ad` reporterId | Hardcoded `null` — needs real session auth |
-| Rate limiter in `/api/reports` | In-memory only — needs Upstash Redis for production |
+| `report-ad` reporterId | Hardcoded `null` - needs real session auth |
+| Rate limiter in `/api/reports` | In-memory only - needs Upstash Redis for production |
 | Tutorial detail pages | `/tutorials/[slug]` not built (404) |
 | `button-variants` snippet | Scaffolded, empty |
 
@@ -339,11 +339,11 @@ These 3 rules protect accessibility for your own vision. They override everythin
 
 ## 10. Env Vars
 
-All in `.env.local` — never committed to the repo.
+All in `.env.local` - never committed to the repo.
 
 ```bash
-MONGODB_URI=          # Mongoose connection (optional for local dev — mock data works without it)
-COUNTRY_HEADER=       # Optional CDN header — skips client IP detection entirely
+MONGODB_URI=          # Mongoose connection (optional for local dev - mock data works without it)
+COUNTRY_HEADER=       # Optional CDN header - skips client IP detection entirely
 BASIC_AUTH_USER=      # Protects /snippets and /design-system
 BASIC_AUTH_PASS=      # Same
 ```
@@ -360,19 +360,19 @@ npm run lint    # ESLint
 
 ---
 
-## 12. Documentation Files — Complete Map
+## 12. Documentation Files - Complete Map
 
 | File | Purpose | Auto-loaded? |
 |---|---|---|
 | `.github/copilot-instructions.md` | Copilot project brief | ✅ Every session |
 | `.github/instructions/component-styling.instructions.md` | Styling + component rules for all *.tsx | ✅ Every *.tsx file |
 | `AGENTS.md` | Next.js version warning | ✅ Every session |
-| `md/context.md` | Full project bible — architecture, routes, components, data layer | No — read on request |
-| `md/Owner-Bible.md` | This file — your operating manual | No — human-only |
+| `md/context.md` | Full project bible - architecture, routes, components, data layer | No - read on request |
+| `md/Owner-Bible.md` | This file - your operating manual | No - human-only |
 | `md/about-me.md` | Gopi's profile and design philosophy | No |
-| `/memories/repo/poc-next.md` | Copilot's session log | No — Copilot reads when needed |
+| `/memories/repo/poc-next.md` | Copilot's session log | No - Copilot reads when needed |
 
-### Skill Files — `.github/skills/` (load on demand)
+### Skill Files - `.github/skills/` (load on demand)
 > **Practical guide for using skills day-to-day → `md/Skills-Guide.md`**
 
 | Skill | When to invoke |
@@ -392,7 +392,7 @@ Skills are loaded on-demand when you or Copilot invokes them by name.
 
 | Skill | File | When to use |
 |---|---|---|
-| `la-new-feature` | `.github/skills/la-new-feature/SKILL.md` | Starting any new feature — runs the 12-step ritual |
+| `la-new-feature` | `.github/skills/la-new-feature/SKILL.md` | Starting any new feature - runs the 12-step ritual |
 | `la-architecture-owner` | `.github/skills/la-architecture-owner/SKILL.md` | Architecture decisions, new routes, middleware changes, API design, state planning |
 | `la-frontend-dev` | `.github/skills/la-frontend-dev/SKILL.md` | Building UI, component layers, Tailwind v4, TypeScript, accessibility, co-location rules |
 | `la-devops-infra` | `.github/skills/la-devops-infra/SKILL.md` | Deployment, env vars, MongoDB, email engine, cron jobs, country detection, security |
@@ -423,8 +423,8 @@ Skills are loaded on-demand when you or Copilot invokes them by name.
 |---|---|
 | Copilot doesn't know the project | Check `.github/copilot-instructions.md` exists and is correct |
 | Copilot uses wrong component (raw Radix instead of la/) | Check `.github/instructions/component-styling.instructions.md` has `applyTo: "components/**/*.tsx,app/**/*.tsx"` in frontmatter |
-| Copilot uses outdated route names | Say `Update route map` — or manually update `copilot-instructions.md` Route Map |
-| Copilot forgets something from last session | Say `Read /memories/repo/poc-next.md` — or update that file |
-| Copilot keeps suggesting text-xs | The rule is in both `copilot-instructions.md` and `component-styling.instructions.md` — check both |
-| Route map in brief vs context.md are out of sync | Say `Full sync` — Copilot reconciles both files |
+| Copilot uses outdated route names | Say `Update route map` - or manually update `copilot-instructions.md` Route Map |
+| Copilot forgets something from last session | Say `Read /memories/repo/poc-next.md` - or update that file |
+| Copilot keeps suggesting text-xs | The rule is in both `copilot-instructions.md` and `component-styling.instructions.md` - check both |
+| Route map in brief vs context.md are out of sync | Say `Full sync` - Copilot reconciles both files |
 | "Last synced" date is old (> 30 days) | Say `Full sync` |

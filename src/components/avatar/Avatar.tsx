@@ -1,5 +1,5 @@
 /**
- * Avatar — la design system avatar
+ * Avatar - la design system avatar
  * Displays a user avatar with optional image, initials fallback, status dot, and shape variant.
  *
  * ─────────────────────────────────────────────────────────────
@@ -89,7 +89,7 @@ export function Avatar({
 }: AvatarProps) {
   const [imgError, setImgError] = React.useState(false);
   // React-recommended "render-time derived state" pattern:
-  // Reset imgError inline during render when src changes — avoids an effect.
+  // Reset imgError inline during render when src changes - avoids an effect.
   const [prevSrc, setPrevSrc] = React.useState(src);
   if (prevSrc !== src) {
     setPrevSrc(src);

@@ -25,7 +25,7 @@ const eslintConfig = defineConfig([
   {
     // Email templates are plain HTML rendered server-side for email clients.
     // They intentionally use inline styles (required for email client compatibility),
-    // plain <head>, <img>, and <html> elements — Next.js rules do not apply here.
+    // plain <head>, <img>, and <html> elements - Next.js rules do not apply here.
     files: ["src/lib/email/**"],
     rules: {
       "@next/next/no-head-element": "off",

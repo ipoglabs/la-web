@@ -1,5 +1,5 @@
 /**
- * savedLocationsStore — local-first saved locations for the LocationPicker,
+ * savedLocationsStore - local-first saved locations for the LocationPicker,
  * used for signed-out visitors who have no DB account to persist to.
  *
  * Strategy:
@@ -15,7 +15,7 @@ import type { SavedSuggestion } from "@/components/location-picker";
 
 interface SavedLocationsState {
   items: SavedSuggestion[];
-  /** Returns false (and leaves items untouched) once MAX_SAVED_LOCATIONS is hit — callers use this to surface a "limit reached" message. */
+  /** Returns false (and leaves items untouched) once MAX_SAVED_LOCATIONS is hit - callers use this to surface a "limit reached" message. */
   add: (item: SavedSuggestion) => boolean;
   remove: (id: string) => void;
   clear: () => void;

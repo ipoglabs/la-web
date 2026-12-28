@@ -166,7 +166,7 @@ import {
 // ─────────────────────────────────────────────────────────────────────────────
 // CATEGORY & SUBCATEGORY LABELS
 // Canonical source: lib/category-map.ts
-// Re-exported here for backwards compatibility — prefer importing from
+// Re-exported here for backwards compatibility - prefer importing from
 // @/lib/category-map directly in new code.
 // ─────────────────────────────────────────────────────────────────────────────
 export { CATEGORY_LABELS, SUBCATEGORY_LABELS } from "@/lib/category-map";

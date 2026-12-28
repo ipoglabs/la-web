@@ -2,12 +2,12 @@
  * lib/postActiveListingsCount.ts
  *
  * Batched "how many other publicly-visible posts does this seller have"
- * lookup — backs mapPostToListing.ts's `activeListingsCount` param (shown
+ * lookup - backs mapPostToListing.ts's `activeListingsCount` param (shown
  * as SellerCard's "N active listings"). One aggregation query per page of
  * results instead of one count query per listing, so /api/listings and
  * friends stay cheap regardless of how many distinct sellers are on a page.
  * Same "active + not suspended" definition as everywhere else that reads
- * Post publicly — see lib/postVisibility.ts's publicPostFilter().
+ * Post publicly - see lib/postVisibility.ts's publicPostFilter().
  */
 import { Types } from "mongoose";
 import Post from "@/models/post";

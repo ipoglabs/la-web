@@ -9,7 +9,7 @@ const TUTORIALS = [
   {
     slug: "create-your-account",
     title: "Create your free account",
-    description: "Sign up in under a minute — no credit card, no fee. Just an email and you're in.",
+    description: "Sign up in under a minute - no credit card, no fee. Just an email and you're in.",
     audience: "Everyone",
     readTime: "2 min",
     popular: true,
@@ -25,7 +25,7 @@ const TUTORIALS = [
   {
     slug: "post-your-first-ad",
     title: "Post your first ad",
-    description: "Choose a category, add photos, set a price and go live — in under 5 minutes.",
+    description: "Choose a category, add photos, set a price and go live - in under 5 minutes.",
     audience: "Sellers",
     readTime: "4 min",
     popular: true,
@@ -33,7 +33,7 @@ const TUTORIALS = [
   {
     slug: "set-up-a-search-alert",
     title: "Set up a search alert",
-    description: "Pick a category, add keywords and filters — get notified the moment a match appears.",
+    description: "Pick a category, add keywords and filters - get notified the moment a match appears.",
     audience: "Buyers",
     readTime: "3 min",
     popular: false,
@@ -41,7 +41,7 @@ const TUTORIALS = [
   {
     slug: "contact-a-seller",
     title: "Contact a seller",
-    description: "Send a message through ChitChat — no phone numbers shared until you choose to.",
+    description: "Send a message through ChitChat - no phone numbers shared until you choose to.",
     audience: "Buyers",
     readTime: "2 min",
     popular: false,
@@ -65,7 +65,7 @@ const TUTORIALS = [
   {
     slug: "write-a-great-ad",
     title: "Write a great ad",
-    description: "What makes buyers click — the right title, clear photos, honest price, and what to never do.",
+    description: "What makes buyers click - the right title, clear photos, honest price, and what to never do.",
     audience: "Sellers",
     readTime: "4 min",
     popular: false,
@@ -81,7 +81,7 @@ const TUTORIALS = [
   {
     slug: "your-public-profile",
     title: "Your public profile",
-    description: "What buyers see when they look you up — your listings, join date, and trust signals.",
+    description: "What buyers see when they look you up - your listings, join date, and trust signals.",
     audience: "Everyone",
     readTime: "2 min",
     popular: false,
@@ -89,7 +89,7 @@ const TUTORIALS = [
   {
     slug: "manage-and-edit-your-ads",
     title: "Manage & edit your ads",
-    description: "Edit details, renew an expiring ad, pause it, or mark it as sold — all from My Ads.",
+    description: "Edit details, renew an expiring ad, pause it, or mark it as sold - all from My Ads.",
     audience: "Sellers",
     readTime: "3 min",
     popular: false,
@@ -131,7 +131,7 @@ export default function TutorialsPage() {
           Tutorials
         </p>
         <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight max-w-2xl">
-          Learn the essentials — fast.
+          Learn the essentials - fast.
         </h1>
         <p className="mt-3 text-lg text-slate-700 leading-relaxed max-w-2xl">
           Short, practical guides covering everything you need to buy, sell, and stay safe on LokalAds.
@@ -194,7 +194,7 @@ export default function TutorialsPage() {
             Ready to dive in?
           </h2>
           <p className="text-base text-slate-700 mb-6">
-            Browse listings or post your first ad — it&apos;s completely free.
+            Browse listings or post your first ad - it&apos;s completely free.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <ListingsLink href="/listings" className={cn(laButtonVariants({ intent: "primary", size: "default" }))}>

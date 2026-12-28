@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * useSavedLocations — saved locations for any LocationPicker instance
+ * useSavedLocations - saved locations for any LocationPicker instance
  * outside the /profile route group (homepage, /listings, Create Alert,
  * Residence editor). Mirrors the pattern SavedLocationSection.tsx already
  * uses (real add via addSavedLocation, seeded from getCurrentUser),
@@ -12,7 +12,7 @@
  * savedLocations, via addSavedLocation/removeSavedLocation server actions).
  *
  * Signed-out visitors have no account to persist to, but the feature still
- * needs to work for them — falls back to savedLocationsStore
+ * needs to work for them - falls back to savedLocationsStore
  * (lib/stores/savedLocationsStore.ts), a localStorage-backed Zustand store,
  * so saving/removing a location behaves the same either way.
  */
@@ -72,7 +72,7 @@ export function useSavedLocations() {
       } catch (err) {
         // Every other failure (duplicate, transient account-state change) is
         // a silent background save triggered by every pick, not a form
-        // submission — but the save-limit is worth surfacing since the user
+        // submission - but the save-limit is worth surfacing since the user
         // just took an explicit action expecting it to be saved.
         if (err instanceof Error && err.message === SAVED_LOCATIONS_LIMIT_MESSAGE) {
           toast.error(err.message);
@@ -114,7 +114,7 @@ export function useSavedLocations() {
         await removeSavedLocation(id);
         await refresh();
       } catch {
-        // Account state changed underneath us — refresh already re-synced
+        // Account state changed underneath us - refresh already re-synced
         // savedLocations to the DB's actual state, nothing further to do.
       }
     },

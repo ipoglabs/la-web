@@ -17,7 +17,7 @@ function generateCode(): string {
 }
 
 interface SendOtpArgs {
-  userId?: string; // optional — registration flow has no user yet
+  userId?: string; // optional - registration flow has no user yet
   channel: "email" | "phone";
   value: string; // the email address or phone number being verified
 }
@@ -26,7 +26,7 @@ export async function sendOtpService({ channel, value }: SendOtpArgs) {
   // Phone + Twilio configured → Twilio Verify owns code generation/delivery/
   // expiry entirely; nothing to store in Mongo for this channel. Twilio
   // Verify delivers to India numbers fine on this account (confirmed via a
-  // live test) — do not special-case +91 back into the Mongo-mock path
+  // live test) - do not special-case +91 back into the Mongo-mock path
   // below, that silently drops real SMS in production.
   if (channel === "phone" && isTwilioConfigured()) {
     const target = normalizeTarget("phone", value);
@@ -54,7 +54,7 @@ export async function sendOtpService({ channel, value }: SendOtpArgs) {
   const code = generateCode();
   const expiresAt = new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000);
 
-  // One active OTP per (target, channel) — overwrite any previous unexpired
+  // One active OTP per (target, channel) - overwrite any previous unexpired
   // one rather than accumulating rows. Wrong attempts carry over to the new code.
   await Otp.findOneAndUpdate(
     { target, channel },
@@ -89,11 +89,11 @@ export async function sendOtpService({ channel, value }: SendOtpArgs) {
 
   // ── Phone OTP ──────────────────────────────────────────────────────────
   // This path only runs when Twilio isn't configured at all, which is a
-  // genuine gap rather than a deliberate mock — real SMS delivery is
+  // genuine gap rather than a deliberate mock - real SMS delivery is
   // required in production before phone OTP can be enabled.
   if (process.env.NODE_ENV === "production") {
     throw new Error(
-      "SMS delivery isn't configured yet — wire a provider (e.g. Twilio, MSG91) in otpService.ts before enabling phone OTP in production."
+      "SMS delivery isn't configured yet - wire a provider (e.g. Twilio, MSG91) in otpService.ts before enabling phone OTP in production."
     );
   }
 
@@ -108,7 +108,7 @@ interface VerifyOtpArgs {
 }
 
 export async function verifyOtpService({ channel, value, otp }: VerifyOtpArgs) {
-  // Mirrors the Twilio branch in sendOtpService — the code was never
+  // Mirrors the Twilio branch in sendOtpService - the code was never
   // stored in Mongo for this channel, so check it against Twilio instead.
   if (channel === "phone" && isTwilioConfigured()) {
     const target = normalizeTarget("phone", value);
@@ -117,7 +117,7 @@ export async function verifyOtpService({ channel, value, otp }: VerifyOtpArgs) {
 
     // Twilio is the source of truth for the code itself, but callers like
     // updateContact() re-check Mongo for a verified record before persisting
-    // the change — write one here so that check succeeds for this channel too.
+    // the change - write one here so that check succeeds for this channel too.
     await dbConnect();
     const expiresAt = new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000);
     await Otp.findOneAndUpdate(
@@ -158,12 +158,12 @@ export async function verifyOtpService({ channel, value, otp }: VerifyOtpArgs) {
 
   if (!record) {
     const existing = await Otp.findOne({ target, channel });
-    if (!existing) throw new Error("No verification code found — request a new one.");
+    if (!existing) throw new Error("No verification code found - request a new one.");
     if (existing.lockedUntil && existing.lockedUntil > now) {
       const minutesLeft = Math.ceil((existing.lockedUntil.getTime() - now.getTime()) / 60000);
       throw new Error(`Too many attempts. Try again in ${minutesLeft} minute(s).`);
     }
-    throw new Error("This code has expired — request a new one.");
+    throw new Error("This code has expired - request a new one.");
   }
 
   if (record.code !== otp) {

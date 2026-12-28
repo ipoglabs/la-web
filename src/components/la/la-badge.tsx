@@ -1,6 +1,6 @@
 /**
- * LaBadge — la design system badge
- * Pure visual primitive — no Radix dependency.
+ * LaBadge - la design system badge
+ * Pure visual primitive - no Radix dependency.
  *
  * Props:
  *   - intent   → semantic meaning (not a color name)
@@ -9,7 +9,7 @@
  *   - size     → "sm" | "md"
  *   - dot      → status dot before label
  *
- * To retheme: change the Tailwind classes in compoundVariants — API stays the same.
+ * To retheme: change the Tailwind classes in compoundVariants - API stays the same.
  */
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -38,7 +38,7 @@ const badgeVariants = cva(
         md: "px-2.5 py-1   text-sm",
       },
     },
-    // Compound: intent × variant — change colors here when retheming
+    // Compound: intent × variant - change colors here when retheming
     compoundVariants: [
       // soft (default)
       { intent: "neutral", variant: "soft",    class: "bg-slate-100  text-slate-700" },

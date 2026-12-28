@@ -1,12 +1,12 @@
 /**
- * /api/places/details — Google Place Details proxy
+ * /api/places/details - Google Place Details proxy
  *
  * Autocomplete (api/places/route.ts) only returns a free-text label/sublabel
- * pair — good enough for search, but not for anything that persists a real
+ * pair - good enough for search, but not for anything that persists a real
  * city/state/country (e.g. profile residence, saved locations). This route
  * resolves a placeId from an Autocomplete pick into the same structured
  * address_components breakdown api/geo/reverse already produces for GPS
- * picks, via the shared parseGoogleAddressComponents helper — so both paths
+ * picks, via the shared parseGoogleAddressComponents helper - so both paths
  * agree on what counts as "city" vs "state" instead of a caller guessing by
  * splitting the display sublabel on commas (which breaks for POI results
  * like an airport, where the sublabel is the *locality*, not the state).
@@ -20,7 +20,7 @@ import { parseGoogleAddressComponents } from "@/lib/googlePlaceAddress";
 
 const GOOGLE_API_KEY = process.env.GOOGLE_MAPS_API_KEY;
 
-// Same tighter budget as api/places/route.ts — each request forwards to a
+// Same tighter budget as api/places/route.ts - each request forwards to a
 // paid external API.
 const RATE_LIMIT = 15;
 const RATE_WINDOW_MS = 60_000;

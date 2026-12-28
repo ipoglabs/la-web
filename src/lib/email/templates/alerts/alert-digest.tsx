@@ -30,7 +30,7 @@ export function AlertDigestEmail(data: AlertDigestData): string {
 </div>
 <p style="${s({ ...emailText.disclaimer, margin: 0 })}">You can manage your alerts anytime from <a href="${APP_URL}/profile" style="${s(emailText.link)}">your profile</a>.</p>
 `;
-  return baseEmail(content, `${data.count} new ${noun} matching "${data.alertName}" — ${freqLabel}`);
+  return baseEmail(content, `${data.count} new ${noun} matching "${data.alertName}" - ${freqLabel}`);
 }
 
 export function alertDigestText(data: AlertDigestData): string {

@@ -1,9 +1,9 @@
 /**
  * MyAdsListingPolicy: page-local "listing policy" reference card for /myads.
  * Co-located (only ever used by MyAdsPage) per the co-location rule, same
- * pattern as MyAdsGoodToKnow.tsx — MyAdsInfoCard wrapper, icon + title + description
+ * pattern as MyAdsGoodToKnow.tsx - MyAdsInfoCard wrapper, icon + title + description
  * rows. Simplified seller-facing summary of the full Listing Policy (see
- * public/html/{country}/listing-policy.html via LegalDrawer) — sellers manage
+ * public/html/{country}/listing-policy.html via LegalDrawer) - sellers manage
  * ads across many categories here, so this stays universal rather than
  * category-specific like the buyer-facing ListingPolicy on the detail page.
  */

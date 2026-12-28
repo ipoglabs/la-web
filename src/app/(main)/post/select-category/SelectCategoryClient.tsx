@@ -35,8 +35,8 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // "new=1" is only set by the "+ POST" nav link (src/app/(main)/post/page.tsx) —
-  // never by the wizard's own "Back" navigation — so a stale category/subcategory
+  // "new=1" is only set by the "+ POST" nav link (src/app/(main)/post/page.tsx) -
+  // never by the wizard's own "Back" navigation - so a stale category/subcategory
   // left over from a previous draft doesn't make a brand-new post jump straight
   // to the sub-category screen instead of the category grid.
   const isFreshEntry = searchParams.get("new") === "1";
@@ -59,7 +59,7 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
     return open ? subcategory : null;
   });
 
-  // Clear the leftover draft in the store to match — keeps sellerInfo.
+  // Clear the leftover draft in the store to match - keeps sellerInfo.
   useEffect(() => {
     if (isFreshEntry) reset();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -67,7 +67,7 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
 
   const currentCategory = categories.find((c) => c.id === selectedCategoryId) ?? null;
 
-  // First 9 (mobile) / 16 (md+) categories, the rest behind "Show N more" —
+  // First 9 (mobile) / 16 (md+) categories, the rest behind "Show N more" -
   // as in Create Alert. Cards past the limit are hidden with CSS so the
   // count follows the breakpoint without measuring the screen.
   const [showAllCats, setShowAllCats] = useState(false);
@@ -89,7 +89,7 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
     const store = usePostFormStore.getState();
 
     // Back to the grid and picking the draft's own category again isn't a
-    // change — keep everything (and its subcategory) instead of asking to clear.
+    // change - keep everything (and its subcategory) instead of asking to clear.
     if (!isFreshEntry && store.category === cat.label) {
       setSelectedCategoryId(cat.id);
       const subStillOpen = cat.subcategories.some((s) => s.label === store.subcategory);
@@ -102,7 +102,7 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
       store.imageRefs.length > 0 ||
       store.location?.address;
 
-    // Ask first (in our own dialog, not the browser's) — see applyCategory
+    // Ask first (in our own dialog, not the browser's) - see applyCategory
     if (hasData) {
       setPendingCategory(cat);
       return;
@@ -157,7 +157,7 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
         />
 
         <div className="w-full max-w-xl mt-4">
-          {/* ── Phase A: no selection yet — icon card grid ── */}
+          {/* ── Phase A: no selection yet - icon card grid ── */}
           {/* Same grid as the Create Alert journey: icons + colours from
               create-alert/categoryVisuals, first 9 then "Show N more". */}
           {!currentCategory && (
@@ -215,10 +215,10 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
             </div>
           )}
 
-          {/* ── Phase B: category chosen — chip + sub-category ── */}
+          {/* ── Phase B: category chosen - chip + sub-category ── */}
           {currentCategory && (
             <div className="flex flex-col gap-6">
-              {/* Selected category chip — tap to go back */}
+              {/* Selected category chip - tap to go back */}
               <div className="flex justify-center">
                 <LaButton
                   intent="ghost"
@@ -271,7 +271,7 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
         />
       </div>
 
-      {/* Changing category clears the details already entered — confirm first */}
+      {/* Changing category clears the details already entered - confirm first */}
       <LaAlertDialog
         open={pendingCategory !== null}
         onOpenChange={(open) => {

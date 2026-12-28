@@ -35,7 +35,7 @@ export function CreateAlertBanner({ className, onAlertCreated }: CreateAlertBann
             <Bell className="h-5 w-5 text-rose-500" fill="currentColor" strokeWidth={0} />
           </div>
 
-          {/* Text + button — stacks on mobile, row on sm+ */}
+          {/* Text + button - stacks on mobile, row on sm+ */}
           <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-slate-900 leading-snug">Never miss a great deal!</p>

@@ -2,7 +2,7 @@
  * lib/jobs/_utils.ts
  *
  * Shared utilities for job query building.
- * Internal to lib/jobs/ — not exported outside this folder.
+ * Internal to lib/jobs/ - not exported outside this folder.
  */
 
 import mongoose from "mongoose";
@@ -29,14 +29,14 @@ export interface AlertMatch {
 }
 
 /**
- * Live Post documents matching an alert's saved criteria — shared by
+ * Live Post documents matching an alert's saved criteria - shared by
  * alert-match.job.ts and alert-digest.job.ts so both stay identical.
  *
  * Post.category/subcategory are stored as whatever the post wizard
  * submitted, which can be the canonical id OR the display label (same
- * caveat as api/listings/[category]/route.ts) — match either. Real posts
+ * caveat as api/listings/[category]/route.ts) - match either. Real posts
  * live in `Post`, never `Listing` (Listing is only ever populated by
- * seed/migration scripts, not real user activity — see docs/db-schemas.md).
+ * seed/migration scripts, not real user activity - see docs/db-schemas.md).
  *
  * Country and filters are matched exactly as the listings page matches them
  * (api/listings/[category]/route.ts): a post with no country shows in every
@@ -115,10 +115,10 @@ export interface AlertRecipient {
 }
 
 /**
- * Real recipient contact info for an alert — email for the ALERT_MATCH /
+ * Real recipient contact info for an alert - email for the ALERT_MATCH /
  * ALERT_DIGEST / ALERT_NO_MATCHES email sends, plus phone + verification
  * status so callers can decide whether a WhatsApp send is safe (only ever
- * send to a verified primaryNumber — never an unverified one).
+ * send to a verified primaryNumber - never an unverified one).
  */
 export async function getAlertRecipient(userId: mongoose.Types.ObjectId): Promise<AlertRecipient> {
   const user = await User.findById(userId)

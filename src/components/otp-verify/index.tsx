@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * OtpVerify — shared "enter the 6-digit code we sent you" step.
+ * OtpVerify - shared "enter the 6-digit code we sent you" step.
  *
  * This didn't exist before: ChangeEmailEditor.tsx imported it from
  * "@/components/otp-verify" but the module was never created, so that
@@ -10,7 +10,7 @@
  * (OtpInput + useResendTimer), so both editors share one OTP UI.
  *
  * `demoCode`, when provided, is shown as a dev-mode hint (used for phone
- * OTPs, since no SMS provider is wired up yet — see otpService.ts).
+ * OTPs, since no SMS provider is wired up yet - see otpService.ts).
  */
 
 import { useResendTimer } from "@/lib/hooks/useResendTimer";

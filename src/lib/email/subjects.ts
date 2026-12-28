@@ -1,5 +1,5 @@
-// ── Email Engine — Subject Lines ──────────────────────────────────────────────
-// Pure function — no react-dom/server import, safe to use in any context
+// ── Email Engine - Subject Lines ──────────────────────────────────────────────
+// Pure function - no react-dom/server import, safe to use in any context
 // including Server Components and the design-system demo page.
 // renderer.ts imports this so the subject logic stays single-source-of-truth.
 
@@ -25,13 +25,13 @@ export function getSubject(event: EmailEvent): string {
     case "PASSWORD_CHANGED":
       return "Your password has been changed";
     case "LISTING_LIVE":
-      return `Your listing is live — ${event.data.listingTitle}`;
+      return `Your listing is live - ${event.data.listingTitle}`;
     case "ALERT_MATCH":
       return `${event.data.count} new ${event.data.count === 1 ? "listing" : "listings"} matching your alert`;
     case "REPORT_TICKET_CREATED":
-      return `Report received — Ticket #${event.data.ticketId}`;
+      return `Report received - Ticket #${event.data.ticketId}`;
     case "REPORT_TICKET_UPDATED":
-      return `Your report has been updated — Ticket #${event.data.ticketId}`;
+      return `Your report has been updated - Ticket #${event.data.ticketId}`;
     case "ACCOUNT_DELETED":
       return "Your LokalAds account has been deleted";
     // ── Login & Security ──────────────────────────────────────────────────────
@@ -43,7 +43,7 @@ export function getSubject(event: EmailEvent): string {
     case "ONBOARDING_NUDGE":
       return event.data.dayNumber === 2
         ? "Ready to post your first listing?"
-        : "Don't miss out — buyers are searching now";
+        : "Don't miss out - buyers are searching now";
     // ── Account ───────────────────────────────────────────────────────────────
     case "CONTACT_CHANGED":
       return event.data.field === "email"
@@ -62,22 +62,22 @@ export function getSubject(event: EmailEvent): string {
     // ── Listings ──────────────────────────────────────────────────────────────
     case "LISTING_STATUS": {
       const listingLabels: Record<typeof event.data.status, string> = {
-        under_review:     `Your listing is under review — ${event.data.listingTitle}`,
-        rejected:         `Your listing was not approved — ${event.data.listingTitle}`,
-        edited:           `Your listing has been updated — ${event.data.listingTitle}`,
-        expiring_soon:    `Your listing is expiring soon — ${event.data.listingTitle}`,
-        expired:          `Your listing has expired — ${event.data.listingTitle}`,
-        removed_by_admin: `Your listing has been removed — ${event.data.listingTitle}`,
-        marked_sold:      `Listing marked as sold — ${event.data.listingTitle}`,
+        under_review:     `Your listing is under review - ${event.data.listingTitle}`,
+        rejected:         `Your listing was not approved - ${event.data.listingTitle}`,
+        edited:           `Your listing has been updated - ${event.data.listingTitle}`,
+        expiring_soon:    `Your listing is expiring soon - ${event.data.listingTitle}`,
+        expired:          `Your listing has expired - ${event.data.listingTitle}`,
+        removed_by_admin: `Your listing has been removed - ${event.data.listingTitle}`,
+        marked_sold:      `Listing marked as sold - ${event.data.listingTitle}`,
       };
       return listingLabels[event.data.status];
     }
     case "LISTING_INQUIRY":
-      return `New inquiry on your listing — ${event.data.listingTitle}`;
+      return `New inquiry on your listing - ${event.data.listingTitle}`;
     case "LISTING_MILESTONE":
-      return `Your listing has ${event.data.viewCount} views — ${event.data.listingTitle}`;
+      return `Your listing has ${event.data.viewCount} views - ${event.data.listingTitle}`;
     case "LISTING_REPORTED":
-      return `A report has been filed on your listing — ${event.data.listingTitle}`;
+      return `A report has been filed on your listing - ${event.data.listingTitle}`;
     // ── Alerts ────────────────────────────────────────────────────────────────
     case "ALERT_DIGEST": {
       const noun = event.data.count === 1 ? "listing" : "listings";
@@ -87,13 +87,13 @@ export function getSubject(event: EmailEvent): string {
     case "ALERT_NO_MATCHES":
       return `No new matches for your alert "${event.data.alertName}"`;
     case "ALERT_CREATED":
-      return `Alert created — "${event.data.alertName}"`;
+      return `Alert created - "${event.data.alertName}"`;
     // ── Favourites ────────────────────────────────────────────────────────────
     case "FAVOURITE_UPDATE": {
       const favLabels = {
-        price_drop:   `Price drop on a listing you saved — ${event.data.listingTitle}`,
-        sold_removed: `A saved listing is no longer available — ${event.data.listingTitle}`,
-        relisted:     `A listing you liked is back! — ${event.data.listingTitle}`,
+        price_drop:   `Price drop on a listing you saved - ${event.data.listingTitle}`,
+        sold_removed: `A saved listing is no longer available - ${event.data.listingTitle}`,
+        relisted:     `A listing you liked is back! - ${event.data.listingTitle}`,
       } as const;
       return favLabels[event.data.event];
     }
@@ -102,7 +102,7 @@ export function getSubject(event: EmailEvent): string {
       const chatLabels = {
         new_message:    `New message from ${event.data.senderName}`,
         reply_received: `${event.data.senderName} replied to your message`,
-        deal_confirmed: `Deal confirmed with ${event.data.senderName} — ${event.data.listingTitle}`,
+        deal_confirmed: `Deal confirmed with ${event.data.senderName} - ${event.data.listingTitle}`,
       } as const;
       return chatLabels[event.data.event];
     }
@@ -111,7 +111,7 @@ export function getSubject(event: EmailEvent): string {
       return `Your report #${event.data.ticketId} has been disputed`;
     // ── Donations ─────────────────────────────────────────────────────────────
     case "DONATION_RECEIPT":
-      return `Thank you for your donation — ${event.data.amount} ${event.data.currency}`;
+      return `Thank you for your donation - ${event.data.amount} ${event.data.currency}`;
     case "DONATION_FAILED":
       return `Your donation of ${event.data.amount} ${event.data.currency} could not be processed`;
     // ── Platform ──────────────────────────────────────────────────────────────
@@ -147,23 +147,23 @@ export function getSubject(event: EmailEvent): string {
     // ── Listing Appeals ───────────────────────────────────────────────────────
     case "LISTING_APPEAL": {
       const appealLabels = {
-        submitted: `Your appeal has been received — ${event.data.listingTitle}`,
-        approved:  `Your appeal was approved — listing reinstated`,
-        rejected:  `Your appeal has been reviewed — decision upheld`,
+        submitted: `Your appeal has been received - ${event.data.listingTitle}`,
+        approved:  `Your appeal was approved - listing reinstated`,
+        rejected:  `Your appeal has been reviewed - decision upheld`,
       } as const;
       return appealLabels[event.data.status];
     }
     // ── Seller Digest ─────────────────────────────────────────────────────────
     case "SELLER_DIGEST":
-      return `Your LokalAds weekly digest — ${event.data.period}`;
+      return `Your LokalAds weekly digest - ${event.data.period}`;
     // ── Win-Back ──────────────────────────────────────────────────────────────
     case "WIN_BACK":
       return event.data.daysSince === 30
-        ? "We miss you — come back to LokalAds!"
-        : "Your LokalAds account is still here — log back in";
+        ? "We miss you - come back to LokalAds!"
+        : "Your LokalAds account is still here - log back in";
     // ── Dormant-User Nudge ────────────────────────────────────────────────────
     case "DORMANT_NUDGE":
-      return `It's been a while, ${event.data.firstName} — your LokalAds account is still here`;
+      return `It's been a while, ${event.data.firstName} - your LokalAds account is still here`;
     // ── Milestones ────────────────────────────────────────────────────────────
     case "MILESTONE":
       return event.data.event === "first_sale"
@@ -174,7 +174,7 @@ export function getSubject(event: EmailEvent): string {
       return `${event.data.firstName}, please verify your email address`;
     // ── Listing Renewal Confirmation ──────────────────────────────────────────
     case "LISTING_RENEWED":
-      return `Your listing has been renewed — active until ${event.data.newExpiryDate}`;
+      return `Your listing has been renewed - active until ${event.data.newExpiryDate}`;
     // ── Account Deletion Pending ──────────────────────────────────────────────
     case "ACCOUNT_DELETION_PENDING":
       return `Action required: your account is scheduled for deletion on ${event.data.deletionDate}`;

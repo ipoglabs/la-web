@@ -102,7 +102,7 @@ export default function DesignSystemLayout({ children }: { children: React.React
                     <div>
                         <LaText type="h1">la - Design System</LaText>
                         <LaText type="body" className="mt-1 text-xl text-slate-600">
-                            Living reference — rendered components, not screenshots.
+                            Living reference - rendered components, not screenshots.
                         </LaText>
                     </div>
 

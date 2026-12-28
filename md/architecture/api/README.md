@@ -1,7 +1,7 @@
-# API Architecture — LokalAds
+# API Architecture - LokalAds
 
 > Status: ✅ Complete  
-> Priority: **1 — Do this first.** Developer builds `/api/` routes immediately after DB setup.
+> Priority: **1 - Do this first.** Developer builds `/api/` routes immediately after DB setup.
 
 ---
 
@@ -15,4 +15,4 @@
 | `04-input-validation.md` | Validation layer map · full `lib/validation.ts` · field length limits · enum validation · rich text sanitisation · coordinate validation |
 | `05-rate-limiting.md` | Upstash Redis setup · `lib/rate-limit.ts` · per-route limits table · OTP double-lock pattern · local dev fallback |
 | `06-route-inventory.md` | All 48 routes · method · auth level · rate limiter · build status · implementation task reference |
-| `07-real-api-gap-inventory.md` | Flat, domain-grouped list of every backend API the whole app still needs (categories, listings, alerts, auth, chat, favourites, profile, etc.) with status + "used by" screens — the deep gap-analysis reference |
+| `07-real-api-gap-inventory.md` | Flat, domain-grouped list of every backend API the whole app still needs (categories, listings, alerts, auth, chat, favourites, profile, etc.) with status + "used by" screens - the deep gap-analysis reference |

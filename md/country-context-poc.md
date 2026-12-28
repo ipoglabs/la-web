@@ -1,8 +1,8 @@
-# Country Context POC — Architecture Plan
+# Country Context POC - Architecture Plan
 
 ## Goal
 Detect the user's country on every visit and store it globally as `countryContext`.
-Without this value no route should be accessible — a blocking overlay forces explicit
+Without this value no route should be accessible - a blocking overlay forces explicit
 selection when auto-detection fails.
 
 ---
@@ -15,7 +15,7 @@ selection when auto-detection fails.
 | Middleware-readable | Enforced server-side before any page renders |
 | Survives refresh | No re-detection on every load |
 | Tab-safe | Shared across all tabs in the same session |
-| SSR/RSC compatible | Available on first paint — no hydration flicker |
+| SSR/RSC compatible | Available on first paint - no hydration flicker |
 
 Cookie spec:
 ```
@@ -29,7 +29,7 @@ HttpOnly: false  (client needs to read + rewrite on manual selection)
 
 ---
 
-## Route Guard — Middleware
+## Route Guard - Middleware
 Runs at the edge on every request before any page renders.
 
 ```
@@ -51,7 +51,7 @@ After the user selects, cookie is written and they are redirected to `?from` pat
 
 ---
 
-## Option A — Cloudflare in Front (Preferred for production)
+## Option A - Cloudflare in Front (Preferred for production)
 
 ### How it works
 Cloudflare sits in front of the pod container and injects a `cf-ipcountry` header on
@@ -78,7 +78,7 @@ Browser → Cloudflare (free plan)
 ```env
 COUNTRY_HEADER=cf-ipcountry
 ```
-Middleware reads `process.env.COUNTRY_HEADER` — swap to `x-vercel-ip-country` or any
+Middleware reads `process.env.COUNTRY_HEADER` - swap to `x-vercel-ip-country` or any
 custom header without touching app code.
 
 ### Pros
@@ -101,10 +101,10 @@ Middleware checks `NODE_ENV === "development"` → uses `MOCK_COUNTRY` directly.
 
 ---
 
-## Option C — Client-Side IP Fallback (Zero infra dependency)
+## Option C - Client-Side IP Fallback (Zero infra dependency)
 
 ### How it works
-No proxy header available. On first visit middleware can't detect country — it lets the
+No proxy header available. On first visit middleware can't detect country - it lets the
 request through but sets a `countryPending=1` cookie. The root layout detects this flag
 and triggers a client-side IP lookup (`ip-api.com`, free, no key). Result is written to
 the `countryContext` cookie. On next navigation middleware finds the cookie and all is normal.
@@ -126,7 +126,7 @@ Browser → Pod / Node server
 | File | Responsibility |
 |---|---|
 | `proxy.ts` | No header → set `countryPending=1` → pass through |
-| `components/country/CountryDetector.tsx` | Client component — IP lookup, cookie write |
+| `components/country/CountryDetector.tsx` | Client component - IP lookup, cookie write |
 | `components/overlay-country-select/index.tsx` | Blocking overlay shown when detection fails |
 | `lib/country-context.ts` | Shared helpers (same as Option A) |
 | `app/layout.tsx` | Reads cookies, conditionally renders `CountryDetector` or overlay |
@@ -135,18 +135,18 @@ Browser → Pod / Node server
 ```
 GET http://ip-api.com/json/?fields=countryCode
 Response: { "countryCode": "SG" }
-Free tier: 45 req/min — plenty for a POC / low-traffic site
+Free tier: 45 req/min - plenty for a POC / low-traffic site
 ```
 
 ### Pros
-- Zero infra changes — works on any plain Node/Docker deployment
+- Zero infra changes - works on any plain Node/Docker deployment
 - No DNS/proxy setup required
 - Same code works in local dev (your own IP resolves to your country)
 
 ### Cons
 - First-paint flicker possible (overlay appears briefly while API call is in flight)
 - Depends on ip-api.com availability (can swap to ipinfo.io as backup)
-- Client-side — slightly slower than edge header detection
+- Client-side - slightly slower than edge header detection
 
 ### Mitigating the flicker
 Show a neutral loading state (spinner or skeleton) behind the overlay while the fetch is
@@ -168,9 +168,9 @@ export const COUNTRY_COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 ### Country Select Overlay / Page
 - Full-screen, centered card
-- Native `<select>` of all world countries (reuse `lib/data/countries.ts` — extend to full list later)
+- Native `<select>` of all world countries (reuse `lib/data/countries.ts` - extend to full list later)
 - "Continue" button writes cookie and redirects to `?from` path
-- No way to dismiss without selecting — enforces the hard requirement
+- No way to dismiss without selecting - enforces the hard requirement
 
 ---
 
@@ -185,25 +185,25 @@ export const COUNTRY_COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 | Production cost | Free (Cloudflare free plan) | Free (ip-api.com free tier) |
 | Code complexity | Low | Low-medium |
 
-**For this POC:** Build Option C first — works immediately in local dev with no infra setup.
+**For this POC:** Build Option C first - works immediately in local dev with no infra setup.
 Design the code so swapping to Option A is just adding the middleware header-read path (same
-`lib/country-context.ts`, same overlay, same cookie — only middleware logic changes).
+`lib/country-context.ts`, same overlay, same cookie - only middleware logic changes).
 
 ---
 
 ## Implementation Order
-1. `lib/country-context.ts` — constants + helpers
-2. `proxy.ts` — route guard + Option A header read path
-3. `components/country/CountryDetector.tsx` — Option C client IP fetch
-4. `components/overlay-country-select/index.tsx` — manual fallback UI
-5. `app/layout.tsx` — wire CountryDetector + overlay into root
-6. `app/country-select/page.tsx` — standalone fallback page (for proxy redirect)
-7. `app/country-context-poc/page.tsx` — demo page (detected country, reset button)
-8. `app/page.tsx` — add POC link to home
+1. `lib/country-context.ts` - constants + helpers
+2. `proxy.ts` - route guard + Option A header read path
+3. `components/country/CountryDetector.tsx` - Option C client IP fetch
+4. `components/overlay-country-select/index.tsx` - manual fallback UI
+5. `app/layout.tsx` - wire CountryDetector + overlay into root
+6. `app/country-select/page.tsx` - standalone fallback page (for proxy redirect)
+7. `app/country-context-poc/page.tsx` - demo page (detected country, reset button)
+8. `app/page.tsx` - add POC link to home
 
 ---
 
-## Sequence Diagram — All 4 Scenarios
+## Sequence Diagram - All 4 Scenarios
 
 ```mermaid
 sequenceDiagram
@@ -216,7 +216,7 @@ sequenceDiagram
     participant OV as OverlayCountrySelect (Client)
 
     rect rgb(240, 248, 255)
-        Note over B,OV: SCENARIO 1 — First Visit, IP Detection Succeeds
+        Note over B,OV: SCENARIO 1 - First Visit, IP Detection Succeeds
         B->>MW: GET /any-route (no cookie)
         MW->>MW: Read countryContext cookie → missing
         MW->>MW: Read COUNTRY_HEADER env → not set (Option C)
@@ -235,7 +235,7 @@ sequenceDiagram
     end
 
     rect rgb(255, 245, 245)
-        Note over B,OV: SCENARIO 2 — First Visit, IP Detection Fails
+        Note over B,OV: SCENARIO 2 - First Visit, IP Detection Fails
         B->>MW: GET /any-route (no cookie)
         MW->>MW: countryContext missing, no header → set countryPending=1
         MW-->>L: Pass request through
@@ -253,7 +253,7 @@ sequenceDiagram
     end
 
     rect rgb(240, 255, 240)
-        Note over B,OV: SCENARIO 3 — Return Visit (Cookie Present)
+        Note over B,OV: SCENARIO 3 - Return Visit (Cookie Present)
         B->>MW: GET /any-route (cookie: countryContext=SG)
         MW->>MW: countryContext=SG present ✓
         MW-->>L: Pass through immediately
@@ -262,7 +262,7 @@ sequenceDiagram
     end
 
     rect rgb(255, 250, 230)
-        Note over B,OV: SCENARIO 4 — Option A Upgrade (Cloudflare Header)
+        Note over B,OV: SCENARIO 4 - Option A Upgrade (Cloudflare Header)
         B->>MW: GET /any-route via Cloudflare (header: cf-ipcountry=SG)
         MW->>MW: countryContext missing
         MW->>MW: Read COUNTRY_HEADER=cf-ipcountry → value=SG
@@ -291,7 +291,7 @@ export function isSupportedCountry(code: string): code is SupportedCountry {
   return SUPPORTED_CODES.includes(code as SupportedCountry);
 }
 ```
-Intentionally separate from `lib/data/countries.ts` (phone/dial data) — different domain.
+Intentionally separate from `lib/data/countries.ts` (phone/dial data) - different domain.
 
 ---
 
@@ -304,7 +304,7 @@ Decision tree:
 3. `COUNTRY_HEADER` env set + header present in request → set cookie, pass through (Scenario 4)
 4. Neither → set `countryPending=1`, pass through (triggers client detection)
 
-No redirects from middleware — the layout handles the blocking UI.
+No redirects from middleware - the layout handles the blocking UI.
 Keeps middleware fast and stateless.
 
 ```ts
@@ -313,7 +313,7 @@ export const config = {
 };
 ```
 
-**Option A upgrade point** — add this block before step 4:
+**Option A upgrade point** - add this block before step 4:
 ```ts
 const headerName = process.env.COUNTRY_HEADER;
 if (headerName) {
@@ -343,9 +343,9 @@ Blocking full-screen overlay. Cannot be dismissed without selecting.
 
 UI spec:
 - `fixed inset-0 z-50` with backdrop blur
-- Centered card — globe icon, headline "Where are you visiting from?", short subtext
+- Centered card - globe icon, headline "Where are you visiting from?", short subtext
 - Native `<select>` populated from `COUNTRIES` (extendable to full world list)
-- "Continue" button — disabled until a country is chosen
+- "Continue" button - disabled until a country is chosen
 - On confirm → write `countryContext` cookie, delete `countryPending`, `router.refresh()`
 
 Design: shadcn CSS vars, same visual language as rest of app.
@@ -367,7 +367,7 @@ Children are **never rendered** until `countryContext` is resolved.
 ---
 
 ### `app/country-select/page.tsx`
-Standalone full-page picker — deep-link safe.
+Standalone full-page picker - deep-link safe.
 Used when middleware could redirect here (Option A flow or extreme edge cases).
 Renders `OverlayCountrySelect` in inline (non-fixed) mode.
 On confirm → reads `?from` query param → redirects back.
@@ -404,10 +404,10 @@ Layout renders <CountryDetector> (full screen)
 ---
 
 ## What We Are NOT Building (scope boundary)
-- No server-side API route wrapper — direct client fetch to ip-api.com is fine for POC
-- No i18n / locale routing — separate concern
-- No cookie encryption — country code is not sensitive data
-- No analytics on detection method — can be added later
+- No server-side API route wrapper - direct client fetch to ip-api.com is fine for POC
+- No i18n / locale routing - separate concern
+- No cookie encryption - country code is not sensitive data
+- No analytics on detection method - can be added later
 
 ---
 
@@ -415,5 +415,5 @@ Layout renders <CountryDetector> (full screen)
 - [x] Architecture decided
 - [x] Sequence diagram documented
 - [x] File breakdown written
-- [ ] Implementation — ready to build
+- [ ] Implementation - ready to build
 7. Home page links + POC route updated

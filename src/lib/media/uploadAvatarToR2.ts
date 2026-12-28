@@ -3,7 +3,7 @@ import imageCompression from "browser-image-compression";
 /**
  * Compress and upload a profile picture to R2, returning a cache-busted
  * public URL (the object key is fixed per user, so re-uploads overwrite the
- * same file — the query param forces the browser/CDN to fetch the new one).
+ * same file - the query param forces the browser/CDN to fetch the new one).
  */
 export async function uploadAvatarToR2(file: File): Promise<string> {
   const compressed = await imageCompression(file, {

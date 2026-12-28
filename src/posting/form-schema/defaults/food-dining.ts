@@ -9,7 +9,7 @@
 // `priceUnit` for the card suffix.
 //
 // Food sellers need a licence or registration in each market (FSSAI in
-// India, council registration in the UK, SFA in Singapore — home-based
+// India, council registration in the UK, SFA in Singapore - home-based
 // businesses there are exempt), and UK buyers look for the Food Hygiene
 // Rating, so the kitchen section asks for them.
 
@@ -34,14 +34,14 @@ const multi = (key: string, label: string, entries: [string, string][], extra: P
 });
 const text = (key: string, label: string, placeholder?: string): FormFieldDef => ({ key, type: "text", label, placeholder, width: "half" });
 
-/** Cuisines each market's buyers search for, in its own words — the Cuisine filter's values. */
+/** Cuisines each market's buyers search for, in its own words - the Cuisine filter's values. */
 export const CUISINES: Record<string, [string, string][]> = {
   IN: [["north_indian", "North Indian"], ["south_indian", "South Indian"], ["mughlai", "Mughlai / Biryani"], ["chinese", "Chinese / Indo-Chinese"], ["japanese", "Japanese"], ["korean", "Korean"], ["thai", "Thai"], ["western", "Continental"], ["american", "American / Burgers"], ["italian", "Italian"], ["middle_eastern", "Middle Eastern"], ["mexican", "Mexican"], ["fusion", "Fusion"], ["other", "Other"]],
   GB: [["indian", "Indian"], ["chinese", "Chinese"], ["japanese", "Japanese"], ["korean", "Korean"], ["thai", "Thai"], ["british", "British"], ["american", "American / BBQ"], ["italian", "Italian"], ["middle_eastern", "Middle Eastern"], ["african_caribbean", "African & Caribbean"], ["eastern_european", "Eastern European"], ["mexican", "Mexican"], ["fusion", "Fusion"], ["other", "Other"]],
   SG: [["chinese", "Chinese"], ["malay", "Malay"], ["indian", "Indian"], ["peranakan", "Peranakan"], ["japanese", "Japanese"], ["korean", "Korean"], ["thai", "Thai"], ["western", "Western"], ["american", "American / Burgers"], ["italian", "Italian"], ["middle_eastern", "Middle Eastern"], ["mexican", "Mexican"], ["fusion", "Fusion"], ["other", "Other"]],
 };
 
-/** Dietary options each market uses — the Dietary filter's values. */
+/** Dietary options each market uses - the Dietary filter's values. */
 export const DIETARY: Record<string, [string, string][]> = {
   IN: [["veg", "Vegetarian"], ["vegan", "Vegan"], ["nonveg", "Non-Vegetarian"], ["jain", "Jain"], ["eggless", "Eggless"], ["halal", "Halal"], ["gluten_free", "Gluten-Free"]],
   GB: [["veg", "Vegetarian"], ["vegan", "Vegan"], ["nonveg", "Contains Meat / Fish"], ["halal", "Halal"], ["gluten_free", "Gluten-Free"]],
@@ -54,7 +54,7 @@ const ALLERGENS: [string, string][] = [
   ["nuts", "Tree Nuts"], ["celery", "Celery"], ["mustard", "Mustard"], ["sesame", "Sesame"], ["sulphites", "Sulphites"], ["lupin", "Lupin"], ["molluscs", "Molluscs"],
 ];
 
-/** Delivery apps each market's cloud kitchens sell through — the Order On filter's values. */
+/** Delivery apps each market's cloud kitchens sell through - the Order On filter's values. */
 export const DELIVERY_APPS: Record<string, [string, string][]> = {
   IN: [["swiggy", "Swiggy"], ["zomato", "Zomato"], ["direct", "Order Direct"]],
   GB: [["deliveroo", "Deliveroo"], ["ubereats", "Uber Eats"], ["justeat", "Just Eat"], ["direct", "Order Direct"]],

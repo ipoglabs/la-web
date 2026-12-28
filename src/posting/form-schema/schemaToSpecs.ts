@@ -15,7 +15,7 @@ const SPEC_TYPE: Record<FormFieldDef["type"], FieldSpec["type"]> = {
   select: "string",
   multiselect: "array",
   tags: "array",
-  goodToKnow: "array", // never used — goodToKnow fields are skipped below
+  goodToKnow: "array", // never used - goodToKnow fields are skipped below
 };
 
 /** `data` (the post's values) drops fields its showWhen rules hide. */

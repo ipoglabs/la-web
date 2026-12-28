@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const Drawer = ({
   shouldScaleBackground = false,
   // vaul's default (true) manually overwrites the drawer's height/bottom via
-  // JS on every visualViewport resize to "follow" the keyboard — for short
+  // JS on every visualViewport resize to "follow" the keyboard - for short
   // drawers (a title + one input + buttons) its own math can shrink the
   // scrollable body to near-zero height, pushing the focused input off
   // screen while the header/footer stay pinned (blank gap between them).
@@ -55,7 +55,7 @@ const DrawerContent = React.forwardRef<
         "outline-none",
         // Reserve the iPhone home-indicator safe area below the drawer's
         // own content so the last item (e.g. Sign out) never sits flush
-        // against — or under — the gesture bar. Resolves to 0 on devices
+        // against - or under - the gesture bar. Resolves to 0 on devices
         // without a safe-area inset (env() falls back to 0 automatically).
         "pb-[env(safe-area-inset-bottom)]",
         className

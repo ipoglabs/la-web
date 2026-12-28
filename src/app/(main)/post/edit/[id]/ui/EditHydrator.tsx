@@ -44,7 +44,7 @@ function toStoreShape(post: AnyPost): Partial<PostFormState> {
       lat: post.location?.lat,
       lng: post.location?.lng,
     },
-    // The post's own contact — syncSellerInfo keeps it while editing.
+    // The post's own contact - syncSellerInfo keeps it while editing.
     sellerInfoUserId: null,
     sellerInfo: {
       name: post.seller_info?.name || "",
@@ -147,5 +147,5 @@ export default function EditHydrator({ post }: { post: AnyPost }) {
     })();
   }, [post.id, reset, setBulk, setField, router, post]);
 
-  return null; // no UI — this component just hydrates then redirects
+  return null; // no UI - this component just hydrates then redirects
 }

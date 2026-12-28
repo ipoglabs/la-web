@@ -1,9 +1,9 @@
-// ── Email Engine — Provider ───────────────────────────────────────────────────
+// ── Email Engine - Provider ───────────────────────────────────────────────────
 // Thin wrapper around the email sending provider (Resend).
 // This is the ONLY file that knows about Resend. Swap this file to change provider.
 // All other engine files are provider-agnostic.
 //
-// Domain must be verified in Resend before sends succeed — see the DNS records
+// Domain must be verified in Resend before sends succeed - see the DNS records
 // (DKIM + SPF) added for lokalads.com. RESEND_API_KEY / RESEND_EMAIL_DOMAIN are
 // set by the Vercel Marketplace Resend integration (`vercel env pull`).
 
@@ -11,7 +11,7 @@ import { Resend } from "resend";
 import type { EmailEvent, EmailRenderResult, EmailSendResult } from "./types";
 
 // ── Sender overrides ──────────────────────────────────────────────────────────
-// Everything defaults to EMAIL_FROM / no-reply@lokalads.com — these event types
+// Everything defaults to EMAIL_FROM / no-reply@lokalads.com - these event types
 // send from a monitored inbox instead, per product decision.
 const TEAM_SENDER_EVENTS: ReadonlySet<EmailEvent["type"]> = new Set([
   "ACCOUNT_CREATED",
@@ -30,7 +30,7 @@ function isValidEmail(email: string): boolean {
 }
 
 // ── Resend client ─────────────────────────────────────────────────────────────
-// Lazily initialised — only created when first email is sent.
+// Lazily initialised - only created when first email is sent.
 let _client: Resend | null = null;
 
 function getClient(): Resend {

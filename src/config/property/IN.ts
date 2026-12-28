@@ -7,8 +7,10 @@ export const INPropertyConfig: PropertyFormConfig = {
     // No "Studio" type: a studio is Beds = Studio, so it isn't posted two ways.
     propertyTypes: [
       { value: "Apartment",        label: "Apartment / Flat" },
+      { value: "BuilderFloor",     label: "Builder Floor" },
       { value: "IndependentHouse", label: "Independent House" },
       { value: "Villa",            label: "Villa" },
+      { value: "Penthouse",        label: "Penthouse" },
       { value: "Other",            label: "Other" },
     ],
     furnishingOptions: [
@@ -30,6 +32,7 @@ export const INPropertyConfig: PropertyFormConfig = {
       { value: "BuilderFloor",     label: "Builder Floor" },
       { value: "IndependentHouse", label: "Independent House" },
       { value: "Villa",            label: "Villa" },
+      { value: "RowHouse",         label: "Row House" },
       { value: "Penthouse",        label: "Penthouse" },
       { value: "Other",            label: "Other" },
     ],

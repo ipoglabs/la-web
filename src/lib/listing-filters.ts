@@ -5,7 +5,7 @@
  *
  * ─── INDEPENDENCE CONTRACT ───────────────────────────────────────────────────
  * This is the ONLY file in the project that imports from create-alert config.
- * All filter UI components import ONLY from here — never from create-alert/*.
+ * All filter UI components import ONLY from here - never from create-alert/*.
  * Reason: if the config source changes (real API, separate package, etc.),
  * only this file needs updating. Zero UI components change.
  *
@@ -16,7 +16,7 @@
  *   ?cat=property&sub=to_rent&price_min=500&price_max=2000
  *
  * Rules:
- *   - cat + sub are NEVER part of filterValues — they are separate URL params
+ *   - cat + sub are NEVER part of filterValues - they are separate URL params
  *   - filter ids never collide with "cat", "sub", "q", "sort", "page"
  *   - empty arrays are omitted from the URL entirely
  *   - order of values in the comma list is not significant
@@ -33,20 +33,20 @@ import { propertyFieldOptions } from "@/posting/form-schema/defaults/property";
 export type { FilterConfig };
 
 // ── Range filter config ───────────────────────────────────────────────────────
-// Defined here (not in create-alert/types) — range filters are a listing-UI
+// Defined here (not in create-alert/types) - range filters are a listing-UI
 // concern only. CreateAlertJourney never sees them.
 
 export interface RangeFilterConfig {
   type: "range";
   id: string;
   label: string;
-  /** Ordered numeric breakpoints — lowest to highest */
+  /** Ordered numeric breakpoints - lowest to highest */
   steps: readonly number[];
   /** Currency / unit prefix, e.g. "\u00a3" */
   prefix?: string;
-  /** What one price covers, e.g. "per month" — shown in the label and the active-filter chip */
+  /** What one price covers, e.g. "per month" - shown in the label and the active-filter chip */
   unit?: string;
-  /** Country code ("in" | "gb" | "sg") — picks the number style (₹ lakh / crore in India) */
+  /** Country code ("in" | "gb" | "sg") - picks the number style (₹ lakh / crore in India) */
   country?: string;
 }
 
@@ -70,7 +70,7 @@ export function formatPrice(n: number, filter: Pick<RangeFilterConfig, "prefix" 
 /** Union of all filter config types used by the listing UI */
 export type ListingFilterConfig = FilterConfig | RangeFilterConfig;
 
-/** Type guard — distinguishes RangeFilterConfig from options-based FilterConfig */
+/** Type guard - distinguishes RangeFilterConfig from options-based FilterConfig */
 export function isRangeFilter(f: ListingFilterConfig): f is RangeFilterConfig {
   return "steps" in f;
 }
@@ -194,7 +194,7 @@ function categoryTier(cat: string, sub: string, values: Record<string, string[]>
   return SUB_TIER[`${cat}/${sub}`] ?? CATEGORY_TIER[cat] ?? "goods";
 }
 
-// Keyed as "cat/sub" — falls back to GENERAL_STEPS if not found
+// Keyed as "cat/sub" - falls back to GENERAL_STEPS if not found
 const PRICE_SPECS: Record<string, PriceSpec> = {
   "property/to_rent":       { steps: RENT_STEPS    },
   "property/to_buy":        { steps: BUY_STEPS     },
@@ -210,7 +210,7 @@ const PRICE_SPECS: Record<string, PriceSpec> = {
 /** Reserved params that are never treated as filter values */
 const RESERVED_PARAMS = new Set(["cat", "sub", "q", "sort", "page", "lat", "lng", "radius", "unit", "loc", "price_min", "price_max"]);
 
-// G3: Dev-time guard — warn if any filter id collides with a reserved URL param.
+// G3: Dev-time guard - warn if any filter id collides with a reserved URL param.
 // Runs once on module load (tree-shaken in production if console is removed).
 if (process.env.NODE_ENV !== "production") {
   ALERT_CONFIG.forEach((cat) =>
@@ -529,7 +529,7 @@ export function resolveFilters(
   cat: string,
   sub: string,
   opts: {
-    /** Country code ("in" | "gb" | "sg") — decides the price unit where it differs by market */
+    /** Country code ("in" | "gb" | "sg") - decides the price unit where it differs by market */
     country?: string;
     /** The market's currency symbol, e.g. "\u20b9" */
     currencySymbol?: string;
@@ -546,7 +546,7 @@ export function resolveFilters(
   const market = opts.country?.toLowerCase() ?? "";
   const subFilters = forMarket(cat, sub, market, [...(subCat.filters as FilterConfig[])]);
 
-  // Inject price range as the first filter — always present for every sub
+  // Inject price range as the first filter - always present for every sub
   // No price to filter on (Free / Giveaway, most Community subs, Property Wanted) → no price filter.
   if (!hasPriceFilter(cat, sub)) return subFilters;
 
@@ -592,13 +592,13 @@ export function parseFilterValues(
 ): Record<string, string[]> {
   const result: Record<string, string[]> = {};
 
-  // Range params — single value, not comma-split
+  // Range params - single value, not comma-split
   const priceMin = searchParams.get("price_min");
   const priceMax = searchParams.get("price_max");
   if (priceMin) result["price_min"] = [priceMin];
   if (priceMax) result["price_max"] = [priceMax];
 
-  // Options params — comma-separated values
+  // Options params - comma-separated values
   searchParams.forEach((value, key) => {
     if (RESERVED_PARAMS.has(key)) return;
     const parts = value
@@ -627,7 +627,7 @@ export function buildFilterURL(
   // P1 FIX: Build the query string manually for filter values so commas are
   // NOT percent-encoded (%2C). URLSearchParams.set() always encodes commas,
   // making URLs unreadable. Reserved params (cat, sub, q, sort, page) are
-  // safe to URLSearchParams-encode — they never contain commas.
+  // safe to URLSearchParams-encode - they never contain commas.
   const base = new URLSearchParams();
   if (cat) base.set("cat", cat);
   if (sub) base.set("sub", sub);
@@ -636,7 +636,7 @@ export function buildFilterURL(
   const basePart = base.toString();
 
   // Filter values appended as raw key=val1,val2 pairs.
-  // Range params (price_min / price_max) are always single values — no comma join needed.
+  // Range params (price_min / price_max) are always single values - no comma join needed.
   const filterParts = Object.entries(filterValues)
     .filter(([, vals]) => vals.length > 0)
     .map(([key, vals]) => `${encodeURIComponent(key)}=${vals.map(encodeURIComponent).join(",")}`);
@@ -671,7 +671,7 @@ export function deriveActiveChips(
   const chips: FilterChip[] = [];
   filters.forEach((filter) => {
     if (isRangeFilter(filter)) {
-      // Range filter — one chip covering both min and max
+      // Range filter - one chip covering both min and max
       const minVal = filterValues[`${filter.id}_min`]?.[0];
       const maxVal = filterValues[`${filter.id}_max`]?.[0];
       if (!minVal && !maxVal) return;
@@ -711,7 +711,7 @@ export function removeChipFromValues(
   const value = chipId.slice(sep + 2);
   if (!filterId || !value) return filterValues;
 
-  // Range chip — clear both _min and _max in one action
+  // Range chip - clear both _min and _max in one action
   if (value === "range") {
     const updated = { ...filterValues };
     delete updated[`${filterId}_min`];
@@ -719,7 +719,7 @@ export function removeChipFromValues(
     return updated;
   }
 
-  // Options chip — existing logic
+  // Options chip - existing logic
   const current = filterValues[filterId] ?? [];
   const next = current.filter((v) => v !== value);
   const updated = { ...filterValues };

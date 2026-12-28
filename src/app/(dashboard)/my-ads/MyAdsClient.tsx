@@ -1,12 +1,12 @@
 /**
- * MyAdsClient: client body of /my-ads — filter tabs, ad card list, status
+ * MyAdsClient: client body of /my-ads - filter tabs, ad card list, status
  * legend, and reference cards. Page-local (co-location rule).
  *
  * Receives real data from the server component (page.tsx's getMyAds()) as
- * `initialAds` — used directly, no local copy. `MyAdCard`'s `onChanged`
+ * `initialAds` - used directly, no local copy. `MyAdCard`'s `onChanged`
  * triggers `router.refresh()` after any real mutation, which re-runs
  * getMyAds() server-side and flows fresh data straight back through this
- * same prop — no client-side mutation of ad data itself.
+ * same prop - no client-side mutation of ad data itself.
  */
 "use client";
 
@@ -74,7 +74,7 @@ const STATUS_LEGEND: { status: MyAdStatus | "deleted"; label: string; intent: "s
     status: "rejected",
     label: "Rejected",
     intent: "danger",
-    description: "Failed moderation before going live. The reason is shown on the ad — post a new ad once it's fixed.",
+    description: "Failed moderation before going live. The reason is shown on the ad - post a new ad once it's fixed.",
   },
   {
     status: "frozen",
@@ -98,7 +98,7 @@ const STATUS_LEGEND: { status: MyAdStatus | "deleted"; label: string; intent: "s
     status: "deleted",
     label: "Deleted",
     intent: "danger",
-    description: "Removed from your list — kept in our records, never shown to you or anyone else again.",
+    description: "Removed from your list - kept in our records, never shown to you or anyone else again.",
   },
 ];
 
@@ -109,15 +109,15 @@ interface MyAdsClientProps {
 export default function MyAdsClient({ initialAds }: MyAdsClientProps) {
   const router = useRouter();
 
-  // No local copy of `initialAds` — router.refresh() (handleChanged, below)
+  // No local copy of `initialAds` - router.refresh() (handleChanged, below)
   // re-runs the server component and flows fresh data straight back through
   // this prop, so there's nothing to sync in an effect.
   const ads = initialAds;
 
   // Default to "Active" on first load, unless there are none, then "All" so
-  // the user isn't looking at an empty filter. Lazy initializer — computed
+  // the user isn't looking at an empty filter. Lazy initializer - computed
   // once from the ads already present at mount (a server-fetched prop, never
-  // an async client load) — never overrides a filter the user picks after.
+  // an async client load) - never overrides a filter the user picks after.
   const [filter, setFilter] = useState<MyAdStatus | "all">(() =>
     initialAds.some((a) => a.status === "active") ? "active" : "all",
   );

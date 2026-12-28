@@ -1,10 +1,10 @@
 /**
  * models/PopularSearch.ts
  *
- * Materialized, ranked popular-searches list — the only thing the read API
+ * Materialized, ranked popular-searches list - the only thing the read API
  * (app/api/search/popular/route.ts) ever queries. One document per
  * `locationKey` ("IN" | "IN:Mumbai" | "GLOBAL"), upserted nightly by
- * lib/jobs/popular-search.job.ts. Never appended to — always overwritten.
+ * lib/jobs/popular-search.job.ts. Never appended to - always overwritten.
  * See md/features/popular-searches.md Section 3.1.
  */
 

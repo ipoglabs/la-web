@@ -40,17 +40,17 @@ export default function ChipDemoPage() {
 
   return (
     <>
-      {/* ── LaChip — sizes ─────────────────────────────────────────── */}
+      {/* ── LaChip - sizes ─────────────────────────────────────────── */}
       <LaSection title="La Chip">
 
-        <Row label="Size — sm (h-6 / 24px)">
+        <Row label="Size - sm (h-6 / 24px)">
           <LaChip label="Apartment" size="sm" />
           <LaChip label="Furnished" size="sm" />
           <LaChip label="Pet Friendly" size="sm" />
           <LaChip label="Under £2,000" size="sm" onRemove={() => {}} />
         </Row>
 
-        <Row label="Size — default (h-8 / 32px)">
+        <Row label="Size - default (h-8 / 32px)">
           <LaChip label="Apartment" />
           <LaChip label="Furnished" />
           <LaChip label="Pet Friendly" />
@@ -72,7 +72,7 @@ export default function ChipDemoPage() {
             Horizontally scrollable strip with drag-to-scroll (click + hold + drag). Renders nothing when empty.
           </p>
 
-          {/* Simulated toolbar — same pattern as listings page */}
+          {/* Simulated toolbar - same pattern as listings page */}
           <div className="flex items-center bg-white border border-slate-200 rounded-lg px-3 py-2 gap-2">
             <p className="text-sm font-normal flex-none">
               <span className="text-lg font-semibold">{active.length}</span>
@@ -97,11 +97,11 @@ export default function ChipDemoPage() {
 
       </LaSection>
 
-      {/* ── LaFilterChipStrip — empty state ────────────────────────── */}
-      <LaSection title="Strip — Empty State">
+      {/* ── LaFilterChipStrip - empty state ────────────────────────── */}
+      <LaSection title="Strip - Empty State">
         <div className="flex flex-col gap-2">
           <p className="text-sm text-slate-500">
-            When <code className="text-xs bg-slate-100 px-1 py-0.5 rounded">filters</code> is empty, the strip (including the separator) renders nothing — no layout shift.
+            When <code className="text-xs bg-slate-100 px-1 py-0.5 rounded">filters</code> is empty, the strip (including the separator) renders nothing - no layout shift.
           </p>
           <div className="flex items-center bg-white border border-slate-200 rounded-lg px-3 py-2 gap-2">
             <p className="text-sm font-normal flex-none">

@@ -1,4 +1,4 @@
-// Client-side only — browser cookie helpers for country context
+// Client-side only - browser cookie helpers for country context
 import {
   COUNTRY_COOKIE,
   PENDING_COOKIE,
@@ -23,7 +23,7 @@ export function commitBlockedCountry(code: string) {
   document.cookie = `${PENDING_COOKIE}=; path=/; max-age=0`;
 }
 
-/** Clear all country cookies — used by the dev reset utility. */
+/** Clear all country cookies - used by the dev reset utility. */
 export function clearCountryCookies() {
   document.cookie = `${COUNTRY_COOKIE}=; path=/; max-age=0`;
   document.cookie = `${PENDING_COOKIE}=; path=/; max-age=0`;

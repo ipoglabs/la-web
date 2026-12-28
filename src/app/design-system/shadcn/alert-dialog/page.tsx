@@ -140,7 +140,7 @@ export default function AlertDialogDemo() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-2xl font-semibold">Alert Dialog — samples</h1>
+        <h1 className="text-2xl font-semibold">Alert Dialog - samples</h1>
         <p className="text-sm text-slate-600">Examples showing variants and media usage.</p>
       </header>
 

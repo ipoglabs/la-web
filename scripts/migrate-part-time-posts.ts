@@ -71,7 +71,7 @@ async function run() {
     if (post.workingHours && post.attributes?.hoursPerWeek == null) {
       const hours = /^\s*(\d+)\s*(h|hrs?|hours?)?\s*(\/|per)?\s*(week|wk)?\s*$/i.exec(post.workingHours);
       if (hours) $set["attributes.hoursPerWeek"] = Number(hours[1]);
-      else console.log(`${id}: Working Hours "${post.workingHours}" isn't one number — left for the seller to fill Hours per Week`);
+      else console.log(`${id}: Working Hours "${post.workingHours}" isn't one number - left for the seller to fill Hours per Week`);
     }
 
     if (!Object.keys($set).length && !Object.keys($unset).length) continue;

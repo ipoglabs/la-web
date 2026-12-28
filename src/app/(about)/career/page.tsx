@@ -40,7 +40,7 @@ export default function CareerPage() {
           Physical limits don't<br />limit potential.
         </h1>
         <p className="mt-5 text-lg text-slate-700 leading-relaxed">
-          At LokalAds, we actively prioritise people with disabilities — not out of obligation,
+          At LokalAds, we actively prioritise people with disabilities - not out of obligation,
           but because diverse minds, lived experiences, and unstoppable passion build better products.
           If you have the drive, we have a place for you.
         </p>
@@ -50,7 +50,7 @@ export default function CareerPage() {
           <p className="text-xl font-semibold italic text-blue-700 leading-snug">
             "Physical limitation is not a limitation to fly."
           </p>
-          <p className="mt-2 text-sm text-slate-500 font-medium">— Our founding belief</p>
+          <p className="mt-2 text-sm text-slate-500 font-medium">- Our founding belief</p>
         </blockquote>
 
         {/* ── Commitment ───────────────────────────────────────────────────── */}
@@ -61,7 +61,7 @@ export default function CareerPage() {
             of our roles are reserved for candidates with disabilities.
           </p>
           <p className="mt-4 text-base text-slate-700 leading-relaxed">
-            We don't just welcome applicants with disabilities — we seek them out. Remote work,
+            We don't just welcome applicants with disabilities - we seek them out. Remote work,
             flexible hours, and outcome-based culture mean the playing field is truly level here.
             Your ambition is all that matters.
           </p>
@@ -92,7 +92,7 @@ export default function CareerPage() {
           <div className="flex flex-col gap-3">
             {HOW_WE_WORK.map((h) => (
               <p key={h.title} className="text-base text-slate-700 leading-relaxed">
-                <span className="font-bold text-slate-900">{h.title}</span> — {h.body}
+                <span className="font-bold text-slate-900">{h.title}</span> - {h.body}
               </p>
             ))}
           </div>
@@ -110,7 +110,7 @@ export default function CareerPage() {
                   <p className="text-sm text-slate-500 mt-0.5">{role.type}</p>
                 </div>
                 <Link
-                  href={`mailto:careers@lokalads.com?subject=Application — ${role.title}`}
+                  href={`mailto:careers@lokalads.com?subject=Application - ${role.title}`}
                   className={cn(laButtonVariants({ intent: "primary-rose", size: "compact" }))}
                 >
                   Apply
@@ -127,7 +127,7 @@ export default function CareerPage() {
           </h2>
           <p className="text-base text-slate-700 leading-relaxed mb-6">
             We're always looking for passionate people. Send us a note about who you are
-            and what you'd love to build — we read every message.
+            and what you'd love to build - we read every message.
           </p>
           <Link
             href="mailto:careers@lokalads.com?subject=Open Application"

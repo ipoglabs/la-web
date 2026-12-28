@@ -12,8 +12,8 @@ import { LaButton } from "@/components/la/la-button";
 // ─── Topic config ─────────────────────────────────────────────────────────────
 const TOPICS = [
   { value: "",                  label: "Select a topic…",                  urgent: false, note: "" },
-  { value: "scam",              label: "Report a scam or fraud",           urgent: true,  note: "Flagged as urgent — reviewed within 2 hours." },
-  { value: "account-locked",    label: "I can't access my account",        urgent: true,  note: "Flagged as urgent — reviewed within 2 hours." },
+  { value: "scam",              label: "Report a scam or fraud",           urgent: true,  note: "Flagged as urgent - reviewed within 2 hours." },
+  { value: "account-locked",    label: "I can't access my account",        urgent: true,  note: "Flagged as urgent - reviewed within 2 hours." },
   { value: "ad-removed",        label: "My ad was removed or rejected",    urgent: false, note: "We'll review your ad and respond within 1 business day." },
   { value: "buyer-issue",       label: "Problem with a seller or listing", urgent: false, note: "We'll look into this and respond within 1 business day." },
   { value: "bug",               label: "Something isn't working",          urgent: false, note: "We'll investigate and respond within 1 business day." },
@@ -53,7 +53,7 @@ function SuccessState({ email }: { email: string }) {
         <span className="font-semibold text-slate-900">{email}</span> shortly.
       </p>
       <p className="mt-3 text-base text-slate-600">
-        Every message is read by a real person on our team — no bots, no auto-replies.
+        Every message is read by a real person on our team - no bots, no auto-replies.
       </p>
       <div className="mt-6">
         <Link href="/" className="text-sm font-semibold text-blue-700 hover:text-blue-900 underline-offset-2 hover:underline">
@@ -96,7 +96,7 @@ export default function SupportPage() {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    // Simulated async submit — replace with real API call
+    // Simulated async submit - replace with real API call
     await new Promise((r) => setTimeout(r, 1200));
     setLoading(false);
     setSubmitted(true);
@@ -114,13 +114,13 @@ export default function SupportPage() {
           We&apos;re here to help.
         </h1>
         <p className="mt-3 text-lg text-slate-700 leading-relaxed">
-          Every message is read by a real person on our team — no bots, no auto-replies.
+          Every message is read by a real person on our team - no bots, no auto-replies.
         </p>
       </section>
 
-      {/* ── Self-serve first — escape cards ──────────────────────────────── */}
+      {/* ── Self-serve first - escape cards ──────────────────────────────── */}
       <section className="container-app pb-8 max-w-3xl">
-        <p className="text-sm font-semibold text-slate-500 mb-3">Before you write — your answer might already be here:</p>
+        <p className="text-sm font-semibold text-slate-500 mb-3">Before you write - your answer might already be here:</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Link href="/faq"
             className="group flex items-start gap-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50 px-5 py-4 transition-all">
@@ -165,7 +165,7 @@ export default function SupportPage() {
 
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
 
-              {/* Name + Email — side by side on sm+ */}
+              {/* Name + Email - side by side on sm+ */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <LaField name="name" label="Your name" required error={errors.name}>
                   <LaInput
@@ -224,9 +224,9 @@ export default function SupportPage() {
                 </div>
               )}
 
-              {/* Ad ID — only for relevant topics */}
+              {/* Ad ID - only for relevant topics */}
               {showAdId && (
-                <LaField name="adId" label="Ad ID" hint="Optional — the 5-digit ID shown on the listing (e.g. 10042)">
+                <LaField name="adId" label="Ad ID" hint="Optional - the 5-digit ID shown on the listing (e.g. 10042)">
                   <LaInput
                     id="adId"
                     type="text"
@@ -243,7 +243,7 @@ export default function SupportPage() {
                 <LaTextarea
                   id="message"
                   rows={5}
-                  placeholder="Give us as much detail as you can — what happened, when, and any steps you've already tried."
+                  placeholder="Give us as much detail as you can - what happened, when, and any steps you've already tried."
                   value={form.message}
                   onChange={(e) => set("message", e.target.value)}
                   status={errors.message ? "error" : "default"}

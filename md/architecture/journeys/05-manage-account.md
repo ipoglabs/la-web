@@ -47,7 +47,7 @@ User          /profile           PUT /api/users/me            DB
 
 ---
 
-## My Ads — Listing Lifecycle
+## My Ads - Listing Lifecycle
 
 ```
 Seller        /myads             PATCH /api/listings/[id]/status
@@ -123,7 +123,7 @@ User          /switch-country    Client
   │   (3 market cards)          │
   │                             │
   │── selects country ─────────►│── write countryContext cookie
-  │                             │   (no DB write — cookie only)
+  │                             │   (no DB write - cookie only)
   │◄── router.refresh() ────────│
   │   CountryProvider re-reads  │
   │   cookie → new market active│
@@ -154,11 +154,11 @@ User          /profile           DELETE /api/users/me         DB
 
 ## Key Rules
 
-- All dashboard routes require auth — redirect to `/login?next=` if no session
+- All dashboard routes require auth - redirect to `/login?next=` if no session
 - `sellerSnapshot` on listings is updated atomically when profile is saved
-- `listingSnapshot` in favourites reflects current listing status — stale entries show "Expired" badge
-- Country switch only writes a cookie — no API call, no DB change
-- Account delete is soft — `status: deleted`, hard purge after 90 days (GDPR compliance)
+- `listingSnapshot` in favourites reflects current listing status - stale entries show "Expired" badge
+- Country switch only writes a cookie - no API call, no DB change
+- Account delete is soft - `status: deleted`, hard purge after 90 days (GDPR compliance)
 
 ---
 
@@ -238,5 +238,5 @@ Cron (daily)                    DB
   │── conversations: keep ─────►│ (other party's history preserved)
 ```
 
-- GDPR Article 17 — right to erasure
-- Messages + reviews anonymised (not deleted) — conversation integrity preserved
+- GDPR Article 17 - right to erasure
+- Messages + reviews anonymised (not deleted) - conversation integrity preserved

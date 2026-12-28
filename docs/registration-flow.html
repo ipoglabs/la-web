@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LokalAds — Registration Flow</title>
+<title>LokalAds - Registration Flow</title>
 <meta name="description" content="Sequence diagram of all four sign-up methods (Google, Apple, Email, Phone) converging on the shared Details → complete-profile flow.">
 <style>
   :root {
@@ -331,7 +331,7 @@
     <h1>Every path to a registered account</h1>
     <p class="lede">
       Four sign-up methods, one shared ending. Google and Apple prove identity
-      via OAuth, Email and Phone via a 6-digit code — all four then converge on
+      via OAuth, Email and Phone via a 6-digit code - all four then converge on
       the same Details → <code>complete-profile</code> tail that actually creates the account.
     </p>
     <div class="legend">
@@ -348,7 +348,7 @@
       <p class="section-note">
         Each branch is one sign-up method. The highlighted band at the bottom is the
         part every method shares. "Match found" notes mark the shortcut for someone
-        who already has an account — signed straight in, registration ends there.
+        who already has an account - signed straight in, registration ends there.
       </p>
     </div>
 
@@ -448,7 +448,7 @@ sequenceDiagram
     end
 
     rect rgb(28, 74, 115)
-    Note over B,DB: Shared tail — every method converges here
+    Note over B,DB: Shared tail - every method converges here
     B-->>U: /register/details
     U->>B: Full name, DOB (18+), gender<br/>then "Create Account"
     B->>S: POST /api/auth/complete-profile<br/>{ method, identifier, proof, fullName, gender, dateOfBirthIso }
@@ -457,18 +457,18 @@ sequenceDiagram
     S->>DB: User.create({ ...fields, appleEmailId if Apple })
     DB-->>S: New user document
     S-->>B: 201 { id } + session cookie
-    B-->>U: Redirect home — account created
+    B-->>U: Redirect home - account created
     end
         </pre>
       </div>
-      <figcaption><b>Note:</b> the "Apple" branch is longer than the other three — Apple never hands back a reachable email, so it detours through its own email-collection step (<code>/register/apple-email</code>) before it can rejoin the shared tail.</figcaption>
+      <figcaption><b>Note:</b> the "Apple" branch is longer than the other three - Apple never hands back a reachable email, so it detours through its own email-collection step (<code>/register/apple-email</code>) before it can rejoin the shared tail.</figcaption>
     </figure>
   </section>
 
   <section>
     <div class="section-head">
       <h2>Proving identity, by method</h2>
-      <p class="section-note">Where each method actually differs — the real routes and files behind each arrow above.</p>
+      <p class="section-note">Where each method actually differs - the real routes and files behind each arrow above.</p>
     </div>
 
     <div class="grid-methods">
@@ -490,7 +490,7 @@ sequenceDiagram
           <span class="step">/register/apple-complete</span><span class="arrow">→</span>
           <span class="step">/register/apple-email</span>
         </div>
-        <div class="ends-with">Apple's own id/email goes to <code>appleEmailId</code>, never <code>email</code> — a real one is collected + OTP-verified before Details.</div>
+        <div class="ends-with">Apple's own id/email goes to <code>appleEmailId</code>, never <code>email</code> - a real one is collected + OTP-verified before Details.</div>
       </div>
 
       <div class="flow-card">
@@ -519,20 +519,20 @@ sequenceDiagram
 
   <section>
     <div class="section-head">
-      <h2>Shared tail — identical for all four</h2>
+      <h2>Shared tail - identical for all four</h2>
       <p class="section-note">Once identity is proven, every method lands here and finishes the same way.</p>
     </div>
     <div class="shared-tail">
       <ol>
-        <li><code>/register/details</code> — Full Name, Date of Birth (18+), Gender, then <strong>Create Account</strong></li>
-        <li><code>POST /api/auth/complete-profile</code> — rate-limits (10 sign-ups per IP per hour), re-checks the name, date of birth (18+) and gender, re-verifies identity server-side, checks for a duplicate email/phone, creates the <code>User</code> document (<code>publicRole: "individual"</code>, no roles), sets the session cookie</li>
+        <li><code>/register/details</code> - Full Name, Date of Birth (18+), Gender, then <strong>Create Account</strong></li>
+        <li><code>POST /api/auth/complete-profile</code> - rate-limits (10 sign-ups per IP per hour), re-checks the name, date of birth (18+) and gender, re-verifies identity server-side, checks for a duplicate email/phone, creates the <code>User</code> document (<code>publicRole: "individual"</code>, no roles), sets the session cookie</li>
       </ol>
       <p class="section-note">Roles are no longer asked at sign-up. Every account starts as Individual and adds roles later in Profile. The old <code>/register/role</code> URL redirects to <code>/register</code>.</p>
     </div>
   </section>
 
   <footer class="foot">
-    Reflects the current registration journey — see <code>src/app/(auth)/register/</code> and <code>src/app/api/auth/</code> in the repo for the underlying code.
+    Reflects the current registration journey - see <code>src/app/(auth)/register/</code> and <code>src/app/api/auth/</code> in the repo for the underlying code.
   </footer>
 
 </div>

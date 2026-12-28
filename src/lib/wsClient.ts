@@ -2,7 +2,7 @@
 
 import { io, Socket } from "socket.io-client";
 
-// Promise singleton — all concurrent getSocket() calls share one promise.
+// Promise singleton - all concurrent getSocket() calls share one promise.
 // This prevents the race condition where multiple calls before the token
 // fetch resolves each create a new socket, overwriting previous handlers.
 let socketPromise: Promise<Socket> | null = null;

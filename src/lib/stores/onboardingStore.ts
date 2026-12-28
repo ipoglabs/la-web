@@ -1,21 +1,21 @@
 /**
- * onboardingStore — shared account-completion state, written by TWO
+ * onboardingStore - shared account-completion state, written by TWO
  * callers (renamed 2026-07-16 from `registerStore`, per
- * `md/feature-spec-doc/login-journey.md` Architecture — a plain rename
+ * `md/feature-spec-doc/login-journey.md` Architecture - a plain rename
  * plus this header note is what keeps the shared ownership obvious to any
  * future developer, instead of looking like a cross-feature bug):
  *
  *   1. Register (`/register` → `/register/verify` → `/register/details` →
- *      `/register/details`, the last step) — the full journey, writes every field.
- *   2. Login (`/login` → `/login/verify`) — convergence-only. When a
+ *      `/register/details`, the last step) - the full journey, writes every field.
+ *   2. Login (`/login` → `/login/verify`) - convergence-only. When a
  *      Google/Apple/Magic-Link/Phone-OTP identity has no matching account,
  *      Login calls `setMethod()` + `markAccountCreated()` on THIS store
  *      (not its own smaller `loginStore`), then redirects into
  *      `/register/details` to finish the account. This is intentional,
- *      not a bug — see `DetailsStep.tsx` mount guard for
+ *      not a bug - see `DetailsStep.tsx` mount guard for
  *      the matching note on the read side.
  *
- * Persisted to `sessionStorage` (NOT `localStorage`) — survives an
+ * Persisted to `sessionStorage` (NOT `localStorage`) - survives an
  * accidental refresh or back/forward navigation mid-wizard (delivers the
  * "authenticate first, complete profile after" resilience promise below
  * for real), but is gone the moment the tab/browser closes, since this is
@@ -26,14 +26,14 @@
  * Security-model note (locked 2026-07-15, see `md/feature-spec-doc/register-journey.md`):
  * "Authenticate first, complete profile after." The account/session is
  * considered created (`accountCreated: true`) the MOMENT identity is
- * proven — i.e. right after Google/Apple OAuth succeeds, or right after
+ * proven - i.e. right after Google/Apple OAuth succeeds, or right after
  * phone/email OTP is verified. This is intentionally BEFORE Details
  * are filled in, so a visitor who authenticates then abandons mid-journey
  * still has a real (if incomplete) account they can resume later, rather
  * than losing everything and having to redo OAuth/OTP from scratch.
  * A confirmation toast + redirect (to `?redirect=` or `/`) closes out the
- * journey once Role's Skip/Continue succeeds — no dedicated Success screen
- * (removed 2026-07-15 per Gopi) — but technically the account existed
+ * journey once Role's Skip/Continue succeeds - no dedicated Success screen
+ * (removed 2026-07-15 per Gopi) - but technically the account existed
  * since the verification step.
  *
  * Each step reads what it needs and writes its own answers, guarding
@@ -56,14 +56,14 @@ export type SignupMethod = "google" | "apple" | "magic_link" | "phone_otp";
 
 interface RegisterState {
   method: SignupMethod | null;
-  /** Email (magic_link) or phone digits (phone_otp) — null for google/apple. */
+  /** Email (magic_link) or phone digits (phone_otp) - null for google/apple. */
   identifier: string | null;
   verified: boolean;
   /** Short-lived identity-proof token minted by verify-magic/phone verify-otp
-   *  (see `lib/auth-proof.ts`) — required by `complete-profile`'s
+   *  (see `lib/auth-proof.ts`) - required by `complete-profile`'s
    *  `verifyIdentityProof` check. Without this, complete-profile 401s. */
   proof: string | null;
-  /** True the moment identity is proven (OAuth success or OTP verified) —
+  /** True the moment identity is proven (OAuth success or OTP verified) -
    *  the account/session already exists from this point on, even though
    *  Details haven't been filled in yet. See header note above. */
   accountCreated: boolean;
@@ -77,7 +77,7 @@ interface RegisterState {
   setMethod: (method: SignupMethod, identifier: string | null) => void;
   setVerified: (verified: boolean) => void;
   setProof: (proof: string | null) => void;
-  /** Marks identity as proven and the account as (silently) created — call
+  /** Marks identity as proven and the account as (silently) created - call
    *  right after OAuth success or right after OTP verification succeeds. */
   markAccountCreated: (prefillFullName?: string) => void;
   setRoles: (roleIds: RoleId[], specialties: Partial<Record<RoleId, string>>, customRole: string | null) => void;

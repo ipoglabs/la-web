@@ -1,7 +1,7 @@
 /**
  * lib/auth-proof.ts
  *
- * Short-lived, signed "identity proof" tokens — closes the account-
+ * Short-lived, signed "identity proof" tokens - closes the account-
  * enumeration gap flagged in the 2026-07-16 Register+Login architecture
  * audit: `POST /api/auth/resolve-identity` used to accept ANY client-
  * supplied `{ method, identifier }` and answer "does an account exist?"
@@ -10,13 +10,13 @@
  * Every identity-proof route (`callback/google`, `callback/apple`,
  * `phone/verify-otp`, `verify-magic`) now mints one of these tokens on
  * success and returns it alongside its existing response data.
- * `resolve-identity` requires and validates one before answering — a
+ * `resolve-identity` requires and validates one before answering - a
  * request for an identifier the caller never actually verified is
  * rejected outright, rather than silently confirming/denying its
  * existence.
  *
  * HMAC-signed with `AUTH_PROOF_SECRET`, 5-minute TTL. This is NOT a session
- * token — it proves nothing beyond "this exact identifier was verified in
+ * token - it proves nothing beyond "this exact identifier was verified in
  * the last 5 minutes", which is exactly what resolve-identity needs.
  *
  * The secret has no fallback: anyone who knows it can sign in as any account,

@@ -4,7 +4,7 @@ export const img     = (n: number) => `/img/img${((n - 1) % 9) + 1}.jpg`;
 export const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 export const hrsAgo  = (n: number) => new Date(Date.now() - n *  3_600_000).toISOString();
 
-// ─── Sellers pool — Singapore business ───────────────────────────────────────
+// ─── Sellers pool - Singapore business ───────────────────────────────────────
 export const SELLERS: Record<string, MockListingSeller> = {
   bizBrokerSG: {
     name: "SG Business Brokers", role: "Business Broker", location: "Raffles Place, Singapore",
@@ -22,7 +22,7 @@ export const SELLERS: Record<string, MockListingSeller> = {
   },
   freelanceContractorHubSG: {
     name: "Daniel Wong", role: "Freelance Contractor", location: "One-North, Singapore",
-    tagline: "Independent IT contractor \u2014 available for short-term projects",
+    tagline: "Independent IT contractor - available for short-term projects",
     memberSince: "2019", activeListings: 3, lastActive: "2h ago",
     likes: "0.2K", followers: "0.1K", verified: false,
     cover: img(4), avatar: img(6),

@@ -71,7 +71,7 @@ function QrTimer({ seconds = QR_SECONDS, onExpire }: { seconds?: number; onExpir
         />
       </div>
       <p className={cn('text-xs text-center font-mono', expired ? 'text-rose-600 font-semibold' : 'text-slate-500')}>
-        {expired ? 'QR code expired — refresh to get a new one' : `QR expires in ${mm}:${ss}`}
+        {expired ? 'QR code expired - refresh to get a new one' : `QR expires in ${mm}:${ss}`}
       </p>
     </div>
   )
@@ -109,9 +109,9 @@ const SCAN_PAY_COUNTRIES = {
       'Open Google Pay, PhonePe, Paytm, BHIM, or any UPI app.',
       'Tap "Scan QR" and point your camera at the code.',
       'Verify the amount and complete the UPI payment.',
-      'Keep this page open — confirmation appears automatically.',
+      'Keep this page open - confirmation appears automatically.',
     ],
-    note: 'Works with all UPI apps — GPay, PhonePe, Paytm, BHIM, and more.',
+    note: 'Works with all UPI apps - GPay, PhonePe, Paytm, BHIM, and more.',
   },
   GB: {
     label: 'United Kingdom',
@@ -141,9 +141,9 @@ type ScanProvider = 'razorpay' | 'stripe'
 
 // ─── Currency options ─────────────────────────────────────────────────────────
 const CURRENCIES = [
-  { value: 'sgd', label: 'SGD — Singapore Dollar', symbol: 'S$' },
-  { value: 'inr', label: 'INR — Indian Rupee',      symbol: '₹'  },
-  { value: 'gbp', label: 'GBP — British Pound',     symbol: '£'  },
+  { value: 'sgd', label: 'SGD - Singapore Dollar', symbol: 'S$' },
+  { value: 'inr', label: 'INR - Indian Rupee',      symbol: '₹'  },
+  { value: 'gbp', label: 'GBP - British Pound',     symbol: '£'  },
 ]
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -162,7 +162,7 @@ export default function DonateReviewPage() {
 
   // ── Scan Pay state ─────────────────────────────────────────────────────────
   // Country comes from the site's own header/URL country context, not a
-  // picker on this page — donations should follow wherever the donor is
+  // picker on this page - donations should follow wherever the donor is
   // already browsing. Falls back to SG if the active market ever isn't one
   // of the three donation countries below (shouldn't happen today).
   const siteCountry = useCountry()
@@ -172,7 +172,7 @@ export default function DonateReviewPage() {
   // PayPal is a dummy stub everywhere; Scan Pay is disabled per-country when
   // its settlement account isn't correctly configured (currently India).
   // Razorpay is disabled for India while RAZORPAY_KEY_ID is unset server-side
-  // ("Missing Razorpay env vars") — India falls back to the Stripe card flow.
+  // ("Missing Razorpay env vars") - India falls back to the Stripe card flow.
   const { countryCode } = useCountryConfig()
   const features = getFeatures(countryCode)
   const scanPayAvailable = scanCountry === 'IN' && features.donateScanPayEnabled
@@ -203,11 +203,11 @@ export default function DonateReviewPage() {
   const [scanExpired, setScanExpired]     = useState(false)
   const scanPollRef                       = useRef<NodeJS.Timeout | null>(null)
 
-  // ── Razorpay state (India — Wallet Pay & Card Pay tabs) ────────────────────
+  // ── Razorpay state (India - Wallet Pay & Card Pay tabs) ────────────────────
   const [rzpError, setRzpError]           = useState('')
   const [rzpScriptLoaded, setRzpScriptLoaded] = useState(false)
 
-  // Payment currency — derived directly from the selected country on every
+  // Payment currency - derived directly from the selected country on every
   // render (not stored in its own state + useEffect). Doing this as state
   // synced via an effect caused a one-render lag: when the country changed,
   // the Stripe-intent effect could still read the *previous* currency for a
@@ -265,14 +265,14 @@ export default function DonateReviewPage() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Failed to create QR payment')
 
-      // IN — Razorpay UPI QR: image_url comes ready-made, no client-side QR generation needed
+      // IN - Razorpay UPI QR: image_url comes ready-made, no client-side QR generation needed
       if (data.method === 'razorpay_qr') {
         setScanQrUrl(data.qrImageUrl)
         setScanPiId(data.qrCodeId)
         startScanPoll(data.qrCodeId, 'razorpay')
       }
 
-      // GB / SG — Stripe Payment Link: convert URL to QR on client
+      // GB / SG - Stripe Payment Link: convert URL to QR on client
       else if (data.method === 'payment_link' && data.paymentLinkUrl) {
         const url = await QRCode.toDataURL(data.paymentLinkUrl, {
           width: 240, margin: 1,
@@ -454,7 +454,7 @@ export default function DonateReviewPage() {
 
           <div className="bg-slate-200 border border-slate-300 rounded-2xl sm:rounded-full p-1 flex flex-row flex-nowrap gap-0.5 w-full max-w-lg mb-1 sm:mb-4 -mt-2">
 
-            {/* Scan Pay tab — India only, and only while donateScanPayEnabled */}
+            {/* Scan Pay tab - India only, and only while donateScanPayEnabled */}
             {scanPayAvailable && (
               <label
                 htmlFor="optScanPay"
@@ -472,7 +472,7 @@ export default function DonateReviewPage() {
               </label>
             )}
 
-            {/* Wallet Pay tab — hidden for India while Razorpay is disabled (donateRazorpayEnabled) */}
+            {/* Wallet Pay tab - hidden for India while Razorpay is disabled (donateRazorpayEnabled) */}
             {walletPayAvailable && (
               <label
                 htmlFor="optWalletPay"
@@ -516,7 +516,7 @@ export default function DonateReviewPage() {
           {/* ── LEFT column (hidden for card tab) ─────────────────────────────── */}
           <div className={cn("flex-1 md:flex-none md:w-1/2 max-md:order-2 max-md:pt-8", activeTab === 'cc' && "hidden")}>
 
-            {/* SCAN PAY — left content: badge + instructions (country picked above the tabs) */}
+            {/* SCAN PAY - left content: badge + instructions (country picked above the tabs) */}
             {activeTab === 'sp' && (
               <div>
                 {/* Method badge */}
@@ -553,7 +553,7 @@ export default function DonateReviewPage() {
               </div>
             )}
 
-            {/* WALLET PAY — left content */}
+            {/* WALLET PAY - left content */}
             {activeTab === 'wp' && (
               <div className="flex flex-col items-center text-center">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-28 text-blue-700 mb-4">
@@ -564,10 +564,10 @@ export default function DonateReviewPage() {
                 </h2>
                 <p className="w-10/12 text-slate-700 mb-4">
                   {scanCountry === 'IN'
-                    ? 'Pay instantly via UPI, wallets, or netbanking — powered by Razorpay. No card details needed.'
+                    ? 'Pay instantly via UPI, wallets, or netbanking - powered by Razorpay. No card details needed.'
                     : features.donatePaypalEnabled
-                      ? 'Pay instantly with Apple Pay, Google Pay, or PayPal. Your wallet handles authentication securely — no card details needed.'
-                      : 'Pay instantly with Apple Pay or Google Pay. Your wallet handles authentication securely — no card details needed.'}
+                      ? 'Pay instantly with Apple Pay, Google Pay, or PayPal. Your wallet handles authentication securely - no card details needed.'
+                      : 'Pay instantly with Apple Pay or Google Pay. Your wallet handles authentication securely - no card details needed.'}
                 </p>
               </div>
             )}
@@ -576,7 +576,7 @@ export default function DonateReviewPage() {
           {/* ── RIGHT column ────────────────────────────────────────────── */}
           <div className={cn("flex-1 relative max-md:order-1", activeTab === 'cc' && "w-full max-w-lg")}>
 
-            {/* ── SCAN PAY — QR panel ─────────────────────────────────── */}
+            {/* ── SCAN PAY - QR panel ─────────────────────────────────── */}
             {activeTab === 'sp' && (
               <div className="flex flex-col items-center">
                 <div className="flex flex-col items-center px-5 pb-4 mb-3">
@@ -661,7 +661,7 @@ export default function DonateReviewPage() {
                     onClick={async () => {
                       try {
                         if (scanCfg.badge === 'UPI') {
-                          // Razorpay's QR image is hosted remotely — fetch as a blob for a reliable download
+                          // Razorpay's QR image is hosted remotely - fetch as a blob for a reliable download
                           const resp = await fetch(scanQrUrl)
                           const blob = await resp.blob()
                           const blobUrl = URL.createObjectURL(blob)
@@ -677,7 +677,7 @@ export default function DonateReviewPage() {
                           link.click()
                         }
                       } catch {
-                        // CORS fallback — just open the QR in a new tab
+                        // CORS fallback - just open the QR in a new tab
                         window.open(scanQrUrl, '_blank')
                       }
                     }}
@@ -693,7 +693,7 @@ export default function DonateReviewPage() {
               </div>
             )}
 
-            {/* ── WALLET PAY — wallet options panel ───────────────────── */}
+            {/* ── WALLET PAY - wallet options panel ───────────────────── */}
             {activeTab === 'wp' && (
               <div className="flex flex-col gap-0 max-md:px-4">
                 {scanCountry === 'IN' ? (
@@ -778,7 +778,7 @@ export default function DonateReviewPage() {
                       </div>
                     </label>
 
-                    {/* Pay button — only once a wallet is selected, jumps straight to it */}
+                    {/* Pay button - only once a wallet is selected, jumps straight to it */}
                     {indiaWalletMethod && (
                       <RazorpayCheckoutButton
                         amountInRupees={amountRaw}
@@ -842,7 +842,7 @@ export default function DonateReviewPage() {
                       </div>
                     </label>
 
-                    {/* PayPal — dummy integration, hidden via features.donatePaypalEnabled until real one is wired up */}
+                    {/* PayPal - dummy integration, hidden via features.donatePaypalEnabled until real one is wired up */}
                     {features.donatePaypalEnabled && (
                       <label className={cn('flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer mb-4 transition-all',
                         walletMethod === 'paypal' ? 'border-slate-700 bg-white shadow-sm' : 'border-slate-200 bg-white hover:border-slate-300')}>
@@ -894,12 +894,12 @@ export default function DonateReviewPage() {
               </div>
             )}
 
-            {/* ── CARD PAYMENT panel — Razorpay for India (when donateRazorpayEnabled), Stripe otherwise ───────── */}
+            {/* ── CARD PAYMENT panel - Razorpay for India (when donateRazorpayEnabled), Stripe otherwise ───────── */}
             {activeTab === 'cc' && (
               <div className="flex flex-col items-center w-full max-md:px-4">
                 {useRazorpayForIndia ? (
                   <>
-                    {/* Error banner — was missing before, so Razorpay failures
+                    {/* Error banner - was missing before, so Razorpay failures
                         (e.g. payment.failed, modal dismissed) updated state
                         but never showed anything on screen */}
                     {rzpError && (
@@ -910,9 +910,9 @@ export default function DonateReviewPage() {
 
                     {/* Visual-only "card form" styled to match the Stripe
                         PaymentElement's chrome (see StripeProvider.tsx's
-                        `appearance` — gray-100 fields, gray-700 borders,
+                        `appearance` - gray-100 fields, gray-700 borders,
                         rounded-md), so the India and SG/GB panels look like
-                        the same product. These fields are NOT real inputs —
+                        the same product. These fields are NOT real inputs -
                         actual entry still happens in Razorpay's secure modal
                         below, since true inline fields require Razorpay's
                         separate PCI-compliant Custom Checkout integration,
@@ -951,7 +951,7 @@ export default function DonateReviewPage() {
                     </div>
 
                     {/* Opens Razorpay's hosted checkout modal, pre-selected
-                        to the Card tab — see comment above for why this
+                        to the Card tab - see comment above for why this
                         stays a modal rather than inline fields. */}
                     <RazorpayCheckoutButton
                       amountInRupees={amountRaw}
@@ -966,7 +966,7 @@ export default function DonateReviewPage() {
                       onError={handleRazorpayError}
                     />
 
-                    {/* Matches the Stripe panel's caption — same placement
+                    {/* Matches the Stripe panel's caption - same placement
                         (below the button), size, and color. */}
                     <p className="text-center text-sm text-slate-400 mt-3">
                       🔒 Secured by Razorpay · PCI DSS Level 1

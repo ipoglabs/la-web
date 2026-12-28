@@ -61,13 +61,13 @@ const SENTIMENT_ICON: Record<FeedbackSentiment, ComponentType<{ className?: stri
 const OPEN_TEXT_CONFIG: Record<FeedbackSentiment, { label: string; hint: string; placeholder: string; required: boolean }> = {
   great: {
     label:       "Anything we could do even better?",
-    hint:        "Optional — any small wins or ideas welcome.",
+    hint:        "Optional - any small wins or ideas welcome.",
     placeholder: "e.g. The confirmation screen could show my alert summary.",
     required:    false,
   },
   "could-be-better": {
     label:       "What specifically fell short?*",
-    hint:        "Be specific — what happened and what would have helped?",
+    hint:        "Be specific - what happened and what would have helped?",
     placeholder: "e.g. The filter options were hard to understand. Labels would help.",
     required:    true,
   },
@@ -181,7 +181,7 @@ function StepReasons({
             <ToggleButtonGroup
               value={reasons}
               onChange={(vals) => {
-                // enforce max 3 — add only if under limit, remove always allowed
+                // enforce max 3 - add only if under limit, remove always allowed
                 const adding = vals.find((v) => !reasons.includes(v));
                 if (adding && reasons.length >= 3) return;
                 // sync: find removed
@@ -236,9 +236,9 @@ function StepReasons({
       </div>
 
       <div className={cn("shrink-0 border-t border-slate-200 bg-slate-50 px-5 pt-3.5 pb-6", isPopup && "pb-5")}>
-        {/* TODO [INTEGRATION]: submitError is set on API failure — replace with a toast notification if preferred */}
+        {/* TODO [INTEGRATION]: submitError is set on API failure - replace with a toast notification if preferred */}
         {submitError && (
-          <p className="text-sm text-rose-600 mb-3">Something went wrong — please try again.</p>
+          <p className="text-sm text-rose-600 mb-3">Something went wrong - please try again.</p>
         )}
         <div className="flex items-center gap-2">
           <LaButton intent="secondary" size="default" className="shrink-0" onClick={onBack}>
@@ -286,7 +286,7 @@ function StepDone({ sentiment, reasons, issueAndImprovement, allowContact, onCom
       <div className="shrink-0 bg-violet-700 px-6 pt-6 pb-6 text-center">
         <p className="text-sm font-semibold text-violet-200 uppercase tracking-wide mb-1">Feedback Received</p>
         <h3 className="text-xl font-bold text-white leading-snug">
-          Thanks — you&apos;re helping us improve.
+          Thanks - you&apos;re helping us improve.
         </h3>
       </div>
 
@@ -329,7 +329,7 @@ function StepDone({ sentiment, reasons, issueAndImprovement, allowContact, onCom
           <div className="px-4 py-3.5">
             <p className="text-sm font-medium text-slate-600 mb-1">Follow-up</p>
             <p className="text-sm text-slate-700">
-              {allowContact ? "Yes — the team can reach out" : "No — keep it anonymous"}
+              {allowContact ? "Yes - the team can reach out" : "No - keep it anonymous"}
             </p>
           </div>
 
@@ -357,7 +357,7 @@ interface FeedbackJourneyProps {
   journey?: string;
   /**
    * TODO [INTEGRATION]: POST the payload to your feedback API endpoint, e.g. POST /api/feedback.
-   * Throw on failure — this triggers the inline error state shown to the user.
+   * Throw on failure - this triggers the inline error state shown to the user.
    */
   onSubmit?: (payload: FeedbackPayload) => Promise<void> | void;
   onComplete?: () => void;
@@ -390,7 +390,7 @@ export default function FeedbackJourney({
     setSubmitError(false);
   };
 
-  // Resets internal state before surfacing completion to the parent —
+  // Resets internal state before surfacing completion to the parent -
   // ensures a fresh journey if the popup is reopened.
   const handleComplete = () => {
     resetJourney();
@@ -422,7 +422,7 @@ export default function FeedbackJourney({
     setIsSubmitting(true);
     setSubmitError(false);
     try {
-      // TODO [INTEGRATION]: Replace onSubmit? with your API call — POST /api/feedback with payload
+      // TODO [INTEGRATION]: Replace onSubmit? with your API call - POST /api/feedback with payload
       await onSubmit?.(payload);
       setStep(3);
     } catch {
@@ -439,7 +439,7 @@ export default function FeedbackJourney({
     null;
 
   const headerSub =
-    step === 1 ? "Quick — under 20 seconds" :
+    step === 1 ? "Quick - under 20 seconds" :
     step === 2 ? "Almost there"             :
     null;
 
@@ -462,7 +462,7 @@ export default function FeedbackJourney({
       {/* Progress bar */}
       {step < 3 && <ProgressBar step={step} />}
 
-      {/* Step 1 — Sentiment */}
+      {/* Step 1 - Sentiment */}
       {step === 1 && (
         <StepSentiment
           sentiment={sentiment}
@@ -472,7 +472,7 @@ export default function FeedbackJourney({
         />
       )}
 
-      {/* Step 2 — Reasons + comment */}
+      {/* Step 2 - Reasons + comment */}
       {step === 2 && sentiment && (
         <StepReasons
           sentiment={sentiment}
@@ -490,7 +490,7 @@ export default function FeedbackJourney({
         />
       )}
 
-      {/* Step 3 — Done */}
+      {/* Step 3 - Done */}
       {step === 3 && sentiment && (
         <StepDone
           sentiment={sentiment}

@@ -40,13 +40,13 @@ export function ReportTicketUpdatedEmail(data: ReportTicketUpdatedData): string 
 </div>
 <p style="${s({ ...emailText.disclaimer, margin: 0 })}">If you have questions about this report, contact us at <a href="${APP_URL}/support" style="${s(emailText.link)}">our support page</a> and reference ticket <strong>#${esc(data.ticketId)}</strong>.</p>
 `;
-  return baseEmail(content, `Your report #${data.ticketId} has been updated — Status: ${status.label}`);
+  return baseEmail(content, `Your report #${data.ticketId} has been updated - Status: ${status.label}`);
 }
 
 export function reportTicketUpdatedText(data: ReportTicketUpdatedData): string {
   const status = STATUS_STYLE[data.newStatus] ?? DEFAULT_STATUS;
   const lines = [
-    `Your report has been updated — Ticket #${data.ticketId}`,
+    `Your report has been updated - Ticket #${data.ticketId}`,
     "",
     `Status: ${status.label}`,
   ];

@@ -93,7 +93,7 @@ export default function InputPage() {
 
       {/* ── 3. Clearable ─────────────────────────────────────────────────── */}
       <LaSection title="Clearable">
-        <SubLabel>Uncontrolled — just add clearable</SubLabel>
+        <SubLabel>Uncontrolled - just add clearable</SubLabel>
         <LaTokenRow label="uncontrolled">
           <LaInput clearable placeholder="Type something…" className="max-w-xs" />
         </LaTokenRow>
@@ -168,7 +168,7 @@ const [q, setQ] = useState("");
           />
         </LaTokenRow>
 
-        <SubLabel>All three — prefix + suffix + toggle + clear</SubLabel>
+        <SubLabel>All three - prefix + suffix + toggle + clear</SubLabel>
         <LaTokenRow label="full password">
           <LaInput
             type="password"
@@ -261,12 +261,12 @@ const [q, setQ] = useState("");
                 <tbody className="divide-y divide-slate-100 text-slate-700">
                   {[
                     ["status", '"default" | "error" | "success"', '"default"', "Visual feedback ring + bg. Auto-sets aria-invalid on error."],
-                    ["prefix", "ReactNode", "—", "Left-side decorative slot — icon or short text."],
-                    ["suffix", "ReactNode", "—", "Right-side decorative slot — icon or short text."],
-                    ["prefixLabel", "string", "—", "aria-label for the prefix slot (screen readers)."],
-                    ["suffixLabel", "string", "—", "aria-label for the suffix slot (screen readers)."],
+                    ["prefix", "ReactNode", "-", "Left-side decorative slot - icon or short text."],
+                    ["suffix", "ReactNode", "-", "Right-side decorative slot - icon or short text."],
+                    ["prefixLabel", "string", "-", "aria-label for the prefix slot (screen readers)."],
+                    ["suffixLabel", "string", "-", "aria-label for the suffix slot (screen readers)."],
                     ["clearable", "boolean", "false", "Shows × button when input has a value. Works controlled & uncontrolled."],
-                    ["onClear", "() => void", "—", "Called after clear fires. Useful for side-effects like resetting a URL query."],
+                    ["onClear", "() => void", "-", "Called after clear fires. Useful for side-effects like resetting a URL query."],
                     ["showPasswordToggle", "boolean", "false", "Eye / EyeOff toggle. Only active when type=\"password\"."],
                   ].map(([prop, type, def, desc]) => (
                     <tr key={prop}>
@@ -279,7 +279,7 @@ const [q, setQ] = useState("");
                   <tr>
                     <td className="px-4 py-2.5 font-mono text-slate-800">…rest</td>
                     <td className="px-4 py-2.5 font-mono text-blue-700">InputHTMLAttributes</td>
-                    <td className="px-4 py-2.5 font-mono text-slate-400">—</td>
+                    <td className="px-4 py-2.5 font-mono text-slate-400">-</td>
                     <td className="px-4 py-2.5 text-slate-600">All native input props forwarded (type, value, defaultValue, onChange, disabled, readOnly, …)</td>
                   </tr>
                 </tbody>
@@ -293,7 +293,7 @@ const [q, setQ] = useState("");
               <li>Pair with <code className="text-xs bg-slate-100 rounded px-1 py-0.5">LaField</code> to get label + error message + aria wiring automatically.</li>
               <li><code className="text-xs bg-slate-100 rounded px-1 py-0.5">showPasswordToggle</code> is silently ignored unless <code className="text-xs bg-slate-100 rounded px-1 py-0.5">type=&quot;password&quot;</code>.</li>
               <li>The clear button preserves layout when hidden (uses <code className="text-xs bg-slate-100 rounded px-1 py-0.5">visibility</code>, not <code className="text-xs bg-slate-100 rounded px-1 py-0.5">display:none</code>) so the input width never jumps.</li>
-              <li>For controlled inputs, <code className="text-xs bg-slate-100 rounded px-1 py-0.5">clearable</code> fires your existing <code className="text-xs bg-slate-100 rounded px-1 py-0.5">onChange</code> with an empty value — no extra state needed.</li>
+              <li>For controlled inputs, <code className="text-xs bg-slate-100 rounded px-1 py-0.5">clearable</code> fires your existing <code className="text-xs bg-slate-100 rounded px-1 py-0.5">onChange</code> with an empty value - no extra state needed.</li>
               <li>Pass <code className="text-xs bg-slate-100 rounded px-1 py-0.5">className</code> to control the input width (<code className="text-xs bg-slate-100 rounded px-1 py-0.5">max-w-xs</code>, <code className="text-xs bg-slate-100 rounded px-1 py-0.5">w-full</code>, etc.)</li>
             </ul>
           </div>

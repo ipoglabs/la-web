@@ -1,7 +1,7 @@
-# Component Architecture — LokalAds
+# Component Architecture - LokalAds
 
 > Status: ✅ Complete  
-> Priority: **4 — Any contributor building or extending UI.**
+> Priority: **4 - Any contributor building or extending UI.**
 
 ---
 
@@ -9,10 +9,10 @@
 
 | File | Topic |
 |---|---|
-| `01-three-layer-system.md` | `la/` → `la-blocks/` → `ui/` — what belongs where, import rules, why the layers exist |
-| `02-la-primitives.md` | Every component in `components/la/` — props, variants, usage examples |
-| `03-la-blocks.md` | Every component in `components/la-blocks/` — purpose, props, rules |
-| `04-feature-components.md` | Self-contained feature components — index, barrel pattern, when to create |
+| `01-three-layer-system.md` | `la/` → `la-blocks/` → `ui/` - what belongs where, import rules, why the layers exist |
+| `02-la-primitives.md` | Every component in `components/la/` - props, variants, usage examples |
+| `03-la-blocks.md` | Every component in `components/la-blocks/` - purpose, props, rules |
+| `04-feature-components.md` | Self-contained feature components - index, barrel pattern, when to create |
 | `05-conventions.md` | File naming · CVA patterns · `cn()` usage · no inline styles · accessibility rules |
 
 ## `feature/` subfolder

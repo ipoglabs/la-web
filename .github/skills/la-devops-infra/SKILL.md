@@ -4,37 +4,37 @@ description: "Use when setting up, deploying, or maintaining LokalAds poc-next i
 argument-hint: "What you are setting up or the problem you are solving (e.g. 'Deploy to Vercel', 'Set up MongoDB', 'Email not sending', 'Country detection not working')"
 ---
 
-# LokalAds — DevOps / Infra Guide
+# LokalAds - DevOps / Infra Guide
 
 > For: Anyone setting up or maintaining the production infrastructure.
 > Also used by Copilot when working on deployment, env config, or jobs.
 
 ---
 
-## Environment Variables — Master Reference
+## Environment Variables - Master Reference
 
 All env vars live in `.env.local` (local dev) or the hosting platform's env config (production).
-`.env.local` is gitignored — **never commit it.**
+`.env.local` is gitignored - **never commit it.**
 
 ### Complete Variable List
 
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
-| `MONGODB_URI` | For DB features | — | MongoDB Atlas connection string |
-| `RESEND_API_KEY` | For email | — | Resend API key for transactional email |
+| `MONGODB_URI` | For DB features | - | MongoDB Atlas connection string |
+| `RESEND_API_KEY` | For email | - | Resend API key for transactional email |
 | `EMAIL_FROM` | With Resend | `no-reply@lokalads.com` | Sender address (must be verified domain) |
 | `NEXT_PUBLIC_APP_URL` | For email links | `http://localhost:3000` | Base URL for links inside emails |
-| `CRON_SECRET` | For job trigger | — | Secures `POST /api/jobs/trigger` |
+| `CRON_SECRET` | For job trigger | - | Secures `POST /api/jobs/trigger` |
 | `COUNTRY_HEADER` | Optional | `cf-ipcountry` | CDN header name for country code |
 | `BASIC_AUTH_USER` | For internal routes | `dev` | Protects `/design-system` + `/snippets` |
 | `BASIC_AUTH_PASS` | For internal routes | `dev123` | Protects `/design-system` + `/snippets` |
-| `MOCK_COUNTRY` | Dev only | — | Override country detection for local testing |
+| `MOCK_COUNTRY` | Dev only | - | Override country detection for local testing |
 
 ### Important Notes
-- `COUNTRY_HEADER` — if set to empty string `""`, middleware falls back to `"cf-ipcountry"`. Use `||` not `??` (empty string is falsy).
-- `MONGODB_URI` — the app and all mock data work without this. Only jobs + report API + any DB-backed routes need it.
-- `BASIC_AUTH_USER` / `BASIC_AUTH_PASS` — defaults are `dev` / `dev123`. **Change both in production.**
-- `CRON_SECRET` — generate with: `openssl rand -hex 32`
+- `COUNTRY_HEADER` - if set to empty string `""`, middleware falls back to `"cf-ipcountry"`. Use `||` not `??` (empty string is falsy).
+- `MONGODB_URI` - the app and all mock data work without this. Only jobs + report API + any DB-backed routes need it.
+- `BASIC_AUTH_USER` / `BASIC_AUTH_PASS` - defaults are `dev` / `dev123`. **Change both in production.**
+- `CRON_SECRET` - generate with: `openssl rand -hex 32`
 
 ---
 
@@ -55,27 +55,27 @@ Format: mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/lokalads?retryWrites=t
 ### Connection Pattern
 `src/lib/db.ts` is a singleton with globalThis caching to survive Next.js hot-reloads.
 `dbConnect()` must be called at the top of every API route handler that touches the DB.
-The MONGODB_URI guard is **inside** the function — not at module level — so production build succeeds without a DB.
+The MONGODB_URI guard is **inside** the function - not at module level - so production build succeeds without a DB.
 
 ### Local Dev Without DB
 The entire app, all product pages, and all mock data work with no DB connection.
-Jobs will log a startup warning — this is expected and safe.
+Jobs will log a startup warning - this is expected and safe.
 
 ---
 
-## Deployment — Vercel (Recommended)
+## Deployment - Vercel (Recommended)
 
 ### Steps
 1. Connect the GitHub repo to Vercel
 2. Set all env vars in Vercel dashboard → Settings → Environment Variables
-3. Vercel auto-detects Next.js — no build config needed
+3. Vercel auto-detects Next.js - no build config needed
 4. Set `NEXT_PUBLIC_APP_URL` to your production domain
 
 ### Key Settings
 - **Node version:** 22.x (matches local `node-v22.13.1`)
 - **Build command:** `next build` (default)
 - **Output directory:** `.next` (default)
-- **Root directory:** `.` (project root — not `src/`)
+- **Root directory:** `.` (project root - not `src/`)
 
 ### Cloudflare Integration
 If using Cloudflare in front of Vercel:
@@ -86,20 +86,20 @@ If using Cloudflare in front of Vercel:
 
 ---
 
-## Country Detection — How It Works
+## Country Detection - How It Works
 
 Three-layer strategy (most reliable to fallback):
 
 ```
-Layer 1 — CDN header (fastest, zero latency)
+Layer 1 - CDN header (fastest, zero latency)
   middleware reads process.env.COUNTRY_HEADER || "cf-ipcountry"
   If header present → use it directly
 
-Layer 2 — Client-side ipinfo.io (5s timeout)
+Layer 2 - Client-side ipinfo.io (5s timeout)
   CountryDetector component → GET /api/country → ipinfo.io
   On success → set cookie + router.refresh()
 
-Layer 3 — Manual selection (always available)
+Layer 3 - Manual selection (always available)
   OverlayCountrySelect → blocking fullscreen overlay
   User picks country → cookie set → no dismiss without selection
 ```
@@ -118,7 +118,7 @@ Set `MOCK_COUNTRY=IN` (or `GB` or `SG`) in `.env.local` to skip ipinfo.io entire
 
 ---
 
-## Cron Jobs — Scheduled Tasks
+## Cron Jobs - Scheduled Tasks
 
 ### How It Works
 `src/instrumentation.ts` runs once at server startup (Node.js runtime only).
@@ -139,13 +139,13 @@ Body: { "job": "alert-match" }  or  { "job": "alert-digest" }
 ```
 
 ### Requirements
-- `MONGODB_URI` must be set — jobs connect to DB
-- `RESEND_API_KEY` + `EMAIL_FROM` must be set — jobs send emails
+- `MONGODB_URI` must be set - jobs connect to DB
+- `RESEND_API_KEY` + `EMAIL_FROM` must be set - jobs send emails
 - Without these, jobs log a warning at startup and skip silently
 
 ---
 
-## Email Engine — Resend
+## Email Engine - Resend
 
 ### Setup
 1. Create account at resend.com
@@ -173,7 +173,7 @@ import { sendEmail } from "@/lib/email";
 
 ---
 
-## Basic Auth — Internal Route Protection
+## Basic Auth - Internal Route Protection
 
 `/design-system/*` and `/snippets/*` are protected by HTTP Basic Auth in middleware.
 
@@ -184,7 +184,7 @@ These routes also have `X-Robots-Tag: noindex` headers (set in `next.config.ts`)
 
 ---
 
-## Security Checklist — Before Going Live
+## Security Checklist - Before Going Live
 
 - [ ] `BASIC_AUTH_USER` and `BASIC_AUTH_PASS` changed from defaults
 - [ ] `CRON_SECRET` generated (`openssl rand -hex 32`) and set
@@ -193,7 +193,7 @@ These routes also have `X-Robots-Tag: noindex` headers (set in `next.config.ts`)
 - [ ] `NEXT_PUBLIC_APP_URL` set to production domain (not localhost)
 - [ ] Cloudflare WAF rule strips `CF-IPCountry` header from browser requests
 - [ ] `NODE_TLS_REJECT_UNAUTHORIZED` is NOT set to `0` in production
-- [ ] All env vars set in hosting platform — `.env.local` never committed
+- [ ] All env vars set in hosting platform - `.env.local` never committed
 - [ ] MongoDB Atlas network access restricted to Vercel IP ranges (or use Vercel integration)
 
 ---
@@ -221,11 +221,11 @@ npm run dev
 
 ---
 
-## How This Skill Evolves — Self-Update Protocol
+## How This Skill Evolves - Self-Update Protocol
 
-> **This file is a living document. Copilot updates it automatically — no instruction from the owner needed.**
+> **This file is a living document. Copilot updates it automatically - no instruction from the owner needed.**
 
-### Triggers — update this file when any of these happen
+### Triggers - update this file when any of these happen
 - A new environment variable is added to the project
 - A deployment step changes (Vercel config, Cloudflare rule, Node version bump)
 - A new cron job is added or an existing one is changed
@@ -236,12 +236,12 @@ npm run dev
 - The owner confirms an infrastructure decision that wasn't previously documented
 
 ### How to update
-1. Edit the relevant section directly — keep it concise
-2. Replace outdated values or steps — never leave contradictions
-3. Add a `> Updated: YYYY-MM-DD — [what changed and why]` note at the top of the changed section
+1. Edit the relevant section directly - keep it concise
+2. Replace outdated values or steps - never leave contradictions
+3. Add a `> Updated: YYYY-MM-DD - [what changed and why]` note at the top of the changed section
 4. Also update `copilot-instructions.md` Env Vars section if a new env var is added
 
 ### What NOT to add
-- Unconfirmed decisions — mark as `[PROPOSED]` if uncertain, confirm before merging into rules
-- One-off patterns that don't generalise — if it happened once, it's not a convention yet
+- Unconfirmed decisions - mark as `[PROPOSED]` if uncertain, confirm before merging into rules
+- One-off patterns that don't generalise - if it happened once, it's not a convention yet
 - Anything the owner has explicitly said NOT to do

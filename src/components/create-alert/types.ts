@@ -1,5 +1,5 @@
 /**
- * create-alert — type definitions
+ * create-alert - type definitions
  *
  * All alert config data lives in alert-config.ts.
  * The journey component and dialog/banner import from here.
@@ -8,7 +8,7 @@
 export type FilterOption = {
   readonly label: string;
   readonly value: string;
-  /** lucide icon name — resolved via ICON_MAP in the journey component */
+  /** lucide icon name - resolved via ICON_MAP in the journey component */
   readonly icon?: string;
 };
 
@@ -33,7 +33,7 @@ export type SubCategory = {
   /** Optional sub-text for tooltips or accessibility descriptions */
   readonly description?: string;
   /**
-   * lucide icon name — resolved via ICON_MAP in the journey component.
+   * lucide icon name - resolved via ICON_MAP in the journey component.
    * TODO [INTEGRATION]: Currently unused in the subcategory picker UI. Wire up
    * to display a small icon on each subcategory toggle button in StepCategory.
    */
@@ -59,7 +59,7 @@ export type NotifyChannel = "email" | "whatsapp";
 
 /**
  * Full location value from LocationPicker. Null when no location is set.
- * Shape mirrors LocationValue from @/components/location-picker — kept as a
+ * Shape mirrors LocationValue from @/components/location-picker - kept as a
  * standalone type here to avoid a circular dependency (types.ts is a pure data
  * module with no component imports).
  *
@@ -68,7 +68,7 @@ export type NotifyChannel = "email" | "whatsapp";
  */
 export type AlertLocation = {
   label: string;
-  /** Secondary display line, e.g. city/country — mirrors LocationValue.sublabel */
+  /** Secondary display line, e.g. city/country - mirrors LocationValue.sublabel */
   sublabel?: string;
   lat?: number;
   lng?: number;
@@ -79,7 +79,7 @@ export type AlertLocation = {
 export interface AlertPayload {
   mainCategory: MainCategory;
   subCategory: SubCategory;
-  /** OR-matched keywords — alert fires if listing contains any */
+  /** OR-matched keywords - alert fires if listing contains any */
   keywords: string[];
   /** Full location with coordinates. Null when not set. */
   location: AlertLocation;

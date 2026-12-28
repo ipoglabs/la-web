@@ -65,7 +65,7 @@ export default function ListSelectPage() {
 
       {/* ── 1. Flat List ─────────────────────────────────── */}
       <Section title="Flat List">
-        <Row label="Flat options — Durian is disabled">
+        <Row label="Flat options - Durian is disabled">
           <div className="rounded-lg border border-slate-200 bg-white">
             <LaListSelect
               value={flat}
@@ -79,7 +79,7 @@ export default function ListSelectPage() {
 
       {/* ── 2. Grouped List ──────────────────────────────── */}
       <Section title="Grouped List">
-        <Row label="With group headers — pre-selected Singapore">
+        <Row label="With group headers - pre-selected Singapore">
           <div className="rounded-lg border border-slate-200 bg-white">
             <LaListSelect
               value={grouped}
@@ -136,7 +136,7 @@ export default function ListSelectPage() {
                 <tr>
                   <td className="py-1.5 pr-4 font-mono">className</td>
                   <td className="py-1.5 pr-4 text-slate-500">string</td>
-                  <td className="py-1.5">Applied to the root ul — useful for height/scroll.</td>
+                  <td className="py-1.5">Applied to the root ul - useful for height/scroll.</td>
                 </tr>
               </tbody>
             </table>
@@ -145,7 +145,7 @@ export default function ListSelectPage() {
           <div>
             <LaText type="label" as="p" className="mb-1">Tips</LaText>
             <ul className="list-disc pl-4 space-y-1 text-slate-600">
-              <li>Always controlled — pass <code>value</code> + <code>onValueChange</code>.</li>
+              <li>Always controlled - pass <code>value</code> + <code>onValueChange</code>.</li>
               <li>Wrap in a container with <code>overflow-y-auto max-h-*</code> for long lists.</li>
               <li>This is the list primitive consumed by <code>LaSelectResponsive</code> inside its mobile Drawer.</li>
             </ul>

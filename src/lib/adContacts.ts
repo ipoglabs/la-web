@@ -1,7 +1,7 @@
 /**
  * lib/adContacts.ts
  *
- * Extra contacts on an ad — the people buyers may reach besides the seller
+ * Extra contacts on an ad - the people buyers may reach besides the seller
  * (Review page → Contact Details → "Add another contact"). The seller's own
  * contact stays in `seller_info` (name / email / phone / showPhone); these
  * sit next to it as `seller_info.extraContacts`, at most MAX_EXTRA_CONTACTS.

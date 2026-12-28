@@ -1,4 +1,4 @@
-// Temporary — seeds one deleted user + listing + chat for a dev-tools UI smoke test.
+// Temporary - seeds one deleted user + listing + chat for a dev-tools UI smoke test.
 import mongoose from "mongoose";
 import dbConnect from "../src/lib/db";
 import User from "../src/models/user";
@@ -29,7 +29,7 @@ async function main() {
         isDeleted: true,
         accountStatus: "Deleted",
         deletedAt: new Date(),
-        deleteFeedback: "Smoke test — moving abroad",
+        deleteFeedback: "Smoke test - moving abroad",
       },
       $unset: { email: "", primaryNumber: "" },
       $push: { audit: { action: "ACCOUNT_DELETED", at: new Date() } },

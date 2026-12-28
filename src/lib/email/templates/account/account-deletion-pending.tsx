@@ -1,6 +1,6 @@
 // ── Account Deletion Pending Template ────────────────────────────────────────
 // Sent immediately after a user requests account deletion.
-// GDPR (UK / EU) mandates a cooling-off grace period — this email informs the
+// GDPR (UK / EU) mandates a cooling-off grace period - this email informs the
 // user of the scheduled deletion date and provides a clear cancellation link.
 // Plain text fallback: accountDeletionPendingText()
 
@@ -54,7 +54,7 @@ export function accountDeletionPendingText(data: AccountDeletionPendingData): st
     ? data.cancelUrl
     : `${APP_URL}${data.cancelUrl}`;
   return [
-    `Account deletion scheduled — Hi ${data.firstName}`,
+    `Account deletion scheduled - Hi ${data.firstName}`,
     "",
     `Your LokalAds account is scheduled for permanent deletion on: ${data.deletionDate}`,
     `(${data.coolOffDays}-day cooling-off period as required by data protection law)`,

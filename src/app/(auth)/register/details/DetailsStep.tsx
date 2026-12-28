@@ -1,18 +1,18 @@
 "use client";
 
 /**
- * DetailsStep — Step 3 · Review & complete Full Name, DOB, Gender
+ * DetailsStep - Step 3 · Review & complete Full Name, DOB, Gender
  *
  * Per `md/feature-spec-doc/register-journey.md` (locked 2026-07-15):
  * Full Name, DOB, Gender are mandatory for every account regardless of
  * signup method. Google/Apple pre-fill Full Name (via registerStore's
- * `markAccountCreated(prefillFullName)`) — the user can still edit it here.
+ * `markAccountCreated(prefillFullName)`) - the user can still edit it here.
  * Magic Link / Phone OTP have no name from the provider, so this field
  * starts empty for those methods. DOB enforces the same 18+ age gate used
- * on Profile (`isAgeValid`) — no exceptions for any signup method.
+ * on Profile (`isAgeValid`) - no exceptions for any signup method.
  *
  * Security-model note: by the time this step is reached, identity has
- * already been proven and the account is already (silently) created — see
+ * already been proven and the account is already (silently) created - see
  * `registerStore.ts` header. This step only completes the profile, it
  * does not gate account/session existence.
  *
@@ -50,17 +50,17 @@ export function DetailsStep() {
   const [dateOfBirthIso, setDateOfBirthIso] = useState(storeDob);
   const [submitting, setSubmitting] = useState(false);
   const { celebrate } = useConfettiCelebration();
-  // Set once a successful submit starts navigating away — reset() nulls
+  // Set once a successful submit starts navigating away - reset() nulls
   // `method` while this component is still mounted, which would otherwise
   // trip the guard effect below and redirect to /register mid-navigation.
   const leavingRef = useRef(false);
 
   // Guard: must have chosen a method, and if it needs verification, must be verified.
-  // NOTE: this route is entered two ways — (1) the normal Register journey,
+  // NOTE: this route is entered two ways - (1) the normal Register journey,
   // or (2) Login's no-match convergence hand-off (Google/Apple/Magic-Link/
-  // Phone-OTP identity proven but no existing account found — see
+  // Phone-OTP identity proven but no existing account found - see
   // `md/feature-spec-doc/login-journey.md` Architecture). The guard logic
-  // below is identical either way — it only checks `onboardingStore` state,
+  // below is identical either way - it only checks `onboardingStore` state,
   // never which journey called it. This is intentional, not a bug.
   useEffect(() => {
     if (leavingRef.current) return;
@@ -74,7 +74,7 @@ export function DetailsStep() {
       return;
     }
     // Apple never gives us a trustworthy email (see apple-callback/route.ts)
-    // — every Apple sign-up must detour through apple-email to collect +
+    // - every Apple sign-up must detour through apple-email to collect +
     // verify a real one (identifier) before Details, same idea as
     // needsVerify above for phone_otp/magic_link.
     if (method === "apple" && !identifier) {
@@ -151,7 +151,7 @@ export function DetailsStep() {
           <h1 className="text-2xl font-bold text-slate-800">Tell us a bit about you</h1>
           <p className="text-sm text-slate-600">
             {storeFullName
-              ? "We've pre-filled what your provider gave us — feel free to edit."
+              ? "We've pre-filled what your provider gave us - feel free to edit."
               : "This helps us keep your account secure and personal."}
           </p>
         </div>

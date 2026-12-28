@@ -4,7 +4,7 @@ import { signIdentityProof } from "@/lib/auth-proof";
 
 /**
  * POST /api/auth/phone/verify-otp { phone, otp }
- * Mirrors /api/auth/verify-magic for the phone channel — see that route
+ * Mirrors /api/auth/verify-magic for the phone channel - see that route
  * for the identity-proof rationale.
  */
 export async function POST(req: Request) {

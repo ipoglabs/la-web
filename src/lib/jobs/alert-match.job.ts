@@ -1,7 +1,7 @@
 /**
  * lib/jobs/alert-match.job.ts
  *
- * Runs every 5 minutes — cron: every-5-min (* /5 * * * *).
+ * Runs every 5 minutes - cron: every-5-min (* /5 * * * *).
  * Targets alerts with frequency = "instant".
  *
  * For each active instant alert:
@@ -17,7 +17,7 @@
  *  - filters: AND, the listings page's own filter query (buildFilterQuery)
  *  - location: AND, case-insensitive contains on location.address (if set)
  *  - priceMin / priceMax: AND range (if set on alert)
- *  - keywords: OR — any keyword matches in name OR description (if set)
+ *  - keywords: OR - any keyword matches in name OR description (if set)
  *
  * TODO [scalability]: For large alert collections, replace Alert.find().lean()
  * with cursor-based streaming: Alert.find(...).cursor().eachAsync(fn, { parallel: 10 })
@@ -47,7 +47,7 @@ export async function runAlertMatchJob(): Promise<JobResult> {
       const matches = await findAlertMatches(alert);
 
       if (matches.length === 0) {
-        // Track no-match streak start (only set once — preserved until a match clears it)
+        // Track no-match streak start (only set once - preserved until a match clears it)
         if (!alert.noMatchSince) {
           await Alert.findByIdAndUpdate(alert._id, { $set: { noMatchSince: new Date() } });
         }
@@ -63,7 +63,7 @@ export async function runAlertMatchJob(): Promise<JobResult> {
         continue;
       }
 
-      // Send notification email — one email per alert regardless of match count
+      // Send notification email - one email per alert regardless of match count
       if (alert.notifyVia.includes("email") && recipient.email) {
         const emailResult = await sendEmail({
           type: "ALERT_MATCH",
@@ -79,7 +79,7 @@ export async function runAlertMatchJob(): Promise<JobResult> {
         else result.errors++;
       }
 
-      // WhatsApp — only ever to a verified primaryNumber, never an unverified one
+      // WhatsApp - only ever to a verified primaryNumber, never an unverified one
       if (alert.notifyVia.includes("whatsapp") && recipient.phone && recipient.isPhoneVerified) {
         const matchWord = matches.length === 1 ? "match" : "matches";
         const sent = await sendWhatsAppMessage(

@@ -1,17 +1,17 @@
 /**
  * app/api/conversations/[id]/route.ts
  *
- * GET    /api/conversations/[id]    — single conversation, participants populated.
- * DELETE /api/conversations/[id]    — soft-delete for the CALLER only (adds
+ * GET    /api/conversations/[id]    - single conversation, participants populated.
+ * DELETE /api/conversations/[id]    - soft-delete for the CALLER only (adds
  *   them to `deletedBy`); the other participant still sees the conversation
  *   and its history until they delete it too.
  *
  * Responses:
  *   200 { conversation } | { ok: true }
- *   400 { error }   — invalid id
- *   401 { error }   — not signed in
- *   404 { error }   — not found / not a participant
- *   500 { error }   — server error
+ *   400 { error }   - invalid id
+ *   401 { error }   - not signed in
+ *   404 { error }   - not found / not a participant
+ *   500 { error }   - server error
  */
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";

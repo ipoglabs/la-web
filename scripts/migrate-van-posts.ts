@@ -7,7 +7,7 @@
 // - Make, Transmission and Color became choices, so typed values are
 //   matched to an option ignoring case. A make not on the country's list
 //   becomes Make = Other + Other Make. Other unmatched values (including
-//   Owner Type) are only reported — the seller re-picks them on their next
+//   Owner Type) are only reported - the seller re-picks them on their next
 //   edit.
 
 import mongoose from "mongoose";
@@ -38,7 +38,7 @@ async function run() {
       const address = String((post.location as { address?: string } | undefined)?.address ?? "").trim();
       const found = COUNTRY_BY_ADDRESS.find(([re]) => re.test(address))?.[1];
       if (found) $set.country = found;
-      else console.log(`${id}: no country and none in its address "${address}" — left as it is`);
+      else console.log(`${id}: no country and none in its address "${address}" - left as it is`);
     }
 
     const country = String($set.country ?? post.country ?? "").toUpperCase();
@@ -59,7 +59,7 @@ async function run() {
         const value = post[key];
         if (!value) continue;
         const option = match(key, value);
-        if (!option) console.log(`${id}: ${key} "${value}" matches no option — left for the seller to re-pick`);
+        if (!option) console.log(`${id}: ${key} "${value}" matches no option - left for the seller to re-pick`);
         else if (option !== value) $set[key] = option;
       }
     }

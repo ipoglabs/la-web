@@ -4,11 +4,11 @@ export const img     = (n: number) => `/img/img${((n - 1) % 9) + 1}.jpg`;
 export const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
 export const hrsAgo  = (n: number) => new Date(Date.now() - n *  3_600_000).toISOString();
 
-// ─── Sellers pool — India pets ───────────────────────────────────────────────
+// ─── Sellers pool - India pets ───────────────────────────────────────────────
 export const SELLERS: Record<string, MockListingSeller> = {
   puppyLoveKennel: {
     name: "PuppyLove Kennel", role: "Registered Breeder", location: "Sarjapur Road, Bengaluru",
-    tagline: "KCI-registered breeder \u2014 Labrador & Golden Retriever pups",
+    tagline: "KCI-registered breeder - Labrador & Golden Retriever pups",
     memberSince: "2017", activeListings: 6, lastActive: "20m ago",
     likes: "2.4K", followers: "1.3K", verified: true,
     cover: img(1), avatar: img(3),
@@ -22,14 +22,14 @@ export const SELLERS: Record<string, MockListingSeller> = {
   },
   vetCareMumbai: {
     name: "VetCare Grooming & Clinic", role: "Vet & Groomer", location: "Bandra West, Mumbai",
-    tagline: "Certified vets & groomers \u2014 home visits available",
+    tagline: "Certified vets & groomers - home visits available",
     memberSince: "2018", activeListings: 5, lastActive: "1h ago",
     likes: "1.5K", followers: "0.8K", verified: true,
     cover: img(4), avatar: img(6),
   },
   petMartIndia: {
     name: "PetMart India", role: "Pet Store", location: "Kothrud, Pune",
-    tagline: "Food, toys & accessories for all pets \u2014 home delivery",
+    tagline: "Food, toys & accessories for all pets - home delivery",
     memberSince: "2016", activeListings: 30, lastActive: "10m ago",
     likes: "2.9K", followers: "1.6K", verified: true,
     cover: img(7), avatar: img(9),

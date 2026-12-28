@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * SecurityBlock — shown when a user request is blocked by a security check.
+ * SecurityBlock - shown when a user request is blocked by a security check.
  *
  * Variants:
- *   "banner"  — compact inline strip; sits inside a page or form
- *   "card"    — full standalone card with steps + actions (default)
+ *   "banner"  - compact inline strip; sits inside a page or form
+ *   "card"    - full standalone card with steps + actions (default)
  *
  * Usage:
  *   <SecurityBlock variant="card" eventMeta={meta} onSignIn={...} onRetry={...} onSignOut={...} />
@@ -36,13 +36,13 @@ interface SecurityBlockProps {
 
 /* ── Helpers ─────────────────────────────────────────────────── */
 function formatRef(meta?: SecurityEventMeta): string {
-  const id = meta?.event_id ?? "—";
+  const id = meta?.event_id ?? "-";
   const ts = meta?.timestamp
     ? new Date(meta.timestamp).toLocaleString("en-GB", {
         day: "2-digit", month: "short", year: "numeric",
         hour: "2-digit", minute: "2-digit",
       })
-    : "—";
+    : "-";
   return `${id} · ${ts}`;
 }
 

@@ -1,6 +1,6 @@
 // ── Account Deleted Template ──────────────────────────────────────────────────
 // Sent after user completes the delete-account journey and account is removed.
-// Final communication — no CTAs back into the product except support.
+// Final communication - no CTAs back into the product except support.
 // Plain text fallback: accountDeletedText()
 
 import { baseEmail, s, esc, APP_URL, emailText } from "../_base";

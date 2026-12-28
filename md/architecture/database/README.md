@@ -1,4 +1,4 @@
-# Database Architecture — LokalAds
+# Database Architecture - LokalAds
 
 > MongoDB via Mongoose · 14 collections · 3 markets (IN · GB · SG)  
 > Last updated: 2026-07-07
@@ -21,7 +21,7 @@
 | # | Collection | Purpose |
 |---|---|---|
 | 1 | `users` | Auth + public seller profile |
-| 2 | `listings` | All classified ads — every category, every country |
+| 2 | `listings` | All classified ads - every category, every country |
 | 3 | `conversations` | Chat thread metadata + inbox preview |
 | 4 | `messages` | Individual chat messages |
 | 5 | `favourites` | Saved listings per user |
@@ -39,17 +39,17 @@
 
 ## Key decisions
 
-- **User IS the Seller** — single `users` collection, no separate seller table
-- **Single `listings` collection** — all categories, all countries. Category-specific fields in `attributes: Mixed`
-- **Soft deletes only** — `status: "deleted"` on users and listings. Nothing is ever hard-deleted in V1
-- **Cloudflare Images** — all media URLs stored in MongoDB. No binary data in the DB
-- **Transactions require a replica set** — Atlas M0+ or `mongod --replSet rs0` locally. Standalone mongod will NOT work
-- **Browsing country is NOT stored in DB** — lives in the `countryContext` cookie only. `users.homeCountry` never changes after registration
+- **User IS the Seller** - single `users` collection, no separate seller table
+- **Single `listings` collection** - all categories, all countries. Category-specific fields in `attributes: Mixed`
+- **Soft deletes only** - `status: "deleted"` on users and listings. Nothing is ever hard-deleted in V1
+- **Cloudflare Images** - all media URLs stored in MongoDB. No binary data in the DB
+- **Transactions require a replica set** - Atlas M0+ or `mongod --replSet rs0` locally. Standalone mongod will NOT work
+- **Browsing country is NOT stored in DB** - lives in the `countryContext` cookie only. `users.homeCountry` never changes after registration
 
 ---
 
 ## Where to start as a developer
 
-1. Read the **Developer Setup Checklist** in `02-relationships.md` — infrastructure before code
+1. Read the **Developer Setup Checklist** in `02-relationships.md` - infrastructure before code
 2. Work through the **Implementation Task List** (11 phases) in dependency order
-3. Check **Production Operations** before go-live — cluster security, backups, migration strategy, GDPR
+3. Check **Production Operations** before go-live - cluster security, backups, migration strategy, GDPR

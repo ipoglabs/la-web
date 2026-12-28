@@ -6,7 +6,7 @@
  * Next.js hot-reloads modules in development, which would create a new
  * Mongoose connection on every reload. The globalThis cache prevents that.
  *
- * SETUP — add to .env.local:
+ * SETUP - add to .env.local:
  *   MONGODB_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/mydb?retryWrites=true&w=majority
  *
  * USAGE:
@@ -29,7 +29,7 @@ export default async function dbConnect(): Promise<typeof mongoose> {
   const MONGODB_URI = process.env.MONGODB_URI;
   if (!MONGODB_URI) {
     throw new Error(
-      'Missing MONGODB_URI — add it to .env.local:\n  MONGODB_URI=mongodb+srv://...',
+      'Missing MONGODB_URI - add it to .env.local:\n  MONGODB_URI=mongodb+srv://...',
     );
   }
 

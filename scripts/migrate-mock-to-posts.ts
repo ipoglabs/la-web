@@ -3,12 +3,12 @@
 //
 // The real listings page (/api/listings/[category]) reads from the `Post`
 // model (real user-submitted ads), not the `Listing` scaffold that
-// scripts/migrate-mock-to-db.ts seeds — that script feeds a DB-backed API
+// scripts/migrate-mock-to-db.ts seeds - that script feeds a DB-backed API
 // example that isn't actually wired into any page yet. This script instead
 // transfers lib/mock/ into `Post` so /[country]/listings?cat=&sub= actually
 // shows results in local dev (which defaults to the "db" listings source).
 //
-// Append-only — does NOT wipe the Post collection (there are a few real
+// Append-only - does NOT wipe the Post collection (there are a few real
 // manually-created QA posts in there already). Idempotent via adsId: mock
 // listing ids are already globally unique, so reruns upsert in place rather
 // than duplicating.
@@ -24,7 +24,7 @@ import type { CountryCode } from "../src/config";
 const COUNTRIES: CountryCode[] = ["in", "gb", "sg"];
 
 // Best-effort mapping of a mock listing's price onto Post's per-category
-// price fields — mirrors the fallback chain resolvePrice() in
+// price fields - mirrors the fallback chain resolvePrice() in
 // lib/mapPostToFeaturedItem.ts reads back (rentPrice > salePrice > rent >
 // rateNightly > rateMonthly > salary > hourlyRate > price > budget).
 function derivePriceFields(mockCategoryId: string, subcategory: string, priceLabel: string, priceSuffix?: string) {
@@ -43,7 +43,7 @@ function derivePriceFields(mockCategoryId: string, subcategory: string, priceLab
 
 // Light best-effort extraction so the two categories mapPostToListing()
 // special-cases (property, vehicles) show more than just Category/Subcategory
-// in the key-details table. Not exhaustive — see KEY_DETAIL_FIELDS in
+// in the key-details table. Not exhaustive - see KEY_DETAIL_FIELDS in
 // lib/mapPostToListing.ts for the full whitelist this feeds.
 function derivePropertyFields(detailsLabel: string) {
   const beds = detailsLabel.match(/(\d+)\s*(?:BHK|BED)/i);
@@ -65,7 +65,7 @@ async function main() {
   await dbConnect();
 
   // ── Reuse the User pool created by migrate-mock-to-db.ts (same mock
-  // sellers, same names) — falls back to creating one if somehow missing ──
+  // sellers, same names) - falls back to creating one if somehow missing ──
   const usersByName = new Map<string, { _id: unknown }>();
   for (const u of await User.find({}, "_id fullName").lean()) {
     usersByName.set(u.fullName, { _id: u._id });

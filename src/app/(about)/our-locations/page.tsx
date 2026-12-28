@@ -6,7 +6,7 @@ const COUNTRIES = [
     iso: "gb",
     name: "United Kingdom",
     summary:
-      "Our UK base — serving England, Scotland, Wales, and Northern Ireland. Fully compliant with UK GDPR, with a small team focused on community and trust.",
+      "Our UK base - serving England, Scotland, Wales, and Northern Ireland. Fully compliant with UK GDPR, with a small team focused on community and trust.",
     address: {
       line1: "12 Placeholder Street",
       line2: "London, EC1A 1BB",
@@ -53,7 +53,7 @@ export default function OurLocationsPage() {
           Every country. One idea.
         </h1>
         <p className="mt-3 text-base text-slate-700 leading-relaxed">
-          Local classifieds — free, safe, and built around the communities we serve.
+          Local classifieds - free, safe, and built around the communities we serve.
         </p>
       </section>
 

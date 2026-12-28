@@ -1,9 +1,9 @@
-# Create Alert — Component Documentation
+# Create Alert - Component Documentation
 
-**Status:** POC complete — ready for API integration  
+**Status:** POC complete - ready for API integration  
 **Location:** `components/create-alert/`  
 **Snippet preview:** `/snippets/create-alert`  
-**Alert filter config:** `components/create-alert/config/` (filters only — do NOT put display data here)  
+**Alert filter config:** `components/create-alert/config/` (filters only - do NOT put display data here)  
 **Display config:** `config/categories/` (ONE SOURCE OF TRUTH for all category navigation)  
 **Types:** `components/create-alert/types.ts`
 
@@ -11,11 +11,11 @@
 
 ## What it does
 
-Create Alert lets any user (logged in or guest) define a saved search. When new listings match the criteria, the user is notified via Email and/or WhatsApp. The journey is a 3-step guided flow — category selection → preferences → confirmation — rendered as a bottom-sheet drawer on mobile and a centered dialog on tablet+.
+Create Alert lets any user (logged in or guest) define a saved search. When new listings match the criteria, the user is notified via Email and/or WhatsApp. The journey is a 3-step guided flow - category selection → preferences → confirmation - rendered as a bottom-sheet drawer on mobile and a centered dialog on tablet+.
 
 Key design decisions:
 - **No store.** All state lives locally inside `CreateAlertJourney`. The parent only receives the final `AlertPayload` via `onSubmit?()`.
-- **Config split.** Category *display* data (id, label, description, color, icon) lives in `config/categories/` — the project-wide source of truth. Alert *filter* data (subcategory filters, options, types) lives in `components/create-alert/config/`. The journey joins them by `id` at render time.
+- **Config split.** Category *display* data (id, label, description, color, icon) lives in `config/categories/` - the project-wide source of truth. Alert *filter* data (subcategory filters, options, types) lives in `components/create-alert/config/`. The journey joins them by `id` at render time.
 - **Dismiss-blocked mid-flow.** The Drawer uses `dismissible={false}` and the Dialog blocks click-outside + ESC during Steps 1–2 so users don't lose their selection.
 
 ---
@@ -24,15 +24,15 @@ Key design decisions:
 
 ```
 components/create-alert/
-├── types.ts                  Pure type definitions — no component imports
+├── types.ts                  Pure type definitions - no component imports
 ├── alert-config.ts           Backward-compat re-export → ./config
 ├── config/
-│   ├── index.ts              Barrel — assembles ALERT_CONFIG[]
+│   ├── index.ts              Barrel - assembles ALERT_CONFIG[]
 │   ├── shared.ts             Reusable FilterConfig constants (bedrooms, fuel type, etc.)
 │   └── [category].ts         One file per category (21 categories)
-├── CreateAlertJourney.tsx    3-step flow — the core UI
+├── CreateAlertJourney.tsx    3-step flow - the core UI
 ├── CreateAlertDialog.tsx     Responsive shell: Drawer (mobile) / Dialog (tablet+)
-├── CreateAlertBanner.tsx     Banner trigger — primary entry point
+├── CreateAlertBanner.tsx     Banner trigger - primary entry point
 └── index.ts                  Public barrel export
 ```
 
@@ -67,14 +67,14 @@ graph TD
         D -- "tablet+\n≥ 768px" --> DL[Dialog\nclick-outside blocked]
     end
 
-    subgraph Journey["Journey Brain — CreateAlertJourney"]
+    subgraph Journey["Journey Brain - CreateAlertJourney"]
         J[State owner\nmainCategory · subCategory\nkeywords · location\nfilterValues · notifyChannels]
         J --> S1[Step 1\nStepCategory]
         J --> S2[Step 2\nStepFilters]
         J --> S3[Step 3\nStepDone]
     end
 
-    subgraph Data["Config Data Pipeline — SPLIT ARCHITECTURE"]
+    subgraph Data["Config Data Pipeline - SPLIT ARCHITECTURE"]
         CC[config/categories/\nONE SOURCE OF TRUTH\nid · label · description · color · cardIcon]
         CI[create-alert/config/index.ts\nALERT_CONFIG: MainCategory array\nfilters only]
         CF[21 × alert category files\nproperty · vehicles · jobs …]
@@ -110,7 +110,7 @@ graph TD
 
 ---
 
-## Step Flow — Sequence Diagram
+## Step Flow - Sequence Diagram
 
 ```mermaid
 sequenceDiagram
@@ -128,11 +128,11 @@ sequenceDiagram
     Dialog->>Journey: render (layout="popup")
     Journey->>Step1: render (step = 1)
 
-    Note over Step1: Phase A — category grid (3-col icon cards)
+    Note over Step1: Phase A - category grid (3-col icon cards)
     User->>Step1: tap a MainCategory
     Step1->>Journey: onMainChange(cat) resets subCategory + filterValues
 
-    Note over Step1: Phase B — sub-category toggle pills appear
+    Note over Step1: Phase B - sub-category toggle pills appear
     User->>Step1: tap a SubCategory
     Step1->>Journey: onSubChange(sub) resets filterValues only
 
@@ -144,7 +144,7 @@ sequenceDiagram
     alt User wants to change category
         User->>Step1: tap back-pill (sky-600 chip)
         Step1->>Journey: onResetCategory() clears mainCategory + subCategory + filterValues
-        Note over Step1: Returns to Phase A — icon grid
+        Note over Step1: Returns to Phase A - icon grid
     end
 
     Note over Step2: Keywords · Location · dynamic filter rows
@@ -161,7 +161,7 @@ sequenceDiagram
     end
 
     User->>Step2: tap "Create Alert"
-    Step2->>Journey: onSubmit() — guarded by canSubmit
+    Step2->>Journey: onSubmit() - guarded by canSubmit
     Journey->>Journey: setIsSubmitting(true)
     Journey-->>Step2: loading spinner on button
 
@@ -180,7 +180,7 @@ sequenceDiagram
     User->>Step3: toggle notify channels
     Step3->>Journey: onNotifyChange(channels)
 
-    Note over Step3: Cannot disable last channel — auto-enables other + 2s error flash
+    Note over Step3: Cannot disable last channel - auto-enables other + 2s error flash
 
     User->>Step3: tap "Maybe later" or "Manage Alerts"
     Step3->>Journey: onComplete()
@@ -189,7 +189,7 @@ sequenceDiagram
 
 ---
 
-## Submit + Notify Channel Guard — Sequence Diagram
+## Submit + Notify Channel Guard - Sequence Diagram
 
 ```mermaid
 sequenceDiagram
@@ -223,7 +223,7 @@ sequenceDiagram
 
 ## Data model
 
-### `AlertPayload` — emitted on submit
+### `AlertPayload` - emitted on submit
 
 ```typescript
 {
@@ -236,18 +236,18 @@ sequenceDiagram
 }
 ```
 
-### `ALERT_CONFIG` — `MainCategory[]`
+### `ALERT_CONFIG` - `MainCategory[]`
 
 21 categories, each with:
-- `id` — matches `CATEGORIES` id for visual joining
+- `id` - matches `CATEGORIES` id for visual joining
 - `label`, `description`, `icon`, `iconBg`, `iconColor`
-- `subcategories[]` — each with `id`, `label`, `icon`, `filters[]`
+- `subcategories[]` - each with `id`, `label`, `icon`, `filters[]`
 
 ### `FilterConfig`
 
 | Field | Type | Notes |
 |-------|------|-------|
-| `id` | `string` | Stable key — used as `filterValues` key in payload |
+| `id` | `string` | Stable key - used as `filterValues` key in payload |
 | `label` | `string` | Displayed above toggle group |
 | `type` | `"toggle" \| "range" \| "text" \| "date"` | Only `toggle` used currently |
 | `options` | `FilterOption[]` | Label + value pairs |
@@ -257,7 +257,7 @@ sequenceDiagram
 
 ## Config Data Pipeline
 
-Every category is a standalone TypeScript file. No runtime logic — pure data.
+Every category is a standalone TypeScript file. No runtime logic - pure data.
 
 ```
 components/create-alert/config/
@@ -367,7 +367,7 @@ import CreateAlertJourney from "@/components/create-alert/CreateAlertJourney";
 
 ---
 
-## Category grid (Step 1 — Phase A)
+## Category grid (Step 1 - Phase A)
 
 - Shows first 9 categories (3 rows × 3 cols)
 - "Show N more categories" pill expands the full list
@@ -386,18 +386,18 @@ At least one notify channel must always be active. If the user tries to turn off
 ## Adding a new category
 
 > **IMPORTANT: This is a two-config process.** Categories have a split architecture:
-> - `config/categories/` — display data (label, description, color, icon)
-> - `components/create-alert/config/` — alert filter data (subcategories with filters)
+> - `config/categories/` - display data (label, description, color, icon)
+> - `components/create-alert/config/` - alert filter data (subcategories with filters)
 >
 > The journey joins them by matching `id` at render time.
 
-### Step 1 — Add display data in `config/categories/my-category.ts`
+### Step 1 - Add display data in `config/categories/my-category.ts`
 
 ```typescript
 import type { CategoryItem } from "./types";
 
 export const myCategory: CategoryItem = {
-  id: "my_category",          // snake_case, unique — must match the alert config id below
+  id: "my_category",          // snake_case, unique - must match the alert config id below
   label: "My Category",
   description: "Short description shown on category cards.",
   color: "teal",              // token from visuals.ts CARD_COLORS
@@ -416,7 +416,7 @@ import { myCategory } from "./my-category";
 export const CATEGORIES: CategoryItem[] = [ ...existing, myCategory ];
 ```
 
-### Step 2 — Add alert filter data in `components/create-alert/config/my-category.ts`
+### Step 2 - Add alert filter data in `components/create-alert/config/my-category.ts`
 
 ```typescript
 import type { MainCategory } from "../types";
@@ -453,7 +453,7 @@ import { myCategory } from "./my-category";
 export const ALERT_CONFIG: MainCategory[] = [ ...existing, myCategory ];
 ```
 
-### Step 3 — Add icon + color to `CreateAlertJourney.tsx`
+### Step 3 - Add icon + color to `CreateAlertJourney.tsx`
 
 ```typescript
 const CATEGORY_ICON_MAP: Record<string, React.ElementType> = {
@@ -467,7 +467,7 @@ const CATEGORY_BG: Record<string, string> = {
 };
 ```
 
-### Step 4 — Enable in country config
+### Step 4 - Enable in country config
 
 Add `"my_category"` to the `enabledCategories` array in the relevant `config/countries/{code}.ts`.
 
@@ -479,20 +479,20 @@ That's it. The new category auto-appears in: landing page grid, Create Alert jou
 
 | Location | TODO |
 |----------|------|
-| `CreateAlertJourney.tsx` | Auth guard — redirect to login if unauthenticated |
-| `CreateAlertJourney.tsx` | Max alerts limit — GET `/api/alerts/count`, show upsell if at limit |
-| `CreateAlertJourney.tsx` | Duplicate detection — warn if identical alert already exists |
+| `CreateAlertJourney.tsx` | Auth guard - redirect to login if unauthenticated |
+| `CreateAlertJourney.tsx` | Max alerts limit - GET `/api/alerts/count`, show upsell if at limit |
+| `CreateAlertJourney.tsx` | Duplicate detection - warn if identical alert already exists |
 | `CreateAlertJourney.tsx` | Replace `onSubmit?.(payload)` with real `POST /api/alerts` |
 | `CreateAlertJourney.tsx` | Use returned `alertId` to deep-link "Manage Alerts" button |
 | `CreateAlertJourney.tsx` | Show error toast on submit failure |
 | `CreateAlertJourney.tsx` | Consolidate `CATEGORY_ICON_MAP` + `CATEGORY_BG` with ALERT_CONFIG fields |
 | `CreateAlertDialog.tsx` | Confirm on dismiss mid-flow ("Leave without saving?") |
 | `CreateAlertDialog.tsx` | Allow ESC/outside-click dismiss only after Step 3 (alert already saved) |
-| `StepDone` — Email toggle | Disable if user has no verified email |
-| `StepDone` — WhatsApp toggle | Disable if user has no verified phone number |
-| `StepDone` — Manage Alerts | Navigate to `/my-alerts` |
-| `types.ts` — `SubCategory.icon` | Wire icon into subcategory toggle buttons in StepCategory |
-| `types.ts` — `AlertLocation` | Keep in sync with `LocationValue` in `location-picker` |
+| `StepDone` - Email toggle | Disable if user has no verified email |
+| `StepDone` - WhatsApp toggle | Disable if user has no verified phone number |
+| `StepDone` - Manage Alerts | Navigate to `/my-alerts` |
+| `types.ts` - `SubCategory.icon` | Wire icon into subcategory toggle buttons in StepCategory |
+| `types.ts` - `AlertLocation` | Keep in sync with `LocationValue` in `location-picker` |
 
 ---
 
@@ -503,4 +503,4 @@ That's it. The new category auto-appears in: landing page grid, Create Alert jou
 | `< 768px` (mobile) | `Drawer` | `h-[90dvh]`, drag handle shown, `dismissible={false}` |
 | `≥ 768px` (tablet+) | `Dialog` | `h-[88dvh] max-h-170 max-w-md`, click-outside + ESC blocked |
 
-Detection via `useMediaQuery("(min-width: 768px)")` from `lib/hooks/useMediaQuery.ts`. SSR-safe — lazy-initialises from `window.matchMedia` on client, returns `false` on server.
+Detection via `useMediaQuery("(min-width: 768px)")` from `lib/hooks/useMediaQuery.ts`. SSR-safe - lazy-initialises from `window.matchMedia` on client, returns `false` on server.

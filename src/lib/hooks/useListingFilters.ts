@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * useListingFilters — URL-backed filter state for the listings page.
+ * useListingFilters - URL-backed filter state for the listings page.
  *
  * ─── What this hook owns ─────────────────────────────────────────────────────
- *   filterValues  — committed filter state, always in sync with the URL
- *   draftValues   — pending state for mobile sheet (commit via applyDraft)
- *   activeChips   — derived chip array for LaFilterChipStrip
- *   hasActiveFilters — true when any filter is active (for toggle button badge)
+ *   filterValues  - committed filter state, always in sync with the URL
+ *   draftValues   - pending state for mobile sheet (commit via applyDraft)
+ *   activeChips   - derived chip array for LaFilterChipStrip
+ *   hasActiveFilters - true when any filter is active (for toggle button badge)
  *
  * ─── Both surfaces use the draft pattern ────────────────────────────────────
  *   Desktop panel → setDraftValue() accumulates changes in draft,
@@ -15,7 +15,7 @@
  *   Mobile sheet  → same: setDraftValue() → applyDraft() / clearAndApply()
  *
  *   toggleFilter() and setFilterValues() are kept for chip removal and
- *   programmatic URL manipulation — NOT used by the filter UI directly.
+ *   programmatic URL manipulation - NOT used by the filter UI directly.
  *
  * ─── Draft lifecycle ─────────────────────────────────────────────────────────
  *   Call openDraft() when the mobile sheet opens → copies filterValues → draft
@@ -36,9 +36,9 @@ import {
 } from "@/lib/listing-filters";
 
 export interface UseListingFiltersResult {
-  /** Committed filter values — always mirrors the current URL */
+  /** Committed filter values - always mirrors the current URL */
   filterValues: Record<string, string[]>;
-  /** Pending draft values — used by the mobile filter sheet before Apply */
+  /** Pending draft values - used by the mobile filter sheet before Apply */
   draftValues: Record<string, string[]>;
   /** Resolved filter config for the current cat + sub */
   filters: ListingFilterConfig[];
@@ -50,19 +50,19 @@ export interface UseListingFiltersResult {
   activeCount: number;
   /**
    * Desktop (S1 fix): push a full updated values map to URL directly.
-   * Used by FilterPanel — no per-value diff needed, ToggleButtonGroup gives us
+   * Used by FilterPanel - no per-value diff needed, ToggleButtonGroup gives us
    * the complete new selection array for each filter.
    */
   setFilterValues: (values: Record<string, string[]>) => void;
-  /** Toggle a single value — kept for external/programmatic use */
+  /** Toggle a single value - kept for external/programmatic use */
   toggleFilter: (filterId: string, value: string, singleSelect?: boolean) => void;
   /** Mobile: updates the local draft without touching the URL */
   setDraftValue: (filterId: string, values: string[]) => void;
-  /** Call when mobile sheet opens — seeds draft from current URL state */
+  /** Call when mobile sheet opens - seeds draft from current URL state */
   openDraft: () => void;
   /** Mobile: clears all draft selections without touching the URL */
   clearDraft: () => void;
-  /** Mobile: clears draft AND pushes empty to URL atomically — avoids stale-closure race */
+  /** Mobile: clears draft AND pushes empty to URL atomically - avoids stale-closure race */
   clearAndApply: () => void;
   /** Mobile: commits draft state to URL */
   applyDraft: () => void;
@@ -75,14 +75,14 @@ export interface UseListingFiltersResult {
 export function useListingFilters(
   cat: string,
   sub: string,
-  /** The market — sets the price filter's currency symbol and unit */
+  /** The market - sets the price filter's currency symbol and unit */
   market: { country?: string; currencySymbol?: string } = {}
 ): UseListingFiltersResult {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // ── Committed state — always derived from URL ────────────────────────────
+  // ── Committed state - always derived from URL ────────────────────────────
   const filterValues = parseFilterValues(searchParams);
 
   // ── Resolved filter config ────────────────────────────────────────────────
@@ -93,9 +93,9 @@ export function useListingFilters(
   const hasActiveFilters = activeChips.length > 0;
   const activeCount = activeChips.length;
 
-  // ── Draft state — what the filter panels show before Apply ────────────────
+  // ── Draft state - what the filter panels show before Apply ────────────────
   // Starts as, and re-syncs to, the applied (URL) filters whenever they
-  // change — page load, chip removal, Apply, back/forward — so the desktop
+  // change - page load, chip removal, Apply, back/forward - so the desktop
   // panel and the mobile sheet never show stale or empty selections.
   const cloneValues = (v: Record<string, string[]>) =>
     Object.fromEntries(Object.entries(v).map(([k, vals]) => [k, [...vals]]));
@@ -110,7 +110,7 @@ export function useListingFilters(
 
   // ── Helpers ───────────────────────────────────────────────────────────────
   // Preserve non-filter params (q, sort) across filter changes.
-  // NOTE: page is intentionally NOT preserved — any filter change resets to
+  // NOTE: page is intentionally NOT preserved - any filter change resets to
   // page 1. Page is set explicitly via pagination links only.
   const getExtras = useCallback((): Record<string, string> => {
     const extras: Record<string, string> = {};
@@ -183,7 +183,7 @@ export function useListingFilters(
     pushURL(draftValues);
   }, [draftValues, pushURL]);
 
-  // G4: clear all draft selections — used by mobile "Clear all" button
+  // G4: clear all draft selections - used by mobile "Clear all" button
   const clearDraft = useCallback(() => {
     setDraftValues({});
   }, []);

@@ -20,7 +20,7 @@ async function seed() {
   console.log("Creating dummy users...");
 
   // Your real User model has no pre-save hashing hook, so we hash here,
-  // before insert — the login route's bcryptjs.compare() needs a real
+  // before insert - the login route's bcryptjs.compare() needs a real
   // bcrypt hash in `password`, not plain text.
   const hashedPassword = await hash("password123", 10);
 
@@ -35,7 +35,7 @@ async function seed() {
     primaryNumber: "+447700900001",
     isPrimaryNumberVerified: true,
     password: hashedPassword,
-    publicRole: "individual", // guessed — confirm against your real role enum
+    publicRole: "individual", // guessed - confirm against your real role enum
     provider: "credentials",
     accountStatus: "Active",
     isNewUser: false,
@@ -48,7 +48,7 @@ async function seed() {
   const apex = await User.create({
     userId: "000000000002",
     fullName: "Apex Car Sales",
-    dateOfBirth: new Date("1990-01-01"), // required by schema even for a business account — placeholder
+    dateOfBirth: new Date("1990-01-01"), // required by schema even for a business account - placeholder
     locality: "Croydon, London",
     email: "sales@apexcars.example.com",
     isEmailVerified: true,
@@ -97,7 +97,7 @@ async function seed() {
       advId: "20001",
       images: [{ src: "/img/img4.jpg", alt: "2022 Toyota Camry Hybrid, front view" }],
       priceLabel: "£18,500",
-      title: "2022 Toyota Camry Hybrid — 22,000 miles, Full FSH",
+      title: "2022 Toyota Camry Hybrid - 22,000 miles, Full FSH",
       detailsLabel: "22,000 MILES • HYBRID • AUTOMATIC • 1 OWNER",
       locationLabel: "East London",
       status: "active",
@@ -138,7 +138,7 @@ async function seed() {
       advId: "20002",
       images: [{ src: "/img/img5.jpg", alt: "2024 BMW 3 Series on dealer forecourt" }],
       priceLabel: "£32,999",
-      title: "2024 BMW 3 Series M Sport — Dealer Warranty Included",
+      title: "2024 BMW 3 Series M Sport - Dealer Warranty Included",
       detailsLabel: "8,500 MILES • PETROL • AUTOMATIC • DEALER",
       locationLabel: "Croydon, London",
       status: "active",
@@ -180,7 +180,7 @@ async function seed() {
       images: [{ src: "/img/img6.jpg", alt: "1-bedroom flat living room, Canary Wharf" }],
       priceLabel: "£2,100",
       priceSuffix: "/ mo",
-      title: "Modern 1-Bed Flat — Canary Wharf, Furnished, River Views",
+      title: "Modern 1-Bed Flat - Canary Wharf, Furnished, River Views",
       detailsLabel: "1 BED • 1 BATH • FURNISHED • AVAILABLE NOW",
       locationLabel: "Canary Wharf, London",
       status: "active",
@@ -197,7 +197,7 @@ async function seed() {
       ],
       goodToKnow: [
         { key: "Available", value: "Now" },
-        { key: "Agent Fee", value: "None — direct from landlord" },
+        { key: "Agent Fee", value: "None - direct from landlord" },
         { key: "Smoking", value: "Not permitted" },
         { key: "Parking", value: "Available, additional cost" },
         { key: "Security", value: "24hr concierge" },

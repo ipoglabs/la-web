@@ -20,7 +20,7 @@ const VALID_POST_ID = /^[a-f0-9]{24}$|^draft$/;
 export async function POST(req: NextRequest) {
   const session = await getSession();
   if (!session?.userId) {
-    return Response.json({ error: "Unauthorized — please log in again." }, { status: 401 });
+    return Response.json({ error: "Unauthorized - please log in again." }, { status: 401 });
   }
 
   let formData: FormData;
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   const rawPostId = (formData.get("postId") as string | null) || "draft";
   const rawSeq    = (formData.get("seq") as string | null) || "";
 
-  // Sanitise postId — reject anything that isn't a 24-char hex ObjectId or "draft"
+  // Sanitise postId - reject anything that isn't a 24-char hex ObjectId or "draft"
   if (!VALID_POST_ID.test(rawPostId)) {
     return Response.json({ error: "Invalid postId." }, { status: 400 });
   }
@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
     if (code === "AccessDenied" || code === "Forbidden") {
       return Response.json(
         {
-          error: `R2 permission denied — make sure your API token has "Object Write" access on bucket "${process.env.R2_BUCKET_NAME}".`,
+          error: `R2 permission denied - make sure your API token has "Object Write" access on bucket "${process.env.R2_BUCKET_NAME}".`,
         },
         { status: 403 }
       );
@@ -104,7 +104,7 @@ export async function POST(req: NextRequest) {
     if (code === "NoSuchBucket") {
       return Response.json(
         {
-          error: `R2 bucket "${process.env.R2_BUCKET_NAME}" not found — create it in the Cloudflare dashboard.`,
+          error: `R2 bucket "${process.env.R2_BUCKET_NAME}" not found - create it in the Cloudflare dashboard.`,
         },
         { status: 404 }
       );

@@ -10,15 +10,15 @@ export type { Seller };
 interface SellerCardProps {
   seller: Seller;
   /**
-   * "right" (default) — fully self-contained vertical layout with cover photo;
-   *   renders its own <section> card — no outer wrapper needed in the parent.
-   * "left" — fully self-contained horizontal compact layout for mobile;
+   * "right" (default) - fully self-contained vertical layout with cover photo;
+   *   renders its own <section> card - no outer wrapper needed in the parent.
+   * "left" - fully self-contained horizontal compact layout for mobile;
    *   renders its own <section> + CTA strip (both md:hidden).
    */
   variant?: "right" | "left";
   /**
    * TODO [INTEGRATION]: Open email compose modal, pre-fill with seller email,
-   * or call POST /api/contact/{seller.id} — after verifying user is authenticated.
+   * or call POST /api/contact/{seller.id} - after verifying user is authenticated.
    */
   onEmail?: () => void;
   /**
@@ -62,7 +62,7 @@ function StarIcon() {
   );
 }
 
-/** Compact trust-signal badge (avgRating + reviewCount). Renders nothing when either field is absent from the mock/API data — additive, matches the existing Verified/Likes/Followers badge styling exactly. */
+/** Compact trust-signal badge (avgRating + reviewCount). Renders nothing when either field is absent from the mock/API data - additive, matches the existing Verified/Likes/Followers badge styling exactly. */
 function RatingBadge({ seller, className }: { seller: Seller; className?: string }) {
   if (seller.avgRating == null || seller.reviewCount == null) return null;
   return (
@@ -164,7 +164,7 @@ function SellerCardMobile({ seller, onEmail, onCall }: SellerCardInternalProps) 
   );
 }
 
-// ─── Desktop layout (md+) — self-contained section matching the HTML template ──
+// ─── Desktop layout (md+) - self-contained section matching the HTML template ──
 function SellerCardDesktop({ seller, onEmail, onCall }: SellerCardInternalProps) {
   const profileHref = seller.handle ? `/u/${seller.handle}` : undefined;
   return (
@@ -178,7 +178,7 @@ function SellerCardDesktop({ seller, onEmail, onCall }: SellerCardInternalProps)
 
       <div className="max-lg:px-2 px-5 pt-3 mb-2 text-center">
 
-        {/* Avatar — overlaps cover */}
+        {/* Avatar - overlaps cover */}
         {profileHref ? (
           <Link href={profileHref} className="mx-auto w-32 h-32 relative -mt-28 border-4 border-white rounded-full overflow-hidden block" aria-label={`View ${seller.name}'s profile`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

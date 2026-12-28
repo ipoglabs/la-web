@@ -8,7 +8,7 @@ import type { FilterConfig, FilterOption, MainCategory } from "../types";
 
 const opts = (entries: [string, string][]): FilterOption[] => entries.map(([value, label]) => ({ label, value }));
 
-/** In-person / Online — a "Both" service shows under either. */
+/** In-person / Online - a "Both" service shows under either. */
 const mode: FilterConfig = {
   id: "mode",
   label: "Mode",

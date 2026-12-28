@@ -15,7 +15,7 @@ export default function ResponsiveEditorPage() {
       <LaSection title="Responsive Editor">
         <LaText type="small" as="p" className="text-sm text-slate-700">
           One popup for edit-and-save flows. It is a centred Dialog from 768px
-          up and a bottom Drawer below that — resize the window to see both.
+          up and a bottom Drawer below that - resize the window to see both.
           The body is yours; the title, Cancel and primary action are built in.
           Used by every editor on /profile, the Add Phone Number and Change
           Email popups, and the post Review page&apos;s contact details.
@@ -87,19 +87,19 @@ export default function ResponsiveEditorPage() {
       <LaSection title="Props">
         <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
           <li>
-            <code>open</code> / <code>onOpenChange</code> — controlled
+            <code>open</code> / <code>onOpenChange</code> - controlled
             visibility.
           </li>
           <li>
-            <code>title</code> — heading in the Dialog and Drawer header.
+            <code>title</code> - heading in the Dialog and Drawer header.
           </li>
           <li>
             <code>onSave</code>, <code>saveLabel</code> (default
-            &quot;Save Changes&quot;), <code>saveDisabled</code> — the primary
+            &quot;Save Changes&quot;), <code>saveDisabled</code> - the primary
             action.
           </li>
           <li>
-            <code>hideSaveButton</code> — show Cancel only.
+            <code>hideSaveButton</code> - show Cancel only.
           </li>
         </ul>
       </LaSection>

@@ -4,19 +4,19 @@
  * ReportAdJourney.tsx
  *
  * 3-screen report flow inside ReportAdPopup.
- * Layout contract: flex-col, full height — flex-1 min-h-0 scroll zone + shrink-0 sticky footer per screen.
+ * Layout contract: flex-col, full height - flex-1 min-h-0 scroll zone + shrink-0 sticky footer per screen.
  *
- * Screen 1 — Collect: ad card + issue pill toggles + details textarea + identity toggle
- * Screen 2 — Review:  full summary + acknowledgement checkbox before submit
- * Screen 3 — Status:  ticket ID + what happens next
+ * Screen 1 - Collect: ad card + issue pill toggles + details textarea + identity toggle
+ * Screen 2 - Review:  full summary + acknowledgement checkbox before submit
+ * Screen 3 - Status:  ticket ID + what happens next
  *
- * Submission itself is delegated to the `onSubmit` prop — when the caller
+ * Submission itself is delegated to the `onSubmit` prop - when the caller
  * passes one (see ListingReportButton.tsx, which POSTs to /api/reports),
  * that's used; otherwise this falls back to a fake local delay + demo ticket
  * id, which is what still powers the /snippets/report-ad showcase page.
- * reporterId is never sent by the client — /api/reports derives it from the
+ * reporterId is never sent by the client - /api/reports derives it from the
  * real session server-side (see ReportAdPayload's doc comment).
- * On 409 (duplicate_report) / 429 (rate_limit) — surfaced as specific
+ * On 409 (duplicate_report) / 429 (rate_limit) - surfaced as specific
  * messages on Screen 2 rather than a generic failure (see handleSubmit's
  * catch block; relies on the thrown Error's message matching /api/reports'
  * `{ error }` code, see ListingReportButton.tsx).
@@ -77,7 +77,7 @@ interface Screen1Props {
   onDetailsChange: (v: string) => void;
   onNext:          () => void;
   isPopup:         boolean;
-  /** Only signed-in reporters can be contacted for follow-up — hide the
+  /** Only signed-in reporters can be contacted for follow-up - hide the
    * identity toggle entirely for guests rather than show a no-op control. */
   isAuthenticated: boolean;
   stayAnonymous:   boolean;
@@ -104,7 +104,7 @@ function Screen1Collect({
           </div>
         </div>
 
-        {/* Issue pill toggles — same style as Create Alert */}
+        {/* Issue pill toggles - same style as Create Alert */}
         <div className="space-y-2">
           <p className="text-sm font-semibold text-slate-800">What is the issue?</p>
           <p className="text-xs text-slate-500">Select all that apply.</p>
@@ -134,11 +134,11 @@ function Screen1Collect({
             onChange={(e) => onDetailsChange(e.target.value)}
             maxLength={500}
             rows={3}
-            placeholder="e.g. Price changed overnight from RM 50,000 to RM 500 — looks like a scam."
+            placeholder="e.g. Price changed overnight from RM 50,000 to RM 500 - looks like a scam."
           />
         </LaField>
 
-        {/* Identity toggle — signed-in reporters only, no-op for guests */}
+        {/* Identity toggle - signed-in reporters only, no-op for guests */}
         {isAuthenticated && (
           <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
             <div>
@@ -304,7 +304,7 @@ function Step3Done({ ticket, target, issues, onComplete, isPopup }: Step3Props) 
 
   return (
     <>
-      {/* Header — icon + simple thank you */}
+      {/* Header - icon + simple thank you */}
       <div className="shrink-0 bg-rose-500 px-6 pt-6 pb-6 text-center">
         <div className="flex items-center justify-center mb-3">
           <div className="flex items-center justify-center w-12 h-12 rounded-full bg-white">
@@ -391,7 +391,7 @@ export interface ReportAdJourneyProps {
   onSubmit?:      (payload: ReportAdPayload) => Promise<ReportAdTicket> | ReportAdTicket | void;
   onComplete?:    () => void;
   onStepChange?:  (step: 1 | 2 | 3) => void;
-  /** Shows the Screen 1 identity toggle when true — see Screen1Props' comment. */
+  /** Shows the Screen 1 identity toggle when true - see Screen1Props' comment. */
   isAuthenticated?: boolean;
 }
 
@@ -473,7 +473,7 @@ export default function ReportAdJourney({
           ? "You've already reported this ad."
           : code === "rate_limit"
             ? "Too many reports submitted recently. Please try again later."
-            : "Something went wrong — please try again."
+            : "Something went wrong - please try again."
       );
     } finally {
       setIsSubmitting(false);
@@ -493,7 +493,7 @@ export default function ReportAdJourney({
   return (
     <div className={cn("flex flex-col h-full", className)}>
 
-      {/* Header — feedback-style title */}
+      {/* Header - feedback-style title */}
       {step < 3 && (
         <div className="shrink-0 px-5 pt-4 pb-2">
           <h2 className="text-lg font-medium text-slate-700">{headerTitle}</h2>

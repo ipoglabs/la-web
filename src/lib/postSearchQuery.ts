@@ -2,7 +2,7 @@
  * lib/postSearchQuery.ts
  *
  * Builds the Mongo query clause for the listings search bar's free-text `q`
- * param — case-insensitive substring match against a Post's title (`name`)
+ * param - case-insensitive substring match against a Post's title (`name`)
  * and `description`. No text index required at this data volume; same
  * case-insensitive-substring convention as lib/postFilterQuery.ts's filter
  * matching and lib/mock/country-map.ts's keyword filtering for mock data.
@@ -17,7 +17,7 @@ function escapeRegex(value: string): string {
 
 export function buildKeywordQuery(q: string | null | undefined): Record<string, unknown> | null {
   // Every word must appear somewhere in the title or description, in any
-  // order — matching the whole phrase as one substring missed "Childcare &
+  // order - matching the whole phrase as one substring missed "Childcare &
   // Nurseries" for "childcare nurseries" and "Red mountain bike" for "red bike".
   const words = (q ?? "")
     .split(/[\s&,/+]+/)
@@ -34,7 +34,7 @@ export function buildKeywordQuery(q: string | null | undefined): Record<string, 
 
 /**
  * Free-text city/area match for the "browse by location" flow (footer's
- * Top Locations, LocationPicker picks with no category) — case-insensitive
+ * Top Locations, LocationPicker picks with no category) - case-insensitive
  * substring against Post's `location.address`, same convention as
  * lib/mock/country-map.ts's getListingsForCity() locationLabel matching.
  * No `$or` of its own, so it's always safe to spread into a query alongside

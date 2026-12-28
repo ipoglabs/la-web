@@ -24,12 +24,12 @@ export type CategoryItem = {
   /** Short description shown on category cards */
   readonly description: string;
   /**
-   * Semantic color token — e.g. "blue", "amber", "violet".
+   * Semantic color token - e.g. "blue", "amber", "violet".
    * Resolved to gradient + text classes via resolveCardColor() in visuals.ts.
    */
   readonly color: string;
   /**
-   * Icon key — e.g. "home", "truck", "briefcase".
+   * Icon key - e.g. "home", "truck", "briefcase".
    * Resolved to a Heroicon component via resolveCardIcon() in visuals.ts.
    */
   readonly cardIcon: string;

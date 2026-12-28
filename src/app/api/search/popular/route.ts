@@ -3,7 +3,7 @@
  *
  * GET /api/search/popular?country=IN&city=Mumbai
  *
- * Pure read against the nightly-materialized PopularSearch collection — no
+ * Pure read against the nightly-materialized PopularSearch collection - no
  * aggregation ever runs on the request path (see md/features/popular-searches.md
  * Section 3.5). Falls back city → country → global so a new/low-traffic city
  * inherits its country's ranking, and a brand-new deployment (before the
@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
       }
     }
   } catch (err) {
-    // Cold-start / no DB configured — degrade to an empty list, same as any
+    // Cold-start / no DB configured - degrade to an empty list, same as any
     // other empty-state (RecentSearches.tsx already no-ops on items: []).
     console.error("[api/search/popular] failed to read popular searches:", err);
   }

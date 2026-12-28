@@ -15,7 +15,7 @@ type ListingMilestoneData = {
 export function ListingMilestoneEmail(data: ListingMilestoneData): string {
   const viewUrl = data.listingUrl.startsWith("http") ? data.listingUrl : `${APP_URL}${data.listingUrl}`;
   const tips = [
-    { emoji: "💬", text: "Respond to messages quickly — buyers move fast" },
+    { emoji: "💬", text: "Respond to messages quickly - buyers move fast" },
     { emoji: "📸", text: "Add more photos to stand out even more" },
     { emoji: "🏷️", text: "Consider adjusting your price to close the deal" },
   ];
@@ -25,7 +25,7 @@ export function ListingMilestoneEmail(data: ListingMilestoneData): string {
 
   const content = `
 <h1 style="${s({ ...emailText.h1, margin: "0 0 12px" })}">🔥 Your listing is getting noticed!</h1>
-<p style="${s({ ...emailText.body, margin: "0 0 20px" })}">Great job — your listing has already received <strong style="${s({ color: "#0f172a" })}">${esc(String(data.viewCount))} views</strong>. Buyers are interested!</p>
+<p style="${s({ ...emailText.body, margin: "0 0 20px" })}">Great job - your listing has already received <strong style="${s({ color: "#0f172a" })}">${esc(String(data.viewCount))} views</strong>. Buyers are interested!</p>
 <div style="${s({ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 10, padding: "16px 20px", marginBottom: 24 })}">
   <p style="${s({ ...emailText.eyebrow, margin: "0 0 4px" })}">Your listing</p>
   <p style="${s({ fontSize: 16, fontWeight: 700, color: "#0f172a", margin: "0 0 4px" })}">${esc(data.listingTitle)}</p>

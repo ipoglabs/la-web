@@ -1,26 +1,26 @@
 /**
  * app/api/conversations/[id]/messages/route.ts
  *
- * GET  /api/conversations/[id]/messages?cursor=<msgId>&limit=30 — cursor-
+ * GET  /api/conversations/[id]/messages?cursor=<msgId>&limit=30 - cursor-
  *   paginated message history, oldest-first within the page (see
  *   models/Message.ts's `{conversationId:1,_id:-1}` index note). No cursor
  *   = most recent page.
- * POST /api/conversations/[id]/messages { text, tempId? } — send a message.
+ * POST /api/conversations/[id]/messages { text, tempId? } - send a message.
  *
- * REST-only port — see app/api/conversations/route.ts header for why this
+ * REST-only port - see app/api/conversations/route.ts header for why this
  * doesn't emit socket events (no ws-server running). chat/page.tsx already
  * tolerates a missing socket gracefully (every getSocket() call is
  * `.catch()`-guarded), so messages still send/receive correctly on
- * fetch/refresh — they just don't push live to an already-open tab.
+ * fetch/refresh - they just don't push live to an already-open tab.
  *
  * Responses:
- *   200 { messages, hasMore, nextCursor }        — GET
- *   201 { message }                                — POST
- *   400 { error }                                   — validation error
- *   401 { error }                                   — not signed in
- *   403 { error }                                   — conversation blocked
- *   404 { error }                                   — not found / not a participant
- *   500 { error }                                   — server error
+ *   200 { messages, hasMore, nextCursor }        - GET
+ *   201 { message }                                - POST
+ *   400 { error }                                   - validation error
+ *   401 { error }                                   - not signed in
+ *   403 { error }                                   - conversation blocked
+ *   404 { error }                                   - not found / not a participant
+ *   500 { error }                                   - server error
  */
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
@@ -119,7 +119,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     }
 
     // Can't continue a conversation with someone who has since deleted their
-    // account — history stays readable (GET above), but there's no one left
+    // account - history stays readable (GET above), but there's no one left
     // to receive a reply.
     const otherId = conv.participants.find((p: mongoose.Types.ObjectId) => !p.equals(myId));
     if (otherId) {
@@ -133,7 +133,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     }
 
     // Same verification gate as starting a conversation (POST
-    // /api/conversations) — an account that has since lost its verified
+    // /api/conversations) - an account that has since lost its verified
     // status shouldn't be able to keep sending messages either.
     const verification = await getVerificationStatus(session.userId);
     if (!verification?.hasVerifiedContact) {

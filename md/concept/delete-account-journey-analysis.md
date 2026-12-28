@@ -1,4 +1,4 @@
-# Delete Account Journey — Analysis & Memory
+# Delete Account Journey - Analysis & Memory
 
 ## Final Flow (2026-04-15)
 
@@ -23,7 +23,7 @@
 - Stage 4: Goodbye
   - Personalized heading: "{userName}, sorry to see you go."
   - Factual subtext: "Your account and all associated data have been permanently deleted."
-  - Warm, open-door message: "You're always welcome back — just sign up with the same email or phone number."
+  - Warm, open-door message: "You're always welcome back - just sign up with the same email or phone number."
   - Button: "Back to Home" (slate dark, routes to /)
 
 ### 3. API Integration Points

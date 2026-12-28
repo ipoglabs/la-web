@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * TwoFactorAuthEditor — 4-step 2FA setup/verify/backup-codes/enabled flow.
+ * TwoFactorAuthEditor - 4-step 2FA setup/verify/backup-codes/enabled flow.
  * Split out of page.tsx (Golden Rule file-size split, 2026-07-14).
  *
- * Demo-only secret/backup codes — a real integration generates a per-user
+ * Demo-only secret/backup codes - a real integration generates a per-user
  * secret + QR server-side and never exposes it in client source.
  */
 
@@ -75,18 +75,18 @@ export function TwoFactorAuthEditor({
 
   function handleCopySecret() {
     if (!navigator.clipboard) {
-      toast.error("Copy not supported in this browser — please type the code manually");
+      toast.error("Copy not supported in this browser - please type the code manually");
       return;
     }
     navigator.clipboard
       .writeText(MOCK_2FA_SECRET.replace(/\s/g, ""))
       .then(() => toast.success("Copied to clipboard"))
-      .catch(() => toast.error("Couldn't copy — please copy manually"));
+      .catch(() => toast.error("Couldn't copy - please copy manually"));
   }
 
   function handleOtpComplete(otp: string) {
     setVerifying(true);
-    // TODO [INTEGRATION]: POST /api/profile/2fa/verify — verify the TOTP code
+    // TODO [INTEGRATION]: POST /api/profile/2fa/verify - verify the TOTP code
     // server-side against the secret generated at setup time.
     setTimeout(() => {
       setVerifying(false);
@@ -103,7 +103,7 @@ export function TwoFactorAuthEditor({
   }
 
   function handleEnableConfirm() {
-    // TODO [INTEGRATION]: POST /api/profile/2fa/enable — persist enabled
+    // TODO [INTEGRATION]: POST /api/profile/2fa/enable - persist enabled
     // state + backup codes hash server-side.
     onEnable();
     onOpenChange(false);
@@ -247,7 +247,7 @@ export function TwoFactorAuthEditor({
             </LaAlertDialogMedia>
             <LaAlertDialogTitle>Disable two-factor authentication?</LaAlertDialogTitle>
             <LaAlertDialogDescription>
-              This will make your account less secure — you won&apos;t be asked for a code when
+              This will make your account less secure - you won&apos;t be asked for a code when
               signing in.
             </LaAlertDialogDescription>
           </LaAlertDialogHeader>

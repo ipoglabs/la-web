@@ -65,7 +65,7 @@ export async function addOptionRequest(id: string, label: string): Promise<Actio
     if (!request) return { ok: false, error: "Request not found or already reviewed" };
     const { category, subcategory, country, fieldKey } = request;
 
-    // Forms not yet in the DB are served from the code defaults — start from those.
+    // Forms not yet in the DB are served from the code defaults - start from those.
     const doc = await PostFormSchema.findOne({ category, subcategory, country }).lean();
     const sections = (doc?.sections as FormSection[] | undefined) ?? getDefaultSchema(category, subcategory, country)?.sections;
     if (!sections) return { ok: false, error: `No form for ${category} › ${subcategory} (${country})` };

@@ -1,5 +1,5 @@
 /**
- * LaInput — la design system text input
+ * LaInput - la design system text input
  * Built on top of `components/ui/input`.
  *
  * ─────────────────────────────────────────────────────────────
@@ -14,13 +14,13 @@
  *   <LaInput disabled placeholder="Not editable" />
  *
  * ─────────────────────────────────────────────────────────────
- * STATUS — visual feedback + aria-invalid wired automatically
+ * STATUS - visual feedback + aria-invalid wired automatically
  * ─────────────────────────────────────────────────────────────
  *   <LaInput status="error"   placeholder="Invalid email" />
  *   <LaInput status="success" placeholder="Looks good!" />
  *
  * ─────────────────────────────────────────────────────────────
- * PREFIX / SUFFIX — decorative slots inside the input edges
+ * PREFIX / SUFFIX - decorative slots inside the input edges
  * ─────────────────────────────────────────────────────────────
  *   import { Search } from "lucide-react";
  *
@@ -31,12 +31,12 @@
  *   <LaInput prefix={<Globe className="size-4" />} prefixLabel="Website URL" />
  *
  * ─────────────────────────────────────────────────────────────
- * CLEARABLE — × button appears when the input has a value
+ * CLEARABLE - × button appears when the input has a value
  * ─────────────────────────────────────────────────────────────
- *   // Uncontrolled — works out of the box
+ *   // Uncontrolled - works out of the box
  *   <LaInput clearable placeholder="Type something..." />
  *
- *   // Controlled — onChange handles the clear too (value becomes "")
+ *   // Controlled - onChange handles the clear too (value becomes "")
  *   const [q, setQ] = useState("");
  *   <LaInput
  *     clearable
@@ -48,7 +48,7 @@
  *   <LaInput clearable onClear={() => console.log("cleared")} placeholder="Search" />
  *
  * ─────────────────────────────────────────────────────────────
- * PASSWORD TOGGLE — eye / eye-off button (type="password" only)
+ * PASSWORD TOGGLE - eye / eye-off button (type="password" only)
  * ─────────────────────────────────────────────────────────────
  *   <LaInput type="password" showPasswordToggle placeholder="Password" />
  *
@@ -92,9 +92,9 @@ export type LaInputStatus = "default" | "error" | "success";
 
 export interface LaInputProps extends Omit<InputProps, "prefix"> {
   status?: LaInputStatus;
-  /** Left-side decorative slot — icon or short text. */
+  /** Left-side decorative slot - icon or short text. */
   prefix?: React.ReactNode;
-  /** Right-side decorative slot — icon or short text. */
+  /** Right-side decorative slot - icon or short text. */
   suffix?: React.ReactNode;
   /** aria-label for the prefix slot (for screen readers). */
   prefixLabel?: string;
@@ -282,7 +282,7 @@ const LaInput = React.forwardRef<HTMLInputElement, LaInputProps>(
           {...props}
         />
 
-        {/* Right suffix (decorative) — always left of all interactive buttons */}
+        {/* Right suffix (decorative) - always left of all interactive buttons */}
         {suffix && (() => {
           const a11y = suffixLabel
             ? { role: "img" as const, "aria-label": suffixLabel }
@@ -315,7 +315,7 @@ const LaInput = React.forwardRef<HTMLInputElement, LaInputProps>(
           </LaButton>
         )}
 
-        {/* Clear button — invisible when empty, hidden when input is disabled */}
+        {/* Clear button - invisible when empty, hidden when input is disabled */}
         {clearable && (
           <LaButton
             type="button"

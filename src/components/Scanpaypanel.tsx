@@ -19,7 +19,7 @@ const COUNTRY_CONFIG = {
       "Open any Singapore banking app (DBS, OCBC, UOB, PayLah!, etc.).",
       "Tap Scan & Pay and scan the QR code below.",
       "Confirm the amount and complete payment in your app.",
-      "Stay on this page — you'll be redirected once payment is confirmed.",
+      "Stay on this page - you'll be redirected once payment is confirmed.",
     ],
     note: "Opens a secure Stripe checkout page. No fixed QR expiry is tracked here.",
   },
@@ -36,9 +36,9 @@ const COUNTRY_CONFIG = {
       "Open Google Pay, PhonePe, Paytm, BHIM, or any UPI app.",
       "Tap Scan QR and point your camera at the code below.",
       "Verify the amount and complete the UPI payment.",
-      "Keep this page open — confirmation will appear automatically.",
+      "Keep this page open - confirmation will appear automatically.",
     ],
-    note: "Works with all UPI apps — GPay, PhonePe, Paytm, BHIM, and more.",
+    note: "Works with all UPI apps - GPay, PhonePe, Paytm, BHIM, and more.",
   },
   GB: {
     label: 'United Kingdom',
@@ -94,7 +94,7 @@ function QrTimer({ seconds, onExpire }: { seconds: number; onExpire?: () => void
       </div>
       <p className={cn('text-xs text-center font-mono', expired ? 'text-rose-600 font-semibold' : urgent ? 'text-amber-600' : 'text-slate-500')}>
         {expired
-          ? 'QR expired — refresh to generate a new one'
+          ? 'QR expired - refresh to generate a new one'
           : `QR expires in ${mm}:${ss}`}
       </p>
     </div>
@@ -117,7 +117,7 @@ export default function ScanPayPanel({ amount, donorName, email, onSuccess, onEr
   const [loading, setLoading] = useState(false)
   const [apiError, setApiError] = useState('')
   // Generic reference id used for status polling. For India this is
-  // Razorpay's qrCodeId — SG/GB don't poll (see generateQR below).
+  // Razorpay's qrCodeId - SG/GB don't poll (see generateQR below).
   const [referenceId, setReferenceId] = useState<string | null>(null)
   const [qrSeconds, setQrSeconds] = useState(RAZORPAY_QR_SECONDS)
   const [expired, setExpired] = useState(false)
@@ -143,7 +143,7 @@ export default function ScanPayPanel({ amount, donorName, email, onSuccess, onEr
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Failed to create QR payment')
 
-      // ── India: Razorpay UPI QR — image_url comes ready-made, no
+      // ── India: Razorpay UPI QR - image_url comes ready-made, no
       // client-side QR generation needed ───────────────────────────────────
       if (data.method === 'razorpay_qr' && data.qrImageUrl) {
         setQrDataUrl(data.qrImageUrl)
@@ -157,7 +157,7 @@ export default function ScanPayPanel({ amount, donorName, email, onSuccess, onEr
         startPolling(data.qrCodeId)
       }
 
-      // ── Singapore / UK: Stripe Payment Link — convert URL to a QR
+      // ── Singapore / UK: Stripe Payment Link - convert URL to a QR
       // client-side. No server-side polling here; the user lands on
       // /donate/status after Stripe redirects them ───────────────────────
       else if (data.method === 'payment_link' && data.paymentLinkUrl) {
@@ -316,7 +316,7 @@ export default function ScanPayPanel({ amount, donorName, email, onSuccess, onEr
           )}
         </div>
 
-        {/* Timer — only India has a server-tracked expiry (Razorpay close_by) */}
+        {/* Timer - only India has a server-tracked expiry (Razorpay close_by) */}
         {country === 'IN' && !loading && qrDataUrl && !expired && (
           <div className="w-56 mb-4">
             <QrTimer seconds={qrSeconds} onExpire={() => setExpired(true)} />

@@ -1,6 +1,6 @@
-# Listing Detail Page — Architecture
+# Listing Detail Page - Architecture
 
-> **Status:** ✅ UI complete — frozen and ready for API integration.
+> **Status:** ✅ UI complete - frozen and ready for API integration.
 > **Date:** 2026-06-29
 
 ---
@@ -19,23 +19,23 @@
 
 | File | Role | Client? |
 |---|---|---|
-| `page.tsx` | Root server component — data resolution + layout | Server |
+| `page.tsx` | Root server component - data resolution + layout | Server |
 | `ListingDetailNavBand.tsx` | Dark top band: ← Back · Breadcrumb · 🔔 Save Alert | Client |
 | `ListingTitleBar.tsx` | Title + location + "Direction" button | Client |
 | `ListingGallery.tsx` | Image gallery + price strip + share + favourite | Client |
 | `SellerCard.tsx` | Seller identity + contact CTAs (Email / Call) | Client |
 | `ListingDetailsTable.tsx` | Key/value spec grid (2-col mobile, 3-col desktop) | Server |
 | `ListingUserFacts.tsx` | Good To Know key/value rows (2-col on md+) | Server |
-| `ListingMap.tsx` | Google Maps iframe — inline + fullscreen expand | Client |
+| `ListingMap.tsx` | Google Maps iframe - inline + fullscreen expand | Client |
 | `ChitChat.tsx` | Inline messaging thread (mock-only) | Client |
-| `ListingReportButton.tsx` | Report flag button — opens `ReportAdPopup` 3-screen journey | Client |
-| `SimilarListingsRow` | Inline function in page.tsx — single scroll strip | Server |
+| `ListingReportButton.tsx` | Report flag button - opens `ReportAdPopup` 3-screen journey | Client |
+| `SimilarListingsRow` | Inline function in page.tsx - single scroll strip | Server |
 | `FeaturedListings` | Horizontal scroll strip (shared with landing page) | Client |
 
 ### Dead files (safe to delete)
 | File | Why dead |
 |---|---|
-| `SimilarListingsStrip.tsx` | Replaced by `FeaturedListings` — 2-row multi-scroll removed |
+| `SimilarListingsStrip.tsx` | Replaced by `FeaturedListings` - 2-row multi-scroll removed |
 | `ListingActions.tsx` | Share + fav actions absorbed into `ListingGallery.tsx` |
 
 ---
@@ -83,7 +83,7 @@ See `types/listing.ts` for the complete state machine, visibility matrix and per
 
 | Status | Badge label | Colour | Who sets it | Visible publicly? |
 |---|---|---|---|---|
-| `active` | *(none)* | — | Seller / system | ✓ |
+| `active` | *(none)* | - | Seller / system | ✓ |
 | `draft` | Draft | Slate | Seller | ✗ |
 | `pending` | Pending | Blue | System | ✗ |
 | `off-market` | Off Market | Dark grey | Seller | ✗ |
@@ -95,9 +95,9 @@ See `types/listing.ts` for the complete state machine, visibility matrix and per
 | `deleted` | Deleted | Near-black | Admin / Seller | ✗ |
 
 **Where the badge renders:**
-- `LaThumbnailListingCard` — top-left overlay on the thumbnail image (auto for any non-active status)
-- `LaImageGallery` via `badge` + `badgeVariant` props — wired in `ListingGallery.tsx` (see TODO)
-- Title bar — not yet shown; could add a small pill next to `<h1>` for `closed`/`under-review`
+- `LaThumbnailListingCard` - top-left overlay on the thumbnail image (auto for any non-active status)
+- `LaImageGallery` via `badge` + `badgeVariant` props - wired in `ListingGallery.tsx` (see TODO)
+- Title bar - not yet shown; could add a small pill next to `<h1>` for `closed`/`under-review`
 
 ---
 
@@ -105,7 +105,7 @@ See `types/listing.ts` for the complete state machine, visibility matrix and per
 
 `FeaturedListings` is shared with the landing page. On the detail page, `SimilarListingsRow` renders it **outside** the `container-app` wrapper so the component can apply its own padding without double-nesting.
 
-**Mouse drag-to-scroll** is handled inside `FeaturedListings` via pointer events (`onPointerDown/Move/Up/Leave`) and a `dragDistance` ref that swallows `onClick` on cards when drag distance > 5px — so actual card clicks still work.
+**Mouse drag-to-scroll** is handled inside `FeaturedListings` via pointer events (`onPointerDown/Move/Up/Leave`) and a `dragDistance` ref that swallows `onClick` on cards when drag distance > 5px - so actual card clicks still work.
 
 ---
 
@@ -136,7 +136,7 @@ Build favItem shape for favourites store
 
 ---
 
-## Data Flow (target — real API)
+## Data Flow (target - real API)
 
 ```
 URL param: /listings/[listingId]
@@ -165,14 +165,14 @@ Render all sections from API data
 `resolveListingContext(listingId)` (in `lib/mock/country-map.ts`) resolves which
 market a listing belongs to *from the listing itself* (ids are country-prefixed,
 e.g. `prop-in-room-01` / `prop-sg-room-01`; UK/generic carries no prefix) and
-returns it as `market`. This is deliberately more robust than a cookie read —
+returns it as `market`. This is deliberately more robust than a cookie read -
 a bookmarked/shared listing URL always resolves to the correct market even if
 the visitor's active browsing-country cookie differs from the listing's origin.
 
 `market` is passed straight through to `getSimilarListings()` so related items
 never mix currencies/markets. When the real API lands, the equivalent contract
 is: `GET /api/v1/listings/{id}` must return the listing's own market/country on
-the payload — do not rely on the requester's cookie for this.
+the payload - do not rely on the requester's cookie for this.
 
 Client subcomponents that need the *active browsing* country (e.g. ChitChat) use `useCountryConfig()` hook.
 
@@ -196,7 +196,7 @@ All marked with `// TODO [INTEGRATION]` in source:
 | `ChitChat.tsx` | Add `listingId` + `currentUserId` props |
 | `ListingReportButton.tsx` | ~~`target` prop~~ ✅ already wired (`adId`, `title`, `thumbnail`, `sellerName`, `location` passed from `page.tsx`) |
 | `ListingReportButton.tsx` | Wire `onSubmit` → POST `/api/reports`; return `{ ticketId, status, createdAt }` |
-| `ListingReportButton.tsx` | Guard behind auth — check session before opening popup; redirect to `/login` if not signed in |
+| `ListingReportButton.tsx` | Guard behind auth - check session before opening popup; redirect to `/login` if not signed in |
 | `page.tsx` (description) | Sanitise description HTML server-side before rendering in `LaListingDescription` |
 | `page.tsx` | Read `countryIso` from cookies and pass to all API calls |
 
@@ -206,10 +206,10 @@ All marked with `// TODO [INTEGRATION]` in source:
 
 | Concern | Decision |
 |---|---|
-| Page type | Server component — resolves data at request time, no client state |
-| Similar listings strip | `FeaturedListings` — same component as landing page, single row |
-| Fav / share | Embedded in `ListingGallery` — no separate ListingActions component |
+| Page type | Server component - resolves data at request time, no client state |
+| Similar listings strip | `FeaturedListings` - same component as landing page, single row |
+| Fav / share | Embedded in `ListingGallery` - no separate ListingActions component |
 | Mobile vs desktop | Two-column grid on `md+`; single column on mobile with `md:hidden` guards |
 | Map | Google Maps iframe (no API key required for basic embed) |
 | Country | Read from `COUNTRY_COOKIE` cookie at page level; pass to all API calls |
-| Dead files | `SimilarListingsStrip.tsx`, `ListingActions.tsx` — safe to delete |
+| Dead files | `SimilarListingsStrip.tsx`, `ListingActions.tsx` - safe to delete |

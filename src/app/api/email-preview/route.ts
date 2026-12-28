@@ -8,7 +8,7 @@ import { renderEmail } from "@/lib/email/renderer";
 import { PREVIEW_DATA } from "@/lib/email/preview-data";
 
 export function GET(request: Request) {
-  // Dev-only endpoint — returns 404 in production so it cannot be crawled or abused
+  // Dev-only endpoint - returns 404 in production so it cannot be crawled or abused
   if (process.env.NODE_ENV === "production") {
     return new Response("Not found", { status: 404 });
   }
@@ -27,7 +27,7 @@ export function GET(request: Request) {
       "Content-Type": "text/html; charset=utf-8",
       // Prevent the browser from sniffing a different MIME type
       "X-Content-Type-Options": "nosniff",
-      // No caching needed — this is a local dev demo endpoint
+      // No caching needed - this is a local dev demo endpoint
       "Cache-Control": "no-store",
     },
   });

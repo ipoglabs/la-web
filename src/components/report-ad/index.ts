@@ -1,5 +1,5 @@
 /**
- * report-ad — barrel export
+ * report-ad - barrel export
  * Import everything from "@/components/report-ad"
  */
 

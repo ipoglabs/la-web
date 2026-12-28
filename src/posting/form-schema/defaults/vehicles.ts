@@ -45,7 +45,7 @@ const makeModelPicked = (makes: string[]): FormFieldDef[] => [
   { key: "model", type: "text", label: "Model", required: true, width: "half" },
 ];
 
-/** KMs Driven, or Mileage in miles in GB — same `kms` key. */
+/** KMs Driven, or Mileage in miles in GB - same `kms` key. */
 /** Mileage and owners mean nothing on a new vehicle, so they show only once it isn't "new". */
 const notNew = { field: "condition", notIn: ["new"] };
 
@@ -197,7 +197,7 @@ function motorcycleSections(country: string, c: VehicleFormConfig): FormSection[
         { key: "year", type: "number", label: "Year", required: true, width: "half" },
         distance(country),
         { key: "engineCapacity", type: "number", label: "Engine Capacity", unit: "cc", min: 1, width: "half" },
-        // Hybrid motorbikes are almost unknown — the option invited mistakes.
+        // Hybrid motorbikes are almost unknown - the option invited mistakes.
         { key: "fuelType", type: "select", label: "Fuel Type", options: pairs([["petrol", "Petrol"], ["electric", "Electric"]]) },
         // Indian buyers say geared / gearless; same stored values.
         {
@@ -395,7 +395,7 @@ function boatsSections(country: string): FormSection[] {
 }
 
 // Older posts saved engine / electrical / interior / exterior / tyres /
-// others — those values are kept, under their wider labels.
+// others - those values are kept, under their wider labels.
 const PARTS_CATEGORIES = pairs([
   ["engine", "Engine & Transmission"],
   ["brakes", "Brakes & Suspension"],
@@ -476,7 +476,7 @@ function evSections(country: string, c: VehicleFormConfig): FormSection[] {
         { key: "batteryHealth", type: "number", label: "Battery Health", unit: "%", min: 0, max: 100, width: "half" },
         { key: "batteryWarrantyUntil", type: "date", label: "Battery Warranty Until", width: "half" },
         { key: "motorPower", type: "number", label: "Motor Power", unit: "kW", min: 0, max: 2000, width: "half" },
-        // Which public chargers fit — replaces the old AC / DC / Both choice.
+        // Which public chargers fit - replaces the old AC / DC / Both choice.
         {
           key: "chargingPort",
           type: "select",

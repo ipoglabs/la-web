@@ -2,17 +2,17 @@
 applyTo: "components/**/*.tsx,app/**/*.tsx"
 ---
 
-# Component & Page Rules — poc-next
+# Component & Page Rules - poc-next
 
 When creating or editing any component or page, you **must** derive all styling decisions from the patterns already established in this codebase. Do not introduce arbitrary colors, spacing, or structure. Follow these rules religiously.
 
 ---
 
-## 0. Component Layer Hierarchy — Read This First
+## 0. Component Layer Hierarchy - Read This First
 
 There are **3 tiers** of components. Always use the highest available tier for what you're building.
 
-### Tier 1 — `components/la/` — LokalAds Design System (preferred for product UI)
+### Tier 1 - `components/la/` - LokalAds Design System (preferred for product UI)
 These are LokalAds-branded components. **For any product page or feature component, check here first.**
 
 ```tsx
@@ -35,12 +35,12 @@ Available `la/` components:
 `LaSelectResponsive` · `LaListSelect` · `LaSeparator` · `la-section` · `la-tabs`  
 `la-avatar` · `la-card` · `la-placeholder`
 
-### Tier 2 — `components/la-blocks/` — Product Page Sections
+### Tier 2 - `components/la-blocks/` - Product Page Sections
 Pre-assembled blocks. Use directly in product pages.
 `AppHeader` · `AppFooter` · `CategoryGrid` · `FeaturedListings` · `RecentSearches`  
 `la-thumbnail-listing` · `la-thumbnail-favourites` · `LegalDrawer` · `WhatsNext` · etc.
 
-### Tier 3 — `components/ui/` — shadcn Primitives (base layer only)
+### Tier 3 - `components/ui/` - shadcn Primitives (base layer only)
 Used internally by `la/` components. **Do not import in pages or feature components.**  
 Only reach here if building a new `la/` component or a `components/ui/` wrapper itself.
 
@@ -48,14 +48,14 @@ Only reach here if building a new `la/` component or a `components/ui/` wrapper 
 
 ## 0b. Co-location Rule
 
-**If a component is only ever used by one page — it lives next to that page, not in `components/`.**
+**If a component is only ever used by one page - it lives next to that page, not in `components/`.**
 
 Next.js App Router makes only `page.tsx` a public route. Every other `.tsx` file in the same folder is private. Use this to co-locate page-specific components:
 
 ```
 app/(auth)/register/
   page.tsx          ← public route
-  JoinStep.tsx      ← private, only used by this page — lives here
+  JoinStep.tsx      ← private, only used by this page - lives here
   create/
     page.tsx
     CreateAccountStep.tsx
@@ -65,7 +65,7 @@ app/(auth)/register/
 
 ---
 
-## 0c. Layout Rule — NEVER add a sub-shell
+## 0c. Layout Rule - NEVER add a sub-shell
 
 **`app/layout.tsx` owns the one and only AppHeader + AppFooter. Never create a nested `layout.tsx` that re-renders them.**
 
@@ -77,32 +77,32 @@ The root layout reads middleware signals to change its behaviour:
 | Simple header/footer | Add route to `SIMPLE_LAYOUT_ROUTES` in `proxy.ts` |
 | Custom shell for one route group | Signal via middleware header → root layout reads it |
 
-**Before creating any `layout.tsx` in a subtree — read `app/layout.tsx` first.** If it already renders a shell, signal it to change instead of adding another.
+**Before creating any `layout.tsx` in a subtree - read `app/layout.tsx` first.** If it already renders a shell, signal it to change instead of adding another.
 
-### Server flag vs client `usePathname()` — CRITICAL
+### Server flag vs client `usePathname()` - CRITICAL
 
-Server-side flags (`isSimpleLayout`, `isBareLayout`) are read **once on initial server render**. After that, soft navigation via `<Link>` never re-runs the server layout — the flag stays frozen.
+Server-side flags (`isSimpleLayout`, `isBareLayout`) are read **once on initial server render**. After that, soft navigation via `<Link>` never re-runs the server layout - the flag stays frozen.
 
 ```
-❌ WRONG — causes stale layout on soft navigation
+❌ WRONG - causes stale layout on soft navigation
 // In app/layout.tsx (Server Component)
 <main className={isSimpleLayout ? "flex items-center ..." : "flex-1"}>
   {children}
 </main>
-// If user navigates /register → / via <Link>, isSimpleLayout is still true — landing page breaks
+// If user navigates /register → / via <Link>, isSimpleLayout is still true - landing page breaks
 
-✅ CORRECT — client component owns its own layout
+✅ CORRECT - client component owns its own layout
 // In RegisterStep.tsx ("use client")
 // Component wraps itself in its own centering div
 // root <main> stays plain flex-1 always
 // usePathname() in AppHeader/AppFooter handles variant switching reactively
 ```
 
-**Rule:** If a layout/style decision changes on navigation — it belongs in a `"use client"` component using `usePathname()`, never in a server layout flag.
+**Rule:** If a layout/style decision changes on navigation - it belongs in a `"use client"` component using `usePathname()`, never in a server layout flag.
 
 ---
 
-## 0d. Missing Component Rule — STOP and confirm
+## 0d. Missing Component Rule - STOP and confirm
 
 **Never build a one-off UI element inline inside a page when a reusable primitive is the right answer.**
 
@@ -125,15 +125,15 @@ Need a UI element?
 
 ---
 
-## 0e. API Rule — Never call external APIs from components
+## 0e. API Rule - Never call external APIs from components
 
 **Pages and components must never contain raw `fetch('https://...')` calls to external services.**
 
 ```tsx
-// ❌ WRONG — never do this in a page or component
+// ❌ WRONG - never do this in a page or component
 const res = await fetch("https://api.ipinfo.io/...");
 
-// ✅ CORRECT — proxy through an app/api/ route handler
+// ✅ CORRECT - proxy through an app/api/ route handler
 const res = await fetch("/api/places?q=london");
 ```
 
@@ -141,14 +141,14 @@ API route handlers own: auth headers, API keys, error handling, rate limiting, d
 
 ---
 
-## 0f. Page Imports — ONLY from `components/*` (with a carved-out icon/Radix exception)
+## 0f. Page Imports - ONLY from `components/*` (with a carved-out icon/Radix exception)
 
-**This is the most critical rule. It is non-negotiable for UI primitives — buttons, dialogs, drawers, inputs, fields, cards, etc.**
+**This is the most critical rule. It is non-negotiable for UI primitives - buttons, dialogs, drawers, inputs, fields, cards, etc.**
 
 When building any page (`app/**/*.tsx`) or any new component (`components/**/*.tsx`):
 
 - **ONLY** import UI primitives, wrappers, and building blocks from `components/*`
-- **NEVER** import a styled/behavioural primitive directly from an external library inside a page or feature component — wrap it in `components/ui/` first
+- **NEVER** import a styled/behavioural primitive directly from an external library inside a page or feature component - wrap it in `components/ui/` first
 
 ```tsx
 // ✅ CORRECT
@@ -159,13 +159,13 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { PhoneNumberInput } from "@/components/phone-number-input";
 import { Timeline } from "@/components/timeline/Timeline";
 
-// ❌ WRONG — never do this in a page or feature component
+// ❌ WRONG - never do this in a page or feature component
 import { Drawer } from "vaul";
 import { Input } from "some-ui-lib";
 import { Button } from "shadcn/ui";
 ```
 
-> **Exception — icons and unstyled Radix primitives:** `lucide-react` icons and bare `@radix-ui/*` primitives (e.g. `@radix-ui/react-dialog`, `@radix-ui/react-tabs`) may be imported directly in pages and feature components — these ship with no visual styling of their own, so there's nothing to "wrap" until you apply classes. This reflects actual practice across the codebase (icons and one-off Radix usages in listing/report-ad/create-alert/register flows). **Still wrap in `components/ui/` once a pattern is reused in 2+ places** — at that point it's a shared primitive, not a one-off, and belongs in `components/ui/` like `dialog.tsx` or `tabs.tsx` already do.
+> **Exception - icons and unstyled Radix primitives:** `lucide-react` icons and bare `@radix-ui/*` primitives (e.g. `@radix-ui/react-dialog`, `@radix-ui/react-tabs`) may be imported directly in pages and feature components - these ship with no visual styling of their own, so there's nothing to "wrap" until you apply classes. This reflects actual practice across the codebase (icons and one-off Radix usages in listing/report-ad/create-alert/register flows). **Still wrap in `components/ui/` once a pattern is reused in 2+ places** - at that point it's a shared primitive, not a one-off, and belongs in `components/ui/` like `dialog.tsx` or `tabs.tsx` already do.
 
 If a UI primitive you need does not exist in `components/ui/`, **create it there first**, wrapping the underlying library, before using it in a page. The `components/ui/` folder is the single source of truth for all *shared, reusable* UI primitives in this project.
 
@@ -174,7 +174,7 @@ The only allowed direct external imports in any file are:
 - `next/*` (Link, Image, navigation, etc.)
 - `@/lib/*` (utils, hooks, stores, constants)
 - `lucide-react` (icons)
-- `@radix-ui/*` (unstyled primitives — see exception above; still prefer `components/ui/` for anything reused)
+- `@radix-ui/*` (unstyled primitives - see exception above; still prefer `components/ui/` for anything reused)
 - Type-only imports (`import type { ... }`)
 
 ---
@@ -190,9 +190,9 @@ import { cn } from "@/lib/utils";
 
 ---
 
-## 2. Color Palette — Two Layers, Both in Use
+## 2. Color Palette - Two Layers, Both in Use
 
-**Semantic CSS vars** (from `globals.css` / shadcn tokens) — prefer for structural/layout elements:
+**Semantic CSS vars** (from `globals.css` / shadcn tokens) - prefer for structural/layout elements:
 
 | Token | Use for |
 |---|---|
@@ -204,7 +204,7 @@ import { cn } from "@/lib/utils";
 | `bg-accent/50` | hover backgrounds |
 | `bg-muted` | subtle fill (tags, chips) |
 
-**Tailwind `slate-*` scale** — use for fine-grained control within components:
+**Tailwind `slate-*` scale** - use for fine-grained control within components:
 
 | Range | Use for |
 |---|---|
@@ -222,7 +222,7 @@ import { cn } from "@/lib/utils";
 
 ## 3. Typography
 
-Match these exact patterns — do not invent new ones:
+Match these exact patterns - do not invent new ones:
 
 ```tsx
 // Page headline
@@ -309,12 +309,12 @@ className="hover:bg-accent/50 transition-colors"
 // Icon or text link  
 className="text-muted-foreground hover:text-foreground transition-colors"
 
-// Button (use <Button> from components/ui/button — never hand-roll)
+// Button (use <Button> from components/ui/button - never hand-roll)
 ```
 
 ---
 
-## 9. Base UI Components — Always Prefer Over Hand-Rolled
+## 9. Base UI Components - Always Prefer Over Hand-Rolled
 
 Check `components/ui/` before building anything new:
 
@@ -358,10 +358,10 @@ import { cn } from "@/lib/utils";
 
 // 2. Types / interfaces
 
-// 3. Sub-components (if any) — named, not default
+// 3. Sub-components (if any) - named, not default
 function SubThing({ ... }: Props) { ... }
 
-// 4. Main export — always default
+// 4. Main export - always default
 export default function MyComponent({ ... }: Props) { ... }
 ```
 
@@ -372,15 +372,15 @@ For base `components/ui/` primitives, use `React.forwardRef` + `cn()`.
 ## 12. What NOT to Do
 
 - Do not use arbitrary colors (`text-red-500`, `bg-blue-100`) unless a semantic meaning demands it (errors = `text-destructive`, etc.)
-- Do not use `style={{}}` inline styles — use Tailwind
+- Do not use `style={{}}` inline styles - use Tailwind
 - Do not add `shadow-lg`, `shadow-xl` casually
-- Do not introduce new font families — only `font-sans` (Inter) and `font-display` (Inter Display) are configured
+- Do not introduce new font families - only `font-sans` (Inter) and `font-display` (Inter Display) are configured
 - Do not use `p-8` or larger padding on internal component elements without a strong reason
-- Do not hardcode px/rem values — use the Tailwind scale
+- Do not hardcode px/rem values - use the Tailwind scale
 
 ---
 
-## 13. Accessibility Minimums — Non-Negotiable
+## 13. Accessibility Minimums - Non-Negotiable
 
 > These rules exist because users with low vision use this product. They **override** any conflicting pattern in the sections above. When in doubt, go bigger and darker.
 
@@ -388,14 +388,14 @@ For base `components/ui/` primitives, use `React.forwardRef` + `cn()`.
 
 | Rule | Detail |
 |---|---|
-| **Minimum for all text** | `text-sm` (14px) — zero exceptions |
-| **Banned outright** | `text-xs`, `text-[10px]`, `text-[11px]` — everywhere, no exemptions |
+| **Minimum for all text** | `text-sm` (14px) - zero exceptions |
+| **Banned outright** | `text-xs`, `text-[10px]`, `text-[11px]` - everywhere, no exemptions |
 
 ```tsx
 // ✅ CORRECT
 <p className="text-sm text-slate-500">Hint text</p>
 
-// ❌ WRONG — all of these are banned
+// ❌ WRONG - all of these are banned
 <p className="text-xs text-slate-400">Hint text</p>
 <span className="text-[11px] text-slate-500">Pill label</span>
 <span className="text-[10px] font-bold">1</span>
@@ -409,4 +409,4 @@ For base `components/ui/` primitives, use `React.forwardRef` + `cn()`.
 
 ### Checklist Before Committing
 
-- [ ] No `text-xs` / `text-[10px]` / `text-[11px]` anywhere — use `text-sm` as the hard floor
+- [ ] No `text-xs` / `text-[10px]` / `text-[11px]` anywhere - use `text-sm` as the hard floor

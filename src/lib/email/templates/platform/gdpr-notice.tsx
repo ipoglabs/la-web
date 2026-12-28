@@ -1,8 +1,8 @@
 // ── GDPR Notice Template ──────────────────────────────────────────────────────
 // Covers three GDPR / compliance events:
-//   data_export_ready — user's data download is ready
-//   unsubscribed      — confirmed opt-out from marketing emails
-//   resubscribed      — confirmed opt back in
+//   data_export_ready - user's data download is ready
+//   unsubscribed      - confirmed opt-out from marketing emails
+//   resubscribed      - confirmed opt back in
 // Plain text fallback: gdprNoticeText()
 
 import { baseEmail, s, esc, APP_URL, emailText, emailButton } from "../_base";
@@ -35,7 +35,7 @@ const CONFIG = {
       "We've received your request and you've been removed from our marketing mailing list. You will no longer receive promotional emails from LokalAds.",
     noteBg: "#f8fafc", noteBorder: "#e2e8f0", noteColor: "#475569",
     noteHeading: "What you'll still receive",
-    note: "You will continue to receive transactional emails — such as OTP codes, listing status updates, and security alerts — as these are necessary to run your account.",
+    note: "You will continue to receive transactional emails - such as OTP codes, listing status updates, and security alerts - as these are necessary to run your account.",
     ctaLabel: "Manage Email Preferences",
     ctaBg: "#475569",
     showExpiry: false,
@@ -48,7 +48,7 @@ const CONFIG = {
       "Welcome back! You've successfully opted back in to LokalAds marketing emails. You'll now receive tips, product updates, and local deals.",
     noteBg: "#f0fdf4", noteBorder: "#bbf7d0", noteColor: "#15803d",
     noteHeading: "What to expect",
-    note: "We only send useful, relevant content — no spam. You can unsubscribe at any time using the link in any email footer.",
+    note: "We only send useful, relevant content - no spam. You can unsubscribe at any time using the link in any email footer.",
     ctaLabel: "Manage Email Preferences",
     ctaBg: "#16a34a",
     showExpiry: false,

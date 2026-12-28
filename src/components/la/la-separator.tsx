@@ -1,5 +1,5 @@
 /**
- * LaSeparator — la design system separator
+ * LaSeparator - la design system separator
  * Pure visual primitive.
  *
  * Props:

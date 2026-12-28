@@ -37,18 +37,18 @@ const DETAILS: Record<string, SeedDetails> = {
   "music-in-guitar-01": {
     fields: { condition: "lightly-used", model: "FS800" },
     attributes: { itemType: "acoustic", brand: "yamaha", strings: "6", leftHanded: "no", included: "Gig bag", dealMethod: BOTH },
-    text: [["Acoustic Guitar — Solid Top", "Yamaha FS800 Acoustic — Solid Top"], ["Solid top acoustic guitar", "Yamaha FS800 solid top acoustic guitar"]],
+    text: [["Acoustic Guitar - Solid Top", "Yamaha FS800 Acoustic - Solid Top"], ["Solid top acoustic guitar", "Yamaha FS800 solid top acoustic guitar"]],
   },
   "music-in-guitar-02": {
     fields: { condition: "lightly-used", model: "GSR180" },
     attributes: { itemType: "bass", brand: "ibanez", strings: "4", leftHanded: "no", included: "Practice amp", dealMethod: BOTH },
-    text: [["4-String Electric Bass Guitar — With Amp", "Ibanez GSR180 4-String Bass — With Amp"], ["4-string electric bass guitar bundled", "4-string Ibanez GSR180 bass guitar bundled"]],
+    text: [["4-String Electric Bass Guitar - With Amp", "Ibanez GSR180 4-String Bass - With Amp"], ["4-string electric bass guitar bundled", "4-string Ibanez GSR180 bass guitar bundled"]],
   },
   "music-sg-guitar-01": {
     fields: { condition: "lightly-used", model: "Earth 70" },
     attributes: { itemType: "acoustic", brand: "cort", strings: "6", leftHanded: "no", included: "Gig bag", dealMethod: BOTH },
     text: [
-      ["Acoustic Guitar — Solid Top", "Cort Earth 70 Acoustic — Solid Top"],
+      ["Acoustic Guitar - Solid Top", "Cort Earth 70 Acoustic - Solid Top"],
       ["Solid top acoustic guitar", "Cort Earth 70 solid top acoustic guitar"],
       ["includes padded gig bag for transport.", "includes padded gig bag for transport. Meet at Bishan MRT; happy for you to play it first."],
     ],
@@ -57,7 +57,7 @@ const DETAILS: Record<string, SeedDetails> = {
     fields: { condition: "lightly-used", model: "Affinity Precision Bass" },
     attributes: { itemType: "bass", brand: "squier", strings: "4", leftHanded: "no", included: "Practice amp", dealMethod: BOTH },
     text: [
-      ["4-String Electric Bass Guitar — With Amp", "Squier Affinity P-Bass — With Amp"],
+      ["4-String Electric Bass Guitar - With Amp", "Squier Affinity P-Bass - With Amp"],
       ["4-string electric bass guitar bundled", "4-string Squier Affinity Precision Bass bundled"],
       ["great for beginners.", "great for beginners. Collect from Tampines; the amp has a local three-pin plug."],
     ],

@@ -77,7 +77,7 @@ const DETAILS: Record<string, SeedDetails> = {
     text: [
       ["15 Aug 2026", "13 Mar 2027"],
       ["15 August 2026", "13 March 2027"],
-      ["Face value. Friend pulled out last minute — need to sell as pair.", "Face value, listed on Arsenal's official Ticket Exchange — message me for the listing (you'll need an Arsenal membership to buy). Friend pulled out last minute — selling as a pair."],
+      ["Face value. Friend pulled out last minute - need to sell as pair.", "Face value, listed on Arsenal's official Ticket Exchange - message me for the listing (you'll need an Arsenal membership to buy). Friend pulled out last minute - selling as a pair."],
     ],
   },
   "tick-sport-02": {
@@ -85,15 +85,15 @@ const DETAILS: Record<string, SeedDetails> = {
     attributes: { itemType: "tennis", venue: "All England Club, Wimbledon", quantity: 1, seating: "hospitality", seatDetails: "Centre Court debenture seat, Row N", transferMethod: "paper", restrictions: "Debenture ticket: includes debenture lounge access", faceValue: 280 },
     text: [
       ["Wimbledon 2026 Day 10", "Wimbledon 2027 Day 11"],
-      ["Wimbledon 2026 Centre Court Debenture ticket — Day 10</strong> (Ladies' Semi-finals + Men's Quarter-finals)", "Wimbledon 2027 Centre Court Debenture ticket — Day 11</strong> (Ladies' Semi-finals, Thursday 8 July)"],
+      ["Wimbledon 2026 Centre Court Debenture ticket - Day 10</strong> (Ladies' Semi-finals + Men's Quarter-finals)", "Wimbledon 2027 Centre Court Debenture ticket - Day 11</strong> (Ladies' Semi-finals, Thursday 8 July)"],
     ],
   },
   "tick-sport-03": {
     fields: { startDate: "2027-04-25" },
     attributes: { itemType: "other", venue: "The Mall, London", quantity: 2, seating: "seated", seatDetails: "Grandstand, The Mall finish", transferMethod: "eticket", faceValue: 90 },
     set: {
-      name: "TCS London Marathon 2027 — 2 Grandstand Seats at The Mall Finish",
-      description: "<p>Two <strong>TCS London Marathon 2027 grandstand seats</strong> at The Mall finish — Sunday 25 April 2027, reserved seats opposite the finish line, ideal for cheering a runner home. Our runner has deferred to 2028, so we no longer need them. E-tickets sent by email. £90 each, face value.</p>",
+      name: "TCS London Marathon 2027 - 2 Grandstand Seats at The Mall Finish",
+      description: "<p>Two <strong>TCS London Marathon 2027 grandstand seats</strong> at The Mall finish - Sunday 25 April 2027, reserved seats opposite the finish line, ideal for cheering a runner home. Our runner has deferred to 2028, so we no longer need them. E-tickets sent by email. £90 each, face value.</p>",
       salePrice: 90,
     },
   },

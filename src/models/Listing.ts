@@ -13,7 +13,7 @@ import {
 /**
  * Denormalized snapshot of the seller, embedded on the listing so cards can
  * render without populating User on every list query. Source of truth is
- * still the User doc — refresh this snapshot when the user's profile changes
+ * still the User doc - refresh this snapshot when the user's profile changes
  * (e.g. in a post-save hook on User, or a background job).
  */
 export interface ISellerSnapshot {
@@ -55,7 +55,7 @@ const KeyValueSchema = new Schema<IKeyValue>(
 
 export interface IListing extends Document {
   _id: Types.ObjectId;
-  // Market + taxonomy — these replace the folder structure (in/uk/sg × category)
+  // Market + taxonomy - these replace the folder structure (in/uk/sg × category)
   country: Country;
   category: Category;
   subcategory: string; // free-form, validated at the app layer per category
@@ -64,7 +64,7 @@ export interface IListing extends Document {
   id: string; // human-readable slug, e.g. "prop-rent-01" style but real-data safe
   images: { src: string; alt: string }[];
   priceLabel: string;
-  // Free-form — mock data alone produces 70+ distinct suffix strings
+  // Free-form - mock data alone produces 70+ distinct suffix strings
   // ("/ session", "(was £80)", "for 24 months", …), so this is display text,
   // not a controlled vocabulary. See constants.ts PRICE_SUFFIXES for the
   // handful of common ones the post-ad form may still offer as presets.

@@ -6,7 +6,7 @@ import AdminOptionRequestsPanel from "./AdminOptionRequestsPanel";
 export const dynamic = "force-dynamic";
 
 /**
- * /admin — retired. Moderation (ads, reports, users, option requests) lives in
+ * /admin - retired. Moderation (ads, reports, users, option requests) lives in
  * the back office (lokalads-bo), where every decision is tied to a named staff
  * member in the audit log. Everything here redirects there.
  *

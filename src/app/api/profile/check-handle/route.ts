@@ -1,13 +1,13 @@
 /**
  * app/api/profile/check-handle/route.ts
  *
- * POST /api/profile/check-handle — check if a profile handle is available
+ * POST /api/profile/check-handle - check if a profile handle is available
  *
  * Request body: { handle: string }
  *
  * Responses:
- *   200 { available: boolean, handle: string }  — result (available = true/false)
- *   400 { error: string }                        — invalid format
+ *   200 { available: boolean, handle: string }  - result (available = true/false)
+ *   400 { error: string }                        - invalid format
  *
  * TODO [INTEGRATION]: Replace the hard-coded TAKEN_HANDLES set with a real DB query:
  *   const existing = await User.exists({ handle });
@@ -27,7 +27,7 @@ const HANDLE_REGEX = /^[a-z0-9_]{3,20}$/;
 const RATE_LIMIT = 20;
 const RATE_WINDOW_MS = 60_000;
 
-// Reserved system names — always blocked even if not yet taken by a User doc.
+// Reserved system names - always blocked even if not yet taken by a User doc.
 const RESERVED_HANDLES = new Set([
   "admin", "lokalads", "support", "help", "info", "moderator",
   "api", "www", "mail", "root", "system", "status", "bot", "team",

@@ -12,22 +12,22 @@ import { logActivity } from "@/lib/activityLog";
  * `email` claim is NOT treated as a real, reachable address the way
  * Google's always is. In practice Apple often sends either a "Hide My
  * Email" private-relay address or, on plenty of real sign-ins, no email
- * claim at all — just their opaque per-app `sub` (see authOptions.ts's
+ * claim at all - just their opaque per-app `sub` (see authOptions.ts's
  * session callback, which surfaces `token.sub` as `session.user.id`
  * specifically so this route has something to fall back to). Whichever of
  * the two shows up is stored under `appleEmailId` (models/user.ts) purely
- * to recognize a returning Apple sign-in — never written to `email`. Every
+ * to recognize a returning Apple sign-in - never written to `email`. Every
  * new Apple user is instead routed through `/register/apple-email` to
  * supply + OTP-verify a real email before their account is created (see
  * that step, and the Apple branch of complete-profile/route.ts).
  *
  * One more Apple-specific gap, same as before: Apple's id_token carries no
  * `name` claim at all (see node_modules/next-auth/src/providers/apple.ts's
- * `profile()` mapping) — the user's name is only ever delivered once, as
+ * `profile()` mapping) - the user's name is only ever delivered once, as
  * a separate form-POST field on the very first authorization, which this
  * basic NextAuth provider config doesn't capture. `session.user.name` will
  * in practice always be empty here; the `|| ""` fallback below (mirroring
- * Google's) already handles that gracefully — apple-complete/route.ts
+ * Google's) already handles that gracefully - apple-complete/route.ts
  * falls back to "Apple User" same as Google falls back to "Google User".
  */
 const SESSION_COOKIE = "session";
@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
 
   // Prefer whatever email-like value Apple actually sent (real address or
   // private-relay); fall back to their stable `sub` (session.user.id, see
-  // authOptions.ts) when Apple gives us neither — that's the "created id"
+  // authOptions.ts) when Apple gives us neither - that's the "created id"
   // case. Either way this is ONLY a lookup key (appleEmailId), never `email`.
   const appleEmailId = (
     session?.user?.email || (session?.user as { id?: string } | undefined)?.id || ""
@@ -62,7 +62,7 @@ export async function GET(req: NextRequest) {
     isDeleted: { $ne: true },
   });
 
-  // New Apple user — store profile in a short-lived signed cookie, redirect to completion
+  // New Apple user - store profile in a short-lived signed cookie, redirect to completion
   if (!user) {
     const payload = JSON.stringify({
       appleEmailId,
@@ -92,7 +92,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(new URL("/login?error=suspended", req.url));
   }
 
-  // Existing user — issue our JWT and redirect to client-side hydration page
+  // Existing user - issue our JWT and redirect to client-side hydration page
   const sid = await createUserSession(String(user._id), req);
   await logActivity(user._id, "LOGIN");
   const token = jwt.sign(

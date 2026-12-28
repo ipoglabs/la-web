@@ -42,7 +42,7 @@ export async function addSavedLocation({
   );
   if (isDuplicate) throw new Error("That location is already saved");
 
-  // First saved location becomes primary by default — mirrors the phone
+  // First saved location becomes primary by default - mirrors the phone
   // list's "first entry is primary" behaviour (see ProfilePageScreen.tsx).
   const isFirst = user.savedLocations.length === 0;
   user.savedLocations.push({

@@ -9,13 +9,13 @@ export type DeleteStage = 2 | 3 | 4;
 
 async function apiCheckEligibility(): Promise<{ eligible: boolean; reason?: string }> {
   // No separate eligibility rules exist yet (no subscriptions/pending-txn
-  // concept in the User model) — softDeleteAccount() itself still checks
+  // concept in the User model) - softDeleteAccount() itself still checks
   // session validity + isDeleted, so this stays a simple pass-through.
   return { eligible: true };
 }
 
 async function apiSubmitFeedback(reasons: string[], details: string): Promise<void> {
-  // TODO: [API] POST /account/delete-feedback — no backend endpoint for
+  // TODO: [API] POST /account/delete-feedback - no backend endpoint for
   // storing delete-reason feedback yet. Fire-and-forget, non-blocking.
   void reasons; void details;
 }
@@ -25,7 +25,7 @@ async function apiDeleteAccount(feedback?: string): Promise<void> {
   if (!result.success) {
     throw new Error(result.message || "We couldn't delete your account.");
   }
-  // Server already cleared the session cookie — tell the rest of the app
+  // Server already cleared the session cookie - tell the rest of the app
   // (AppHeader's checkAuth listener) to re-check auth state immediately.
   if (typeof window !== "undefined") {
     window.dispatchEvent(new Event("auth-changed"));
@@ -117,7 +117,7 @@ export const useDeleteAccountStore = create<DeleteAccountState>((set, get) => ({
     try {
       await apiSubmitFeedback(reasons, details);
     } catch {
-      // Non-blocking — advance regardless
+      // Non-blocking - advance regardless
     } finally {
       set({ isLoading: false, stage: 3 });
     }
@@ -127,7 +127,7 @@ export const useDeleteAccountStore = create<DeleteAccountState>((set, get) => ({
     const { reasons, details } = get();
     set({ isLoading: true, error: null });
     try {
-      const feedback = [reasons.join("; "), details].filter(Boolean).join(" — ");
+      const feedback = [reasons.join("; "), details].filter(Boolean).join(" - ");
       await apiDeleteAccount(feedback);
       set({ stage: 4 });
     } catch (err) {

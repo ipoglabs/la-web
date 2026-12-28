@@ -1,7 +1,7 @@
 import { LaSkeleton } from "@/components/la";
 
 // Covers the gap while the server component awaits getSession()/getVerificationStatus()
-// — ChatPageClient itself already skeletons its conversation list once mounted, this
+// - ChatPageClient itself already skeletons its conversation list once mounted, this
 // just mirrors the same shell so there's no blank flash before that.
 export default function ChatLoading() {
   return (

@@ -9,9 +9,9 @@ import { logActivity } from "@/lib/activityLog";
  * Removes a favourite for the signed-in user.
  *
  * Returns `{ ok, persisted }`:
- *   - `persisted: false` — guest, no server row exists (nothing to undo);
+ *   - `persisted: false` - guest, no server row exists (nothing to undo);
  *     the client can drop its delete tombstone straight away.
- *   - `persisted: true`  — signed-in; the DB row is now gone. The client keeps
+ *   - `persisted: true`  - signed-in; the DB row is now gone. The client keeps
  *     its tombstone until a fresh server read confirms absence, so an
  *     in-flight `getMyFavourites()` snapshot can't resurrect it.
  *

@@ -1,7 +1,7 @@
 # Copilot Instruction Files
 
 These files are auto-loaded by GitHub Copilot based on the files you are editing.
-No manual action needed — the right rules inject automatically.
+No manual action needed - the right rules inject automatically.
 
 ---
 
@@ -17,10 +17,10 @@ glob, the instruction file is injected into context automatically.
 | File | applyTo | Purpose |
 |---|---|---|
 | `component-styling.instructions.md` | `components/**/*.tsx` · `app/**/*.tsx` | Component layer hierarchy (la/ → la-blocks/ → ui/), co-location rule, Tailwind colour conventions, accessibility rules |
-| `la-feature-spec.instructions.md` | `app/**` · `components/**` · `lib/**` | FSD (Feature Spec Document) rules — 12-phase lifecycle, phase gates, architecture sign-off scoring, keeping FSD in sync during implementation |
-| `la-new-feature.instructions.md` | `app/**` · `components/**` · `lib/**` | New feature ritual — 12-step checklist from DISCOVERY through to IMPLEMENTATION; POC stage checks; file-move dev server restart reminder |
+| `la-feature-spec.instructions.md` | `app/**` · `components/**` · `lib/**` | FSD (Feature Spec Document) rules - 12-phase lifecycle, phase gates, architecture sign-off scoring, keeping FSD in sync during implementation |
+| `la-new-feature.instructions.md` | `app/**` · `components/**` · `lib/**` | New feature ritual - 12-step checklist from DISCOVERY through to IMPLEMENTATION; POC stage checks; file-move dev server restart reminder |
 | `la-email-engine.instructions.md` | `lib/email/**` | Email engine architecture, the no-JSX/no-react-dom rule, 3 base helpers (baseEmail · s · esc), 6-step checklist for adding a new email type, production wiring checklist |
-| `la-api-route.instructions.md` | `app/api/**` | API route rules — no direct external calls from components, response shape convention, input sanitisation, dev-only guards, rate limiting, DB singleton usage, email sending pattern |
+| `la-api-route.instructions.md` | `app/api/**` | API route rules - no direct external calls from components, response shape convention, input sanitisation, dev-only guards, rate limiting, DB singleton usage, email sending pattern |
 
 ---
 

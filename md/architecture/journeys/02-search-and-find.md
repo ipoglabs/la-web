@@ -1,7 +1,7 @@
 # Journey: Search & Find
 
 > Buyer searches, filters, and browses listings.  
-> Core product loop — URL is the single source of truth for all filter state.  
+> Core product loop - URL is the single source of truth for all filter state.  
 > Last updated: 2026-07-07
 
 ---
@@ -10,12 +10,12 @@
 
 - `/` homepage → LaSearchBar → submit
 - `/` → CategoryGrid → category card click
-- `/listings?countryCode=in&categoryId=property&...` — direct URL
+- `/listings?countryCode=in&categoryId=property&...` - direct URL
 - "Save as Alert" → creates saved_alert, surfaces matched listings via notification
 
 ---
 
-## Sequence — Keyword Search from Homepage
+## Sequence - Keyword Search from Homepage
 
 ```
 Buyer                      Client                        Server
@@ -53,7 +53,7 @@ Buyer                      Client                        Server
 
 ---
 
-## Sequence — Category Browse + Filter
+## Sequence - Category Browse + Filter
 
 ```
 Buyer                      Client (URL-driven)           Server
@@ -66,7 +66,7 @@ Buyer                      Client (URL-driven)           Server
   │   (desktop: inline left   │                             │
   │    mobile: bottom sheet)  │                             │
   │                           │                             │
-  │── selects filters ───────►│ (draft state — not in URL) │
+  │── selects filters ───────►│ (draft state - not in URL) │
   │   beds=2, price max=3000  │                             │
   │                           │                             │
   │── clicks Apply ──────────►│── router.push(             │
@@ -89,16 +89,16 @@ Buyer                      Client (URL-driven)           Server
 
 ---
 
-## URL as State — Rules
+## URL as State - Rules
 
 | URL param | Maps to | Notes |
 |---|---|---|
-| `countryCode` | Active market | Always present — derived from cookie if missing |
+| `countryCode` | Active market | Always present - derived from cookie if missing |
 | `categoryId` | Category filter | Optional |
 | `subcategoryId` | Subcategory filter | Optional |
 | `q` | Keyword (Atlas Search) | Optional |
 | `lat` + `lng` | Geo centre | Both required together |
-| `radius` | Search radius | km or mi — from country config |
+| `radius` | Search radius | km or mi - from country config |
 | `minPrice` / `maxPrice` | Price range | Optional |
 | `sortBy` | Sort order | `recent` \| `price_asc` \| `price_desc` \| `nearest` |
 | `page` | Pagination | Default 1 |
@@ -134,18 +134,18 @@ Buyer                      Client                        Server
 
 ## Key Rules
 
-- URL is the single source of truth — browser back/forward works correctly
-- Filters use **draft pattern** — URL only updates on Apply, not on every checkbox tick
-- `LaFilterChipStrip` renders active filters from URL params — not from component state
+- URL is the single source of truth - browser back/forward works correctly
+- Filters use **draft pattern** - URL only updates on Apply, not on every checkbox tick
+- `LaFilterChipStrip` renders active filters from URL params - not from component state
 - `useListingFilters` drives filter config per category
-- `useListingSearch` fetches results — debounced on URL change
-- Geo filter requires both `lat` + `lng` — partial geo params are ignored
+- `useListingSearch` fetches results - debounced on URL change
+- Geo filter requires both `lat` + `lng` - partial geo params are ignored
 
 ---
 
-## Alert Matching — Background Job
+## Alert Matching - Background Job
 
-Triggers **inline** after `POST /api/listings` succeeds (V1 — synchronous).
+Triggers **inline** after `POST /api/listings` succeeds (V1 - synchronous).
 
 ```
 POST /api/listings 201           Server                       DB
@@ -168,6 +168,6 @@ POST /api/listings 201           Server                       DB
   │                             │       sendAlertEmail() ─────►│ Resend/SES
 ```
 
-- V1: synchronous, inline with POST — acceptable at low volume
+- V1: synchronous, inline with POST - acceptable at low volume
 - V2 upgrade path: offload to job queue (BullMQ / Inngest) when volume grows
 - Keyword match: case-insensitive, any alert keyword present in listing `title`

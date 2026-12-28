@@ -1,7 +1,7 @@
 // app/api/verify-payment/route.ts
 //
 // Verifies the Razorpay checkout signature after a successful payment on
-// the Wallet Pay / Card Pay tabs (India only — see RazorpayCheckoutButton).
+// the Wallet Pay / Card Pay tabs (India only - see RazorpayCheckoutButton).
 //
 // Razorpay's signature scheme: HMAC-SHA256 of "{order_id}|{payment_id}"
 // using your RAZORPAY_KEY_SECRET. If it matches, the payment is genuine.

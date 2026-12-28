@@ -8,7 +8,7 @@
 // (storage, screen size, platform…). Detail fields are only filled where
 // empty, so it is safe to re-run.
 //
-// India's and Singapore's generic ads ("Smartphone — 128GB") get a brand and
+// India's and Singapore's generic ads ("Smartphone - 128GB") get a brand and
 // model where the form now requires one, and the Singapore copies of India's
 // ads get a local detail. tech-tv-03, a vinyl record collection filed under
 // TVs & Audio, moves to Books, Media & Collectibles › Vinyl Records.
@@ -38,18 +38,18 @@ const DETAILS: Record<string, SeedDetails> = {
   "tech-in-mobile-01": {
     fields: { condition: "lightly-used", model: "Galaxy A35" },
     attributes: { itemType: "phone", brand: "samsung", storage: "128", network: "unlocked", dealMethod: BOTH },
-    text: [["Smartphone — 128GB", "Samsung Galaxy A35 — 128GB"], ["128GB smartphone with", "128GB Samsung Galaxy A35 smartphone with"]],
+    text: [["Smartphone - 128GB", "Samsung Galaxy A35 - 128GB"], ["128GB smartphone with", "128GB Samsung Galaxy A35 smartphone with"]],
   },
   "tech-in-mobile-02": {
     fields: { condition: "lightly-used", model: "Tab M10" },
     attributes: { itemType: "tablet", brand: "lenovo", storage: "64", network: "unlocked", dealMethod: BOTH },
-    text: [["10-inch Tablet — 64GB", "Lenovo Tab M10 — 64GB"], ["10-inch tablet with", "10-inch Lenovo Tab M10 with"]],
+    text: [["10-inch Tablet - 64GB", "Lenovo Tab M10 - 64GB"], ["10-inch tablet with", "10-inch Lenovo Tab M10 with"]],
   },
   "tech-sg-mobile-01": {
     fields: { condition: "lightly-used", model: "Redmi Note 13" },
     attributes: { itemType: "phone", brand: "xiaomi", storage: "128", network: "unlocked", dealMethod: BOTH },
     text: [
-      ["Smartphone — 128GB", "Xiaomi Redmi Note 13 — 128GB"],
+      ["Smartphone - 128GB", "Xiaomi Redmi Note 13 - 128GB"],
       ["128GB smartphone with", "128GB Xiaomi Redmi Note 13 with"],
       ["and fast charging.", "and fast charging. Local set, works on Singtel, StarHub and M1. Meet at Tampines MRT."],
     ],
@@ -58,7 +58,7 @@ const DETAILS: Record<string, SeedDetails> = {
     fields: { condition: "lightly-used", model: "Galaxy Tab A8" },
     attributes: { itemType: "tablet", brand: "samsung", storage: "64", network: "unlocked", dealMethod: BOTH },
     text: [
-      ["10-inch Tablet — 64GB", "Samsung Galaxy Tab A8 — 64GB"],
+      ["10-inch Tablet - 64GB", "Samsung Galaxy Tab A8 - 64GB"],
       ["10-inch tablet with", "10.5-inch Samsung Galaxy Tab A8 with"],
       ["media and browsing.", "media and browsing. Mail islandwide or meet at Jurong East."],
     ],
@@ -71,7 +71,7 @@ const DETAILS: Record<string, SeedDetails> = {
   "tech-in-laptop-01": {
     fields: { condition: "lightly-used", model: "Latitude 5420" },
     attributes: { itemType: "laptop", brand: "dell", processor: "Intel Core i5", ram: "16 GB", storage: "512 GB SSD", screenSize: "14 inch", warranty: "under-warranty", dealMethod: BOTH },
-    text: [["Refurbished Laptop — i5", "Refurbished Dell Latitude 5420 — i5"], ["Refurbished laptop with", "Refurbished Dell Latitude 5420 with"]],
+    text: [["Refurbished Laptop - i5", "Refurbished Dell Latitude 5420 - i5"], ["Refurbished laptop with", "Refurbished Dell Latitude 5420 with"]],
   },
   "tech-in-laptop-02": {
     fields: { condition: "lightly-used" },
@@ -81,7 +81,7 @@ const DETAILS: Record<string, SeedDetails> = {
     fields: { condition: "lightly-used", model: "EliteBook 840 G8" },
     attributes: { itemType: "laptop", brand: "hp", processor: "Intel Core i5", ram: "16 GB", storage: "512 GB SSD", screenSize: "14 inch", warranty: "under-warranty", dealMethod: BOTH },
     text: [
-      ["Refurbished Laptop — i5", "Refurbished HP EliteBook 840 — i5"],
+      ["Refurbished Laptop - i5", "Refurbished HP EliteBook 840 - i5"],
       ["Refurbished laptop with", "Refurbished HP EliteBook 840 G8 with"],
       ["6-month warranty included.", "6-month warranty included. Collect at Sim Lim Square or mail islandwide."],
     ],
@@ -115,14 +115,14 @@ const DETAILS: Record<string, SeedDetails> = {
   "tech-in-gaming-01": {
     fields: { condition: "lightly-used", model: "PS5 Slim" },
     attributes: { itemType: "console", platform: "ps", brand: "Sony", dealMethod: BOTH },
-    text: [["Gaming Console — 1TB", "PlayStation 5 Slim — 1TB"], ["1TB gaming console bundle", "1TB PlayStation 5 Slim bundle"]],
+    text: [["Gaming Console - 1TB", "PlayStation 5 Slim - 1TB"], ["1TB gaming console bundle", "1TB PlayStation 5 Slim bundle"]],
   },
   "tech-in-gaming-02": { fields: { condition: "lightly-used" }, attributes: { itemType: "accessory", platform: "pc", dealMethod: BOTH } },
   "tech-sg-gaming-01": {
     fields: { condition: "lightly-used", model: "Series X" },
     attributes: { itemType: "console", platform: "xbox", brand: "Microsoft", dealMethod: BOTH },
     text: [
-      ["Gaming Console — 1TB", "Xbox Series X — 1TB"],
+      ["Gaming Console - 1TB", "Xbox Series X - 1TB"],
       ["1TB gaming console bundle", "1TB Xbox Series X bundle"],
       ["3 popular games included.", "3 popular games included. SG set with local warranty card; meet at Serangoon MRT."],
     ],
@@ -140,14 +140,14 @@ const DETAILS: Record<string, SeedDetails> = {
   "tech-in-camera-01": {
     fields: { condition: "lightly-used", model: "ZV-E10" },
     attributes: { itemType: "mirrorless", brand: "sony", dealMethod: BOTH },
-    text: [["Mirrorless Camera — 24MP", "Sony ZV-E10 Mirrorless — 24MP"], ["24MP mirrorless camera", "24MP Sony ZV-E10 mirrorless camera"]],
+    text: [["Mirrorless Camera - 24MP", "Sony ZV-E10 Mirrorless - 24MP"], ["24MP mirrorless camera", "24MP Sony ZV-E10 mirrorless camera"]],
   },
   "tech-in-camera-02": { fields: { condition: "lightly-used" }, attributes: { itemType: "tripod", dealMethod: BOTH } },
   "tech-sg-camera-01": {
     fields: { condition: "lightly-used", model: "EOS R10" },
     attributes: { itemType: "mirrorless", brand: "canon", dealMethod: BOTH },
     text: [
-      ["Mirrorless Camera — 24MP", "Canon EOS R10 Mirrorless — 24MP"],
+      ["Mirrorless Camera - 24MP", "Canon EOS R10 Mirrorless - 24MP"],
       ["24MP mirrorless camera", "24MP Canon EOS R10 mirrorless camera"],
       ["kit lens included.", "kit lens included. Canon Singapore warranty card; meet at Raffles Place."],
     ],

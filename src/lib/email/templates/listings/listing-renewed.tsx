@@ -19,7 +19,7 @@ export function ListingRenewedEmail(data: ListingRenewedData): string {
 
   const content = `
 <h1 style="${s({ ...emailText.h1, margin: "0 0 12px" })}">🔄 Your listing has been renewed!</h1>
-<p style="${s({ ...emailText.body, margin: "0 0 24px" })}">Great — your listing is staying live. Buyers can still find it in search results.</p>
+<p style="${s({ ...emailText.body, margin: "0 0 24px" })}">Great - your listing is staying live. Buyers can still find it in search results.</p>
 <div style="${s({ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 10, padding: "16px 20px", marginBottom: 20 })}">
   <p style="${s({ ...emailText.eyebrow, margin: "0 0 4px" })}">Listing</p>
   <p style="${s({ fontSize: 16, fontWeight: 700, color: "#0f172a", margin: "0 0 4px" })}">${esc(data.listingTitle)}</p>

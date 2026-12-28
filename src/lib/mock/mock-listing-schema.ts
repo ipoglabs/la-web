@@ -2,7 +2,7 @@
  * lib/mock/mock-listing-schema.ts
  *
  * Re-exports the canonical types from @/types/listing as their legacy
- * "Mock" aliases — all category data files import from here unchanged.
+ * "Mock" aliases - all category data files import from here unchanged.
  *
  * The full schema, field rules, and integration notes live in:
  *   → types/listing.ts
@@ -12,7 +12,7 @@
  *  ───────────────────┼────────────────────────┼──────────────────────────────
  *  priceLabel         │ priceLabel ✓           │ rename → `price` on destruct
  *  locationLabel      │ locationLabel ✓        │ rename → `location` on destruct
- *  keyDetails         │ —                      │ rename → `keyDetails2` on destruct
+ *  keyDetails         │ -                      │ rename → `keyDetails2` on destruct
  *  id, href, images,  │                        │
  *  title, priceSuffix,│ all match directly ✓   │ all match directly ✓
  *  detailsLabel,      │                        │
@@ -32,9 +32,9 @@ export type MockListing = Listing;
 // SKELETON RULES (apply to all categories)
 //
 //  • Copy the relevant skeleton when adding a new listing
-//  • Every field must be filled — no gaps, no undefined required fields
+//  • Every field must be filled - no gaps, no undefined required fields
 //  • seller must reference a named constant from the SELLERS pool in the
-//    corresponding mock-listing-<category>.ts file — never inline
+//    corresponding mock-listing-<category>.ts file - never inline
 //  • images[0] = cover shown in the grid thumbnail
 //  • postedAt = ISO 8601 string
 //  • keyDetails keys must match the subcategory (not copied blindly from another)
@@ -61,7 +61,7 @@ export const MOCK_PROPERTY_LISTING_SKELETON: MockListing = {
   ],
   priceLabel:    "£0,000",           // formatted price with currency symbol
   priceSuffix:   "/ mo",            // "/ mo" | "/ wk" | "/ night" | omit for buy/sale/land
-  title:         "Property Title — Key Features Summary",
+  title:         "Property Title - Key Features Summary",
   detailsLabel:  "3 BEDS • 2 BATHS • APARTMENT",     // ALL CAPS, "•" separator
   locationLabel: "Area, City",
   postedAt:      "2026-06-20T09:00:00Z",              // ISO 8601
@@ -69,8 +69,8 @@ export const MOCK_PROPERTY_LISTING_SKELETON: MockListing = {
 
   // ── Detail page ───────────────────────────────────────────────────────────
   description: [
-    "<p>Opening paragraph — key property features, size, condition, highlights.</p>",
-    "<p>Second paragraph — area context, transport links, nearby amenities.</p>",
+    "<p>Opening paragraph - key property features, size, condition, highlights.</p>",
+    "<p>Second paragraph - area context, transport links, nearby amenities.</p>",
     "<ul><li>Bullet feature 1</li><li>Bullet feature 2</li><li>Bullet feature 3</li></ul>",
   ].join("\n"),
 
@@ -121,7 +121,7 @@ export const MOCK_VEHICLE_LISTING_SKELETON: MockListing = {
   ],
   priceLabel:    "£0,000",           // for sale = no suffix; for rent = "/ day" | "/ mo"
   // priceSuffix omitted for standard sale listings
-  title:         "Year Make Model — Trim Level, Key Feature",    // e.g. "2022 Ford Focus — ST-Line, Low Miles"
+  title:         "Year Make Model - Trim Level, Key Feature",    // e.g. "2022 Ford Focus - ST-Line, Low Miles"
   detailsLabel:  "2022 • 45,000 MILES • DIESEL",                 // YEAR • MILEAGE • FUEL
   locationLabel: "Town, County",
   postedAt:      "2026-06-20T09:00:00Z",
@@ -129,8 +129,8 @@ export const MOCK_VEHICLE_LISTING_SKELETON: MockListing = {
 
   // ── Detail page ───────────────────────────────────────────────────────────
   description: [
-    "<p>Opening paragraph — make, model, year, condition, main highlights.</p>",
-    "<p>Second paragraph — ownership history, service record, reason for sale.</p>",
+    "<p>Opening paragraph - make, model, year, condition, main highlights.</p>",
+    "<p>Second paragraph - ownership history, service record, reason for sale.</p>",
     "<ul><li>Key spec 1</li><li>Key spec 2</li><li>Key spec 3</li></ul>",
   ].join("\n"),
 
@@ -177,9 +177,9 @@ export const MOCK_JOB_LISTING_SKELETON: MockListing = {
   images: [
     { src: "/img/img1.jpg", alt: "Company logo or office" },  // [0] = cover in grid
   ],
-  priceLabel:    "£00,000",          // annual salary — "£45,000" | "£20–25/hr" | "Competitive"
+  priceLabel:    "£00,000",          // annual salary - "£45,000" | "£20–25/hr" | "Competitive"
   priceSuffix:   "/ yr",            // "/ yr" | "/ hr" | "/ day" | omit if salary = "Competitive"
-  title:         "Job Title — Company Name",                   // e.g. "Senior React Dev — Acme Ltd"
+  title:         "Job Title - Company Name",                   // e.g. "Senior React Dev - Acme Ltd"
   detailsLabel:  "FULL TIME • REMOTE • SOFTWARE",              // CONTRACT • ARRANGEMENT • FIELD
   locationLabel: "City or Remote",
   postedAt:      "2026-06-20T09:00:00Z",
@@ -187,8 +187,8 @@ export const MOCK_JOB_LISTING_SKELETON: MockListing = {
 
   // ── Detail page ───────────────────────────────────────────────────────────
   description: [
-    "<p>Opening paragraph — role summary, team context, what you will be doing.</p>",
-    "<p>Second paragraph — company background, culture, benefits.</p>",
+    "<p>Opening paragraph - role summary, team context, what you will be doing.</p>",
+    "<p>Second paragraph - company background, culture, benefits.</p>",
     "<ul><li>Requirement 1</li><li>Requirement 2</li><li>Requirement 3</li></ul>",
   ].join("\n"),
 
@@ -237,7 +237,7 @@ export const MOCK_SERVICE_LISTING_SKELETON: MockListing = {
   ],
   priceLabel:    "£00",              // "£50" | "From £25" | "POA"
   priceSuffix:   "/ hr",            // "/ hr" | "/ day" | "/ job" | "/ session"
-  title:         "Service Title — Key Selling Point",          // e.g. "Certified Electrician — Same-Day Callouts"
+  title:         "Service Title - Key Selling Point",          // e.g. "Certified Electrician - Same-Day Callouts"
   detailsLabel:  "HOME SERVICES • CERTIFIED • LONDON",         // CATEGORY • QUALIFIER • AREA
   locationLabel: "Area, City",
   postedAt:      "2026-06-20T09:00:00Z",
@@ -245,8 +245,8 @@ export const MOCK_SERVICE_LISTING_SKELETON: MockListing = {
 
   // ── Detail page ───────────────────────────────────────────────────────────
   description: [
-    "<p>Opening paragraph — what the service covers, who provides it, key credentials.</p>",
-    "<p>Second paragraph — area coverage, availability, how to book.</p>",
+    "<p>Opening paragraph - what the service covers, who provides it, key credentials.</p>",
+    "<p>Second paragraph - area coverage, availability, how to book.</p>",
     "<ul><li>Included service 1</li><li>Included service 2</li><li>Included service 3</li></ul>",
   ].join("\n"),
 
@@ -259,7 +259,7 @@ export const MOCK_SERVICE_LISTING_SKELETON: MockListing = {
   ],
 
   goodToKnow: [
-    { key: "Call-Out Fee",  value: "£0 — free quote"   },
+    { key: "Call-Out Fee",  value: "£0 - free quote"   },
     { key: "Payment",       value: "Cash / Card / BACS" },
     { key: "Insurance",     value: "Fully insured"      },
     { key: "Reviews",       value: "4.9 ★ (120 reviews)"},

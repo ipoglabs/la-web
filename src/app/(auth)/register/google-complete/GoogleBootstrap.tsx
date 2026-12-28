@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * GoogleBootstrap — hands a brand-new Google sign-up off to the same
+ * GoogleBootstrap - hands a brand-new Google sign-up off to the same
  * onboarding wizard Email/Phone already uses (Details → Role), instead of
  * the old standalone phone+DOB+locality form this file replaced. See
- * `DetailsStep.tsx`'s header comment — it already expected Google/Apple to
+ * `DetailsStep.tsx`'s header comment - it already expected Google/Apple to
  * arrive via `markAccountCreated(prefillFullName)`, this is what actually
  * does that now.
  */
@@ -28,7 +28,7 @@ export default function GoogleBootstrap({ googleData }: Props) {
     markAccountCreated(googleData.name || undefined);
 
     // PostHeader.tsx sets this before sending an unauthenticated user into
-    // OAuth (e.g. "Post an ad") — carry it into the wizard's own `?redirect=`
+    // OAuth (e.g. "Post an ad") - carry it into the wizard's own `?redirect=`
     // convention so it survives Details → Role like it does for every other
     // signup method.
     const redirectTo = localStorage.getItem("redirectAfterLogin");

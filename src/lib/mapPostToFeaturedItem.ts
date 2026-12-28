@@ -29,7 +29,7 @@ export function mapStatus(status?: IPost["status"], isSuspended?: boolean, froze
 }
 
 // TODO [REVIEW]: this fallback chain guesses which price field applies per
-// category — no per-category currency conversion, just the post's own
+// category - no per-category currency conversion, just the post's own
 // market's symbol. Revisit once a proper per-country currency formatter
 // exists.
 export function currencySymbolFor(post: LeanPost): string {
@@ -143,8 +143,8 @@ export function resolvePrice(raw: LeanPost): { priceLabel: string; priceSuffix?:
     }
     if (post.salePrice === 0) return { priceLabel: "Free" };
   }
-  // Special Offers and Food & Dining › Restaurant Deals: the deal itself — "20%
-  // off", the offer price, or the kind of deal — and, for an offer that hasn't
+  // Special Offers and Food & Dining › Restaurant Deals: the deal itself - "20%
+  // off", the offer price, or the kind of deal - and, for an offer that hasn't
   // started, when it starts.
   if (post.category === "special_offers" || (post.category === "food_dining" && post.subcategory === "restaurant_deals")) {
     const starts = new Date(String(post.attributes?.offerStarts ?? ""));
@@ -257,9 +257,9 @@ export function resolveDetailsLabel(post: LeanPost): string {
 export type { FeaturedListingItem };
 
 /**
- * Public identifier for a post's URL — its `adsId` when present, else the
+ * Public identifier for a post's URL - its `adsId` when present, else the
  * raw Mongo id. Uses `||`, not `??`: some legacy posts have `adsId: ""`
- * (empty string, not null/undefined — see generateAdsId.ts), which `??`
+ * (empty string, not null/undefined - see generateAdsId.ts), which `??`
  * would let through as a broken empty-string URL segment.
  */
 export function resolvePostId(post: LeanPost): string {

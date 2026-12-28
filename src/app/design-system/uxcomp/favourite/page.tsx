@@ -30,17 +30,17 @@ const SNIPPET_WIRING = `// 1. sheetOpen drives both the sheet state and the hear
 const [sheetOpen, setSheetOpen] = useState(false);
 const [items, setItems] = useState(myFavourites);
 
-// 2. Heart click — toggle the sheet
+// 2. Heart click - toggle the sheet
 function handleHeartClick() {
   setSheetOpen((prev) => !prev);
 }
 
-// 3. Remove a single item (sheet stays open — shows empty state if last one)
+// 3. Remove a single item (sheet stays open - shows empty state if last one)
 function handleRemove(id: string) {
   setItems((prev) => prev.filter((i) => i.id !== id));
 }
 
-// 4. Heart toggle button — bg-slate-100, switches icon on open state
+// 4. Heart toggle button - bg-slate-100, switches icon on open state
 <div className="relative inline-flex">
   <LaButton
     intent="ghost"
@@ -66,7 +66,7 @@ function handleRemove(id: string) {
   )}
 </div>
 
-// 5. Sheet — onOpenChange handles Esc + overlay-click automatically.
+// 5. Sheet - onOpenChange handles Esc + overlay-click automatically.
 <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
   <SheetContent side="right">
     <SheetHeader>
@@ -185,7 +185,7 @@ function EmptyFavourites() {
   return (
     <div className="flex flex-col items-center px-2 py-8 text-center">
 
-      {/* Illustration — big heart in a soft rose halo */}
+      {/* Illustration - big heart in a soft rose halo */}
       <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-rose-50">
         <Outline_Heart_50by50_2pt className="h-10 w-10 text-rose-300" />
       </div>
@@ -203,7 +203,7 @@ function EmptyFavourites() {
       {/* Divider */}
       <div className="my-6 w-full border-t border-slate-100" />
 
-      {/* How it works — 3 tip rows */}
+      {/* How it works - 3 tip rows */}
       <div className="w-full space-y-4 text-left">
         <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-slate-400 text-center">
           How it works
@@ -214,7 +214,7 @@ function EmptyFavourites() {
             icon: <Outline_Heart_24by24 className="h-4 w-4 text-rose-400" />,
             bg: "bg-rose-50",
             label: "Tap the heart on any listing",
-            sub: "Saves it here instantly — no account step needed.",
+            sub: "Saves it here instantly - no account step needed.",
           },
           {
             icon: <Outline_CheckCircle_24by24 className="h-4 w-4 text-sky-500" />,
@@ -298,7 +298,7 @@ export default function FavouritePage() {
               </p>
             </div>
 
-            {/* Heart toggle — sole entry point */}
+            {/* Heart toggle - sole entry point */}
             <div className="flex justify-center py-4">
               <div className="relative inline-flex">
                 <LaButton
@@ -397,15 +397,15 @@ export default function FavouritePage() {
                   </thead>
                   <tbody className="divide-y divide-border">
                     {[
-                      ["image", "{ src: string; alt?: string }", "—", "Required. Single primary image — no carousel."],
-                      ["priceLabel", "string", "—", "Required. Main price text e.g. \"$4,500\"."],
-                      ["priceSuffix", "string", "—", "Optional unit after price e.g. \"pcm\", \"/mo\"."],
-                      ["title", "string", "—", "Required. Listing title — clamped to 1 line."],
-                      ["detailsLabel", "string", "—", "Required. Specs row e.g. \"3 BEDS • 2 BATHS\"."],
-                      ["locationLabel", "string", "—", "Required. Truncated to one line."],
-                      ["postedAt", "string | number | Date", "—", "Required. ISO string, Unix ms, or JS Date."],
-                      ["className", "string", "—", "Extra Tailwind classes on the root element."],
-                      ["onRemove", "() => void", "—", "Called when the × button is tapped. Omit to hide the button."],
+                      ["image", "{ src: string; alt?: string }", "-", "Required. Single primary image - no carousel."],
+                      ["priceLabel", "string", "-", "Required. Main price text e.g. \"$4,500\"."],
+                      ["priceSuffix", "string", "-", "Optional unit after price e.g. \"pcm\", \"/mo\"."],
+                      ["title", "string", "-", "Required. Listing title - clamped to 1 line."],
+                      ["detailsLabel", "string", "-", "Required. Specs row e.g. \"3 BEDS • 2 BATHS\"."],
+                      ["locationLabel", "string", "-", "Required. Truncated to one line."],
+                      ["postedAt", "string | number | Date", "-", "Required. ISO string, Unix ms, or JS Date."],
+                      ["className", "string", "-", "Extra Tailwind classes on the root element."],
+                      ["onRemove", "() => void", "-", "Called when the × button is tapped. Omit to hide the button."],
                     ].map(([prop, type, def, desc]) => (
                       <tr key={prop} className="odd:bg-background even:bg-muted/20">
                         <td className="px-3 py-2 font-mono text-sky-600 dark:text-sky-400">{prop}</td>
@@ -461,7 +461,7 @@ export default function FavouritePage() {
             )}
           </div>
 
-          {/* Sheet footer — clear all (only when 2+ items remain) */}
+          {/* Sheet footer - clear all (only when 2+ items remain) */}
           {count > 1 && (
             <div className="shrink-0 border-t border-slate-100 px-5 py-3">
               {!clearConfirm ? (

@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 /**
- * PostDraft — an unfinished ad saved from the post Review page ("Save as
+ * PostDraft - an unfinished ad saved from the post Review page ("Save as
  * draft"). Kept in its own collection (not `posts`) so drafts can never show
  * up in search, listings, My Ads counts or the back office.
  *
@@ -10,7 +10,7 @@ import mongoose from "mongoose";
  * a draft's photos carry straight over. One draft per (user, postId).
  *
  * Deleted 30 days after the last save by the daily `draft-cleanup` job
- * (lib/jobs/draft-cleanup.job.ts), which also removes the photos from R2 — a
+ * (lib/jobs/draft-cleanup.job.ts), which also removes the photos from R2 - a
  * Mongo TTL index would drop the document but leave the photos orphaned.
  */
 const PostDraftSchema = new mongoose.Schema(

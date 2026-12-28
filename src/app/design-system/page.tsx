@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * /design-system — la design system living reference
+ * /design-system - la design system living reference
  * Each section renders real components, no screenshots.
  */
 import { LaText, LaSeparator } from "@/components/la";
@@ -12,7 +12,7 @@ import { DESIGN_SYSTEM_MENU } from "@/lib/design-system-menu";
 
 // Token row moved to components/la/la-token-row.tsx (LaTokenRow)
 
-// (Group helper removed — not currently used)
+// (Group helper removed - not currently used)
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 export default function DesignSystemPage() {

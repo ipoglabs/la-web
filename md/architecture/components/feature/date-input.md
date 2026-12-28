@@ -1,8 +1,8 @@
-# DateInput — Component Documentation
+# DateInput - Component Documentation
 
 ## Overview
 
-A single masked text field for date entry. Separators auto-insert as the user types digits — no multi-field complexity, no native date picker inconsistencies. Always outputs a clean ISO `YYYY-MM-DD` string regardless of the display format chosen.
+A single masked text field for date entry. Separators auto-insert as the user types digits - no multi-field complexity, no native date picker inconsistencies. Always outputs a clean ISO `YYYY-MM-DD` string regardless of the display format chosen.
 
 **Philosophy:** One field, one output, zero ambiguity. The user sees their regional format; your code always gets ISO.
 
@@ -16,7 +16,7 @@ A single masked text field for date entry. Separators auto-insert as the user ty
 | Location    | `components/date-input/DateInput.tsx`      |
 | Type        | Client Component (`"use client"`)          |
 | Output      | ISO `YYYY-MM-DD` or `null`                 |
-| Default format | `DMY` — `DD / MM / YYYY`               |
+| Default format | `DMY` - `DD / MM / YYYY`               |
 | Demo page   | `/snippets/date-input`                     |
 
 ---
@@ -28,7 +28,7 @@ import { DateInput } from "@/components/date-input";
 
 const [dob, setDob] = React.useState<string | null>(null);
 
-// Default — DD / MM / YYYY
+// Default - DD / MM / YYYY
 <DateInput value={dob ?? ""} onChange={setDob} />
 
 // US format
@@ -49,7 +49,7 @@ const [dob, setDob] = React.useState<string | null>(null);
 | Complete, valid date | `"2024-07-21"` (ISO 8601) |
 | Incomplete or invalid | `null` |
 
-The `inputFormat` prop only changes what the user types — your code always receives clean ISO. Safe to pass directly to `new Date()`, APIs, or databases.
+The `inputFormat` prop only changes what the user types - your code always receives clean ISO. Safe to pass directly to `new Date()`, APIs, or databases.
 
 ---
 
@@ -57,19 +57,19 @@ The `inputFormat` prop only changes what the user types — your code always rec
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `value` | `string` | — | Controlled ISO value (`YYYY-MM-DD`) |
-| `defaultValue` | `string` | — | Uncontrolled initial ISO value |
-| `onChange` | `(iso: string \| null) => void` | — | Emits ISO or `null` |
+| `value` | `string` | - | Controlled ISO value (`YYYY-MM-DD`) |
+| `defaultValue` | `string` | - | Uncontrolled initial ISO value |
+| `onChange` | `(iso: string \| null) => void` | - | Emits ISO or `null` |
 | `inputFormat` | `"DMY" \| "MDY" \| "YMD"` | `"DMY"` | Display/entry field order |
 | `separator` | `"/" \| "-" \| "."` | `"/"` | Auto-spaced between parts |
 | `blurDisplay` | `"none" \| "long" \| "medium" \| "short" \| "iso"` | `"none"` | Friendly display on blur |
-| `error` | `string` | — | External error message (overrides internal) |
+| `error` | `string` | - | External error message (overrides internal) |
 | `placeholder` | `string` | Auto from format | Overrides the generated placeholder |
-| `disabled` | `boolean` | `false` | — |
-| `id` | `string` | — | For label association |
-| `label` | `string` | — | Screen-reader label (`sr-only`) |
-| `className` | `string` | — | Wrapper div styles |
-| `inputClassName` | `string` | — | Input element styles |
+| `disabled` | `boolean` | `false` | - |
+| `id` | `string` | - | For label association |
+| `label` | `string` | - | Screen-reader label (`sr-only`) |
+| `className` | `string` | - | Wrapper div styles |
+| `inputClassName` | `string` | - | Input element styles |
 
 ---
 
@@ -133,11 +133,11 @@ Pass `error="..."` to show a form-level or server-side message. External error t
 
 ## Behaviour Details
 
-- **Digits only** — non-numeric keypresses are blocked at `onKeyDown`
-- **Paste support** — strips non-digits and applies mask automatically
-- **Separator auto-insert** — separators appear as digits fill each part; backspace strips them cleanly
-- **Controlled & uncontrolled** — supports both patterns; use `value` + `onChange` for controlled, `defaultValue` for uncontrolled
-- **Ref forwarding** — standard `React.forwardRef` — works with form libraries
+- **Digits only** - non-numeric keypresses are blocked at `onKeyDown`
+- **Paste support** - strips non-digits and applies mask automatically
+- **Separator auto-insert** - separators appear as digits fill each part; backspace strips them cleanly
+- **Controlled & uncontrolled** - supports both patterns; use `value` + `onChange` for controlled, `defaultValue` for uncontrolled
+- **Ref forwarding** - standard `React.forwardRef` - works with form libraries
 
 ---
 
@@ -158,10 +158,10 @@ app/snippets/date-input/
 
 | # | Description |
 |---|---|
-| 1 | Default — `DMY`, `/` separator |
-| 2 | US format — `MDY` |
-| 3 | ISO format — `YMD`, `-` separator |
-| 4 | Dot separator — `DMY`, `.` |
+| 1 | Default - `DMY`, `/` separator |
+| 2 | US format - `MDY` |
+| 3 | ISO format - `YMD`, `-` separator |
+| 4 | Dot separator - `DMY`, `.` |
 | 5 | Blur display: `long` |
 | 6 | Blur display: `medium` |
 | 7 | Blur display: `short` |

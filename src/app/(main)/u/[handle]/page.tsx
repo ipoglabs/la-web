@@ -1,12 +1,12 @@
 /**
- * /u/[handle] — Public Profile
+ * /u/[handle] - Public Profile
  *
- * Moved here from `app/snippets/public-profile/` on 2026-07-12 — this is
+ * Moved here from `app/snippets/public-profile/` on 2026-07-12 - this is
  * now the real product route, linked from the private Profile page's
  * "Public Profile" section (lokalads.com/{handle} row, opens new tab).
  * See `PublicProfileClient.tsx` for the moved content + what changed.
  *
- * Refactored 2026-07-12 — deep Technical/Architecture/UX audit. Now renders
+ * Refactored 2026-07-12 - deep Technical/Architecture/UX audit. Now renders
  * a real mock seller (`SELLERS.bob` / Bob Harrison) with real linked listings
  * from `ALL_PROPERTY_LISTINGS`, reuses the shared `LaThumbnailListingCard` +
  * `components/ui/tabs` wrapper instead of bespoke/raw-Radix code. See
@@ -14,7 +14,7 @@
  *
  * `handle` now resolves through `./handle-map.ts` (bob-harrison, alice-chen,
  * sarah-patel, james-obrien, + an `anto27` alias for the private profile's
- * demo "Preview" link) — visiting an unknown handle renders a "Profile not
+ * demo "Preview" link) - visiting an unknown handle renders a "Profile not
  * found" state instead of silently showing Bob Harrison for everything.
  * `handle-map.ts` is a separate server-safe module (not exported from the
  * "use client" `PublicProfileClient.tsx`) so `generateMetadata` below can
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const seller = HANDLE_TO_SELLER[handle as ProfileHandle];
 
   if (seller) {
-    const title = `${seller.name} — ${seller.role} | LokalAds`;
+    const title = `${seller.name} - ${seller.role} | LokalAds`;
     const description = `${seller.tagline} ${seller.location} · Member since ${seller.memberSince}.`;
 
     return {
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const { profile } = real;
-  const title = `${profile.name} — ${profile.roleLabels.join(", ")} | LokalAds`;
+  const title = `${profile.name} - ${profile.roleLabels.join(", ")} | LokalAds`;
   const description = `${profile.tagline}${profile.location ? ` ${profile.location}` : ""} · Member since ${profile.memberSinceYear}.`;
 
   return {

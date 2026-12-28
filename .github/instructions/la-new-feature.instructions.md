@@ -2,7 +2,7 @@
 applyTo: "app/**,components/**,lib/**"
 ---
 
-# New Feature Ritual — poc-next
+# New Feature Ritual - poc-next
 
 When the user says anything like:
 - "I want to build X"
@@ -15,7 +15,7 @@ Follow this ritual **exactly and completely** before writing any code.
 
 ---
 
-## Step 1 — Check the POC Gap Tracker
+## Step 1 - Check the POC Gap Tracker
 
 Read `/memories/repo/poc-tracker.md`.
 
@@ -24,7 +24,7 @@ Read `/memories/repo/poc-tracker.md`.
 
 ---
 
-## Step 2 — Check for Existing FSD
+## Step 2 - Check for Existing FSD
 
 Look for `md/feature-spec-doc/[feature-slug].md`.
 
@@ -33,7 +33,7 @@ Look for `md/feature-spec-doc/[feature-slug].md`.
 
 ---
 
-## Step 3 — STOP. Do Not Write Code Yet.
+## Step 3 - STOP. Do Not Write Code Yet.
 
 Explicitly tell the user:
 
@@ -43,7 +43,7 @@ Then begin filling DISCOVERY together.
 
 ---
 
-## Step 4 — Create the FSD from Template
+## Step 4 - Create the FSD from Template
 
 1. Copy `md/feature-spec-doc/_TEMPLATE.md`
 2. Name it `md/feature-spec-doc/[feature-slug].md`
@@ -56,32 +56,32 @@ Then begin filling DISCOVERY together.
 
 ---
 
-## Step 5 — Fill DISCOVERY Together (Phase 1)
+## Step 5 - Fill DISCOVERY Together (Phase 1)
 
-Work through each section with the user — do NOT fill it alone:
+Work through each section with the user - do NOT fill it alone:
 
-1. **Problem Statement** — ask: _"In plain English, what problem does this solve and why now?"_
-2. **Who Is Affected** — list every user type touched
-3. **All Use Cases** — be exhaustive. Ask: _"What else? Any edge cases? Admin side? Scheduled events?"_
-4. **What This Is NOT** — explicitly list out-of-scope items to prevent scope creep
+1. **Problem Statement** - ask: _"In plain English, what problem does this solve and why now?"_
+2. **Who Is Affected** - list every user type touched
+3. **All Use Cases** - be exhaustive. Ask: _"What else? Any edge cases? Admin side? Scheduled events?"_
+4. **What This Is NOT** - explicitly list out-of-scope items to prevent scope creep
 
 **Gate:** Do not advance to REFINEMENT until all 4 sections are filled and owner confirms.
 
 ---
 
-## Step 6 — Fill REFINEMENT Together (Phase 2)
+## Step 6 - Fill REFINEMENT Together (Phase 2)
 
-1. **Agreed Scope (in)** — which use cases are in for v1?
-2. **Deferred to Later** — which are explicitly out, and why?
-3. **Constraints & Non-Negotiables** — accessibility, security, performance
-4. **Dependencies** — what must exist before this can be built?
-5. **Open Questions** — list everything unresolved. Each must be answered before ARCHITECTURE.
+1. **Agreed Scope (in)** - which use cases are in for v1?
+2. **Deferred to Later** - which are explicitly out, and why?
+3. **Constraints & Non-Negotiables** - accessibility, security, performance
+4. **Dependencies** - what must exist before this can be built?
+5. **Open Questions** - list everything unresolved. Each must be answered before ARCHITECTURE.
 
 **Gate:** All open questions answered before moving to DESIGN.
 
 ---
 
-## Step 7 — DESIGN Phase (Phase 3)
+## Step 7 - DESIGN Phase (Phase 3)
 
 Ask: _"Does this feature have a user-facing UI?"_
 
@@ -92,14 +92,14 @@ Ask: _"Does this feature have a user-facing UI?"_
 
 ---
 
-## Step 8 — ARCHITECTURE Phase (Phase 4)
+## Step 8 - ARCHITECTURE Phase (Phase 4)
 
 1. List every realistic approach (minimum 2, ideally 3+)
 2. For each: description, pros, cons, verdict
 3. Define the chosen approach clearly
 4. Document: folder structure, data contracts (TypeScript types), integration points, env vars
 
-**Gate — Architecture Review (MANDATORY):**
+**Gate - Architecture Review (MANDATORY):**
 - Review the completed architecture against all criteria
 - Score it out of 10
 - If **9.0 or above** → recommend sign-off, list any gaps as PLANNING tasks
@@ -109,7 +109,7 @@ Ask: _"Does this feature have a user-facing UI?"_
 
 ---
 
-## Step 9 — PLANNING Phase (Phase 5)
+## Step 9 - PLANNING Phase (Phase 5)
 
 Break the architecture into numbered, sequenced tasks:
 - Group into milestones
@@ -120,7 +120,7 @@ Break the architecture into numbered, sequenced tasks:
 
 ---
 
-## Step 10 — POC Stage Check (Before IMPLEMENTATION)
+## Step 10 - POC Stage Check (Before IMPLEMENTATION)
 
 Before writing a single line of implementation code, ask:
 
@@ -134,14 +134,14 @@ Common examples:
 - Third-party OAuth → needs client ID + secret
 
 If **yes** to any of the above:
-1. Tell the user: _"Task [N] requires [credential] — not available at POC stage. Shall I replace this with a design system demo page instead?"_
+1. Tell the user: _"Task [N] requires [credential] - not available at POC stage. Shall I replace this with a design system demo page instead?"_
 2. Wait for user confirmation
 3. If confirmed: replace the wire-up task with → create `/design-system/feature/[feature-name]` demo page that visually previews the feature
-4. Update the FSD task description accordingly (do NOT silently skip it — it must be replaced, not dropped)
+4. Update the FSD task description accordingly (do NOT silently skip it - it must be replaced, not dropped)
 
 ---
 
-## Step 11 — Advance to IMPLEMENTATION
+## Step 11 - Advance to IMPLEMENTATION
 
 Only after Steps 4–10 are complete:
 
@@ -154,11 +154,11 @@ From this point, follow `la-feature-spec.instructions.md` for all implementation
 
 ---
 
-## Step 12 — After Any File Move or Rename
+## Step 12 - After Any File Move or Rename
 
 Whenever implementation involves moving, renaming, or reorganising files:
 
-> **"Files were moved — please restart the dev server before testing."**
+> **"Files were moved - please restart the dev server before testing."**
 
 Turbopack caches module resolution paths at startup. Moved files will return 404 or
 module-not-found errors until the dev server is restarted. This is not a code error.
@@ -169,15 +169,15 @@ module-not-found errors until the dev server is restarted. This is not a code er
 
 ```
 [ ] 1.  Checked POC gap tracker
-[ ] 2.  No existing FSD — creating new
+[ ] 2.  No existing FSD - creating new
 [ ] 3.  FSD created from _TEMPLATE.md
-[ ] 4.  DISCOVERY complete — owner confirmed
-[ ] 5.  REFINEMENT complete — all open questions answered
+[ ] 4.  DISCOVERY complete - owner confirmed
+[ ] 5.  REFINEMENT complete - all open questions answered
 [ ] 6.  DESIGN complete (or N/A confirmed)
-[ ] 7.  ARCHITECTURE complete — scored 9+, owner signed off
-[ ] 8.  PLANNING complete — all tasks listed
-[ ] 9.  POC stage check done — any credential-blocked tasks replaced with demo pages
-[ ] 10. IMPLEMENTATION started — Milestone 1, Task 1
+[ ] 7.  ARCHITECTURE complete - scored 9+, owner signed off
+[ ] 8.  PLANNING complete - all tasks listed
+[ ] 9.  POC stage check done - any credential-blocked tasks replaced with demo pages
+[ ] 10. IMPLEMENTATION started - Milestone 1, Task 1
 ```
 
 **Do not skip a step. Do not merge steps. The ritual is the protection.**

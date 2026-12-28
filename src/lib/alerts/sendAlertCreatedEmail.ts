@@ -10,7 +10,7 @@ interface SendAlertCreatedEmailArgs {
   notifyVia: string[];
 }
 
-/** Wraps the ALERT_CREATED email event — fired once, right after
+/** Wraps the ALERT_CREATED email event - fired once, right after
  * actions/createAlert.ts persists the alert. */
 export async function sendAlertCreatedEmail({
   email,

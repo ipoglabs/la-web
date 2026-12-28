@@ -5,7 +5,7 @@
 // Transfers the entire lib/mock/ dataset (3 countries x 21 categories, ~980
 // listings) into MongoDB so DB-backed reads/writes have real data to check
 // against instead of the in-memory mock arrays. Wipes the Listing and User
-// collections first (same pattern as scripts/seed.ts) — this is the staging
+// collections first (same pattern as scripts/seed.ts) - this is the staging
 // DB, safe to reset.
 
 import dbConnect from "../src/lib/db";
@@ -20,10 +20,10 @@ import { hash } from "bcryptjs";
 
 const COUNTRIES: CountryCode[] = ["in", "gb", "sg"];
 
-// Mock sellers carry a free-text `role` (275 distinct values — "Property
+// Mock sellers carry a free-text `role` (275 distinct values - "Property
 // Agent", "Vinyl Records Collector & Seller", …) but the DB's
 // User.publicRole only allows individual | business | agency | other.
-// Best-effort classification —
+// Best-effort classification -
 // this is display/test data, not a field anything downstream branches on.
 function classifyRole(role: string): "individual" | "business" | "agency" | "other" {
   const r = role.toLowerCase();
@@ -40,7 +40,7 @@ function classifyRole(role: string): "individual" | "business" | "agency" | "oth
 function normalizeRows(rows: KeyValueRow[]): KeyValueRow[] {
   const out = rows.slice(0, 6);
   let filler = 1;
-  while (out.length < 4) out.push({ key: `Note ${filler}`, value: "—" }), filler++;
+  while (out.length < 4) out.push({ key: `Note ${filler}`, value: "-" }), filler++;
   return out;
 }
 
@@ -60,7 +60,7 @@ async function main() {
   for (const mockCategoryId of Object.keys(ALL_MAP)) {
     const dbCategory = mockCategoryId;
     if (!(dbCategory in ADV_ID_RANGES)) {
-      console.warn(`Skipping "${mockCategoryId}" — no matching DB category`);
+      console.warn(`Skipping "${mockCategoryId}" - no matching DB category`);
       continue;
     }
     const subIds = getSubcategoryIds(mockCategoryId);
@@ -94,7 +94,7 @@ async function main() {
       locality: seller.location,
       email: `${emailSlug}.${seq}@mock.lokalads.test`,
       isEmailVerified: seller.verified,
-      // Every mock user needs a distinct value here — primaryNumber has a
+      // Every mock user needs a distinct value here - primaryNumber has a
       // unique+sparse index, but an existing (pre-sparse) index build on
       // staging still collides multiple `null`s, so give each a synthetic
       // unique placeholder rather than omitting the field.
@@ -122,7 +122,7 @@ async function main() {
   }
   console.log(`Created ${userIdByName.size} users.`);
 
-  // ── Pass 3: build Listing docs — advId is regenerated per-category
+  // ── Pass 3: build Listing docs - advId is regenerated per-category
   // (globally unique in DB; mock reuses the same numbers across countries) ──
   const advCounters: Record<string, number> = {};
   for (const [cat, [start]] of Object.entries(ADV_ID_RANGES)) advCounters[cat] = start;
@@ -137,7 +137,7 @@ async function main() {
       id: listing.id,
       images: listing.images.map((img, i) => ({
         src: img.src,
-        alt: img.alt || `${listing.title} — photo ${i + 1}`,
+        alt: img.alt || `${listing.title} - photo ${i + 1}`,
       })),
       priceLabel: listing.priceLabel,
       priceSuffix: listing.priceSuffix,

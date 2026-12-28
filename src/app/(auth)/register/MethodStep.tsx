@@ -1,17 +1,17 @@
 "use client";
 
 /**
- * MethodStep — Register Step 1 · Passwordless sign-up entry
+ * MethodStep - Register Step 1 · Passwordless sign-up entry
  *
  * Ported from la-design-july16 (`md/feature-spec-doc/register-journey.md`),
- * adapted to la-staging's REAL backend — see login/MethodStep.tsx header
+ * adapted to la-staging's REAL backend - see login/MethodStep.tsx header
  * for the full rationale on Google/Apple wiring; same approach here:
  *   - Google → real `signIn("google")`, staging's existing
  *     `/api/auth/google-callback` already creates new users via
  *     `/register/google-complete`.
  *   - Apple → real `signIn("apple")` + `/api/auth/apple-callback` +
  *     `/register/apple-complete`, gated behind
- *     `NEXT_PUBLIC_APPLE_SIGNIN_ENABLED` — no Apple Developer credentials
+ *     `NEXT_PUBLIC_APPLE_SIGNIN_ENABLED` - no Apple Developer credentials
  *     exist yet (see lib/appleClientSecret.ts), so the button still shows
  *     the "not set up" message until that flag is flipped server-side.
  *   - Email / Phone → real `/api/auth/magic-link` / `/api/auth/phone/send-otp`,
@@ -91,7 +91,7 @@ export function MethodStep() {
 
   async function handleApple() {
     if (process.env.NEXT_PUBLIC_APPLE_SIGNIN_ENABLED !== "true") {
-      toast.error("Apple sign-in isn't set up yet — use Google, email, or phone for now.");
+      toast.error("Apple sign-in isn't set up yet - use Google, email, or phone for now.");
       return;
     }
     setAppleLoading(true);
@@ -124,7 +124,7 @@ export function MethodStep() {
         setMethod("magic_link", trimmedEmail);
       } else {
         // PhoneNumberInput's onChange only ever gives back the local digits
-        // (no dial code) — prepend it here so every downstream consumer
+        // (no dial code) - prepend it here so every downstream consumer
         // (Twilio Verify, normalizeTarget, the stored identifier itself)
         // gets a real E.164-ish number, not a bare local number that
         // happens to work only because send/verify/resolve all reuse the
@@ -235,7 +235,7 @@ export function MethodStep() {
                 {email.length === 0 ? "Enter your email." : "Enter a valid email."}
               </p>
             )}
-            <p className="text-sm text-slate-500">We&apos;ll send a 6-digit code — no password needed.</p>
+            <p className="text-sm text-slate-500">We&apos;ll send a 6-digit code - no password needed.</p>
           </div>
         ) : (
           <div className="space-y-1.5">
@@ -256,7 +256,7 @@ export function MethodStep() {
                 Enter a valid phone number.
               </p>
             )}
-            <p className="text-sm text-slate-500">We&apos;ll text you a 6-digit code — no password needed.</p>
+            <p className="text-sm text-slate-500">We&apos;ll text you a 6-digit code - no password needed.</p>
           </div>
         )}
 

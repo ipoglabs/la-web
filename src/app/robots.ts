@@ -4,11 +4,11 @@ import { SITE_URL } from "@/lib/constants";
 /**
  * Generates /robots.txt at build time.
  *
- * /design-system, /snippets, /unsupported — internal reference, never index
- * /api                                    — no public HTML, never index
+ * /design-system, /snippets, /unsupported - internal reference, never index
+ * /api                                    - no public HTML, never index
  *
  * Dashboard routes (/chat, /favourites, /myads, /profile, /switch-country,
- * /delete-account, /donation-history) are listed individually — the
+ * /delete-account, /donation-history) are listed individually - the
  * (dashboard) route group does NOT add a "/dashboard/" URL prefix in this
  * app, so a blanket "/dashboard/" disallow would not actually block them.
  *
@@ -19,7 +19,7 @@ import { SITE_URL } from "@/lib/constants";
  * layer for headless scrapers that skip robots.txt.
  *
  * SITE_INDEXABLE gate: until production is ready to go live, everything is
- * disallowed regardless of the rules above — flip SITE_INDEXABLE=true (Vercel
+ * disallowed regardless of the rules above - flip SITE_INDEXABLE=true (Vercel
  * env + .env.local) to switch back to the real per-path rules. See also the
  * `robots` field on metadata in app/layout.tsx, which mirrors this gate.
  */
@@ -55,7 +55,7 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    // Sitemap only lists public pages — internal/private paths are omitted by default
+    // Sitemap only lists public pages - internal/private paths are omitted by default
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   };

@@ -4,7 +4,7 @@ description: "Use when writing Mongoose models, API routes that touch the DB, de
 argument-hint: "What you are building or the problem (e.g. 'New model for X', 'Write a query for Y', 'Add index to Z collection')"
 ---
 
-# LokalAds — MongoDB / Mongoose Guide
+# LokalAds - MongoDB / Mongoose Guide
 
 > For: Any developer writing DB-backed code in poc-next.
 > Deep schema reference: `md/architecture/database/01-schema.md` (all 14 collections)
@@ -13,7 +13,7 @@ argument-hint: "What you are building or the problem (e.g. 'New model for X', 'W
 
 ---
 
-## The 14 Collections — Know These Names
+## The 14 Collections - Know These Names
 
 ```
 users              → one per account (also the seller profile)
@@ -23,9 +23,9 @@ messages           → one per chat message
 favourites         → one per (user × listing) save
 saved_alerts       → one per email alert subscription
 notifications      → in-app bell icon events
-ad_reports         → moderation reports (already built — src/lib/models/report.ts)
-otp_tokens         → email verification codes (TTL — auto-deleted by MongoDB)
-magic_link_tokens  → passwordless login tokens (TTL — auto-deleted by MongoDB)
+ad_reports         → moderation reports (already built - src/lib/models/report.ts)
+otp_tokens         → email verification codes (TTL - auto-deleted by MongoDB)
+magic_link_tokens  → passwordless login tokens (TTL - auto-deleted by MongoDB)
 follows            → user follow relationships
 reviews            → seller ratings + review text
 review_votes       → (user × review) helpful/unhelpful votes
@@ -34,7 +34,7 @@ counters           → auto-increment sequences (advId generation)
 
 ---
 
-## Model File Convention — Where Models Live
+## Model File Convention - Where Models Live
 
 ```
 src/lib/models/           ← shared models used by multiple features
@@ -50,14 +50,14 @@ src/components/[feature]/ ← feature-owned models (self-contained features)
 
 ---
 
-## Writing a New Mongoose Model — The Pattern (Mongoose v9)
+## Writing a New Mongoose Model - The Pattern (Mongoose v9)
 
 ```typescript
 // src/lib/models/listing.ts
 
 import mongoose, { Schema, type Document, type Model } from "mongoose";
 
-// 1. TypeScript interface — matches the schema shape
+// 1. TypeScript interface - matches the schema shape
 export interface IListing extends Document {
   advId:       string;
   slug:        string;
@@ -83,11 +83,11 @@ const ListingSchema = new Schema<IListing>(
   },
   {
     timestamps: true,               // adds createdAt + updatedAt automatically
-    collection: "listings",         // explicit collection name — never rely on Mongoose pluralisation
+    collection: "listings",         // explicit collection name - never rely on Mongoose pluralisation
   }
 );
 
-// 3. Indexes — define on the schema, not as separate createIndex calls
+// 3. Indexes - define on the schema, not as separate createIndex calls
 ListingSchema.index({ advId: 1 }, { unique: true });
 ListingSchema.index({ countryCode: 1, slug: 1 }, { unique: true });
 ListingSchema.index({ sellerId: 1, status: 1 });
@@ -100,10 +100,10 @@ export const Listing: Model<IListing> =
 ```
 
 **Always follow this exact pattern:**
-- `{ timestamps: true }` — never add `createdAt`/`updatedAt` manually
-- `collection: "explicit-name"` — never trust Mongoose auto-pluralisation
-- Singleton guard `mongoose.models.X ?? mongoose.model(...)` — required for Next.js hot-reload
-- Indexes on schema — not as raw `createIndex()` calls in migration scripts
+- `{ timestamps: true }` - never add `createdAt`/`updatedAt` manually
+- `collection: "explicit-name"` - never trust Mongoose auto-pluralisation
+- Singleton guard `mongoose.models.X ?? mongoose.model(...)` - required for Next.js hot-reload
+- Indexes on schema - not as raw `createIndex()` calls in migration scripts
 
 ---
 
@@ -122,7 +122,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const country = searchParams.get("country");
 
-  // Input validation — always validate at the boundary
+  // Input validation - always validate at the boundary
   if (!country || !["in", "gb", "sg"].includes(country)) {
     return NextResponse.json({ error: "Invalid country" }, { status: 400 });
   }
@@ -134,22 +134,22 @@ export async function GET(request: NextRequest) {
     .select("title slug priceLabel locationLabel images.0 createdAt")  // only what's needed
     .sort({ createdAt: -1 })
     .limit(20)
-    .lean();                                          // .lean() for read-only — returns plain JS objects, faster
+    .lean();                                          // .lean() for read-only - returns plain JS objects, faster
 
   return NextResponse.json({ listings });
 }
 ```
 
 **Rules for every DB-touching API route:**
-1. `await dbConnect()` — line 1 of the handler body, every time
-2. `.lean()` on read-only queries — always (returns plain object, not Mongoose Document — faster, smaller)
-3. `.select(...)` — always specify fields — never return the full document by default
-4. Never return `passwordHash`, `dob`, `email`, `sessionVersion` in any response — project them out explicitly
+1. `await dbConnect()` - line 1 of the handler body, every time
+2. `.lean()` on read-only queries - always (returns plain object, not Mongoose Document - faster, smaller)
+3. `.select(...)` - always specify fields - never return the full document by default
+4. Never return `passwordHash`, `dob`, `email`, `sessionVersion` in any response - project them out explicitly
 5. Validate all input before touching the DB
 
 ---
 
-## Query Rules — Do and Don't
+## Query Rules - Do and Don't
 
 ### DO
 ```typescript
@@ -159,10 +159,10 @@ await Listing.find({ status: "active" }).lean();
 // Select only what the UI needs
 await Listing.findById(id).select("title priceLabel status images").lean();
 
-// Atomic updates — single field
+// Atomic updates - single field
 await Listing.updateOne({ _id: id }, { $inc: { viewCount: 1 } });
 
-// Bulk updates — use updateMany, not a loop
+// Bulk updates - use updateMany, not a loop
 await Listing.updateMany({ sellerId: userId }, { $set: { "sellerSnapshot.name": newName } });
 
 // Upsert for counters (advId generation)
@@ -175,23 +175,23 @@ const counter = await Counter.findOneAndUpdate(
 
 ### DON'T
 ```typescript
-// ❌ Never populate() on hot read paths — use embedded snapshots instead
-await Listing.find({}).populate("sellerId");     // wrong — use sellerSnapshot instead
+// ❌ Never populate() on hot read paths - use embedded snapshots instead
+await Listing.find({}).populate("sellerId");     // wrong - use sellerSnapshot instead
 
 // ❌ Never load full documents for read-only UI
-await Listing.find({ status: "active" });        // wrong — always .select() and .lean()
+await Listing.find({ status: "active" });        // wrong - always .select() and .lean()
 
 // ❌ Never update snapshots without bulk update
-await listing.save();                            // wrong if only updating sellerSnapshot — use updateMany
+await listing.save();                            // wrong if only updating sellerSnapshot - use updateMany
 
 // ❌ Never use .save() on a Document returned from .lean()
 const doc = await Listing.findById(id).lean();
-doc.save();                                      // runtime error — lean returns plain object
+doc.save();                                      // runtime error - lean returns plain object
 ```
 
 ---
 
-## Embed vs Reference — Decision Guide
+## Embed vs Reference - Decision Guide
 
 Use this table every time you design a new field:
 
@@ -207,10 +207,10 @@ Use this table every time you design a new field:
 | Snapshot | Collection | Source | Rule |
 |---|---|---|---|
 | `sellerSnapshot` | `listings` | `users` | Update when user changes name/avatar/tagline/verified |
-| `listingSnapshot` | `conversations` | `listings` | **Never update** — frozen at conversation start |
+| `listingSnapshot` | `conversations` | `listings` | **Never update** - frozen at conversation start |
 | `listingSnapshot` | `favourites` | `listings` | Update when listing title, price, or status changes |
 | `lastMessage` | `conversations` | `messages` | Update on every new message |
-| `reviewerSnapshot` | `reviews` | `users` | **Never update** — frozen at review write time |
+| `reviewerSnapshot` | `reviews` | `users` | **Never update** - frozen at review write time |
 
 **Updating `sellerSnapshot` (the correct pattern):**
 ```typescript
@@ -228,7 +228,7 @@ await Listing.updateMany(
 
 ---
 
-## Slug Generation — Listings Only
+## Slug Generation - Listings Only
 
 Slugs must be unique per `(countryCode + slug)`. This is a compound unique index.
 
@@ -263,7 +263,7 @@ async function createListingWithSlug(data: CreateListingInput) {
 ## advId Generation (5-digit display ID)
 
 ```typescript
-// Uses the counters collection — atomic increment, no race conditions
+// Uses the counters collection - atomic increment, no race conditions
 const counter = await Counter.findOneAndUpdate(
   { _id: "advId" },
   { $inc: { seq: 1 } },
@@ -279,26 +279,26 @@ const advId = String(counter.seq).padStart(5, "0");  // e.g. "00042"
 MongoDB has no `ALTER TABLE`. When changing a live schema:
 
 ```
-Step 1 — Add the new field as optional in the Mongoose schema
-Step 2 — Deploy — existing documents have the field missing (undefined), new writes include it
-Step 3 — Backfill with a one-time script or background job:
+Step 1 - Add the new field as optional in the Mongoose schema
+Step 2 - Deploy - existing documents have the field missing (undefined), new writes include it
+Step 3 - Backfill with a one-time script or background job:
 
   await Listing.updateMany(
     { newField: { $exists: false } },     // only documents missing the field
     { $set: { newField: defaultValue } }
   );
-  // Run in batches — MongoDB does not support limit on updateMany
+  // Run in batches - MongoDB does not support limit on updateMany
   // Use find({ newField: { $exists: false } }).limit(1000) + bulkWrite for large collections
 
-Step 4 — Make the field required in the schema once backfill is complete
-Step 5 — Remove the old field (if applicable) — same batched approach with $unset
+Step 4 - Make the field required in the schema once backfill is complete
+Step 5 - Remove the old field (if applicable) - same batched approach with $unset
 ```
 
-**Never:** Add a required field without a default or backfill first — it will break existing reads.
+**Never:** Add a required field without a default or backfill first - it will break existing reads.
 
 ---
 
-## Index Checklist — Before Shipping Any New Feature
+## Index Checklist - Before Shipping Any New Feature
 
 Every query your feature runs needs an index. Check these:
 
@@ -318,9 +318,9 @@ Full index list for all 14 collections: `md/architecture/database/02-relationshi
 
 All list endpoints must be paginated. Choose the right pattern for the use case:
 
-### Skip/limit — for browsable list pages (listings, search results)
+### Skip/limit - for browsable list pages (listings, search results)
 ```typescript
-// Always cap the limit — never let client control page size without a max
+// Always cap the limit - never let client control page size without a max
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
 
@@ -347,7 +347,7 @@ return NextResponse.json({
 });
 ```
 
-### Cursor-based — for infinite scroll (chat messages, notification feed)
+### Cursor-based - for infinite scroll (chat messages, notification feed)
 ```typescript
 // Client sends the _id of the last item it received as `before`
 const before = searchParams.get("before");  // MongoDB ObjectId string
@@ -375,13 +375,13 @@ return NextResponse.json({
 **Rules:**
 - Skip/limit for paginated browse (page 1, page 2, page N)
 - Cursor-based for infinite scroll / real-time feeds (chat, notifications)
-- Always cap `limit` server-side — never trust client-supplied value without a max
-- Always include `total` in skip/limit responses — the UI needs it for page count display
-- Cursor pagination uses `_id` as the cursor (monotonically increasing ObjectId) — not `createdAt`
+- Always cap `limit` server-side - never trust client-supplied value without a max
+- Always include `total` in skip/limit responses - the UI needs it for page count display
+- Cursor pagination uses `_id` as the cursor (monotonically increasing ObjectId) - not `createdAt`
 
 ---
 
-## Security Rules — Non-Negotiable
+## Security Rules - Non-Negotiable
 
 ```
 Never return in any API response:
@@ -390,18 +390,18 @@ Never return in any API response:
 Always project these out explicitly:
   .select("-passwordHash -dob -sessionVersion")
 
-Never expose MongoDB _id in URLs — use slug or advId
+Never expose MongoDB _id in URLs - use slug or advId
 Validate countryCode against ["in", "gb", "sg"] at every API boundary
-Soft delete only — never db.collection.deleteOne() on users or listings
+Soft delete only - never db.collection.deleteOne() on users or listings
 ```
 
 ---
 
-## How This Skill Evolves — Self-Update Protocol
+## How This Skill Evolves - Self-Update Protocol
 
-> **This file is a living document. Copilot updates it automatically — no instruction from the owner needed.**
+> **This file is a living document. Copilot updates it automatically - no instruction from the owner needed.**
 
-### Triggers — update this file when any of these happen
+### Triggers - update this file when any of these happen
 - A new Mongoose model is added to the codebase (`src/lib/models/` or co-located)
 - A new query pattern is used in practice and becomes a convention
 - An index is added, changed, or discovered to be missing during a performance issue
@@ -412,12 +412,12 @@ Soft delete only — never db.collection.deleteOne() on users or listings
 - The 14 collections list grows (new collection added to the schema)
 
 ### How to update
-1. Edit the relevant section directly — keep it concise
-2. Replace outdated patterns — never leave contradictions
-3. Add a `> Updated: YYYY-MM-DD — [what changed and why]` note at the top of the changed section
+1. Edit the relevant section directly - keep it concise
+2. Replace outdated patterns - never leave contradictions
+3. Add a `> Updated: YYYY-MM-DD - [what changed and why]` note at the top of the changed section
 4. Also update `md/architecture/database/01-schema.md` or `02-relationships.md` if the schema itself changed
 
 ### What NOT to add
-- Unconfirmed decisions — mark as `[PROPOSED]` if uncertain, confirm before merging into rules
-- One-off patterns that don't generalise — if it happened once, it's not a convention yet
+- Unconfirmed decisions - mark as `[PROPOSED]` if uncertain, confirm before merging into rules
+- One-off patterns that don't generalise - if it happened once, it's not a convention yet
 - Anything the owner has explicitly said NOT to do

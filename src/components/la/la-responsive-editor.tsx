@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LaResponsiveEditor — shared Dialog (tablet+, 768px and up) / Drawer (mobile)
+ * LaResponsiveEditor - shared Dialog (tablet+, 768px and up) / Drawer (mobile)
  * wrapper for edit-and-save popups: title, body, Cancel + primary action.
  * Used by every editor on /profile, and by AddPhoneEditor / ChangeEmailEditor
  * (also reached from the post Review page). Demo: /design-system/core/responsive-editor.
@@ -46,9 +46,9 @@ export function LaResponsiveEditor({
   onSave: () => void;
   saveLabel?: string;
   saveDisabled?: boolean;
-  /** Hide the primary action button — for steps where the body itself drives progress (e.g. an auto-submitting OTP field). Cancel remains available. */
+  /** Hide the primary action button - for steps where the body itself drives progress (e.g. an auto-submitting OTP field). Cancel remains available. */
   hideSaveButton?: boolean;
-  /** Text of the dismiss button — e.g. "Close" for a read-only popup. */
+  /** Text of the dismiss button - e.g. "Close" for a read-only popup. */
   cancelLabel?: string;
 }) {
   const isTablet = useMediaQuery("(min-width: 768px)");

@@ -1,7 +1,7 @@
 /**
  * app/api/ads/[id]/phone/route.ts
  *
- * GET /api/ads/{adsId or Mongo id}/phone — the phone numbers a seller chose to
+ * GET /api/ads/{adsId or Mongo id}/phone - the phone numbers a seller chose to
  * show buyers on one ad (Review page → Contact: "Show my number" and each extra
  * contact's own switch). Numbers are never in the public listing payload; this
  * is the only way to read them.
@@ -10,11 +10,11 @@
  * and is rate-limited per account so the numbers can't be scraped in bulk.
  *
  * Responses:
- *   200 { contacts: [{ name, phone }] }   — may be empty (seller shows none)
- *   401 { error: "sign_in" }              — not signed in
- *   403 { error: "not_verified" }         — caller has no verified email/phone
- *   404 { error: "not_found" }            — no live ad with that id
- *   429                                   — too many reveals
+ *   200 { contacts: [{ name, phone }] }   - may be empty (seller shows none)
+ *   401 { error: "sign_in" }              - not signed in
+ *   403 { error: "not_verified" }         - caller has no verified email/phone
+ *   404 { error: "not_found" }            - no live ad with that id
+ *   429                                   - too many reveals
  */
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";

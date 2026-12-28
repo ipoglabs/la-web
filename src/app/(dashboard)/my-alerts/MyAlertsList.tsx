@@ -133,7 +133,7 @@ function AlertRow({
             ) : alert.noMatchSince ? (
               <>No matches since <LaRelativeDate value={alert.noMatchSince} /></>
             ) : (
-              <>Created <LaRelativeDate value={alert.createdAt} /> — no notifications yet</>
+              <>Created <LaRelativeDate value={alert.createdAt} /> - no notifications yet</>
             )}
           </p>
           <Link
@@ -189,7 +189,7 @@ export default function MyAlertsList({ initialAlerts }: { initialAlerts: MyAlert
   const baseSubmitAlert = useSubmitAlert();
 
   // Re-sync when the server component re-fetches (see router.refresh() below)
-  // — a plain useState initializer won't pick up a new `initialAlerts` prop.
+  // - a plain useState initializer won't pick up a new `initialAlerts` prop.
   useEffect(() => {
     setAlerts(initialAlerts);
   }, [initialAlerts]);
@@ -214,7 +214,7 @@ export default function MyAlertsList({ initialAlerts }: { initialAlerts: MyAlert
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-slate-500">
           {alerts.length} / {MAX_ALERTS_PER_USER} alerts
-          {atLimit && " — delete one below to create another"}
+          {atLimit && " - delete one below to create another"}
         </p>
         <LaButton
           intent="primary-blue"

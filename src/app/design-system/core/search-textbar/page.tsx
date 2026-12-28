@@ -52,7 +52,7 @@ function Log({ value }: { value: string }) {
 
 // ── Use cases ──────────────────────────────────────────────────────────────────
 
-/** Case 1 — String options, starts-with first */
+/** Case 1 - String options, starts-with first */
 function Case1() {
   const [make, setMake] = useState("");
   return (
@@ -63,7 +63,7 @@ function Case1() {
   );
 }
 
-/** Case 2 — Label / value options with sublabels, pre-selected */
+/** Case 2 - Label / value options with sublabels, pre-selected */
 function Case2() {
   const [breed, setBreed] = useState("gsd");
   return (
@@ -74,7 +74,7 @@ function Case2() {
   );
 }
 
-/** Case 3 — Inside a form field, with an error state */
+/** Case 3 - Inside a form field, with an error state */
 function Case3() {
   const [make, setMake] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -108,7 +108,7 @@ function Case3() {
   );
 }
 
-/** Case 4 — Show options from the first letter */
+/** Case 4 - Show options from the first letter */
 function Case4() {
   const [make, setMake] = useState("");
   return (
@@ -119,7 +119,7 @@ function Case4() {
   );
 }
 
-/** Case 5 — allowCustom: keep a value that isn't in the list */
+/** Case 5 - allowCustom: keep a value that isn't in the list */
 function Case5() {
   const [make, setMake] = useState("");
   return (
@@ -131,7 +131,7 @@ function Case5() {
         minChars={0}
         maxResults={CAR_MAKES.length}
         allowCustom
-        customHint="Not in our list — we'll ask our team to add it"
+        customHint="Not in our list - we'll ask our team to add it"
         maxLength={40}
         placeholder="Search make"
         aria-label="Make"
@@ -155,26 +155,26 @@ export default function LaSearchTextbarPage() {
             La Search Textbar
           </LaText>
           <p className="text-base text-muted-foreground">
-            A search bar instead of a dropdown. Type two letters and matching options appear — those starting with the letters first.
+            A search bar instead of a dropdown. Type two letters and matching options appear - those starting with the letters first.
           </p>
         </div>
 
         {/* Use cases */}
         <LaSection title="Use Cases">
           <div className="flex flex-col gap-8">
-            <Section title="1 — Default" hint="Type “ro”: Rolls-Royce first, then Alfa Romeo, Land Rover, Range Rover.">
+            <Section title="1 - Default" hint="Type “ro”: Rolls-Royce first, then Alfa Romeo, Land Rover, Range Rover.">
               <Case1 />
             </Section>
-            <Section title="2 — Label / value with sublabels" hint="Shows the label, stores the value. Pre-selected German Shepherd.">
+            <Section title="2 - Label / value with sublabels" hint="Shows the label, stores the value. Pre-selected German Shepherd.">
               <Case2 />
             </Section>
-            <Section title="3 — In a form" hint="Submit with nothing picked to see the error state.">
+            <Section title="3 - In a form" hint="Submit with nothing picked to see the error state.">
               <Case3 />
             </Section>
-            <Section title="4 — minChars 1, maxResults 5" hint="Options appear from the first letter, five at most.">
+            <Section title="4 - minChars 1, maxResults 5" hint="Options appear from the first letter, five at most.">
               <Case4 />
             </Section>
-            <Section title="5 — allowCustom, minChars 0" hint="Focus to see every make; type “Lamborghini” to use a make that isn't listed. Used by every dropdown in the post form.">
+            <Section title="5 - allowCustom, minChars 0" hint="Focus to see every make; type “Lamborghini” to use a make that isn't listed. Used by every dropdown in the post form.">
               <Case5 />
             </Section>
           </div>
@@ -195,15 +195,15 @@ export default function LaSearchTextbarPage() {
                 </thead>
                 <tbody>
                   {[
-                    ["options", "(string | {value, label, sublabel?})[]", "—", "What can be picked."],
+                    ["options", "(string | {value, label, sublabel?})[]", "-", "What can be picked."],
                     ["value", "string", '""', "Selected option's value."],
-                    ["onChange", "(value, option?) => void", "—", "Called on pick, and with \"\" when cleared or unpicked."],
+                    ["onChange", "(value, option?) => void", "-", "Called on pick, and with \"\" when cleared or unpicked."],
                     ["minChars", "number", "2", "Letters typed before options show."],
                     ["maxResults", "number", "8", "Most options shown at once."],
                     ["emptyText", "string", '"No matches found"', "Shown when nothing matches."],
                     ["allowCustom", "boolean", "false", "Also accept typed text that isn't an option (onChange gets it with no option)."],
-                    ["customHint", "string", "—", "Line under the Use “…” row."],
-                    ["maxLength", "number", "—", "Most characters that can be typed."],
+                    ["customHint", "string", "-", "Line under the Use “…” row."],
+                    ["maxLength", "number", "-", "Most characters that can be typed."],
                     ["status", '"default" | "error" | "success"', '"default"', "Passed to LaInput."],
                   ].map(([prop, type, def, desc]) => (
                     <tr key={prop} className="border-b border-slate-100">
@@ -231,7 +231,7 @@ export default function LaSearchTextbarPage() {
                 ].map(([term, desc]) => (
                   <li key={term} className="flex gap-2">
                     <code className="font-mono text-violet-600 flex-none shrink-0 text-sm">{term}</code>
-                    <span className="text-slate-700">— {desc}</span>
+                    <span className="text-slate-700">- {desc}</span>
                   </li>
                 ))}
               </ul>

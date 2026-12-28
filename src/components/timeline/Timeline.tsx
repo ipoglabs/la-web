@@ -252,7 +252,7 @@ export default function Timeline({ events }: { events: TimelineEvent[] }) {
         )}
       </div>
 
-      {/* Sentinel — triggers next batch load when scrolled into view */}
+      {/* Sentinel - triggers next batch load when scrolled into view */}
       {hasMore && !loading && <div ref={sentinelRef} className="h-1" />}
 
       {/* End state */}

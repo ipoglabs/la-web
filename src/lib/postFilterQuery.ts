@@ -1,6 +1,6 @@
 /**
  * Translates the listings-page filter sidebar's selected values (ids from
- * components/create-alert/config, threaded through as URL query params —
+ * components/create-alert/config, threaded through as URL query params -
  * see lib/listing-filters.ts's URL FORMAT contract) into Mongo query
  * clauses against the real Post fields for a given category/subcategory.
  *
@@ -29,7 +29,7 @@ const BEDROOM_TO_BEDS: Record<string, unknown> = {
 
 // Floor Level: the post form saves the band the seller picked
 // (`attributes.floorLevel`: ground / low / mid / high / top). Older posts
-// saved an exact `floor` number instead and are bucketed by it — Low 1–3,
+// saved an exact `floor` number instead and are bucketed by it - Low 1–3,
 // Mid 4–8, High 9+ (the bands the form's hint shows). "Top" only matches a
 // seller's own pick: a floor number can't say it's the top floor.
 const FLOOR_BAND_TO_FLOOR: Record<string, unknown> = {
@@ -70,7 +70,7 @@ interface SubFilterMap {
   choice?: Record<string, Record<string, () => Record<string, unknown>>>;
   /** The sub's post form asks Listed By (`attributes.listedBy`), so the listed_by filter applies */
   listedBy?: boolean;
-  /** Post field the injected price_min/price_max filter range-queries — omitted where no single reliable price field exists for the sub */
+  /** Post field the injected price_min/price_max filter range-queries - omitted where no single reliable price field exists for the sub */
   priceField?: string;
   /**
    * A rent-or-sale toggle backed by `attributes.listingFor`. `priceField`
@@ -118,22 +118,15 @@ const STAY_LENGTH: Record<string, () => Record<string, unknown>> = {
   monthly: () => ({ $or: [minStayUpTo(["1", "2", "3", "7", "30"]), { rateNightly: { $exists: false } }, { rateNightly: null }] }),
 };
 
-// New Projects: Possession is "6months" or a year, read as "by the end of
-// that year" and bucketed by how far that is from today.
-function possessionWithin(minMonths: number, maxMonths: number): Record<string, unknown> {
-  const now = new Date();
-  const values: string[] = minMonths === 0 ? ["6months"] : [];
-  for (let year = now.getFullYear(); year <= now.getFullYear() + 15; year++) {
-    const monthsAway = (year - now.getFullYear()) * 12 + (12 - (now.getMonth() + 1));
-    if (monthsAway >= minMonths && monthsAway < maxMonths) values.push(String(year));
-  }
+// New Projects: Possession is how far off the keys are ("6months", "1y", "2y", "3y").
+function possessionIn(values: string[]): Record<string, unknown> {
   return { "attributes.constructionStatus": { $ne: "ReadyToMove" }, "attributes.possession": { $in: values } };
 }
 const COMPLETION: Record<string, () => Record<string, unknown>> = {
   ready: () => ({ "attributes.constructionStatus": "ReadyToMove" }),
-  sub1y: () => possessionWithin(0, 12),
-  "1to2y": () => possessionWithin(12, 24),
-  "2yup": () => possessionWithin(24, Infinity),
+  sub1y: () => possessionIn(["6months", "1y"]),
+  "1to2y": () => possessionIn(["1y", "2y"]),
+  "2yup": () => possessionIn(["2y", "3y"]),
 };
 
 // Wanted: buy / rent come from Want To; room / commercial / land from the
@@ -247,7 +240,7 @@ const PROPERTY_SUB_FILTERS: Record<string, SubFilterMap> = {
     // No reliable single budget field: minBudget/maxBudget describe the
     // buyer's own acceptable range, which the generic price_min/price_max
     // filter would need to overlap-match rather than $gte/$lte a single
-    // field — left unfiltered rather than guessed at.
+    // field - left unfiltered rather than guessed at.
   },
   new_projects: {
     exact: { prop_type: "propertyType" },
@@ -260,7 +253,7 @@ const PROPERTY_SUB_FILTERS: Record<string, SubFilterMap> = {
 
 /**
  * Rent filters compare the rent per month. Some forms let the seller quote
- * it another way (Rent Period, saved as `attributes.rentPeriod` — see
+ * it another way (Rent Period, saved as `attributes.rentPeriod` - see
  * posting/form-schema/defaults/property.ts), so the stored `rentPrice` is
  * converted first: per week × 52 / 12, per year / 12, and per-sq-ft rents
  * × `builtup_area`. A per-sq-ft rent with no floor area has no monthly
@@ -464,7 +457,7 @@ function buildPetsFormClauses(sub: string, fv: Record<string, string[]>): Record
   });
 }
 
-/** A money band per filter option — GB / SG in thousands, IN in Lakh / Crore (1 Lakh = 100,000). */
+/** A money band per filter option - GB / SG in thousands, IN in Lakh / Crore (1 Lakh = 100,000). */
 const LAKH = 100_000;
 const CRORE = 10_000_000;
 const ANNUAL_REVENUE: Record<string, unknown> = {

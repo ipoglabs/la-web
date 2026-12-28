@@ -1,4 +1,4 @@
-# Layer 2 — `components/la-blocks/` Page Sections
+# Layer 2 - `components/la-blocks/` Page Sections
 
 > Every product page section component.  
 > These are assembled from `la/` primitives + real data.  
@@ -36,7 +36,7 @@ Global site header. Lives **only** in root `app/layout.tsx`. Never add to sub-la
 
 ```tsx
 <AppHeader variant="default" />   {/* full nav */}
-<AppHeader variant="simple" />    {/* logo + minimal — login/register pages */}
+<AppHeader variant="simple" />    {/* logo + minimal - login/register pages */}
 ```
 
 `variant` is driven by middleware signals read in `app/layout.tsx`. The component also self-corrects via `usePathname()` for soft navigation.
@@ -56,14 +56,14 @@ Global site footer. Lives **only** in root `app/layout.tsx`.
 
 ### `Logo`
 
-Standalone logo component — used by AppHeader, AppFooter, and bare-layout pages.
+Standalone logo component - used by AppHeader, AppFooter, and bare-layout pages.
 
 ```tsx
-<Logo size="sm" />    {/* compact — mobile header */}
+<Logo size="sm" />    {/* compact - mobile header */}
 <Logo size="md" />    {/* standard */}
 <Logo size="lg" />    {/* hero / footer */}
-<Logo href="/" />     {/* default — links to home */}
-<Logo href={false} /> {/* no link — for use in already-linked containers */}
+<Logo href="/" />     {/* default - links to home */}
+<Logo href={false} /> {/* no link - for use in already-linked containers */}
 ```
 
 ---
@@ -189,7 +189,7 @@ Product history timeline inside a right-slide Sheet. Used in About and footer.
 <TimelineSheet />
 ```
 
-Self-contained — has its own trigger button. Data from internal event list.
+Self-contained - has its own trigger button. Data from internal event list.
 
 ### `WhatsNext`
 
@@ -212,6 +212,6 @@ Self-contained — has its own trigger button. Data from internal event list.
 ## Rules for la-blocks
 
 - Never duplicate `AppHeader` or `AppFooter` in a sub-layout
-- All listing card blocks use `listingSnapshot` data — they never fetch independently
+- All listing card blocks use `listingSnapshot` data - they never fetch independently
 - All blocks are Server Component-safe unless they contain `useCountryConfig()` or store calls
-- `la-relative-date` uses `setInterval` — mark as `"use client"` if embedding in an RSC tree
+- `la-relative-date` uses `setInterval` - mark as `"use client"` if embedding in an RSC tree

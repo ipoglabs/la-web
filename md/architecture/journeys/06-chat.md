@@ -1,6 +1,6 @@
 # Journey: Chat (Messaging)
 
-> Buyer initiates contact on a listing. Full conversation lifecycle — inbox, send, read, block, offers.  
+> Buyer initiates contact on a listing. Full conversation lifecycle - inbox, send, read, block, offers.  
 > Built around `conversations` + `messages` collections.  
 > Last updated: 2026-07-07
 
@@ -11,7 +11,7 @@
 | From | Action |
 |---|---|
 | `/listings/[listingId]` | "Contact Seller" button → ChitChat opens |
-| `/chat` | Inbox — list of existing conversations |
+| `/chat` | Inbox - list of existing conversations |
 | Push notification | Deep link to `/chat/[conversationId]` |
 
 ---
@@ -161,18 +161,18 @@ User          Chat UI             PATCH /api/conversations/[id]/block
 
 ## Key Rules
 
-- One conversation per `(buyer, seller, listing)` triplet — deduplicated on create
-- `unreadCount` is per-user — stored on the conversation doc (`buyerUnread`, `sellerUnread`)
-- Messages are never deleted — `status: deleted` soft-delete only
+- One conversation per `(buyer, seller, listing)` triplet - deduplicated on create
+- `unreadCount` is per-user - stored on the conversation doc (`buyerUnread`, `sellerUnread`)
+- Messages are never deleted - `status: deleted` soft-delete only
 - Blocked conversation: initiating user cannot be blocked by the other
-- Seller cannot initiate — buyer always starts from listing detail
-- Both parties see `listingSnapshot` in thread header — stale if listing is edited later
+- Seller cannot initiate - buyer always starts from listing detail
+- Both parties see `listingSnapshot` in thread header - stale if listing is edited later
 
 ---
 
 ## Real-Time Delivery
 
-**V1: Short polling** — simple, works on Vercel serverless.
+**V1: Short polling** - simple, works on Vercel serverless.
 
 ```
 Chat UI                          GET .../messages?after=[id]
@@ -198,7 +198,7 @@ Chat UI                          GET .../stream (SSE)
 | Works on Vercel | ✅ | ⚠️ 25s response limit |
 | Latency | ~5s | Near-instant |
 | Complexity | Low | Medium |
-| Switch trigger | >500 active chats/day | — |
+| Switch trigger | >500 active chats/day | - |
 
 ---
 
@@ -212,7 +212,7 @@ Offers do not auto-expire in V1.
 | `accepted` | Seller accepts |
 | `declined` | Seller declines |
 | `cancelled` | Buyer withdraws before accepted |
-| `expired` | V2 — 48h cron if no seller action |
+| `expired` | V2 - 48h cron if no seller action |
 
 ---
 

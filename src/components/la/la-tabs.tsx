@@ -1,5 +1,5 @@
 /**
- * LaTabs — la design system tabs
+ * LaTabs - la design system tabs
  * Extends: components/ui/tabs (Radix-backed)
  *
  * Adds style variants on the trigger:
@@ -14,7 +14,7 @@ import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-// Root — pass-through
+// Root - pass-through
 const LaTabs = TabsPrimitive.Root;
 
 // List wrapper
@@ -75,7 +75,7 @@ const LaTabsTrigger = React.forwardRef<
 ));
 LaTabsTrigger.displayName = "LaTabsTrigger";
 
-// Content — pass-through
+// Content - pass-through
 const LaTabsContent = TabsPrimitive.Content;
 
 export { LaTabs, LaTabsList, LaTabsTrigger, LaTabsContent };

@@ -1,9 +1,9 @@
 /**
- * GoodToKnow — la design system selling-points editor
+ * GoodToKnow - la design system selling-points editor
  *
  * Two components:
- *  - GoodToKnowEditor   — seller fills in label/value pairs (e.g. "Parking → Available")
- *  - GoodToKnowUserView — buyer sees the polished read-only display
+ *  - GoodToKnowEditor   - seller fills in label/value pairs (e.g. "Parking → Available")
+ *  - GoodToKnowUserView - buyer sees the polished read-only display
  *
  * ─────────────────────────────────────────────────────────────
  * IMPORT
@@ -14,7 +14,7 @@
  *   } from "@/components/good-to-know/GoodToKnow";
  *
  * ─────────────────────────────────────────────────────────────
- * EDITOR — controlled pattern
+ * EDITOR - controlled pattern
  * ─────────────────────────────────────────────────────────────
  *   const [points, setPoints] = useState<GoodToKnowPoint[]>([]);
  *   const [title,  setTitle]  = useState("Good To Know");
@@ -34,7 +34,7 @@
  * EDITOR PROPS
  * ─────────────────────────────────────────────────────────────
  *   maxPoints?      number                    Max rows (default 10).
- *   minPoints?      number                    Min rows — cannot delete below (default 1).
+ *   minPoints?      number                    Min rows - cannot delete below (default 1).
  *   defaultTitle?   string                    Initial title value.
  *   titleOptions?   string[]                  Preset title choices in the selector.
  *   initialPoints?  {label,value}[]           Seed data.
@@ -70,7 +70,7 @@ const SAMPLE_POINTS: { label: string; value: string }[] = [
 
 /**
  * A single selling point.
- * `id` is a stable internal key — strip it before persisting to an API.
+ * `id` is a stable internal key - strip it before persisting to an API.
  */
 export interface GoodToKnowPoint {
   id:    string;
@@ -280,7 +280,7 @@ export function GoodToKnowEditor({
           return (
             <div key={point.id} className="flex items-center gap-2">
               {isEditing ? (
-                /* ── Edit mode — blur fires on the wrapper, so tabbing label→value doesn't collapse */
+                /* ── Edit mode - blur fires on the wrapper, so tabbing label→value doesn't collapse */
                 <div
                   className="flex flex-1 gap-2"
                   onBlur={(e) => {

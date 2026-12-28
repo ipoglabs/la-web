@@ -1,4 +1,4 @@
-# Database Schema — LokalAds
+# Database Schema - LokalAds
 
 > MongoDB via Mongoose. All collections defined here.  
 > Connection singleton: `lib/db.ts`  
@@ -29,12 +29,12 @@
 
 ## Design Principles
 
-- **User IS the Seller** — no separate seller collection. A user's public profile fields are the seller profile. The `sellerSnapshot` embedded in each listing is a frozen copy at post time.
-- **Single `listings` collection** — all categories live here. Category-specific fields go in `attributes: {}`. Never split by category.
-- **Denormalise for read speed** — `lastMessage` on conversations, `sellerSnapshot` on listings, `listingSnapshot` on favourites. These are frozen snapshots, not live joins.
-- **Cloudflare for images** — all `image` / `avatar` / `cover` fields store Cloudflare delivery URLs. No binary data in MongoDB.
-- **Soft deletes** — `status: "deleted"` on users and listings. Records are never destroyed — needed for audit, reports, and message history.
-- **TTL indexes on token collections** — MongoDB auto-deletes expired OTP and magic link tokens. No manual cleanup job needed.
+- **User IS the Seller** - no separate seller collection. A user's public profile fields are the seller profile. The `sellerSnapshot` embedded in each listing is a frozen copy at post time.
+- **Single `listings` collection** - all categories live here. Category-specific fields go in `attributes: {}`. Never split by category.
+- **Denormalise for read speed** - `lastMessage` on conversations, `sellerSnapshot` on listings, `listingSnapshot` on favourites. These are frozen snapshots, not live joins.
+- **Cloudflare for images** - all `image` / `avatar` / `cover` fields store Cloudflare delivery URLs. No binary data in MongoDB.
+- **Soft deletes** - `status: "deleted"` on users and listings. Records are never destroyed - needed for audit, reports, and message history.
+- **TTL indexes on token collections** - MongoDB auto-deletes expired OTP and magic link tokens. No manual cleanup job needed.
 
 ---
 
@@ -48,7 +48,7 @@
 
   // ── Auth ──────────────────────────────────────────────────────────────────
   email:        String,           // unique, lowercase, indexed
-  passwordHash: String | null,    // bcrypt cost 12 — null for OAuth-only accounts
+  passwordHash: String | null,    // bcrypt cost 12 - null for OAuth-only accounts
   provider:     "email" | "google" | "apple",
   providerId:   String | null,    // OAuth provider's user ID (sub claim)
   status:       "unverified"      // registered, OTP not yet confirmed
@@ -60,7 +60,7 @@
   // ── Public Profile (Seller Profile) ─────────────────────────────────────
   name:          String,
   avatar:        String,          // Cloudflare URL
-  cover:         String,          // Cloudflare URL — profile cover photo
+  cover:         String,          // Cloudflare URL - profile cover photo
   tagline:       String,          // short one-liner shown on seller card
   locationLabel: String,          // e.g. "East London"
   verified:      Boolean,         // admin-verified badge
@@ -69,18 +69,18 @@
   activeListingsCount: Number,    // default 0
   followersCount:      Number,    // default 0
   followingCount:      Number,    // default 0
-  averageRating:       Number,    // default 0 — cached from reviews collection
-  reviewCount:         Number,    // default 0 — cached from reviews collection
+  averageRating:       Number,    // default 0 - cached from reviews collection
+  reviewCount:         Number,    // default 0 - cached from reviews collection
 
   // ── Account Details ───────────────────────────────────────────────────────
   dob:               Date,
-  termsAcceptedAt:   Date,             // GDPR — when T&C were accepted; required for active users
-  phone:             String | null,    // E.164 format e.g. "+919876543210" — needed for WhatsApp notifications
+  termsAcceptedAt:   Date,             // GDPR - when T&C were accepted; required for active users
+  phone:             String | null,    // E.164 format e.g. "+919876543210" - needed for WhatsApp notifications
   homeCountry:       "in" | "gb" | "sg", // market where account was created
   marketingConsent:  Boolean,          // default false
   role:              "user" | "admin",
   lastLoginAt:       Date | null,
-  sessionVersion:    Number,               // default 1 — increment on password reset to invalidate all existing JWTs
+  sessionVersion:    Number,               // default 1 - increment on password reset to invalidate all existing JWTs
   deletedAt:         Date | null,
 
   // ── Timestamps (mongoose { timestamps: true }) ────────────────────────────
@@ -91,18 +91,18 @@
 
 **Indexes:**
 ```
-email          — unique
-providerId     — sparse (only OAuth users have this)
-status         — for admin user management queries
-homeCountry    — for market-level analytics
-phone          — sparse (only users who added phone number)
+email          - unique
+providerId     - sparse (only OAuth users have this)
+status         - for admin user management queries
+homeCountry    - for market-level analytics
+phone          - sparse (only users who added phone number)
 ```
 
 **Multi-country note:**
 - `homeCountry` = the market where the user registered. Stored in DB.
 - **Active browsing country** = set by the country picker, lives in the `countryContext` cookie. NOT stored in DB. Managed by `CountryProvider` at runtime.
-- A user with `homeCountry: "in"` can freely browse and post listings in GB or SG — the listing carries its own `countryCode`. No DB change needed when they switch.
-- When a user switches country via `/switch-country`, only the cookie updates — `homeCountry` never changes.
+- A user with `homeCountry: "in"` can freely browse and post listings in GB or SG - the listing carries its own `countryCode`. No DB change needed when they switch.
+- When a user switches country via `/switch-country`, only the cookie updates - `homeCountry` never changes.
 
 **Key Mongoose validation rules (enforce in the model, not just in API routes):**
 ```ts
@@ -118,12 +118,12 @@ phone:          { type: String, match: /^\+[1-9]\d{6,14}$/ }  // E.164 validatio
 ```
 
 **CountryCode values:** `"in"` (India) · `"gb"` (United Kingdom, ISO 3166-1) · `"sg"` (Singapore)
-> ✅ Corrected 2026-07-13 — `config/types.ts` now uses `"gb"` (not `"uk"`) to match ISO 3166-1 alpha-2, matching the DB schema.
+> ✅ Corrected 2026-07-13 - `config/types.ts` now uses `"gb"` (not `"uk"`) to match ISO 3166-1 alpha-2, matching the DB schema.
 
 **Security notes:**
-- `passwordHash` and `dob` are **never included in API responses** — always project them out
-- `email` is **never embedded in listings or messages** — use `_id` references only
-- `providerId` must be unique per provider — compound unique index on `(provider, providerId)`
+- `passwordHash` and `dob` are **never included in API responses** - always project them out
+- `email` is **never embedded in listings or messages** - use `_id` references only
+- `providerId` must be unique per provider - compound unique index on `(provider, providerId)`
 
 ---
 
@@ -136,10 +136,10 @@ phone:          { type: String, match: /^\+[1-9]\d{6,14}$/ }  // E.164 validatio
   _id: ObjectId,
 
   // ── Identity ──────────────────────────────────────────────────────────────
-  advId: String,                  // 5-digit display ID e.g. "10042" — unique, generated server-side
+  advId: String,                  // 5-digit display ID e.g. "10042" - unique, generated server-side
                                   // Generation: auto-increment counter from a `counters` collection
                                   // db.counters.findOneAndUpdate({_id:"advId"},{$inc:{seq:1}},{upsert:true,returnDocument:"after"})
-  slug:  String,                  // URL-safe e.g. "3-bed-flat-zone-2-canary-wharf" — unique per country (not globally)
+  slug:  String,                  // URL-safe e.g. "3-bed-flat-zone-2-canary-wharf" - unique per country (not globally)
                                   // Generation: slugify(title) → on MongoServerError code 11000 (duplicate key)
                                   //   retry with first 6 chars of _id appended: "honda-city-2020-a4f2bc"
                                   //   this guarantees uniqueness with no extra DB read
@@ -151,18 +151,18 @@ phone:          { type: String, match: /^\+[1-9]\d{6,14}$/ }  // E.164 validatio
 
   // ── Core Content ──────────────────────────────────────────────────────────
   title:       String,
-  description: String,            // sanitised HTML — only <p> <strong> <em> <ul> <li>
+  description: String,            // sanitised HTML - only <p> <strong> <em> <ul> <li>
   priceLabel:  String,            // formatted display string e.g. "₹45,000"
-  priceSuffix: String | null,     // e.g. "/ mo" | "/ hr" — null for outright sale
+  priceSuffix: String | null,     // e.g. "/ mo" | "/ hr" - null for outright sale
   price:       Number | null,     // numeric value for sorting + range filters
-  currency:    String,            // ISO 4217 — "INR" | "GBP" | "SGD"
+  currency:    String,            // ISO 4217 - "INR" | "GBP" | "SGD"
   isFree:      Boolean,           // true for free / giveaway listings
 
   // ── Location ──────────────────────────────────────────────────────────────
   locationLabel: String,          // e.g. "Canary Wharf, London"
   coordinates: {
-    type:        "Point",         // GeoJSON — required for $near queries
-    coordinates: [Number, Number] // [longitude, latitude] — GeoJSON order
+    type:        "Point",         // GeoJSON - required for $near queries
+    coordinates: [Number, Number] // [longitude, latitude] - GeoJSON order
   },
 
   // ── Media ─────────────────────────────────────────────────────────────────
@@ -172,7 +172,7 @@ phone:          { type: String, match: /^\+[1-9]\d{6,14}$/ }  // E.164 validatio
   }],                             // images[0] is always the cover / thumbnail
 
   // ── Category-Specific Fields ──────────────────────────────────────────────
-  attributes: Mixed,              // shape varies by categoryId — see Attributes Reference below
+  attributes: Mixed,              // shape varies by categoryId - see Attributes Reference below
 
   // ── Structured Details (rendered as key-value tables on detail page) ──────
   keyDetails: [{ key: String, value: String }],    // 4–6 rows, category-specific
@@ -180,7 +180,7 @@ phone:          { type: String, match: /^\+[1-9]\d{6,14}$/ }  // E.164 validatio
 
   // ── Ownership ─────────────────────────────────────────────────────────────
   sellerId: ObjectId,             // ref users
-  sellerSnapshot: {               // frozen copy at publish time — never updated
+  sellerSnapshot: {               // frozen copy at publish time - never updated
     name:        String,
     avatar:      String,          // Cloudflare URL
     location:    String,
@@ -206,11 +206,11 @@ phone:          { type: String, match: /^\+[1-9]\d{6,14}$/ }  // E.164 validatio
   // ── Moderation ────────────────────────────────────────────────────────────
   rejectionReason:  String | null,
   blockedReason:    String | null,
-  reportCount:      Number,       // cached — auto-set to "under-review" above threshold
+  reportCount:      Number,       // cached - auto-set to "under-review" above threshold
 
   // ── Engagement (cached counts) ─────────────────────────────────────────────
   viewCount:      Number,         // default 0
-  favouriteCount: Number,         // default 0 — updated when favourites are added/removed
+  favouriteCount: Number,         // default 0 - updated when favourites are added/removed
 
   // ── Timestamps ────────────────────────────────────────────────────────────
   createdAt: Date,
@@ -220,25 +220,25 @@ phone:          { type: String, match: /^\+[1-9]\d{6,14}$/ }  // E.164 validatio
 
 **Indexes:**
 ```
-advId                                        — unique (global)
-countryCode + slug                           — unique compound (slug unique per country, not globally)
-sellerId + status                            — seller's own listings dashboard
-countryCode + status + categoryId            — category browse queries
-countryCode + status + categoryId + subcategoryId — subcategory browse queries (most common filter path)
-countryCode + status + price                 — sort by price (cheapest/most expensive first)
-coordinates                                  — 2dsphere (geospatial $near queries)
-status + expiresAt                           — expiry background job
-status + createdAt                           — recent listings feed
+advId                                        - unique (global)
+countryCode + slug                           - unique compound (slug unique per country, not globally)
+sellerId + status                            - seller's own listings dashboard
+countryCode + status + categoryId            - category browse queries
+countryCode + status + categoryId + subcategoryId - subcategory browse queries (most common filter path)
+countryCode + status + price                 - sort by price (cheapest/most expensive first)
+coordinates                                  - 2dsphere (geospatial $near queries)
+status + expiresAt                           - expiry background job
+status + createdAt                           - recent listings feed
 ```
 
-**Attributes Reference — shape per category:**
+**Attributes Reference - shape per category:**
 ```ts
 // property
 { beds: Number, baths: Number, area: Number, areaUnit: "sqft"|"sqm",
   furnishing: "furnished"|"semi"|"unfurnished", tenure: "long"|"short"|"any",
   propertyType: "apartment"|"house"|"villa"|"studio"|"commercial" }
 
-// vehicles — cars & motorcycles
+// vehicles - cars & motorcycles
 { make: String, model: String, year: Number, mileage: Number, mileageUnit: "km"|"mi",
   fuelType: "petrol"|"diesel"|"electric"|"hybrid"|"cng",
   transmission: "manual"|"automatic", colour: String, condition: "new"|"used" }
@@ -279,7 +279,7 @@ status + createdAt                           — recent listings feed
   reasonForSelling: String | null }
 
 // community
-{ eventDate: String | null,   // ISO date — for events/announcements
+{ eventDate: String | null,   // ISO date - for events/announcements
   venue: String | null,
   isOnline: Boolean,
   isFree: Boolean }
@@ -346,7 +346,7 @@ status + createdAt                           — recent listings feed
 
 ## 3. `conversations`
 
-> One document per unique (listing × buyer) pair. Stores thread metadata and the last message for the inbox preview — **not** the messages themselves.
+> One document per unique (listing × buyer) pair. Stores thread metadata and the last message for the inbox preview - **not** the messages themselves.
 
 ```ts
 {
@@ -357,7 +357,7 @@ status + createdAt                           — recent listings feed
   listingSnapshot: {              // frozen at conversation start
     id:    String,                // advId
     title: String,
-    image: String,                // Cloudflare URL — first image
+    image: String,                // Cloudflare URL - first image
     price: String,                // priceLabel at time of enquiry
   },
 
@@ -366,7 +366,7 @@ status + createdAt                           — recent listings feed
   sellerId:     ObjectId,         // ref users
   buyerId:      ObjectId,         // ref users
 
-  // ── Inbox Preview (denormalised — updated on every new message) ─────────
+  // ── Inbox Preview (denormalised - updated on every new message) ─────────
   lastMessage: {
     text:     String,
     senderId: ObjectId,
@@ -389,10 +389,10 @@ status + createdAt                           — recent listings feed
 
 **Indexes:**
 ```
-participants + updatedAt desc     — inbox query (all threads for a user, newest first)
-listingId + buyerId               — unique (prevent duplicate threads per listing-buyer pair)
-sellerId + status                 — seller inbox filter
-buyerId + status                  — buyer inbox filter
+participants + updatedAt desc     - inbox query (all threads for a user, newest first)
+listingId + buyerId               - unique (prevent duplicate threads per listing-buyer pair)
+sellerId + status                 - seller inbox filter
+buyerId + status                  - buyer inbox filter
 ```
 
 ---
@@ -410,8 +410,8 @@ buyerId + status                  — buyer inbox filter
 
   // ── Content ───────────────────────────────────────────────────────────────
   type:     "text" | "image" | "offer",
-  text:     String | null,            // sanitised plain text — null when type is "image"
-  imageUrl: String | null,            // Cloudflare URL — required when type is "image"
+  text:     String | null,            // sanitised plain text - null when type is "image"
+  imageUrl: String | null,            // Cloudflare URL - required when type is "image"
   offer: {                        // for type: "offer"
     amount:   Number,
     currency: String,
@@ -420,7 +420,7 @@ buyerId + status                  — buyer inbox filter
 
   // ── State ─────────────────────────────────────────────────────────────────
   readAt:    Date | null,
-  deletedAt: Date | null,         // soft delete — message hidden but not removed
+  deletedAt: Date | null,         // soft delete - message hidden but not removed
 
   // ── Timestamp ─────────────────────────────────────────────────────────────
   sentAt: Date,
@@ -429,8 +429,8 @@ buyerId + status                  — buyer inbox filter
 
 **Indexes:**
 ```
-conversationId + sentAt asc       — paginated message thread (oldest first)
-senderId                          — message history per user
+conversationId + sentAt asc       - paginated message thread (oldest first)
+senderId                          - message history per user
 ```
 
 ---
@@ -446,7 +446,7 @@ senderId                          — message history per user
   userId:    ObjectId,            // ref users
   listingId: ObjectId,            // ref listings
 
-  listingSnapshot: {              // denormalised — for rendering without a listings join
+  listingSnapshot: {              // denormalised - for rendering without a listings join
     title:         String,
     image:         String,        // Cloudflare URL
     priceLabel:    String,
@@ -461,9 +461,9 @@ senderId                          — message history per user
 
 **Indexes:**
 ```
-userId + listingId                — unique compound (prevents duplicate saves)
-userId + savedAt desc             — user's favourites list, newest first
-listingId                         — count favourites per listing (seller analytics)
+userId + listingId                - unique compound (prevents duplicate saves)
+userId + savedAt desc             - user's favourites list, newest first
+listingId                         - count favourites per listing (seller analytics)
 ```
 
 ---
@@ -482,7 +482,7 @@ listingId                         — count favourites per listing (seller analy
   subcategoryId: String | null,
 
   // ── Search Criteria ────────────────────────────────────────────────────────
-  name:         String,           // user-defined label e.g. "2BHK Koramangala" — shown in alerts list
+  name:         String,           // user-defined label e.g. "2BHK Koramangala" - shown in alerts list
   keywords: [String],             // e.g. ["2 BHK", "Koramangala"]
   location: {
     label:  String,               // e.g. "Koramangala, Bengaluru"
@@ -491,12 +491,12 @@ listingId                         — count favourites per listing (seller analy
     radius: Number,
     unit:   "km" | "mi",
   } | null,
-  attributes: Mixed,              // category-specific filter criteria — same shape as listing attributes
+  attributes: Mixed,              // category-specific filter criteria - same shape as listing attributes
 
   // ── Notification Preferences ───────────────────────────────────────────────
   notify: {
     email:     Boolean,
-    whatsapp:  Boolean,           // V2 — deferred, not implemented in initial release
+    whatsapp:  Boolean,           // V2 - deferred, not implemented in initial release
   },
 
   // ── Job State ─────────────────────────────────────────────────────────────
@@ -511,9 +511,9 @@ listingId                         — count favourites per listing (seller analy
 
 **Indexes:**
 ```
-userId                            — user's own alerts list
-active + countryCode + categoryId — background job query (fetch only active alerts for a given category batch)
-lastCheckedAt                     — job ordering
+userId                            - user's own alerts list
+active + countryCode + categoryId - background job query (fetch only active alerts for a given category batch)
+lastCheckedAt                     - job ordering
 ```
 
 ---
@@ -526,7 +526,7 @@ lastCheckedAt                     — job ordering
 {
   _id: ObjectId,
 
-  userId: ObjectId,               // ref users — recipient
+  userId: ObjectId,               // ref users - recipient
 
   // ── Content ───────────────────────────────────────────────────────────────
   type: "new_message"
@@ -558,8 +558,8 @@ lastCheckedAt                     — job ordering
 
 **Indexes:**
 ```
-userId + read + createdAt desc    — unread count query + notifications panel
-userId + createdAt desc           — full notifications list for a user
+userId + read + createdAt desc    - unread count query + notifications panel
+userId + createdAt desc           - full notifications list for a user
 ```
 
 **TTL:** Notifications older than 90 days are auto-deleted via a TTL index on `createdAt`.
@@ -582,7 +582,7 @@ userId + createdAt desc           — full notifications list for a user
   reporterId:    String | null,
   reporterEmail: String | null,
   hideIdentity:  Boolean,
-  issues:        ReportIssue[],   // 10 possible values — see report-ad/types.ts
+  issues:        ReportIssue[],   // 10 possible values - see report-ad/types.ts
   details:       String,          // max 500 chars
   status:        "pending" | "reviewed" | "actioned" | "dismissed",
   priority:      "low" | "medium" | "high",  // auto-derived from issues on pre-save
@@ -603,9 +603,9 @@ userId + createdAt desc           — full notifications list for a user
 {
   _id: ObjectId,
 
-  email:     String,              // indexed — look up by email
-  tokenHash: String,              // SHA-256 of the raw 6-digit OTP — raw value is emailed, never stored
-  attempts:  Number,              // wrong attempt counter — max 3, then token is invalidated
+  email:     String,              // indexed - look up by email
+  tokenHash: String,              // SHA-256 of the raw 6-digit OTP - raw value is emailed, never stored
+  attempts:  Number,              // wrong attempt counter - max 3, then token is invalidated
   used:      Boolean,             // true once successfully verified
   expiresAt: Date,                // 15 minutes from creation
 
@@ -615,8 +615,8 @@ userId + createdAt desc           — full notifications list for a user
 
 **Indexes:**
 ```
-email + used + expiresAt          — lookup: valid token for this email
-expiresAt                         — TTL index (expireAfterSeconds: 0) — auto-delete
+email + used + expiresAt          - lookup: valid token for this email
+expiresAt                         - TTL index (expireAfterSeconds: 0) - auto-delete
 ```
 
 ---
@@ -630,7 +630,7 @@ expiresAt                         — TTL index (expireAfterSeconds: 0) — auto
   _id: ObjectId,
 
   email:     String,              // indexed
-  tokenHash: String,              // SHA-256 of the 64-char hex raw token — raw token is in the email URL
+  tokenHash: String,              // SHA-256 of the 64-char hex raw token - raw token is in the email URL
   purpose:   "login" | "reset",   // "login" = magic link login · "reset" = password reset link
   used:      Boolean,
   expiresAt: Date,                // 15 minutes from creation
@@ -641,9 +641,9 @@ expiresAt                         — TTL index (expireAfterSeconds: 0) — auto
 
 **Indexes:**
 ```
-tokenHash                         — primary lookup (verify magic link)
-email + used                      — rate limiting check
-expiresAt                         — TTL index (expireAfterSeconds: 0) — auto-delete
+tokenHash                         - primary lookup (verify magic link)
+email + used                      - rate limiting check
+expiresAt                         - TTL index (expireAfterSeconds: 0) - auto-delete
 ```
 
 ---
@@ -656,8 +656,8 @@ expiresAt                         — TTL index (expireAfterSeconds: 0) — auto
 {
   _id: ObjectId,
 
-  followerId: ObjectId,           // ref users — the person following
-  followeeId: ObjectId,           // ref users — the person being followed
+  followerId: ObjectId,           // ref users - the person following
+  followeeId: ObjectId,           // ref users - the person being followed
 
   createdAt: Date,
 }
@@ -665,9 +665,9 @@ expiresAt                         — TTL index (expireAfterSeconds: 0) — auto
 
 **Indexes:**
 ```
-followerId + followeeId           — unique compound (prevent duplicate follows)
-followerId + createdAt desc       — "people I follow" list
-followeeId + createdAt desc       — "my followers" list
+followerId + followeeId           - unique compound (prevent duplicate follows)
+followerId + createdAt desc       - "people I follow" list
+followeeId + createdAt desc       - "my followers" list
 ```
 
 **On follow/unfollow:** update `users.followersCount` on followee and `users.followingCount` on follower atomically (same session as the follows insert/delete).
@@ -676,19 +676,19 @@ followeeId + createdAt desc       — "my followers" list
 
 ## 12. `reviews`
 
-> One document per review written by a buyer about a seller. Powers the Reviews tab on public profile — star rating, review text, helpful votes.
+> One document per review written by a buyer about a seller. Powers the Reviews tab on public profile - star rating, review text, helpful votes.
 
 ```ts
 {
   _id: ObjectId,
 
   // ── Parties ───────────────────────────────────────────────────────────────
-  reviewerId: ObjectId,           // ref users — person writing the review
-  sellerId:   ObjectId,           // ref users — person being reviewed
-  listingId:  ObjectId | null,    // ref listings — the transaction context (optional)
+  reviewerId: ObjectId,           // ref users - person writing the review
+  sellerId:   ObjectId,           // ref users - person being reviewed
+  listingId:  ObjectId | null,    // ref listings - the transaction context (optional)
 
   // ── Reviewer Snapshot ─────────────────────────────────────────────────────
-  reviewerSnapshot: {             // frozen at review write time — avoids a user join on render
+  reviewerSnapshot: {             // frozen at review write time - avoids a user join on render
     name:   String,
     avatar: String,               // Cloudflare URL
   },
@@ -696,11 +696,11 @@ followeeId + createdAt desc       — "my followers" list
   // ── Content ───────────────────────────────────────────────────────────────
   rating:  Number,                // 1–5 integer
   title:   String | null,         // optional short summary
-  body:    String,                // review text — max 1000 chars
+  body:    String,                // review text - max 1000 chars
 
   // ── Helpful Votes ─────────────────────────────────────────────────────────
-  helpfulVotes:   Number,         // cached count of upvotes — default 0
-  unhelpfulVotes: Number,         // cached count of downvotes — default 0
+  helpfulVotes:   Number,         // cached count of upvotes - default 0
+  unhelpfulVotes: Number,         // cached count of downvotes - default 0
 
   // ── Moderation ────────────────────────────────────────────────────────────
   status: "published" | "flagged" | "removed",
@@ -713,9 +713,9 @@ followeeId + createdAt desc       — "my followers" list
 
 **Indexes:**
 ```
-sellerId + status + createdAt desc  — seller's reviews list (public profile tab)
-reviewerId + sellerId               — unique compound (one review per buyer per seller)
-listingId                           — reviews for a specific listing context
+sellerId + status + createdAt desc  - seller's reviews list (public profile tab)
+reviewerId + sellerId               - unique compound (one review per buyer per seller)
+listingId                           - reviews for a specific listing context
 ```
 
 **On review create/delete:** update `users.averageRating` and `users.reviewCount` on the seller atomically.
@@ -730,7 +730,7 @@ listingId                           — reviews for a specific listing context
 {
   _id: ObjectId,
 
-  userId:   ObjectId,             // ref users — person casting the vote
+  userId:   ObjectId,             // ref users - person casting the vote
   reviewId: ObjectId,             // ref reviews
   vote:     "up" | "down",        // helpful or unhelpful
 
@@ -740,28 +740,28 @@ listingId                           — reviews for a specific listing context
 
 **Indexes:**
 ```
-userId + reviewId                 — unique compound (one vote per user per review, prevents duplicates)
-reviewId                          — fetch all votes for a review (admin/moderation)
+userId + reviewId                 - unique compound (one vote per user per review, prevents duplicates)
+reviewId                          - fetch all votes for a review (admin/moderation)
 ```
 
-**On vote cast:** upsert on `(userId + reviewId)` — if same user changes vote from up to down, update the `vote` field and recalculate the cached counts on `reviews.helpfulVotes` + `reviews.unhelpfulVotes` atomically.
+**On vote cast:** upsert on `(userId + reviewId)` - if same user changes vote from up to down, update the `vote` field and recalculate the cached counts on `reviews.helpfulVotes` + `reviews.unhelpfulVotes` atomically.
 
 ---
 
 ## 14. `counters`
 
-> One document per auto-increment sequence. Used for generating `advId` values — monotonically increasing, collision-free, human-readable.
+> One document per auto-increment sequence. Used for generating `advId` values - monotonically increasing, collision-free, human-readable.
 
 ```ts
 {
   _id:  String,   // sequence name e.g. "advId"
-  seq:  Number,   // current value — atomically incremented on each use
+  seq:  Number,   // current value - atomically incremented on each use
 }
 ```
 
 **Indexes:**
 ```
-_id   — default MongoDB _id index (already unique)
+_id   - default MongoDB _id index (already unique)
 ```
 
 **Seed on first deploy:**

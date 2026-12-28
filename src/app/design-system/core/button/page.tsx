@@ -10,7 +10,7 @@ export default function ButtonPage() {
 
     {/* ───── Primary Button ───── */}
     <LaSection title="Primary Button">
-        {/* Primary — card per color, states stack inside */}
+        {/* Primary - card per color, states stack inside */}
         <LaText
         type="small"
         as="p"
@@ -81,7 +81,7 @@ export default function ButtonPage() {
 
         <LaSeparator className="bg-slate-100" />
 
-        {/* Variants — card per variant */}
+        {/* Variants - card per variant */}
         <LaText
         type="small"
         as="p"

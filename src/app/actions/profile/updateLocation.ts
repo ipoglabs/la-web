@@ -97,7 +97,7 @@ export async function updateLocation({
   await user.save();
 
   // ADO-style field-level history: log every changed field with its old→new
-  // value — mirrors updateProfile.ts's FIELD_ACTIONS pattern. Postal Code
+  // value - mirrors updateProfile.ts's FIELD_ACTIONS pattern. Postal Code
   // has no action mapped: the editor never actually sends one (always
   // defaults to ""), so there's nothing real to log yet.
   const FIELD_ACTIONS: Record<string, ActivityAction> = {

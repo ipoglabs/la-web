@@ -1,5 +1,5 @@
 /**
- * LaAmount — currency-aware amount input
+ * LaAmount - currency-aware amount input
  * Solid amount field with optional currency pill, numeric sanitisation,
  * formatted display on blur, raw numeric editing on focus, and quick-pick values.
  */

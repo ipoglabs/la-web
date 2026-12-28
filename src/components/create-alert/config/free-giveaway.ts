@@ -33,7 +33,7 @@ const collection: FilterConfig = {
 export const freeGiveaway: MainCategory = {
   id: "free_giveaway",
   label: "Free & Giveaway",
-  description: "Free items — furniture, clothing, electronics, food, and more.",
+  description: "Free items - furniture, clothing, electronics, food, and more.",
   icon: "gift",
   iconBg: "bg-green-100",
   iconColor: "text-green-600",

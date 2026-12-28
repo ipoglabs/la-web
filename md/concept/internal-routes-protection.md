@@ -1,26 +1,26 @@
 # Internal Routes Protection
 
-`/design-system` and `/snippets` are internal reference areas — component demos, design tokens, and code snippets used by the dev team. They must never appear in search results or be accessible to the public.
+`/design-system` and `/snippets` are internal reference areas - component demos, design tokens, and code snippets used by the dev team. They must never appear in search results or be accessible to the public.
 
 Three independent protection layers are in place.
 
 ---
 
-## Layer 1 — HTTP Basic Auth (middleware)
+## Layer 1 - HTTP Basic Auth (middleware)
 
-**File:** `proxy.ts` (renamed from `middleware.ts` 2026-07-13 — Next.js 16 deprecated the `middleware` file convention)
+**File:** `proxy.ts` (renamed from `middleware.ts` 2026-07-13 - Next.js 16 deprecated the `middleware` file convention)
 
-Every request to `/design-system/**` or `/snippets/**` is intercepted by Next.js Edge Middleware before it reaches any page. If the `Authorization` header is missing or incorrect the server returns `401 Unauthorized` with a `WWW-Authenticate` challenge — the browser shows its native credential dialog.
+Every request to `/design-system/**` or `/snippets/**` is intercepted by Next.js Edge Middleware before it reaches any page. If the `Authorization` header is missing or incorrect the server returns `401 Unauthorized` with a `WWW-Authenticate` challenge - the browser shows its native credential dialog.
 
 ### Credentials
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `BASIC_AUTH_USER` | none — must be set | Username |
-| `BASIC_AUTH_PASS` | none — must be set | Password |
+| `BASIC_AUTH_USER` | none - must be set | Username |
+| `BASIC_AUTH_PASS` | none - must be set | Password |
 
 > **Fixed 2026-07-13:** there is no hardcoded fallback. If either variable is
-> unset, every request is rejected — fail closed, rather than silently
+> unset, every request is rejected - fail closed, rather than silently
 > accepting a well-known default that would also work in production if the
 > real env vars were ever missing on the hosting platform.
 
@@ -56,7 +56,7 @@ Browser → GET /design-system/button
 
 ---
 
-## Layer 2 — robots.txt (crawl block)
+## Layer 2 - robots.txt (crawl block)
 
 **File:** `app/robots.ts`
 
@@ -72,7 +72,7 @@ Covers: Google, Bing, DuckDuckBot, GPTBot (OpenAI), CCBot (Common Crawl), Appleb
 
 ---
 
-## Layer 3 — X-Robots-Tag HTTP header
+## Layer 3 - X-Robots-Tag HTTP header
 
 **File:** `next.config.ts`
 
@@ -89,7 +89,7 @@ X-Robots-Tag: noindex, nofollow, noarchive, noimageindex
 | `noarchive` | Don't show a cached version |
 | `noimageindex` | Don't index images on this page |
 
-This layer catches crawlers that skip `robots.txt` — including some AI training pipelines and headless scrapers — because the header is enforced at the HTTP level before any HTML is parsed.
+This layer catches crawlers that skip `robots.txt` - including some AI training pipelines and headless scrapers - because the header is enforced at the HTTP level before any HTML is parsed.
 
 ---
 
@@ -97,17 +97,17 @@ This layer catches crawlers that skip `robots.txt` — including some AI trainin
 
 | Layer | Stops | Doesn't stop |
 |---|---|---|
-| Basic Auth | All unauthenticated HTTP requests (bots + humans) | Nothing — blocks everything without credentials |
+| Basic Auth | All unauthenticated HTTP requests (bots + humans) | Nothing - blocks everything without credentials |
 | robots.txt | All well-behaved crawlers | Bad-actor scrapers that ignore robots.txt |
 | X-Robots-Tag | Headless scrapers, AI crawlers, cached proxies | Determined bad actors |
 
-With Basic Auth in place, Layers 2 and 3 are defence-in-depth — even if auth is ever misconfigured, the crawlers will still be told to stay away.
+With Basic Auth in place, Layers 2 and 3 are defence-in-depth - even if auth is ever misconfigured, the crawlers will still be told to stay away.
 
 ---
 
 ## Local development
 
-`.env.local` ships with `BASIC_AUTH_USER=dev` / `BASIC_AUTH_PASS=dev123` so the team can access internal routes without extra setup — this file is gitignored and never committed, so these values never reach production. To use custom credentials locally:
+`.env.local` ships with `BASIC_AUTH_USER=dev` / `BASIC_AUTH_PASS=dev123` so the team can access internal routes without extra setup - this file is gitignored and never committed, so these values never reach production. To use custom credentials locally:
 
 ```bash
 # .env.local

@@ -3,7 +3,7 @@
  *
  * Mongoose schema + model for the `ad_reports` MongoDB collection.
  *
- * Import this wherever you need DB access (API routes only — never in client components):
+ * Import this wherever you need DB access (API routes only - never in client components):
  *   import AdReport from "@/components/report-ad/model";
  *
  * Always call dbConnect() before any query:
@@ -18,7 +18,7 @@ import { REPORT_ISSUE_OPTIONS, deriveReportPriority, type ReportIssue } from "./
 
 export interface IAdReport extends Document {
   // Ticket
-  ticketId:      string;              // "RPT-2026-XXXXXX" — generated server-side
+  ticketId:      string;              // "RPT-2026-XXXXXX" - generated server-side
 
   // Ad snapshot (captured at report time so the record is self-contained)
   adId:          string;
@@ -30,8 +30,8 @@ export interface IAdReport extends Document {
 
   // Reporter
   reporterId:    string | null;       // null for guest/anonymous
-  reporterEmail: string | null;       // set only when hideIdentity is false (consented) — see app/api/reports/route.ts
-  hideIdentity:  boolean;             // true = never expose reporter to seller; also gates reporterEmail (GDPR consent) — see ReportAdJourney's Screen 1 identity toggle
+  reporterEmail: string | null;       // set only when hideIdentity is false (consented) - see app/api/reports/route.ts
+  hideIdentity:  boolean;             // true = never expose reporter to seller; also gates reporterEmail (GDPR consent) - see ReportAdJourney's Screen 1 identity toggle
 
   // Report content
   issues:        ReportIssue[];

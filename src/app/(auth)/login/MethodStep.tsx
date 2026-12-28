@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * MethodStep — Login Step 1 · Passwordless sign-in entry
+ * MethodStep - Login Step 1 · Passwordless sign-in entry
  *
  * Ported from la-design-july16 (`md/feature-spec-doc/login-journey.md`),
  * adapted here to la-staging's REAL backend:
@@ -12,15 +12,15 @@
  *     redirects to `/register/google-complete` for new users). So this
  *     just calls NextAuth's `signIn("google")` directly instead of july16's
  *     mock `POST /api/auth/callback/google` + client-side `resolveIdentity()`
- *     — no need to reinvent what already works.
+ *     - no need to reinvent what already works.
  *   - Apple → same real pattern as Google now: `signIn("apple")` +
  *     `/api/auth/apple-callback` (matched/no-match against `User`, new
- *     users go to `/register/apple-complete`) — see authOptions.ts and
+ *     users go to `/register/apple-complete`) - see authOptions.ts and
  *     lib/appleClientSecret.ts. Gated behind
  *     `NEXT_PUBLIC_APPLE_SIGNIN_ENABLED` because none of the 4 Apple
  *     Developer credentials (`APPLE_ID`/`APPLE_TEAM_ID`/`APPLE_KEY_ID`/
  *     `APPLE_PRIVATE_KEY`) are configured in this environment yet, and
- *     Apple doesn't allow localhost redirect URIs at all — flip the flag
+ *     Apple doesn't allow localhost redirect URIs at all - flip the flag
  *     once those exist AND this is deployed to a real HTTPS domain
  *     registered with Apple.
  *   - Email / Phone → real send routes (`/api/auth/magic-link`,
@@ -60,14 +60,14 @@ function IconApple({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-// Maps `?error=` codes to messages that fit this app's tone — shown via the
+// Maps `?error=` codes to messages that fit this app's tone - shown via the
 // same sonner toast pattern as every other auth failure on this screen.
 // Most of these are NextAuth's own OAuth codes
 // (node_modules/next-auth/core/pages/signin.js), shown here instead of
 // NextAuth's unstyled built-in error page (see `pages` in lib/authOptions.ts).
 // `suspended` is this app's own code, set by google-callback.ts/
 // apple-callback.ts on OAuth AND by resolveIdentity.ts for the OTP/
-// magic-link path (see resolve-identity/route.ts) — same message either way.
+// magic-link path (see resolve-identity/route.ts) - same message either way.
 const OAUTH_ERROR_MESSAGES: Record<string, string> = {
   OAuthAccountNotLinked:
     "That account is linked to a different sign-in method. Try email or phone instead.",
@@ -125,11 +125,11 @@ export function MethodStep() {
   async function handleApple() {
     // Flip NEXT_PUBLIC_APPLE_SIGNIN_ENABLED=true once APPLE_ID/APPLE_TEAM_ID/
     // APPLE_KEY_ID/APPLE_PRIVATE_KEY are set server-side (see
-    // lib/appleClientSecret.ts) — none of the 5 are configured yet, and
+    // lib/appleClientSecret.ts) - none of the 5 are configured yet, and
     // Apple doesn't allow localhost redirect URIs at all, so this can't be
     // exercised until deployed to a real registered HTTPS domain either way.
     if (process.env.NEXT_PUBLIC_APPLE_SIGNIN_ENABLED !== "true") {
-      toast.error("Apple sign-in isn't set up yet — use Google, email, or phone for now.");
+      toast.error("Apple sign-in isn't set up yet - use Google, email, or phone for now.");
       return;
     }
     setAppleLoading(true);
@@ -162,7 +162,7 @@ export function MethodStep() {
         setMethod("magic_link", trimmedEmail);
       } else {
         // PhoneNumberInput's onChange only ever gives back the local digits
-        // (no dial code) — prepend it here so every downstream consumer
+        // (no dial code) - prepend it here so every downstream consumer
         // (Twilio Verify, normalizeTarget, the stored identifier itself)
         // gets a real E.164-ish number, not a bare local number that
         // happens to work only because send/verify/resolve all reuse the
@@ -270,7 +270,7 @@ export function MethodStep() {
                 {email.length === 0 ? "Enter your email." : "Enter a valid email."}
               </p>
             )}
-            <p className="text-sm text-slate-500">We&apos;ll send a 6-digit code — no password needed.</p>
+            <p className="text-sm text-slate-500">We&apos;ll send a 6-digit code - no password needed.</p>
           </div>
         ) : (
           <div className="space-y-1.5">
@@ -291,7 +291,7 @@ export function MethodStep() {
                 Enter a valid phone number.
               </p>
             )}
-            <p className="text-sm text-slate-500">We&apos;ll text you a 6-digit code — no password needed.</p>
+            <p className="text-sm text-slate-500">We&apos;ll text you a 6-digit code - no password needed.</p>
           </div>
         )}
 

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ResidenceEditor — country/state/city editor backed by LocationPicker.
+ * ResidenceEditor - country/state/city editor backed by LocationPicker.
  * Split out of page.tsx (Golden Rule file-size split, 2026-07-14).
  */
 
@@ -18,7 +18,7 @@ import type { ResidenceValues, SavedLocation } from "./types";
 /**
  * Prefers a picked value's own structured city/state/country (set either by
  * a GPS reverse-geocode, or by the placeId-driven upgrade in `handlePick`
- * below) over comma-splitting `sublabel` — that naive split treats
+ * below) over comma-splitting `sublabel` - that naive split treats
  * everything before the last comma as "state", which mis-parses POI
  * results (e.g. an airport, where the sublabel is the *locality* the
  * airport sits in, not a state) into a garbled state field with the
@@ -76,7 +76,7 @@ export function ResidenceEditor({
   }, [open]);
 
   // Shows the raw pick immediately (no jank), then upgrades it in place
-  // once the real city/state/country resolves — typically well before the
+  // once the real city/state/country resolves - typically well before the
   // user reviews the preview and clicks Save. Falls back to the existing
   // sublabel-parsing if the lookup fails, same as before this existed.
   const handlePick = (v: LocationValue | null) => {
@@ -103,7 +103,7 @@ export function ResidenceEditor({
     setSaving(true);
     try {
       // handlePick's placeId upgrade runs in the background and usually
-      // beats a user clicking Save — but "usually" isn't good enough for
+      // beats a user clicking Save - but "usually" isn't good enough for
       // what gets persisted, so resolve here too if it hasn't landed yet.
       // Awaited under the same "Saving…" state, so this is never a silent
       // race that can save the still-unresolved raw pick.
@@ -113,7 +113,7 @@ export function ResidenceEditor({
         if (details) toSave = { ...toSave, ...details };
       }
       // Real persistence happens in the parent's onSave (updateLocation server
-      // action → PATCHes the User doc in Mongo) — we just need to wait for it
+      // action → PATCHes the User doc in Mongo) - we just need to wait for it
       // and only close the editor once it's actually confirmed.
       await onSave(pickerValueToResidence(toSave));
       onOpenChange(false);
@@ -138,7 +138,7 @@ export function ResidenceEditor({
       saveDisabled={!isSet || saving}
     >
       <div className="space-y-5 px-6 py-5">
-        {/* ── State A: location already set — show it, offer to change ── */}
+        {/* ── State A: location already set - show it, offer to change ── */}
         {isSet && current ? (
           <div className="space-y-4">
             <div className="space-y-2.5 border-l-4 border-slate-200 pl-4">
@@ -171,7 +171,7 @@ export function ResidenceEditor({
             </div>
           </div>
         ) : (
-          /* ── State B: no location — picker is the main action ── */
+          /* ── State B: no location - picker is the main action ── */
           <div className="space-y-3">
             <p className="text-sm text-slate-600">
               Start by picking your city, region, and country.

@@ -7,10 +7,10 @@ import { TooManyRequestsError } from "@/lib/otpThrottle";
  *
  * Real, Mongo-backed OTP record via `otpService`'s existing phone channel.
  * NOTE: SMS delivery itself isn't wired to a provider yet (no Twilio/MSG91
- * etc.) — this is a pre-existing gap in `otpService.ts`, not something
+ * etc.) - this is a pre-existing gap in `otpService.ts`, not something
  * this port introduced. In dev, the generated code is returned so the flow
  * is testable end to end; in production this currently throws until a
- * real SMS provider is added — see `otpService.ts` header.
+ * real SMS provider is added - see `otpService.ts` header.
  */
 export async function POST(req: Request) {
   try {

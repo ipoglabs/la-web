@@ -71,7 +71,7 @@ export default function UploadPhotoPage() {
     };
   }, [images]);
 
-  // Photos are optional — Next only waits for photos still being processed.
+  // Photos are optional - Next only waits for photos still being processed.
   const isNextDisabled = processing;
 
   function filterAndWarn(files: File[]): File[] {
@@ -90,7 +90,7 @@ export default function UploadPhotoPage() {
       setTypeError(
         rejected.length === 1
           ? `"${rejected[0]}" is not an allowed image format.`
-          : `${rejected.length} files were skipped — only images are allowed.`
+          : `${rejected.length} files were skipped - only images are allowed.`
       );
     } else {
       setTypeError(null);
@@ -158,7 +158,7 @@ export default function UploadPhotoPage() {
       <main className="flex flex-col items-center bg-gray-50 p-8">
         <PageHeader
           title="Upload Photos"
-          description="Optional — but ads with photos stand out and get more replies."
+          description="Optional - but ads with photos stand out and get more replies."
         />
 
         <div className="w-full max-w-xl">

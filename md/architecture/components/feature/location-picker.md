@@ -1,10 +1,10 @@
-# LocationPicker — Component Documentation
+# LocationPicker - Component Documentation
 
 ## Overview
 
-A GPS + search + radius location picker designed for dark-background contexts. The pill button opens a **responsive overlay** — a bottom drawer on mobile, a centred dialog on tablet and above. The panel shows Recent and Saved tabs by default; typing switches to a live search list. A `countryScope` prop restricts all results to specific countries.
+A GPS + search + radius location picker designed for dark-background contexts. The pill button opens a **responsive overlay** - a bottom drawer on mobile, a centred dialog on tablet and above. The panel shows Recent and Saved tabs by default; typing switches to a live search list. A `countryScope` prop restricts all results to specific countries.
 
-**Philosophy:** One pill, one value, always structured. The user taps, searches or locates — your code gets a clean `LocationValue` object every time.
+**Philosophy:** One pill, one value, always structured. The user taps, searches or locates - your code gets a clean `LocationValue` object every time.
 
 ---
 
@@ -28,14 +28,14 @@ import { LocationPicker, LocationValue } from "@/components/location-picker";
 
 const [location, setLocation] = React.useState<LocationValue | null>(null);
 
-// Minimal — UK scope, no radius
+// Minimal - UK scope, no radius
 <LocationPicker
   countryScope={["UK"]}
   showRadius={false}
   onChange={setLocation}
 />
 
-// Full — GPS + search + radius, pre-filled
+// Full - GPS + search + radius, pre-filled
 <LocationPicker
   countryScope={["UK"]}
   defaultValue={{ label: "London", sublabel: "Greater London, UK", radius: 2, unit: "km" }}
@@ -73,24 +73,24 @@ type LocationValue = {
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `value` | `LocationValue \| null` | — | Controlled value |
+| `value` | `LocationValue \| null` | - | Controlled value |
 | `defaultValue` | `LocationValue \| null` | `null` | Uncontrolled initial value |
-| `onChange` | `(v: LocationValue \| null) => void` | — | Emits on every pick |
-| `countryScope` | `string[]` | — | Filter results to country codes e.g. `["UK", "SG", "IN"]` |
+| `onChange` | `(v: LocationValue \| null) => void` | - | Emits on every pick |
+| `countryScope` | `string[]` | - | Filter results to country codes e.g. `["UK", "SG", "IN"]` |
 | `showRadius` | `boolean` | `true` | Show radius pill strip at bottom of panel |
 | `radiusUnit` | `"km" \| "mi"` | `"km"` | Unit displayed on radius pills and in output |
 | `searchProvider` | `"none" \| "google"` | `"none"` | `"none"` = static list; `"google"` = Google Places mock (proxy-ready) |
 | `placeholder` | `string` | `"Search location…"` | Search input placeholder |
 | `disabled` | `boolean` | `false` | Disables GPS button and pill |
-| `className` | `string` | — | Outer wrapper styles — applies to pill mode only |
-| `trigger` | `"pill" \| "link"` | `"pill"` | Trigger variant — `"pill"` (glass split-pill) or `"link"` (plain `<a>` tag) |
-| `triggerClassName` | `string` | — | Extra classes on the `<a>` when `trigger="link"`. No default styles — full developer control |
+| `className` | `string` | - | Outer wrapper styles - applies to pill mode only |
+| `trigger` | `"pill" \| "link"` | `"pill"` | Trigger variant - `"pill"` (glass split-pill) or `"link"` (plain `<a>` tag) |
+| `triggerClassName` | `string` | - | Extra classes on the `<a>` when `trigger="link"`. No default styles - full developer control |
 
 ---
 
 ## countryScope
 
-Restricts **all** results — Recent tab, Saved tab, static search, and Google mock — to the listed countries. Pass an array of country codes. Supported codes out of the box:
+Restricts **all** results - Recent tab, Saved tab, static search, and Google mock - to the listed countries. Pass an array of country codes. Supported codes out of the box:
 
 | Code | Matches sublabels containing |
 |---|---|
@@ -118,8 +118,8 @@ Unknown codes fall back to a case-insensitive substring match on the code itself
 
 | Viewport | Overlay |
 |---|---|
-| `< 768px` (mobile) | Vaul bottom `Drawer` — swipeable, drag handle, auto-close |
-| `≥ 768px` (tablet+) | Radix centred `Dialog` — max width `sm`, max height `min(80vh, 600px)` |
+| `< 768px` (mobile) | Vaul bottom `Drawer` - swipeable, drag handle, auto-close |
+| `≥ 768px` (tablet+) | Radix centred `Dialog` - max width `sm`, max height `min(80vh, 600px)` |
 
 SSR-safe: `mounted` guard prevents hydration mismatch from `useMediaQuery`.
 
@@ -129,8 +129,8 @@ SSR-safe: `mounted` guard prevents hydration mismatch from `useMediaQuery`.
 
 ```
 ┌──────────────────────────────────┐
-│  ▬  Set Location           [✕]  │  ← Gradient header — Drawer (mobile)
-│  Set Location              [✕]  │  ← Gradient header — Dialog (tablet)
+│  ▬  Set Location           [✕]  │  ← Gradient header - Drawer (mobile)
+│  Set Location              [✕]  │  ← Gradient header - Dialog (tablet)
 ├──────────────────────────────────┤
 │  ⊕  │  🔍  Search location…  [✕] │  ← GPS button + search input row
 ├──────────────────────────────────┤
@@ -161,17 +161,17 @@ The trigger area is a single joined pill with two independent tap targets:
   GPS     Opens panel
 ```
 
-- **Left half (GPS)** — fires `navigator.geolocation` immediately, no panel opens. Width `w-9`, independent hover.
-- **Centre divider** — `w-px bg-white/20`, barely visible.
-- **Right half (Location)** — opens the Drawer/Dialog panel. Label truncates at `max-w-40`. Radius shown as `·±2 km` when set.
-- **Disabled state** — applied at container level; both halves dim together (`opacity-50`).
+- **Left half (GPS)** - fires `navigator.geolocation` immediately, no panel opens. Width `w-9`, independent hover.
+- **Centre divider** - `w-px bg-white/20`, barely visible.
+- **Right half (Location)** - opens the Drawer/Dialog panel. Label truncates at `max-w-40`. Radius shown as `·±2 km` when set.
+- **Disabled state** - applied at container level; both halves dim together (`opacity-50`).
 - GPS error/denied states turn the crosshair `text-red-400` with a red hover tint.
 
 ---
 
 ## Link Trigger
 
-Set `trigger="link"` to render the picker as a plain `<a>` tag instead of the glass pill. One single tap target — opens the same Drawer/Dialog panel. No GPS button.
+Set `trigger="link"` to render the picker as a plain `<a>` tag instead of the glass pill. One single tap target - opens the same Drawer/Dialog panel. No GPS button.
 
 ```
 Set location                      ← no location set (or single-country hint)
@@ -179,7 +179,7 @@ London, Greater London · ±2 km   ← when a value is selected
 ```
 
 **Key points:**
-- No default styles — pass `triggerClassName` to style it for your context
+- No default styles - pass `triggerClassName` to style it for your context
 - All values (label + area + radius) combined into one text string
 - Falls back to `"Set location"` or single-country name hint when nothing is picked
 - `disabled` prop applies `pointer-events-none opacity-50`
@@ -196,7 +196,7 @@ London, Greater London · ±2 km   ← when a value is selected
 ### Usage
 
 ```tsx
-// Form row — label + link on the same line
+// Form row - label + link on the same line
 <div className="flex items-center justify-between">
   <span className="text-sm text-slate-500">Location</span>
   <LocationPicker
@@ -271,7 +271,7 @@ In POC mode, uses `mockGoogleSearch()` with a 300 ms simulated latency. Recognis
 
 ## Styling Context
 
-The **split pill** is designed for **dark backgrounds** (`bg-slate-800` or similar). The panel is always white. The **link trigger** has zero default styles — use `triggerClassName` for any context.
+The **split pill** is designed for **dark backgrounds** (`bg-slate-800` or similar). The panel is always white. The **link trigger** has zero default styles - use `triggerClassName` for any context.
 
 | Element | Key classes |
 |---|---|
@@ -279,15 +279,15 @@ The **split pill** is designed for **dark backgrounds** (`bg-slate-800` or simil
 | GPS half | `w-9 text-white/70 hover:bg-white/20` |
 | Divider | `w-px h-4 bg-white/20` |
 | Location half | `text-white hover:bg-white/10 px-3` |
-| Link trigger `<a>` | No default styles — fully controlled by `triggerClassName` |
-| Panel (Drawer) | `bg-white` — `rounded-t-2xl`, gradient header `from-slate-100 to-white`, `min-h-[80vh] max-h-[90dvh]` |
-| Panel (Dialog) | `bg-white` — `rounded-2xl`, gradient header `from-slate-100 to-white`, `max-h-[min(80vh,600px)]` |
+| Link trigger `<a>` | No default styles - fully controlled by `triggerClassName` |
+| Panel (Drawer) | `bg-white` - `rounded-t-2xl`, gradient header `from-slate-100 to-white`, `min-h-[80vh] max-h-[90dvh]` |
+| Panel (Dialog) | `bg-white` - `rounded-2xl`, gradient header `from-slate-100 to-white`, `max-h-[min(80vh,600px)]` |
 
-> **`className` prop** applies to the split pill's outer wrapper div. It has no effect when `trigger="link"` — use `triggerClassName` instead.
+> **`className` prop** applies to the split pill's outer wrapper div. It has no effect when `trigger="link"` - use `triggerClassName` instead.
 
 ---
 
-## Design Pattern — Country First
+## Design Pattern - Country First
 
 Since `LocationPicker` is country-scoped, always resolve the country **before** mounting the picker. Without a `countryScope`, suggestions, recent, saved, and radius labels are all unscoped.
 
@@ -322,7 +322,7 @@ const scope = countryCode === "GB" ? "UK" : countryCode;
 ## Pill Label Logic
 
 - **No location set, single countryScope:** Shows the country name as a hint (e.g. `"United Kingdom"`, `"Singapore"`). Powered by `SCOPE_LABELS` map at module level.
-- **Location set:** Shows `buildPillText(label, sublabel)` — strips the trailing country segment from sublabel so the pill reads `"Birmingham, West Midlands"` not `"Birmingham, West Midlands, UK"`.
+- **Location set:** Shows `buildPillText(label, sublabel)` - strips the trailing country segment from sublabel so the pill reads `"Birmingham, West Midlands"` not `"Birmingham, West Midlands, UK"`.
 - **Hover tooltip (`title`):** Always shows full `label + sublabel` including country.
 
 ---
@@ -348,10 +348,10 @@ app/snippets/location-picker/
 
 | # | Description | Key prop |
 |---|---|---|
-| 1 | Country-gated — `OverlayCountrySelect` gate; picker activates after country pick | `countryScope` set after selection |
-| 2 | UK scope, empty start — pill shows "United Kingdom" until location picked | `countryScope={["UK"]}` |
-| 3 | Singapore scope, prefilled — edit flow demo | `defaultValue` Orchard Road |
+| 1 | Country-gated - `OverlayCountrySelect` gate; picker activates after country pick | `countryScope` set after selection |
+| 2 | UK scope, empty start - pill shows "United Kingdom" until location picked | `countryScope={["UK"]}` |
+| 3 | Singapore scope, prefilled - edit flow demo | `defaultValue` Orchard Road |
 | 4 | UK scope, radius in miles | `radiusUnit="mi"` |
 | 5 | Google Places mock (SG) | `searchProvider="google"` |
 | 6 | Disabled with pre-filled value | `disabled` |
-| 7 | Link trigger — form row, plain link, dark bg | `trigger="link"`, `triggerClassName` |
+| 7 | Link trigger - form row, plain link, dark bg | `trigger="link"`, `triggerClassName` |

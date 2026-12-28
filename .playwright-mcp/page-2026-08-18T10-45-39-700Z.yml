@@ -38,13 +38,13 @@
             - generic [ref=f12e319]:
               - link [ref=f12e320] [cursor=pointer]:
                 - /url: /listings/test-rejected-tabcheck
-                - img "TEST — Rejected listing (My Ads tab check)" [ref=f12e321]
+                - img "TEST - Rejected listing (My Ads tab check)" [ref=f12e321]
               - generic [ref=f12e324]:
                 - generic [ref=f12e325]: Rejected
                 - generic [ref=f12e327]:
                   - paragraph [ref=f12e328]: Test rejection reason for tab verification.
                   - button "View Listing Policy →" [ref=f12e329]
-                - link "TEST — Rejected listing (My Ads tab check)" [ref=f12e330] [cursor=pointer]:
+                - link "TEST - Rejected listing (My Ads tab check)" [ref=f12e330] [cursor=pointer]:
                   - /url: /listings/test-rejected-tabcheck
                 - generic [ref=f12e331]:
                   - paragraph [ref=f12e332]: ₹850,000
@@ -60,7 +60,7 @@
             - separator [ref=f12e347]
             - generic [ref=f12e348]:
               - generic [ref=f12e350]:
-                - generic [ref=f12e351]: Actions unavailable — this ad was rejected
+                - generic [ref=f12e351]: Actions unavailable - this ad was rejected
                 - button "Share" [ref=f12e352] [cursor=pointer]
               - button "More actions" [ref=f12e353]
           - separator [ref=f12e97]

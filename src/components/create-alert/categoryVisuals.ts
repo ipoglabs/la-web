@@ -1,4 +1,4 @@
-// Category icon + circle colour for the category picker cards — used by the
+// Category icon + circle colour for the category picker cards - used by the
 // Create Alert journey and the post flow's "Select a Category" page, so both
 // grids look the same. Keyed by category id (config/categories).
 
@@ -14,7 +14,7 @@ import {
 // TODO [INTEGRATION]: CATEGORY_ICON_MAP and CATEGORY_BG duplicate data that
 // already exists in ALERT_CONFIG (icon, iconBg, iconColor fields on MainCategory).
 // Once integrated, drive both the icon component and the background colour directly
-// from ALERT_CONFIG — remove these two maps and the static CATEGORIES import.
+// from ALERT_CONFIG - remove these two maps and the static CATEGORIES import.
 
 export const CATEGORY_ICON_MAP: Record<string, React.ElementType> = {
   property:                Building2,
@@ -40,7 +40,7 @@ export const CATEGORY_ICON_MAP: Record<string, React.ElementType> = {
   free_giveaway:           Gift,
 };
 
-// Toned-down mid-soft colors — readable with white text, not overpowering
+// Toned-down mid-soft colors - readable with white text, not overpowering
 // NOTE: Only approved palette families used (see components/la/COLOR_PALETTE.md)
 export const CATEGORY_BG: Record<string, string> = {
   property:                 "bg-blue-400",

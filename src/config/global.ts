@@ -1,5 +1,5 @@
 /**
- * config/global.ts — App-wide defaults that apply to ALL countries.
+ * config/global.ts - App-wide defaults that apply to ALL countries.
  *
  * These values drive:
  *   - Cookie durations (middleware + country-cookie.ts)
@@ -18,7 +18,7 @@ export const GLOBAL_CONFIG = {
   // ── Dates ───────────────────────────────────────────────────────────────────
 
   /**
-   * Default date format — used across all countries unless a country
+   * Default date format - used across all countries unless a country
    * declares its own dateFormat in its config file.
    */
   dateFormat: "DD/MM/YYYY",
@@ -36,7 +36,7 @@ export const GLOBAL_CONFIG = {
 
   /**
    * How long the countryBlocked cookie persists (hours).
-   * Kept deliberately short — allows VPN users and travellers to
+   * Kept deliberately short - allows VPN users and travellers to
    * retry by selecting an allowed country manually.
    */
   blockedCookieMaxAgeHours: 1,
@@ -44,16 +44,16 @@ export const GLOBAL_CONFIG = {
   // ── Feature flag defaults ───────────────────────────────────────────────────
 
   /**
-   * Global default feature flags — apply to ALL countries.
+   * Global default feature flags - apply to ALL countries.
    * Override individual flags per country via the `features` field
    * in each country config file (config/countries/*.ts).
    *
    * Use getFeatures(code) from config/index.ts to get the effective flags
-   * for a country — it merges these defaults with per-country overrides.
+   * for a country - it merges these defaults with per-country overrides.
    */
   features: {
     donationFooter: true,
-    donatePaypalEnabled: false, // PayPal button is a dummy stub (no real integration) — hidden until wired up
+    donatePaypalEnabled: false, // PayPal button is a dummy stub (no real integration) - hidden until wired up
     donateScanPayEnabled: true,
     donateRazorpayEnabled: true,
 
@@ -87,7 +87,7 @@ export const GLOBAL_CONFIG = {
    * Feature flags gated by deployment stage (not country).
    * Read via isStageFeatureEnabled(flag) from config/index.ts.
    *
-   * twoFactorAuth: in-development security feature — only visible in dev so
+   * twoFactorAuth: in-development security feature - only visible in dev so
    * it can be reviewed/demoed without exposing an unfinished flow in
    * qa/staging/prod.
    */

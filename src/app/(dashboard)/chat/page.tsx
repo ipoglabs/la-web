@@ -4,7 +4,7 @@ import { getVerificationStatus } from "@/lib/verification";
 import ChatPageClient from "./ChatPageClient";
 
 /**
- * `/chat` is gated the same way as `/post` (see post/page.tsx) — a signed-in
+ * `/chat` is gated the same way as `/post` (see post/page.tsx) - a signed-in
  * account with neither a verified email nor a verified phone can't open
  * the inbox at all (one of them is enough). The API routes (`/api/conversations`,
  * `/api/conversations/[id]/messages`) enforce the same rule server-side as

@@ -11,9 +11,9 @@ const AddressSchema = new mongoose.Schema(
   { _id: false }
 );
 
-// Saved Locations (account-settings) — scopes which local listings a user
+// Saved Locations (account-settings) - scopes which local listings a user
 // sees. Kept `_id: true` (the default) so each entry has its own stable id
-// for add/remove — see app/actions/profile/{add,remove}SavedLocation.ts.
+// for add/remove - see app/actions/profile/{add,remove}SavedLocation.ts.
 const SavedLocationSchema = new mongoose.Schema({
   flagCode: { type: String, required: true, trim: true },
   city: { type: String, required: true, trim: true },
@@ -22,7 +22,7 @@ const SavedLocationSchema = new mongoose.Schema({
   primary: { type: Boolean, default: false },
 });
 
-// Recent search history — kept per-user like SavedLocationSchema above so a
+// Recent search history - kept per-user like SavedLocationSchema above so a
 // signed-in visitor's searches (landing page bar, listings search) follow
 // them across devices. Guests get equivalent behavior from localStorage
 // (see lib/stores/recentSearchesStore.ts) since there's no account to
@@ -49,13 +49,13 @@ const AuditSchema = new mongoose.Schema(
 
 const UserSchema = new mongoose.Schema(
   {
-    // Internal-only stable identifier — never selected by default (`select:
+    // Internal-only stable identifier - never selected by default (`select:
     // false`), so every existing query/lean read across the app (none of
     // which ask for it) keeps excluding it automatically; only a query that
     // explicitly opts in with `.select("+uuid")` will ever see it. Not the
     // same as `userId` below (the sequential, user-facing @handle) or Mongo's
     // own `_id` (already returned to clients in several places, e.g.
-    // getCurrentUser/getPublicProfile `id`) — this exists specifically so an
+    // getCurrentUser/getPublicProfile `id`) - this exists specifically so an
     // opaque, non-enumerable, non-public identifier is available for
     // internal/cross-system use without ever reaching the client.
     uuid: { type: String, required: true, unique: true, default: randomUUID, select: false },
@@ -85,12 +85,12 @@ const UserSchema = new mongoose.Schema(
 
     isEmailVerified: { type: Boolean, default: false },
 
-    // Apple's own identifier for this sign-in — either the `email` claim
+    // Apple's own identifier for this sign-in - either the `email` claim
     // from their id_token (a real address, or a "Hide My Email" private
     // relay address) or, when Apple gives us neither (seen in practice on
     // repeat sign-ins), their stable per-app `sub`. Deliberately NEVER
-    // copied into `email` above — it isn't guaranteed to be a real,
-    // reachable inbox — kept only so a returning Apple sign-in can be
+    // copied into `email` above - it isn't guaranteed to be a real,
+    // reachable inbox - kept only so a returning Apple sign-in can be
     // matched back to this account (see apple-callback/route.ts). The
     // user's actual `email` is always separately collected + OTP-verified
     // during onboarding (see register/apple-email/AppleEmailStep.tsx)
@@ -112,22 +112,22 @@ const UserSchema = new mongoose.Schema(
     secondaryNumber1: { type: String, trim: true },
     secondaryNumber2: { type: String, trim: true },
 
-    // optional — passwordless accounts (magic-link/phone-OTP/Google/Apple,
+    // optional - passwordless accounts (magic-link/phone-OTP/Google/Apple,
     // see july16 register/login journey) never set this.
     password: { type: String },
 
     // Self-declared, user-editable "how I participate in the marketplace"
     // identity (individual/business/agency/other, or the first pick from
-    // the multi-select roles[] below) — shown as a public badge, zero
+    // the multi-select roles[] below) - shown as a public badge, zero
     // permission implications. Deliberately NOT named `role` so it can
-    // never be mistaken for (or wired into) an access-level check — real
+    // never be mistaken for (or wired into) an access-level check - real
     // admin access is a fixed verified-email allowlist, see lib/admin.ts.
     publicRole: { type: String, required: true },
 
     roleTitle: { type: String, trim: true },
     roleDescription: { type: String, trim: true },
 
-    // Additive — from the Profile multi-select Roles editor (config/roles.ts); sign-up no longer asks.
+    // Additive - from the Profile multi-select Roles editor (config/roles.ts); sign-up no longer asks.
     // `publicRole` above stays the single required string used elsewhere in
     // the app for display (set to the first selected role, or the implicit
     // BASE_ROLE "individual" default); these hold the full multi-select
@@ -136,7 +136,7 @@ const UserSchema = new mongoose.Schema(
     roleSpecialties: { type: mongoose.Schema.Types.Mixed, default: {} },
     customRole: { type: String, trim: true },
 
-    // Private "why are you here" preference (config/roles.ts IntentId) —
+    // Private "why are you here" preference (config/roles.ts IntentId) -
     // never shown as a public badge, unlike roles/customRole above.
     intent: {
       type: String,
@@ -164,7 +164,7 @@ const UserSchema = new mongoose.Schema(
 
     marketingOptIn: { type: Boolean, default: false },
 
-    // moderation — done in the back office (lokalads-bo). Real ad reports
+    // moderation - done in the back office (lokalads-bo). Real ad reports
     // live on the separate AdReport collection (src/components/report-ad/model.ts).
     isSuspended: { type: Boolean, default: false, index: true },
     // Which account-status email the user last got ("suspended" / "reinstated"),
@@ -182,11 +182,11 @@ deletedAt: { type: Date },
 deleteFeedback: { type: String, trim: true },
 
 // Admin-only record of who this account used to be, captured at the moment
-// of deletion — the live email/primaryNumber/fullName above get wiped/
+// of deletion - the live email/primaryNumber/fullName above get wiped/
 // anonymized right after (see softDeleteAccount) so the identifier can be
 // reused for re-registration. This snapshot is never selected by any
 // public/user-facing read path (getCurrentUser, getPublicProfile,
-// conversation populates, etc. all use explicit field allowlists) — only
+// conversation populates, etc. all use explicit field allowlists) - only
 // dev-tools's deleted-users lookup reads it.
 deletedIdentitySnapshot: {
   email: { type: String, trim: true },
@@ -194,7 +194,7 @@ deletedIdentitySnapshot: {
   fullName: { type: String, trim: true },
 },
 
-    // Set on every successful login — every auth path funnels through
+    // Set on every successful login - every auth path funnels through
     // createUserSession() in lib/userSession.ts, which stamps this. Powers
     // the 180-day dormant-user audit (lib/jobs/dormant-nudge.job.ts).
     // Indexed: the audit job filters on `lastLoginAt <= cutoff`.
@@ -202,11 +202,11 @@ deletedIdentitySnapshot: {
 
     // When the "you've been away ~6 months" nudge was last sent by the
     // dormant-nudge job. Its presence means "already nudged for the current
-    // dormancy spell" — createUserSession() $unsets it on the next login, so
+    // dormancy spell" - createUserSession() $unsets it on the next login, so
     // a user who returns and then goes quiet again becomes eligible afresh.
     dormantNudgedAt: { type: Date },
 
-    // Derived, not user-settable — kept in sync by the pre-validate hook
+    // Derived, not user-settable - kept in sync by the pre-validate hook
     // below on every save. True only once email, primaryNumber,
     // dateOfBirth, and locality are all present.
     isFullyRegistered: { type: Boolean, default: false },
@@ -218,7 +218,7 @@ deletedIdentitySnapshot: {
 
 // Since email and primaryNumber are each now optional+sparse (to support
 // passwordless accounts created with only one identifier), enforce that at
-// least one of them is always present — an account with neither would be
+// least one of them is always present - an account with neither would be
 // unreachable/unloginable.
 UserSchema.pre("validate", function (this: any) {
   if (!this.email && !this.primaryNumber) {

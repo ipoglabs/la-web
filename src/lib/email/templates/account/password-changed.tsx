@@ -1,6 +1,6 @@
 // ── Password Changed Confirmation Template ────────────────────────────────────
 // Sent after user successfully changes their password.
-// Security notification — user must know even if they didn't initiate it.
+// Security notification - user must know even if they didn't initiate it.
 // Plain text fallback: passwordChangedText()
 
 import { baseEmail, s, esc, APP_URL, emailText, emailButton } from "../_base";

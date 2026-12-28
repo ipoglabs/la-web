@@ -7,7 +7,7 @@ import { GoogleMap, Marker, useLoadScript } from "@react-google-maps/api";
 const libraries: ("places")[] = ["places"];
 
 /**
- * Review page map — view only. No controls, no zoom, no dragging, nothing
+ * Review page map - view only. No controls, no zoom, no dragging, nothing
  * clickable: it just shows the pin at street level (zoom 17). Changing the
  * location goes through the section's "Change" link.
  */
@@ -33,7 +33,7 @@ export default function ReviewLocationMap({ lat, lng }: { lat: number; lng: numb
       options={{
         // No buttons at all (no +/−, satellite, Street View, full screen)
         disableDefaultUI: true,
-        // No dragging, zooming or clicking — the map only shows the spot
+        // No dragging, zooming or clicking - the map only shows the spot
         gestureHandling: "none",
         clickableIcons: false,
         keyboardShortcuts: false,

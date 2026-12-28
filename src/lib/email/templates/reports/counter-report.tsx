@@ -19,7 +19,7 @@ export function CounterReportEmail(data: CounterReportData): string {
 </div>
 <div style="${s({ backgroundColor: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: 10, padding: "16px 20px", marginBottom: 24 })}">
   <p style="${s({ fontSize: 14, fontWeight: 600, color: "#1e40af", margin: "0 0 4px" })}">What happens next?</p>
-  <p style="${s({ fontSize: 14, color: "#1e40af", margin: 0, lineHeight: 1.5 })}">Our moderation team will assess both the original report and the dispute. You'll receive an update by email once a final decision has been made — typically within 48 hours.</p>
+  <p style="${s({ fontSize: 14, color: "#1e40af", margin: 0, lineHeight: 1.5 })}">Our moderation team will assess both the original report and the dispute. You'll receive an update by email once a final decision has been made - typically within 48 hours.</p>
 </div>
 <p style="${s({ ...emailText.disclaimer, margin: 0 })}">If you have additional evidence to support your report, contact us at <a href="${APP_URL}/support" style="${s(emailText.link)}">our support page</a> and reference ticket <strong>#${esc(data.ticketId)}</strong>.</p>
 `;
@@ -28,7 +28,7 @@ export function CounterReportEmail(data: CounterReportData): string {
 
 export function counterReportText(data: CounterReportData): string {
   return [
-    `Your report has been disputed — Ticket #${data.ticketId}`,
+    `Your report has been disputed - Ticket #${data.ticketId}`,
     "",
     `The seller you reported for "${data.listingTitle}" has disputed your report.`,
     "",

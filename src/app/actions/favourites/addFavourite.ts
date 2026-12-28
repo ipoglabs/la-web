@@ -8,7 +8,7 @@ import type { FavItem } from "@/lib/stores/favouritesStore";
 
 /**
  * Persists a favourite for the signed-in user. Silently no-ops (not an
- * error) for guests — the client-side store already works without an
+ * error) for guests - the client-side store already works without an
  * account, this just adds cross-device persistence on top for real users.
  */
 export async function addFavourite(item: FavItem): Promise<{ ok: boolean }> {

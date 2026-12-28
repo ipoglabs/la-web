@@ -31,7 +31,7 @@
               - generic [ref=f5e122]:
                 - text: Ad Title
                 - generic [ref=f5e123]: "*"
-              - textbox "Ad Title *" [ref=f5e124]: 2019 Toyota Fortuner — Well Maintained SUV
+              - textbox "Ad Title *" [ref=f5e124]: 2019 Toyota Fortuner - Well Maintained SUV
             - generic [ref=f5e125]:
               - generic [ref=f5e126]: Description
               - textbox "Description" [ref=f5e127]: Second test listing for My Ads tab verification.

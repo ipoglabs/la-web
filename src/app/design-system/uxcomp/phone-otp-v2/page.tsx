@@ -1,7 +1,7 @@
 import { PhoneOtpCardV2 } from "@/components/phone-otp-v2/PhoneOtpCardV2";
 
 export const metadata = {
-  title: "Phone OTP v2 — PhoneNumberInput",
+  title: "Phone OTP v2 - PhoneNumberInput",
   description: "Same OTP flow as v1 but with SVG flag picker (PhoneNumberInput) instead of native select.",
 };
 

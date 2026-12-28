@@ -11,7 +11,7 @@ Variant of `PhoneOtpCard` that uses `PhoneNumberInput` (SVG flags + searchable c
 | File | Purpose |
 |---|---|
 | `components/phone-otp-v2/PhoneOtpCardV2.tsx` | Self-contained component |
-| `app/phone-otp-v2/page.tsx` | Route page — wraps the card |
+| `app/phone-otp-v2/page.tsx` | Route page - wraps the card |
 
 ---
 
@@ -45,7 +45,7 @@ const MIN_DIGITS  = 5;         // minimum phone digits required
 const ALLOWED_COUNTRIES = ["SG", "IN", "GB"]; // countries in picker
 ```
 
-To change the country list, edit `ALLOWED_COUNTRIES` — it is passed to `PhoneNumberInput` via `onlyCountries`.
+To change the country list, edit `ALLOWED_COUNTRIES` - it is passed to `PhoneNumberInput` via `onlyCountries`.
 
 Default country on load/reset: **Singapore (SG)**
 
@@ -54,11 +54,11 @@ Default country on load/reset: **Singapore (SG)**
 ## API Integration Points
 
 ```ts
-// 1. handleSend — replace setStage with your send-OTP call
+// 1. handleSend - replace setStage with your send-OTP call
 setStage("verify-otp");
 // → replace with: await api.sendOtp({ dial: country.dial, phone });
 
-// 2. handleOtpComplete — replace setTimeout with your verify-OTP call
+// 2. handleOtpComplete - replace setTimeout with your verify-OTP call
 setTimeout(() => { ... }, 700);
 // → replace with: await api.verifyOtp({ dial, phone, otp });
 ```
@@ -105,4 +105,4 @@ export default function Page() {
 }
 ```
 
-No props required — fully self-contained.
+No props required - fully self-contained.

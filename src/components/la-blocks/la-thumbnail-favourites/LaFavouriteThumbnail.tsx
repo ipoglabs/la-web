@@ -1,16 +1,16 @@
 "use client";
 
 /**
- * LaFavouriteThumbnail — compact horizontal listing card for the Favourites sheet.
+ * LaFavouriteThumbnail - compact horizontal listing card for the Favourites sheet.
  *
  * Shows a single primary/hero image (no carousel) with key listing info.
  * Designed to sit inside a scrollable right-side sheet or panel.
  *
  * Deliberate design decisions:
- * — No carousel. This is a saved-list card, not a browser card. One image is enough.
- * — 72×72 square thumbnail — identifiable but compact.
- * — justify-between on the info column so all 4 rows spread evenly across the image height.
- * — × remove button uses rose-50/rose-500 hover — soft destructive signal.
+ * - No carousel. This is a saved-list card, not a browser card. One image is enough.
+ * - 72×72 square thumbnail - identifiable but compact.
+ * - justify-between on the info column so all 4 rows spread evenly across the image height.
+ * - × remove button uses rose-50/rose-500 hover - soft destructive signal.
  *
  * Usage:
  * <LaFavouriteThumbnail
@@ -41,7 +41,7 @@ const STATUS_CONFIG: Partial<Record<ListingStatus, { label: string; className: s
 };
 
 export interface LaFavouriteThumbnailProps {
-  /** Single primary/hero image. No carousel — this is a compact list card. */
+  /** Single primary/hero image. No carousel - this is a compact list card. */
   image: { src: string; alt?: string };
   priceLabel: string;
   priceSuffix?: string;
@@ -77,7 +77,7 @@ export function LaFavouriteThumbnail({
         className,
       )}
     >
-      {/* Thumbnail — single primary image, no carousel */}
+      {/* Thumbnail - single primary image, no carousel */}
       <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-200">
         {!loaded && (
           <div className="absolute inset-0 flex items-center justify-center">
@@ -100,9 +100,9 @@ export function LaFavouriteThumbnail({
         />
       </div>
 
-      {/* Info — 3 rows */}
+      {/* Info - 3 rows */}
       <div className="flex min-w-0 flex-1 flex-col gap-1 justify-center">
-        {/* Row 1 — price + status badge + remove button */}
+        {/* Row 1 - price + status badge + remove button */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 flex-1 items-center gap-1.5 flex-wrap">
             <p className="text-sm font-bold leading-tight text-slate-800 shrink-0">
@@ -134,10 +134,10 @@ export function LaFavouriteThumbnail({
           )}
         </div>
 
-        {/* Row 2 — title */}
+        {/* Row 2 - title */}
         <p className="line-clamp-1 text-sm font-medium leading-snug text-slate-700">{title}</p>
 
-        {/* Row 3 — specs · location · time (all on one line) */}
+        {/* Row 3 - specs · location · time (all on one line) */}
         <div className="flex items-center gap-1 overflow-hidden">
           <p className="shrink-0 text-sm font-semibold uppercase tracking-wide text-slate-400">{detailsLabel}</p>
           <span className="shrink-0 text-sm text-slate-300 mx-0.5">·</span>

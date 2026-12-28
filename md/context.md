@@ -1,7 +1,7 @@
-# poc-next — Project Bible
+# poc-next - Project Bible
 
 > **Source of truth for all project knowledge.** Everything in `.github/copilot-instructions.md` is derived from here.
-> Last updated: **2026-07-13** (synced middleware/layout section to the current 7-step order — was drifted at 6 steps, missing the Simple Layout step)
+> Last updated: **2026-07-13** (synced middleware/layout section to the current 7-step order - was drifted at 6 steps, missing the Simple Layout step)
 >
 > Quick brief (Copilot auto-loads): `.github/copilot-instructions.md`  
 > Session history: `/memories/repo/poc-next.md`  
@@ -17,10 +17,10 @@
 
 ## 1. What This Is
 
-**LokalAds** — a classifieds marketplace (Craigslist + OLX, done right).  
+**LokalAds** - a classifieds marketplace (Craigslist + OLX, done right).  
 This workspace is simultaneously the real product scaffold and a UX playground for POC snippets and a living design system.
 
-**Owner:** Gopi — UX Designer + Frontend Dev + Product Owner. Low vision (~50%). Accessibility is non-negotiable.  
+**Owner:** Gopi - UX Designer + Frontend Dev + Product Owner. Low vision (~50%). Accessibility is non-negotiable.  
 **Active markets:** India (IN) · United Kingdom (GB) · Singapore (SG)
 
 ---
@@ -29,10 +29,10 @@ This workspace is simultaneously the real product scaffold and a UX playground f
 
 | Package | Version | Notes |
 |---|---|---|
-| Next.js | 16.2.7 | App Router — breaking changes vs older Next. Read `node_modules/next/dist/docs/` |
+| Next.js | 16.2.7 | App Router - breaking changes vs older Next. Read `node_modules/next/dist/docs/` |
 | React | 19.2.4 | |
 | TypeScript | 5 | |
-| Tailwind CSS | v4 | CSS-first — no `tailwind.config.js` |
+| Tailwind CSS | v4 | CSS-first - no `tailwind.config.js` |
 | shadcn/ui | radix-nova | Radix UI primitives |
 | CVA + clsx + tailwind-merge | latest | className composition |
 | lucide-react | 1.8.0 | Icons |
@@ -74,9 +74,9 @@ This workspace is simultaneously the real product scaffold and a UX playground f
 - Optional fast path: set `COUNTRY_HEADER` env var → middleware sets cookie server-side, zero client detection
 
 ### Browser Guard (defence-in-depth, 3 layers)
-- Layer 1: Middleware UA string — IE (Trident/) + EdgeHTML (Edge/ without Edg/) → `302 /unsupported`
-- Layer 2: `BrowserGuard` client component — CSS feature detection → `window.location.replace('/unsupported')` (no back-button loop)
-- Layer 3: `/unsupported` page — zero Tailwind, 100% inline styles, safe on any browser; `metadata.robots = noindex`
+- Layer 1: Middleware UA string - IE (Trident/) + EdgeHTML (Edge/ without Edg/) → `302 /unsupported`
+- Layer 2: `BrowserGuard` client component - CSS feature detection → `window.location.replace('/unsupported')` (no back-button loop)
+- Layer 3: `/unsupported` page - zero Tailwind, 100% inline styles, safe on any browser; `metadata.robots = noindex`
 - Min browser support: Chrome 105+ · Edge 105+ · Firefox 110+ · Safari 16.4+
 
 ### Bare Layout
@@ -85,19 +85,19 @@ This workspace is simultaneously the real product scaffold and a UX playground f
 - Used for: `/design-system` (living reference, no app chrome) · `/unsupported` (bare page, any browser)
 
 ### Key Files
-- `proxy.ts` — all route logic above; uses `BARE_LAYOUT_ROUTES` + `isBareLayoutRoute()` helpers (renamed from `middleware.ts` 2026-07-13 — Next.js 16 deprecated the `middleware` file convention; exported function is `proxy`, not `middleware`)
-- `app/layout.tsx` — async RSC; reads headers(); bare layout early-return or full app shell
-- `lib/country-context.ts` — constants: `COUNTRY_COOKIE`, `PENDING_COOKIE`, `SUPPORTED_CODES`, `isSupportedCountry()`
-- `lib/country-cookie.ts` — `commitCountry()`, `clearCountryCookies()`
-- `lib/db.ts` — Mongoose singleton (globalThis cache for hot-reload safety)
+- `proxy.ts` - all route logic above; uses `BARE_LAYOUT_ROUTES` + `isBareLayoutRoute()` helpers (renamed from `middleware.ts` 2026-07-13 - Next.js 16 deprecated the `middleware` file convention; exported function is `proxy`, not `middleware`)
+- `app/layout.tsx` - async RSC; reads headers(); bare layout early-return or full app shell
+- `lib/country-context.ts` - constants: `COUNTRY_COOKIE`, `PENDING_COOKIE`, `SUPPORTED_CODES`, `isSupportedCountry()`
+- `lib/country-cookie.ts` - `commitCountry()`, `clearCountryCookies()`
+- `lib/db.ts` - Mongoose singleton (globalThis cache for hot-reload safety)
 
 ---
 
 ## 4. Component Architecture
 
-Three strictly layered tiers — never skip layers or import from lower tiers in pages.
+Three strictly layered tiers - never skip layers or import from lower tiers in pages.
 
-### Layer 1 · `components/la/` — LokalAds Design System Primitives
+### Layer 1 · `components/la/` - LokalAds Design System Primitives
 LokalAds-branded components. **Prefer these for all product UI.** Built on top of `components/ui/`.
 
 | Component | Purpose |
@@ -126,14 +126,14 @@ LokalAds-branded components. **Prefer these for all product UI.** Built on top o
 
 Color reference: `components/la/COLOR_PALETTE.md`
 
-### Layer 2 · `components/la-blocks/` — Product Page Sections
+### Layer 2 · `components/la-blocks/` - Product Page Sections
 Assembled blocks composed of `la/` primitives. Used directly in product pages.
 
 `AppHeader` · `AppFooter` · `CategoryGrid` · `FeaturedListings` · `RecentSearches`  
 `LegalDrawer` · `Logo` · `TimelineSheet` · `WhatsNext` · `WhyLokalads`  
 `la-thumbnail-listing` · `la-thumbnail-favourites` · `la-relative-date` · `la-listing-description` · `la-empty`
 
-### Layer 3 · `components/ui/` — shadcn Primitives
+### Layer 3 · `components/ui/` - shadcn Primitives
 Generic wrappers. Used by `la/` layer. **Do not import directly in pages or feature components.**
 
 `button` · `card` · `dialog` · `drawer` · `field` · `input` · `otp-input` · `tabs`  
@@ -155,10 +155,10 @@ Each has its own folder with an `index.ts` barrel.
 | `components/avatar/` | Avatar + dropdown |
 | `components/country/` | CountryProvider, CountryDetector, CountryBadge, ResetButton |
 | `components/browser-guard/` | BrowserGuard + browser-checks.ts |
-| `components/collapsible/` | CollapsiblePanel — animated expand/collapse |
+| `components/collapsible/` | CollapsiblePanel - animated expand/collapse |
 | `components/toggle-group/` | Compound ToggleButtonGroup + ToggleGroupButton (4 sizes) |
-| `components/email-otp/` | EmailOtpCard — 3-stage, maskMode prop |
-| `components/phone-otp-v2/` | PhoneOtpCard — 3-stage, up to 3 numbers |
+| `components/email-otp/` | EmailOtpCard - 3-stage, maskMode prop |
+| `components/phone-otp-v2/` | PhoneOtpCard - 3-stage, up to 3 numbers |
 | `components/overlay-country-select/` | Blocking fullscreen manual country picker |
 | `components/timeline/` | Timeline sheet component |
 | `components/feedback/` | Feedback component |
@@ -170,7 +170,7 @@ Each has its own folder with an `index.ts` barrel.
 
 ---
 
-## 5. Route Map (Current State — July 2026)
+## 5. Route Map (Current State - July 2026)
 
 ### Product Routes
 
@@ -179,7 +179,7 @@ Each has its own folder with an `index.ts` barrel.
 | `/` | ✅ Built | Hero · LaSearchBar · LocationPicker · CategoryGrid · FeaturedListings · RecentSearches · CreateAlert |
 | `/listings` | ✅ Built | URL-driven filters · filter panel (left/mobile sheet) · pagination |
 | `/listings/[listingId]` | ✅ Built | Gallery · details table · good-to-know · seller card (links to `/u/[handle]` for GB-property sellers) · similar · ChitChat · report-ad |
-| `/u/[handle]` | ✅ Built | Public seller profile — handle-driven for GB-property's 6 sellers (`bob-harrison`, `alice-chen`, `sarah-patel`, `james-obrien`, `prime-developments`, `meridian-commercial`) as of 2026-07-13; per-handle contact + reviews. `Seller.handle` is optional — other 43 mock seller pools not yet wired. `anto27` alias points to Bob (private `/profile`'s "preview" link). |
+| `/u/[handle]` | ✅ Built | Public seller profile - handle-driven for GB-property's 6 sellers (`bob-harrison`, `alice-chen`, `sarah-patel`, `james-obrien`, `prime-developments`, `meridian-commercial`) as of 2026-07-13; per-handle contact + reviews. `Seller.handle` is optional - other 43 mock seller pools not yet wired. `anto27` alias points to Bob (private `/profile`'s "preview" link). |
 | `/post` | 🚧 Stub | "Coming soon" |
 | `/(auth)/login` | 🚧 Stub | Real POC is `/snippets/login` |
 | `/(auth)/register` | 🚧 Stub | |
@@ -189,21 +189,21 @@ Each has its own folder with an `index.ts` barrel.
 | `/(about)/why` | ✅ Built | |
 | `/(about)/career` | ✅ Built | Disability-first hiring copy |
 | `/(about)/contact` | ✅ Built | Press/Partnerships/Careers cards + team location band |
-| `/(about)/our-locations` | ⚠️ Frozen | Tabs (All/India/UK/SG) built but feel not finalised — do not touch until asked |
+| `/(about)/our-locations` | ⚠️ Frozen | Tabs (All/India/UK/SG) built but feel not finalised - do not touch until asked |
 | `/(resources)/faq` | ✅ Built | 5 sections · 20 questions · native `<details>` accordion |
 | `/(resources)/support` | ✅ Built | Contact form · 6 topics · conditional fields · simulated async |
 | `/(resources)/tutorials` | ✅ Built | 11 cards · audience pills · popular ribbon · detail pages are 404 |
-| `/(dashboard)/chat` | ✅ Built | Full conversation list + chat view, tabs, block/delete — not just the `/snippets/chat` demo |
+| `/(dashboard)/chat` | ✅ Built | Full conversation list + chat view, tabs, block/delete - not just the `/snippets/chat` demo |
 | `/(dashboard)/favourites` | 🚚 Stub | "Coming soon" |
 | `/(dashboard)/myads` | 🚚 Stub | "Coming soon" |
-| `/(dashboard)/profile` | ✅ Built | Full iOS-settings-style profile UI wired to delete-account flow — renders with mock session data until real auth ships |
+| `/(dashboard)/profile` | ✅ Built | Full iOS-settings-style profile UI wired to delete-account flow - renders with mock session data until real auth ships |
 | `/(dashboard)/switch-country` | 🚚 Stub | "Coming soon" |
-| `/(common)/cookie` | ⚠️ Unknown | Exists in filesystem — not reviewed |
-| `/(common)/privacy` | ⚠️ Unknown | Exists in filesystem — not reviewed |
-| `/(common)/terms` | ⚠️ Unknown | Exists in filesystem — not reviewed |
+| `/(common)/cookie` | ⚠️ Unknown | Exists in filesystem - not reviewed |
+| `/(common)/privacy` | ⚠️ Unknown | Exists in filesystem - not reviewed |
+| `/(common)/terms` | ⚠️ Unknown | Exists in filesystem - not reviewed |
 | `/unsupported` | ✅ Built | Bare layout · inline styles only · 4 browser download cards |
 
-### Snippet Routes (`/snippets/*` — Basic Auth protected, no country gate)
+### Snippet Routes (`/snippets/*` - Basic Auth protected, no country gate)
 
 | Snippet | Status | Key Details |
 |---|---|---|
@@ -223,13 +223,13 @@ Each has its own folder with an `index.ts` barrel.
 | `icons` | ✅ Full | SVG gallery |
 | `typography` | ✅ Full | 5-section type reference |
 | `security-blocked` | ✅ Full | Blocked account page with event metadata |
-| `button-variants` | 🚧 Scaffolded | Empty — ready to build |
+| `button-variants` | 🚧 Scaffolded | Empty - ready to build |
 | `app-shell` | 🚧 Stub | |
 | `donate` | 🚧 Stub | |
 | `feedback-feature` | 🚧 Stub | |
 | `401` · `403` · `404` · `500` · `503` | ✅ Built | Error pages |
 
-### Design System (`/design-system/*` — Basic Auth + Bare Layout)
+### Design System (`/design-system/*` - Basic Auth + Bare Layout)
 Living component reference. No AppHeader/AppFooter. Sections: Core, ShadCN, UX Components, Feature, Blocks.
 
 ---
@@ -238,13 +238,13 @@ Living component reference. No AppHeader/AppFooter. Sections: Core, ShadCN, UX C
 
 ### Mock Data (`lib/mock/`)
 - 21 categories, each with dedicated `in/`, `gb/`, `sg/` subfolders (own sellers + subcategory files + `index.ts`)
-- `country-map.ts` — the country-aware resolver: `getListingsForMarket()`, `getCountsForMarket()`, `resolveListingContext()`, `getSimilarListings()`, `getFeaturedForMarket()` (homepage cross-category mix, replaces the old hand-curated RECENT_POSTS/TOP_PICKS)
-- `listing-map.ts` — generic (GB-flavoured) `CATEGORY_MAP`/`ALL_MAP` fallback for any category not yet in `COUNTRY_OVERRIDES`
-- `mock-searches.ts` — `RECENT_SEARCHES` for home page
+- `country-map.ts` - the country-aware resolver: `getListingsForMarket()`, `getCountsForMarket()`, `resolveListingContext()`, `getSimilarListings()`, `getFeaturedForMarket()` (homepage cross-category mix, replaces the old hand-curated RECENT_POSTS/TOP_PICKS)
+- `listing-map.ts` - generic (GB-flavoured) `CATEGORY_MAP`/`ALL_MAP` fallback for any category not yet in `COUNTRY_OVERRIDES`
+- `mock-searches.ts` - `RECENT_SEARCHES` for home page
 
 ### Types
-- `types/listing.ts` — `Listing`, `Seller`, `ListingStatus`, `ListingImage`, `KeyValueRow`
-- `types/auth.ts` — `AuthUser`
+- `types/listing.ts` - `Listing`, `Seller`, `ListingStatus`, `ListingImage`, `KeyValueRow`
+- `types/auth.ts` - `AuthUser`
 
 ### Stores (`lib/stores/`)
 | Store | State |
@@ -273,9 +273,9 @@ Living component reference. No AppHeader/AppFooter. Sections: Core, ShadCN, UX C
 | `/api/places` | GET | Location search |
 
 ### Config (`config/`)
-- `global.ts` — global app constants
-- `categories/` — category definitions per country
-- `countries/` — country config (currency, locale, enabled categories, etc.)
+- `global.ts` - global app constants
+- `categories/` - category definitions per country
+- `countries/` - country config (currency, locale, enabled categories, etc.)
 
 ---
 
@@ -283,8 +283,8 @@ Living component reference. No AppHeader/AppFooter. Sections: Core, ShadCN, UX C
 
 ### Import Rules
 - Pages + feature components: **only `@/components/*`**, `@/lib/*`, `react`, `next/*`
-- Never import Radix / vaul / other external libs in pages or feature components — wrap via `components/ui/` first
-- Use `cn()` from `@/lib/utils` always — never manual string concatenation
+- Never import Radix / vaul / other external libs in pages or feature components - wrap via `components/ui/` first
+- Use `cn()` from `@/lib/utils` always - never manual string concatenation
 
 ### Color System
 - `slate-*` scale for fine-grained component control
@@ -304,8 +304,8 @@ Living component reference. No AppHeader/AppFooter. Sections: Core, ShadCN, UX C
 - Form field gap: `flex flex-col gap-4`
 - Section gap: `mb-8` between sections · `mb-14` for hero blocks
 
-### Accessibility — NON-NEGOTIABLE
-- **Hard minimum: `text-sm` (14px)** — `text-xs`, `text-[10px]`, `text-[11px]` BANNED everywhere
+### Accessibility - NON-NEGOTIABLE
+- **Hard minimum: `text-sm` (14px)** - `text-xs`, `text-[10px]`, `text-[11px]` BANNED everywhere
 - Body/label text on white: `text-slate-700` minimum
 - Placeholder/hint text: `text-slate-500` minimum
 - Meaningful icons: `text-slate-500` minimum
@@ -320,7 +320,7 @@ Living component reference. No AppHeader/AppFooter. Sections: Core, ShadCN, UX C
 Keeps the feature self-contained. Only API routes import it. Client components never touch it. Contrast this with `lib/db.ts` which is shared infrastructure.
 
 ### Why `window.location.replace()` in BrowserGuard?
-Removes the current page from browser history — prevents the Back button returning to an unsupported state.
+Removes the current page from browser history - prevents the Back button returning to an unsupported state.
 
 ### Why strip `x-bare-layout` at the top of middleware?
 Security. Prevents a client from spoofing the header to bypass AppHeader/AppFooter/BrowserGuard.
@@ -328,7 +328,7 @@ Security. Prevents a client from spoofing the header to bypass AppHeader/AppFoot
 ### Why `/snippets` path exits middleware before the country gate?
 Snippets are dev/design tools. They don't need country context. Auth check passes → immediate `return NextResponse.next()`.
 
-### The `our-locations` page — why frozen?
+### The `our-locations` page - why frozen?
 Tab pattern (All | India | UK | Singapore) is built with flag SVGs. Gopi wasn't fully satisfied with the feel on the last review. Frozen until revisited with fresh eyes.
 
 ---
@@ -370,13 +370,13 @@ For `report-ad` feature:
 
 | Item | Detail |
 |---|---|
-| `our-locations` page | Visually not finalised — frozen |
-| All dashboard routes | Stubs — none built |
+| `our-locations` page | Visually not finalised - frozen |
+| All dashboard routes | Stubs - none built |
 | Auth routes | Stubs |
 | Post Ad route | Stub |
-| `report-ad` reporterId | Hardcoded `null` — needs real session |
-| Rate limiter | In-memory — needs Upstash for production |
-| Tutorial detail pages | `/tutorials/[slug]` links are 404 — not built |
+| `report-ad` reporterId | Hardcoded `null` - needs real session |
+| Rate limiter | In-memory - needs Upstash for production |
+| Tutorial detail pages | `/tutorials/[slug]` links are 404 - not built |
 | `button-variants` snippet | Scaffolded but empty |
 
 ---
@@ -401,6 +401,6 @@ For `report-ad` feature:
 | 16 | 2026-06-29 | Report Ad Journey · Mongoose model · `/api/reports` (POST/GET/PATCH) · rate limiter |
 | 17 | 2026-06-30 | Full project re-read · Home · Listings · Listing Detail · all about + resources pages catalogued |
 | 18 | 2026-07-03 | Contact page · Tutorials · FAQ · Support pages built · Our Locations (frozen) |
-| 19 | 2026-07-07 | Full documentation restructure — `copilot-instructions.md` created · `context.md` rewritten · session log rebuilt · `Owner-Bible.md` created · component-styling updated with la/ layer · all 4 files cross-checked and synced |
-| 20 | 2026-07-08 | Batch Run Engine — full DISCOVERY→CODE FREEZE cycle. 12 files: 3 Mongoose models, 5 job files, instrumentation.ts, api trigger, DS demo page. 10 deep-dive fixes (noMatchSince $unset, keyword OR logic, startup crash guard, escapeRegex, etc). |
+| 19 | 2026-07-07 | Full documentation restructure - `copilot-instructions.md` created · `context.md` rewritten · session log rebuilt · `Owner-Bible.md` created · component-styling updated with la/ layer · all 4 files cross-checked and synced |
+| 20 | 2026-07-08 | Batch Run Engine - full DISCOVERY→CODE FREEZE cycle. 12 files: 3 Mongoose models, 5 job files, instrumentation.ts, api trigger, DS demo page. 10 deep-dive fixes (noMatchSince $unset, keyword OR logic, startup crash guard, escapeRegex, etc). |
 | 21 | 2026-07-08 | Batch Run demo page enhanced to mirror email-engine pattern. `lib/jobs/preview-data.ts` created with 4 job previews. `page.tsx` rewritten with 7 sub-components. 9 issues fixed in deep-dive (a11y text-xs→text-sm, Tailwind JIT TRACE_COLOR record, type narrowing, React import, stale comments, TODO integration marker). |

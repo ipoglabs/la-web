@@ -1,4 +1,4 @@
-# Rate Limiting — LokalAds API
+# Rate Limiting - LokalAds API
 
 > Rate limiting protects the API from abuse, brute force, and accidental hammering.  
 > The current codebase has an in-memory limiter in `/api/reports`. This doc defines the production approach.  
@@ -19,9 +19,9 @@
 
 ---
 
-## ⚠️ `/api/places` — Google Billing Risk
+## ⚠️ `/api/places` - Google Billing Risk
 
-`/api/places` is marked "None (TODO: add)" in the route inventory. This is not just a TODO — it is a **production billing risk**. Google Places charges per API call. An unprotected endpoint can be abused to run up real costs.
+`/api/places` is marked "None (TODO: add)" in the route inventory. This is not just a TODO - it is a **production billing risk**. Google Places charges per API call. An unprotected endpoint can be abused to run up real costs.
 
 **Add `placesLimiter` to `lib/rate-limit.ts` and wire it before going live:**
 ```ts
@@ -35,7 +35,7 @@ This must be done as part of the `/api/places` go-live checklist, not as a futur
 
 ## Upstash Redis Setup
 
-Upstash is a serverless Redis that works with Vercel edge and serverless functions — no connection pooling needed.
+Upstash is a serverless Redis that works with Vercel edge and serverless functions - no connection pooling needed.
 
 ```bash
 npm install @upstash/ratelimit @upstash/redis
@@ -49,7 +49,7 @@ UPSTASH_REDIS_REST_TOKEN=AXxx...
 
 ---
 
-## `lib/rate-limit.ts` — Central Configuration
+## `lib/rate-limit.ts` - Central Configuration
 
 Create this file. All routes import from here.
 
@@ -75,12 +75,12 @@ function createLimiter(requests: number, window: `${number} ${"s" | "m" | "h" | 
   });
 }
 
-// ── Limiters — one per category of route ───────────────────────────────────
+// ── Limiters - one per category of route ───────────────────────────────────
 
 /** Auth routes: register, send-otp, magic-link, forgot-password */
 export const authLimiter = createLimiter(5, "15 m");
 
-/** OTP verify: stricter — prevents brute force on 6-digit codes */
+/** OTP verify: stricter - prevents brute force on 6-digit codes */
 export const otpLimiter = createLimiter(3, "15 m");
 
 /** Write routes: post listing, send message, create review */
@@ -118,7 +118,7 @@ export function getRateLimitKey(req: Request, userId?: string): string {
 import { authLimiter, getRateLimitKey } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
-  // Rate limit check — BEFORE auth check and DB connect
+  // Rate limit check - BEFORE auth check and DB connect
   const key = getRateLimitKey(req); // IP-based for unauthenticated route
   const { success } = await authLimiter.limit(key);
   if (!success) {
@@ -161,7 +161,7 @@ if (!success) return rateLimited();
 | `GET /api/listings` | `readLimiter` | IP | 1 min | 200 |
 | `GET /api/users/me/export` | custom | userId | 24 hr | 1 |
 
-### Special case — data export endpoint
+### Special case - data export endpoint
 
 The export endpoint has a once-per-24h limit per user. Use a separate limiter:
 
@@ -194,12 +194,12 @@ if (!success) {
 
 ---
 
-## OTP Brute Force — Double Lock
+## OTP Brute Force - Double Lock
 
 The `otpLimiter` (3 attempts / 15 min via Redis) is the outer lock.  
 `otp_tokens.attempts` (max 3, stored in MongoDB) is the inner lock.
 
-Both must trigger independently — the MongoDB lock catches cases where the Redis limit was reset (e.g. Redis cold start, TTL edge case).
+Both must trigger independently - the MongoDB lock catches cases where the Redis limit was reset (e.g. Redis cold start, TTL edge case).
 
 ```
 Request hits verify-email-otp:
@@ -212,12 +212,12 @@ Request hits verify-email-otp:
 
 ---
 
-## Local Development — Graceful Fallback
+## Local Development - Graceful Fallback
 
 When `UPSTASH_REDIS_REST_URL` is not set (local dev), fall back to the in-memory limiter so development doesn't require a Redis instance:
 
 ```ts
-// lib/rate-limit.ts — add at top
+// lib/rate-limit.ts - add at top
 const IS_REDIS_CONFIGURED =
   !!process.env.UPSTASH_REDIS_REST_URL && !!process.env.UPSTASH_REDIS_REST_TOKEN;
 
@@ -233,6 +233,6 @@ Log a warning at startup if Redis is not configured, so it's obvious in staging:
 
 ```ts
 if (!IS_REDIS_CONFIGURED) {
-  console.warn("⚠️  Rate limiting is DISABLED — UPSTASH_REDIS_REST_URL not set");
+  console.warn("⚠️  Rate limiting is DISABLED - UPSTASH_REDIS_REST_URL not set");
 }
 ```

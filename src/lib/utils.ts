@@ -11,7 +11,7 @@ export function formatPhone(country: Country, phone: string) {
 }
 
 /**
- * Appends a `?redirect=` query param to `path` if `redirect` is present —
+ * Appends a `?redirect=` query param to `path` if `redirect` is present -
  * shared by Register's and Login's step components so the `?redirect=`
  * target (e.g. `/post`) survives every hop of the wizard instead of only
  * being read on the final step. Returns `path` unchanged when `redirect`
@@ -24,9 +24,9 @@ export function withRedirectParam(path: string, redirect: string | null): string
 /**
  * Controls how the email is displayed in the verify-otp stage.
  *
- * - `"local-first"` (Option A): `j***@gmail.com`         — first char only + domain
- * - `"partial"`     (Option B): `jo***ne@gmail.com`       — first 2 + last 1 of local part
- * - `"full"`        (Option C): `johndoe@gmail.com`       — unmasked (default)
+ * - `"local-first"` (Option A): `j***@gmail.com`         - first char only + domain
+ * - `"partial"`     (Option B): `jo***ne@gmail.com`       - first 2 + last 1 of local part
+ * - `"full"`        (Option C): `johndoe@gmail.com`       - unmasked (default)
  */
 export type EmailMaskMode = "local-first" | "partial" | "full";
 
@@ -48,7 +48,7 @@ export function maskEmail(email: string, mode: EmailMaskMode): string {
   const local = email.slice(0, atIndex);
   const domain = email.slice(atIndex); // includes the @
   if (mode === "local-first") return `${local[0]}***${domain}`;
-  // partial — show first 2 + last 1 of local (fallback to local-first if too short)
+  // partial - show first 2 + last 1 of local (fallback to local-first if too short)
   if (local.length <= 3) return `${local[0]}***${domain}`;
   return `${local.slice(0, 2)}***${local.slice(-1)}${domain}`;
 }

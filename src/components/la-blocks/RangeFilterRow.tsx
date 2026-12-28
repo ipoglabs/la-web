@@ -3,7 +3,7 @@
 import { LaSelectResponsive } from "@/components/la";
 import { formatPrice, type RangeFilterConfig } from "@/lib/listing-filters";
 
-// ── Range filter row — Min / Max dropdowns ────────────────────────────────────
+// ── Range filter row - Min / Max dropdowns ────────────────────────────────────
 
 interface RangeFilterRowProps {
   filter: RangeFilterConfig;

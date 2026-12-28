@@ -10,7 +10,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     tag: "v6.0",
     title: "Timeline Component",
     description:
-      "A living record of everything shipped — lazy-loading right-sheet with 5 years of history.",
+      "A living record of everything shipped - lazy-loading right-sheet with 5 years of history.",
     points: [
       "Right-side sheet built on Radix Dialog with spring animation",
       "IntersectionObserver lazy-loads 6 events per batch",
@@ -102,7 +102,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     description: "Fifty thousand users. The platform had earned its place.",
     points: [
       "25% month-on-month growth over prior quarter",
-      "NPS score hit 68 — highest ever recorded",
+      "NPS score hit 68 - highest ever recorded",
     ],
   },
   {
@@ -171,7 +171,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     type: "milestone",
     title: "10K Events Processed",
     description:
-      "Platform hit 10,000 processed events — listings, matches, and verifications.",
+      "Platform hit 10,000 processed events - listings, matches, and verifications.",
   },
   {
     id: "9",
@@ -199,7 +199,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
       "Email-based OTP flow added alongside phone. maskMode prop for privacy-first display.",
     points: [
       "Three mask modes: full, local-first, partial",
-      "Mirrors phone OTP patterns — same hooks and widgets",
+      "Mirrors phone OTP patterns - same hooks and widgets",
       "Resend timer with 30s cooldown",
     ],
   },
@@ -211,7 +211,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     tag: "v2.0",
     title: "Mobile Redesign",
     description:
-      "Mobile-first overhaul — new navigation patterns, card layouts, full responsive system.",
+      "Mobile-first overhaul - new navigation patterns, card layouts, full responsive system.",
     points: [
       "Bottom-sheet navigation on mobile",
       "Full Tailwind v4 migration",
@@ -237,7 +237,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     points: [
       "ipinfo.io fetch with 5s AbortController timeout",
       "Edge middleware sets countryPending cookie",
-      "Manual overlay as fallback — no route accessible until resolved",
+      "Manual overlay as fallback - no route accessible until resolved",
     ],
   },
 

@@ -19,4 +19,4 @@ export const CONTACT_WARNING_SENT =
 
 /** Shown under a message I received that contains a phone number or email. */
 export const CONTACT_WARNING_RECEIVED =
-  "Be careful — scammers often ask to move the chat to WhatsApp or a phone call. Keep chatting on LokalAds.";
+  "Be careful - scammers often ask to move the chat to WhatsApp or a phone call. Keep chatting on LokalAds.";

@@ -1,5 +1,5 @@
 /**
- * Shared parser for Google's `address_components` array — turns the raw
+ * Shared parser for Google's `address_components` array - turns the raw
  * Geocoding/Place-Details response shape into the same label/sublabel/
  * city/state/country breakdown, so a GPS reverse-geocode (api/geo/reverse)
  * and a searched-and-selected Places pick (api/places/details) always agree

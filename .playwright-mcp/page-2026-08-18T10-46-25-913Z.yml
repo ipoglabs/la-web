@@ -38,13 +38,13 @@
             - generic [ref=f12e402]:
               - link [ref=f12e403] [cursor=pointer]:
                 - /url: /listings/test-suspended-tabcheck
-                - img "TEST — Suspended listing (My Ads tab check)" [ref=f12e404]
+                - img "TEST - Suspended listing (My Ads tab check)" [ref=f12e404]
               - generic [ref=f12e407]:
                 - generic [ref=f12e408]: Suspended
                 - generic [ref=f12e410]:
                   - paragraph [ref=f12e411]: Suspended by an admin for a policy violation. Contact support if you believe this is a mistake.
                   - button "View Listing Policy →" [ref=f12e412]
-                - link "TEST — Suspended listing (My Ads tab check)" [ref=f12e413] [cursor=pointer]:
+                - link "TEST - Suspended listing (My Ads tab check)" [ref=f12e413] [cursor=pointer]:
                   - /url: /listings/test-suspended-tabcheck
                 - generic [ref=f12e414]:
                   - paragraph [ref=f12e415]: ₹850,000

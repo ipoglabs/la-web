@@ -5,7 +5,7 @@
  *
  * Unified data-fetching hook for the listings page.
  *
- * ─── CORE PRINCIPLE — URL IS THE SINGLE SOURCE OF TRUTH ──────────────────────
+ * ─── CORE PRINCIPLE - URL IS THE SINGLE SOURCE OF TRUTH ──────────────────────
  * Every user interaction that changes the results list writes to the URL.
  * This hook reads the URL and calls the data source. Nothing else triggers
  * a data fetch.
@@ -24,7 +24,7 @@
  *
  * ─── PAGINATION CACHE ────────────────────────────────────────────────────────
  * On page N load: pages max(1, N-3) → min(totalPages, N+3) are pre-fetched
- * and cached in memory (useRef<Map>). Navigating to a cached page is instant —
+ * and cached in memory (useRef<Map>). Navigating to a cached page is instant -
  * no skeleton shown. Cache is invalidated when any non-page param changes
  * (new search, filter, sort, or location).
  *
@@ -35,12 +35,12 @@
  *      const json = await res.json();
  *      // json.items: Listing[]   json.meta: { total: number }
  *
- * 2. The API receives ALL params as query string args — see ListingSearchParams.
+ * 2. The API receives ALL params as query string args - see ListingSearchParams.
  *    IMPORTANT: add `country: string` to ListingSearchParams and thread it through
  *    from ListingsPage via useCountryConfig().isoCode. Every API call must be
  *    country-scoped: /api/v1/listings?country=IN&cat=property&...
  *
- * 3. Remove MOCK_DELAY_MS — real API latency drives the loading state naturally.
+ * 3. Remove MOCK_DELAY_MS - real API latency drives the loading state naturally.
  *
  * 4. Move pagination to the server:
  *      - Server returns PAGE_SIZE items for the requested page
@@ -53,7 +53,7 @@
  *      );
  *      await Promise.all(prefetchPromises);
  *
- * 6. Consider SWR or React Query for production — handles deduplication,
+ * 6. Consider SWR or React Query for production - handles deduplication,
  *    background revalidation, and error states automatically.
  */
 
@@ -81,7 +81,7 @@ export interface ListingSearchParams {
   lat: string;
   /** Decimal longitude from LocationPicker */
   lng: string;
-  /** Search radius — paired with unit */
+  /** Search radius - paired with unit */
   radius: string;
   /** "km" | "mi" */
   unit: string;
@@ -110,13 +110,13 @@ export interface UseListingSearchResult {
   currentPage: number;
   /** True while a fetch is in flight */
   isLoading: boolean;
-  /** Human-readable message shown while loading — displayed in ListingGrid */
+  /** Human-readable message shown while loading - displayed in ListingGrid */
   loadingContext: string;
-  /** Pages currently in the pre-fetch cache — navigating to these is instant */
+  /** Pages currently in the pre-fetch cache - navigating to these is instant */
   cachedPages: Set<number>;
 }
 
-/** Shared by both fetch*Listings functions — appends sort + the "near me"
+/** Shared by both fetch*Listings functions - appends sort + the "near me"
  *  lat/lng/radius/unit params (see lib/geo.ts) when they're actually set. */
 function appendSearchParams(
   params: URLSearchParams,
@@ -146,7 +146,7 @@ async function fetchCountryListings(
   if (q.trim()) params.set("q", q.trim());
   appendSearchParams(params, geo);
   // Same comma-joined format the URL already uses (see listing-filters.ts's
-  // URL FORMAT contract) — the API route parses these with the exact same
+  // URL FORMAT contract) - the API route parses these with the exact same
   // parseFilterValues() the client uses, so both sides agree on the shape.
   Object.entries(filterValues).forEach(([key, values]) => {
     if (values.length > 0) params.set(key, values.join(","));
@@ -159,10 +159,10 @@ async function fetchCountryListings(
   return data.items;
 }
 
-/** Category-less "browse everything" — backs Recent Posts / Top Picks "See
+/** Category-less "browse everything" - backs Recent Posts / Top Picks "See
  *  all" links, a bare /listings visit with no cat and no loc, AND the
  *  `loc`-scoped city browse (footer's Top Locations, a LocationPicker pick
- *  with no category) — route.ts matches `loc` against Post.location.address. */
+ *  with no category) - route.ts matches `loc` against Post.location.address. */
 async function fetchAllListings(
   countryCode: CountryCode,
   q: string,
@@ -181,9 +181,9 @@ async function fetchAllListings(
   return data.items;
 }
 
-// ── Mock resolver — TODO [INTEGRATION]: replace with real API call ─────────────
+// ── Mock resolver - TODO [INTEGRATION]: replace with real API call ─────────────
 // Real API uses ALL params (keyword, location, filters, sort, page).
-// Mock now honors cat + sub + q + sort + lat/lng/radius — filterValues is
+// Mock now honors cat + sub + q + sort + lat/lng/radius - filterValues is
 // still ignored (no generic mock-side filter-sidebar matcher exists).
 function resolveListingsMock(params: ListingSearchParams): MockListing[] {
   let items = resolveListings(params.cat, params.sub || undefined);
@@ -200,7 +200,7 @@ function resolveListingsMock(params: ListingSearchParams): MockListing[] {
 
 /**
  * Mock fallback for the `loc`-scoped city browse (footer's Top Locations,
- * a LocationPicker pick with no category) — only reached when the real
+ * a LocationPicker pick with no category) - only reached when the real
  * /api/listings?loc= call (DB-backed, see route.ts's buildLocationQuery)
  * comes back empty or errors, i.e. that city has no real DB coverage yet.
  */
@@ -226,7 +226,7 @@ function resolveCityBrowseMock(
 
 /**
  * Mock fallback for a category-less, location-less keyword search (a bare
- * `?q=` search with no `cat` and no `loc`) — only reached when the real
+ * `?q=` search with no `cat` and no `loc`) - only reached when the real
  * /api/listings?q= call (DB-only) comes back empty or errors, i.e. the
  * matching listing only exists in mock data and was never seeded into the
  * DB. Mirrors resolveCityBrowseMock's shape, searching every category for
@@ -251,7 +251,7 @@ function resolveKeywordBrowseMock(
   return items;
 }
 
-/** POC only — simulates network latency so skeleton UX is demonstrable */
+/** POC only - simulates network latency so skeleton UX is demonstrable */
 const MOCK_DELAY_MS = 700;
 
 // ── Loading context message ───────────────────────────────────────────────────
@@ -292,7 +292,7 @@ export function useListingSearch(params: ListingSearchParams): UseListingSearchR
   const filterKey = serializeFilterValues(filterValues);
   const cacheKey  = `${countryCode}|${cat}|${sub}|${q}|${lat}|${lng}|${radius}|${unit}|${sort}|${filterKey}|${loc}`;
 
-  // ── Page cache — persists across renders, not a state variable ─────────────
+  // ── Page cache - persists across renders, not a state variable ─────────────
   const pageCache     = useRef<Map<number, MockListing[]>>(new Map());
   const prevKey       = useRef<string>("");
   const allResultsRef = useRef<MockListing[]>([]); // full dataset for current cacheKey
@@ -303,7 +303,7 @@ export function useListingSearch(params: ListingSearchParams): UseListingSearchR
   const [isLoading,   setIsLoading]   = useState(true);
   const [cachedPages, setCachedPages] = useState<Set<number>>(new Set());
 
-  // Store a page slice — no-op if already cached
+  // Store a page slice - no-op if already cached
   const cachePageSlice = useCallback((pageNum: number, allResults: MockListing[]) => {
     if (pageCache.current.has(pageNum)) return;
     const start = (pageNum - 1) * PAGE_SIZE;
@@ -330,7 +330,7 @@ export function useListingSearch(params: ListingSearchParams): UseListingSearchR
       setCachedPages(new Set());
     }
 
-    // ── Cache hit — instant serve, background pre-fetch ────────────────────
+    // ── Cache hit - instant serve, background pre-fetch ────────────────────
     if (pageCache.current.has(page)) {
       setItems(pageCache.current.get(page)!);
       setIsLoading(false);
@@ -339,7 +339,7 @@ export function useListingSearch(params: ListingSearchParams): UseListingSearchR
       return;
     }
 
-    // ── Cache miss — show skeleton, fetch data ─────────────────────────────
+    // ── Cache miss - show skeleton, fetch data ─────────────────────────────
     setIsLoading(true);
 
     // TODO [INTEGRATION]: replace setTimeout + resolveListingsMock with:
@@ -348,13 +348,13 @@ export function useListingSearch(params: ListingSearchParams): UseListingSearchR
       if (cancelled) return;
 
       if (!cat) {
-        // No category — cross-category browse across the whole market:
+        // No category - cross-category browse across the whole market:
         // either a bare "everything" browse (backs Recent Posts / Top Picks
         // "See all", and a bare /listings visit) or the `loc`-scoped city
         // browse (footer "Top Locations", a LocationPicker pick with no
         // category). DB first either way; loc additionally falls back to
         // the mock city-browse resolver (getListingsForCity) when the DB
-        // has no real coverage for that city yet — same "DB first, mock
+        // has no real coverage for that city yet - same "DB first, mock
         // fallback" shape used elsewhere in this hook.
         const applyResults = (apiItems: MockListing[]) => {
           if (cancelled) return;
@@ -408,7 +408,7 @@ export function useListingSearch(params: ListingSearchParams): UseListingSearchR
         })
         .catch(() => {
           if (cancelled) return;
-          // Network/API failure fallback — generic (non-country-aware) mock data
+          // Network/API failure fallback - generic (non-country-aware) mock data
           const fallback = resolveListingsMock(params);
           allResultsRef.current = fallback;
           const total = fallback.length;
@@ -426,7 +426,7 @@ export function useListingSearch(params: ListingSearchParams): UseListingSearchR
       cancelled = true;
       clearTimeout(timer);
     };
-  // cacheKey is a stable string encoding all non-page params — intentional dep
+  // cacheKey is a stable string encoding all non-page params - intentional dep
   // params object excluded deliberately (encoded in cacheKey); callbacks are stable
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cacheKey, page]);

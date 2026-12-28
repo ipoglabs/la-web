@@ -1,6 +1,6 @@
 # Journey: Register & Login
 
-> All auth entry points — decision tree + sequences for every path.  
+> All auth entry points - decision tree + sequences for every path.  
 > Detailed flow specs live in `md/architecture/auth/`.  
 > Last updated: 2026-07-07
 
@@ -34,7 +34,7 @@ User hits protected route (or clicks Login / Register)
 
 ---
 
-## Path 1 — Email Registration
+## Path 1 - Email Registration
 
 ```
 User          /register          POST /api/auth/register     Email
@@ -58,7 +58,7 @@ User          /register          POST /api/auth/register     Email
 
 ---
 
-## Path 2 — OAuth Registration (Google / Apple)
+## Path 2 - OAuth Registration (Google / Apple)
 
 ```
 User          /register          OAuth Provider        /api/auth/callback
@@ -80,7 +80,7 @@ User          /register          OAuth Provider        /api/auth/callback
 
 ---
 
-## Path 3 — Magic Link Login
+## Path 3 - Magic Link Login
 
 ```
 User          /login             POST /api/auth/magic-link    Email
@@ -101,7 +101,7 @@ User          /login             POST /api/auth/magic-link    Email
 
 ---
 
-## Path 4 — Forgot Password
+## Path 4 - Forgot Password
 
 ```
 User          /login             POST /api/auth/forgot-password  Email
@@ -214,7 +214,7 @@ User          /register           POST /api/auth/callback/google
 
 ---
 
-## Suspended / Banned Account — Login Attempt
+## Suspended / Banned Account - Login Attempt
 
 ```
 User          /login              POST /api/auth/login         DB

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LaTagInput — multi-keyword tag input for the la design system
+ * LaTagInput - multi-keyword tag input for the la design system
  *
  * ─────────────────────────────────────────────────────────────
  * USAGE

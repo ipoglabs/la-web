@@ -9,7 +9,7 @@ export const COUNTRIES = ["IN", "GB", "SG"] as const;
 /** Options whose stored value is also the label. */
 export const opts = (values: string[]): FormFieldOption[] => values.map((v) => ({ value: v, label: v }));
 
-/** Options from [value, label] pairs — keeps the slug values older posts already store. */
+/** Options from [value, label] pairs - keeps the slug values older posts already store. */
 export const pairs = (entries: [string, string][]): FormFieldOption[] =>
   entries.map(([value, label]) => ({ value, label }));
 
@@ -18,7 +18,7 @@ export const YES_NO = pairs([
   ["no", "No"],
 ]);
 
-/** Title, details and the seller's own Good To Know points — first on every form. */
+/** Title, details and the seller's own Good To Know points - first on every form. */
 export const GOOD_TO_KNOW_FIELD: FormFieldDef = {
   key: "goodToKnow",
   type: "goodToKnow",
@@ -36,7 +36,7 @@ export const basics: FormSection = {
 };
 
 // ── Limits ───────────────────────────────────────────────────────────────────
-// Sanity caps that catch typos and junk, not business rules — price caps are
+// Sanity caps that catch typos and junk, not business rules - price caps are
 // deliberately generous and the same in every currency.
 export const PRICE_MAX = 10_000_000_000;
 

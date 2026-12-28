@@ -45,7 +45,7 @@ export default function CheckoutForm({ amount, currency, onSuccess, onError }: C
     } else if (paymentIntent?.status === 'succeeded') {
       onSuccess(paymentIntent.id)
     } else {
-      // Stripe handling a redirect (3DS) — page will reload at /donate/status
+      // Stripe handling a redirect (3DS) - page will reload at /donate/status
       setProcessing(false)
     }
   }
@@ -76,7 +76,7 @@ export default function CheckoutForm({ amount, currency, onSuccess, onError }: C
         Stripe renders the PaymentElement inside an iframe.
         We pass appearance via <Elements> in StripeProvider (see note below),
         but the font loader must be supplied here via the `fonts` prop on
-        <Elements> — handled in StripeProvider.tsx.
+        <Elements> - handled in StripeProvider.tsx.
 
         Changes 4 & 5 (input styles + Inter font) are applied via the
         `appearance` object in StripeProvider.tsx. See that file for details.

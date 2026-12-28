@@ -7,7 +7,7 @@
 // Copies ONE field's definition from the code defaults
 // (src/posting/form-schema/defaults) into the matching `postformschemas`
 // documents for every country, replacing that field in place. Everything
-// else in those documents — including other hand edits — is left untouched.
+// else in those documents - including other hand edits - is left untouched.
 // Documents that don't have the field yet are reported and skipped.
 // Dropdown options the admin added from /admin → Option requests are kept.
 
@@ -37,13 +37,13 @@ async function run() {
 
     const doc = await PostFormSchema.findOne({ category, subcategory, country }).lean();
     if (!doc) {
-      console.log(`${country}: no DB document — skipped`);
+      console.log(`${country}: no DB document - skipped`);
       continue;
     }
 
     const sections = doc.sections as FormSection[];
     if (!sections.some((s) => s.fields.some((f) => f.key === key))) {
-      console.log(`${country}: DB form has no "${key}" field — skipped`);
+      console.log(`${country}: DB form has no "${key}" field - skipped`);
       continue;
     }
 

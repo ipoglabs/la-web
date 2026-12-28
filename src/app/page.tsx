@@ -21,7 +21,7 @@ import { usePopularSearches, type PopularSearchItem } from "@/lib/hooks/use-popu
 import { LaSkeleton } from "@/components/la";
 
 /** Recent search entry → listings URL, mirroring handleSearch's own param
- *  building (keyword/category/subcategory only — location isn't part of a
+ *  building (keyword/category/subcategory only - location isn't part of a
  *  saved search entry, see searchUtils.ts's mapRecentSearch). */
 function recentSearchHref(countryCode: string, item: RecentSearch): string {
   const params = new URLSearchParams();
@@ -31,7 +31,7 @@ function recentSearchHref(countryCode: string, item: RecentSearch): string {
   return `/${countryCode}/listings${params.size > 0 ? `?${params}` : ""}`;
 }
 
-/** Popular search item → listings URL — same shape as recentSearchHref,
+/** Popular search item → listings URL - same shape as recentSearchHref,
  *  keyed off keyword + category instead of a saved RecentSearch entry. */
 function popularSearchHref(countryCode: string, item: PopularSearchItem): string {
   const params = new URLSearchParams();
@@ -76,12 +76,12 @@ export default function LandingPage() {
   // (lib/visibleCategories.ts, provided by the root layout).
   const visibleCategories = useVisibleCategories();
 
-  // Homepage "Featured Listings" — real Post documents, scoped to the active
+  // Homepage "Featured Listings" - real Post documents, scoped to the active
   // market (see getFeaturedListings.ts). Client Component, so this is a
-  // fetch-on-mount rather than a direct server call — same pattern as
+  // fetch-on-mount rather than a direct server call - same pattern as
   // ChitChat/chat's other client-side data fetches this app already uses.
   // Real post volume is currently tiny (no moderation step exists yet, and
-  // few posts have been created) — both lists render empty rather than
+  // few posts have been created) - both lists render empty rather than
   // falling back to fake mock inventory; see the section guards below.
   const [recentPosts, setRecentPosts] = React.useState<FeaturedListingItem[]>([]);
   const [topPicks, setTopPicks] = React.useState<FeaturedListingItem[]>([]);
@@ -101,7 +101,7 @@ export default function LandingPage() {
     return () => { cancelled = true; };
   }, [countryCode]);
 
-  // "Recent Searches" — the signed-in user's own real search history (DB,
+  // "Recent Searches" - the signed-in user's own real search history (DB,
   // models/user.ts's recentSearches) or a signed-out guest's localStorage
   // history (lib/stores/recentSearchesStore.ts), see use-recent-searches.ts.
   // Every search submitted via LaSearchBar anywhere in the app saves here.
@@ -112,7 +112,7 @@ export default function LandingPage() {
     icon: <History className="h-3.5 w-3.5" />,
   }));
 
-  // "Popular Searches" — location-weighted ranking read from the nightly
+  // "Popular Searches" - location-weighted ranking read from the nightly
   // batch job (lib/jobs/popular-search.job.ts), see use-popular-searches.ts.
   const popularSearchItems: RecentSearchItem[] = popularSearches.map((item) => ({
     id: `${item.keyword}::${item.category ?? ""}`,
@@ -136,7 +136,7 @@ export default function LandingPage() {
     }
     if (loc?.label) params.set("loc", loc.label);
 
-    // Fire-and-forget popularity log — never blocks navigation, failure is
+    // Fire-and-forget popularity log - never blocks navigation, failure is
     // swallowed (see app/api/search/log/route.ts).
     if (q.keyword?.trim() || q.scope?.cat) {
       fetch("/api/search/log", {
@@ -224,7 +224,7 @@ export default function LandingPage() {
         </div>
         
 
-        {/* Section: Recent Searches — the signed-in user's own search
+        {/* Section: Recent Searches - the signed-in user's own search
             history (or a guest's localStorage history), see
             use-recent-searches.ts. */}
         <RecentSearches
@@ -232,9 +232,9 @@ export default function LandingPage() {
           className="bg-amber-100"
         />
 
-        {/* Section: Popular Searches — location-weighted ranking, nightly
+        {/* Section: Popular Searches - location-weighted ranking, nightly
             batch job (see md/features/popular-searches.md). Renders nothing
-            if empty (RecentSearches already no-ops on items: []) — covers
+            if empty (RecentSearches already no-ops on items: []) - covers
             both a brand-new deployment (no nightly run yet) and a market
             with no search volume. */}
         <RecentSearches

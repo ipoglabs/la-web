@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     if (country === 'SG') {
       const stripe = getStripe()
       const product = await stripe.products.create({
-        name: `Lokalads Donation — ${donorName || 'Anonymous'}`,
+        name: `Lokalads Donation - ${donorName || 'Anonymous'}`,
       })
       const price = await stripe.prices.create({
         product: product.id,
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
     if (country === 'GB') {
       const stripe = getStripe()
       const product = await stripe.products.create({
-        name: `Lokalads Donation — ${donorName || 'Anonymous'}`,
+        name: `Lokalads Donation - ${donorName || 'Anonymous'}`,
       })
       const price = await stripe.prices.create({
         product: product.id,

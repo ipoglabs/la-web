@@ -20,17 +20,17 @@ export interface RichTextEditorProps {
 // ── Toolbar definition ────────────────────────────────────────────────────────
 
 const TOOLBAR = [
-  // Group 1 — inline text
+  // Group 1 - inline text
   { key: "bold",                   command: "bold",                icon: TE_BoldIcon,             label: "Bold",          type: "toggle" },
   { key: "italic",                 command: "italic",              icon: TE_ItalicIcon,           label: "Italic",        type: "toggle" },
   { key: "underline",              command: "underline",           icon: TE_UnderlineIcon,        label: "Underline",     type: "toggle" },
   { key: "strikeThrough",          command: "strikeThrough",       icon: TE_StrikethroughIcon,    label: "Strikethrough", type: "toggle" },
   { divider: true },
-  // Group 2 — lists
+  // Group 2 - lists
   { key: "insertUnorderedList",    command: "insertUnorderedList", icon: TE_BulletListIcon, label: "Bullet List",   type: "toggle" },
   { key: "insertOrderedList",      command: "insertOrderedList",   icon: TE_NumberListIcon, label: "Number List",   type: "toggle" },
   { divider: true },
-  // Group 3 — block (command is always "formatBlock"; value is the block tag)
+  // Group 3 - block (command is always "formatBlock"; value is the block tag)
   { key: "block-blockquote",       command: "formatBlock",         icon: TE_QuoteIcon,      label: "Quote",         type: "block",  value: "blockquote" },
 ] as const;
 
@@ -77,7 +77,7 @@ export function RichTextEditor({
   // ── Sync toolbar state with current cursor selection ──────────────────────
   const syncStateInner = useCallback(() => {
     const el = editorRef.current;
-    // Empty check via getEditorText — queryCommandState returns stale values
+    // Empty check via getEditorText - queryCommandState returns stale values
     // on empty elements (Chrome ZWS injection), so always clear first.
     if (!el || !getEditorText(el)) {
       setActiveToggles(new Set());
@@ -128,7 +128,7 @@ export function RichTextEditor({
       } else {
         document.execCommand(item.command, false);
       }
-      // Force sync — bypasses the selection guard so toolbar updates immediately
+      // Force sync - bypasses the selection guard so toolbar updates immediately
       syncStateInner();
       onChange?.(editorRef.current?.innerHTML ?? "");
     },

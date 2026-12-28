@@ -1,27 +1,27 @@
 /**
- * LaButton — la design system button
- * Own CVA — not delegating to ui/button variants.
+ * LaButton - la design system button
+ * Own CVA - not delegating to ui/button variants.
  *
  * intent:
  *   Primary family (solid, high-emphasis):
- *     "primary"       — dark / black  (default)
- *     "primary-blue"  — blue
- *     "primary-rose"  — rose / pink
- *     "primary-amber" — amber / yellow
+ *     "primary"       - dark / black  (default)
+ *     "primary-blue"  - blue
+ *     "primary-rose"  - rose / pink
+ *     "primary-amber" - amber / yellow
  *   Supporting:
- *     "secondary"  — light grey, medium emphasis
- *     "danger"     — red, destructive
- *     "outline"    — bordered, transparent fill
- *     "ghost"      — no border, no fill
- *     "link"       — inline text action
+ *     "secondary"  - light grey, medium emphasis
+ *     "danger"     - red, destructive
+ *     "outline"    - bordered, transparent fill
+ *     "ghost"      - no border, no fill
+ *     "link"       - inline text action
  *
  * Naming (updated):
- *   Mini     — smallest
- *   Compact  — compact / small
- *   Default  — default visual (was "big")
- *   Big      — larger (was "bigger")
- *   Bigger   — even larger (was "large")
- *   Biggest  — largest (was "larger")
+ *   Mini     - smallest
+ *   Compact  - compact / small
+ *   Default  - default visual (was "big")
+ *   Big      - larger (was "bigger")
+ *   Bigger   - even larger (was "large")
+ *   Biggest  - largest (was "larger")
  *
  * font size: "mini" (10px) | "compact" (12px) | "default" (14px) | "big" (16px) | "bigger" (20px) | "biggest" (24px)
  * size:      "mini" (h-20px) | "compact" (h-28px) | "default" (h-36px) | "big" (h-48px) | "bigger" (h-56px) | "biggest" (h-64px)
@@ -82,7 +82,7 @@ export interface LaButtonProps
     VariantProps<typeof laButtonVariants> {
   asChild?:  boolean;
   loading?:  boolean;
-  /** Collapse to square — use when button contains only an icon */
+  /** Collapse to square - use when button contains only an icon */
   iconOnly?: boolean;
 }
 

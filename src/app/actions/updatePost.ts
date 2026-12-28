@@ -109,7 +109,7 @@ export async function updatePost(
     const currentOwnerId = current.ownerId as Types.ObjectId | undefined;
     const currentEmail = normEmail(current.seller_info?.email);
 
-    // You might have old posts without ownerId — allow by email match
+    // You might have old posts without ownerId - allow by email match
     const hasOwnerMatch =
       currentOwnerId && String(currentOwnerId) === String(sessionOwnerId);
 

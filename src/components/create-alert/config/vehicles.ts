@@ -4,7 +4,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 // Filters shared by the reworked Vehicles forms. Option values
 // are what the post forms save (posting/form-schema/defaults/vehicles.ts),
-// matched in lib/postFilterQuery.ts. Each list covers every market —
+// matched in lib/postFilterQuery.ts. Each list covers every market -
 // lib/listing-filters.ts trims and relabels it per country.
 const listedBy: FilterConfig = {
   id: "listed_by",

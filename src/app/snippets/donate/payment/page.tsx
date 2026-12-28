@@ -69,7 +69,7 @@ function QrTimer() {
         />
       </div>
       <p className={cn("text-xs text-center font-mono", expired ? "text-rose-600 font-semibold" : "text-slate-500")}>
-        {expired ? "QR code expired — refresh to get a new one" : `QR expires in ${mm}:${ss}`}
+        {expired ? "QR code expired - refresh to get a new one" : `QR expires in ${mm}:${ss}`}
       </p>
     </div>
   );
@@ -191,7 +191,7 @@ export default function PaymentPage() {
         <div className="bg-slate-800 rounded-2xl px-5 py-4 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <p className="text-slate-400 text-xs font-medium uppercase tracking-wide mb-0.5">Donating as</p>
-            <p className="text-white font-semibold text-lg leading-tight">{store.donorName || "—"}</p>
+            <p className="text-white font-semibold text-lg leading-tight">{store.donorName || "-"}</p>
             <p className="text-slate-400 text-sm">{store.donorEmail}</p>
           </div>
           <div className="text-right sm:text-right">
@@ -212,7 +212,7 @@ export default function PaymentPage() {
                 selected={store.paymentTier === "qr"}
                 onSelect={() => store.setPaymentTier("qr")}
                 icon={<QrIcon active={store.paymentTier === "qr"} />}
-                label="Quick Pay — Scan QR"
+                label="Quick Pay - Scan QR"
                 badge="Fastest"
                 badgeColor={store.paymentTier === "qr" ? "bg-white/20 text-white" : "bg-teal-50 text-teal-700"}
               />
@@ -256,7 +256,7 @@ export default function PaymentPage() {
                         <li>Stay on this page until confirmed</li>
                       </ol>
                       <div className="mt-4 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2.5 text-xs text-amber-800">
-                        <strong>Keep this page open</strong> — you&apos;ll be redirected automatically once payment is detected.
+                        <strong>Keep this page open</strong> - you&apos;ll be redirected automatically once payment is detected.
                       </div>
                     </div>
                   </div>
@@ -455,7 +455,7 @@ export default function PaymentPage() {
             onClick={handlePay}
             className="w-full sm:w-auto px-10 py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-lg font-bold rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/50"
           >
-            Proceed to Pay — £{resolvedAmount}
+            Proceed to Pay - £{resolvedAmount}
           </button>
           <button
             type="button"

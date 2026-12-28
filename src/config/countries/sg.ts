@@ -1,5 +1,5 @@
 /**
- * config/countries/sg.ts — Singapore country configuration.
+ * config/countries/sg.ts - Singapore country configuration.
  *
  * This file is the single source of truth for everything Singapore-specific.
  * To disable Singapore: remove it from COUNTRY_CONFIGS in config/index.ts.
@@ -23,14 +23,14 @@ export const SG_CONFIG: CountryConfig = {
   currency:       "SGD",
   currencySymbol: "S$",
   locale:         "en-SG",
-  // dateFormat not set — inherits GLOBAL_CONFIG.dateFormat (DD/MM/YYYY)
+  // dateFormat not set - inherits GLOBAL_CONFIG.dateFormat (DD/MM/YYYY)
 
   // ── Legal ───────────────────────────────────────────────────────────────────
   companyName:  "Lokalads Singapore Pte. Ltd.",
   companyRegNo: "202012345G",
 
   // ── Features ────────────────────────────────────────────────────────────────
-  // No overrides — all flags inherit GLOBAL_CONFIG.features
+  // No overrides - all flags inherit GLOBAL_CONFIG.features
 
   // ── Listings source switch by deployment stage ───────────────────────────
   listingsSourceByStage: {
@@ -41,7 +41,7 @@ export const SG_CONFIG: CountryConfig = {
   },
 
   // ── Seller dashboard ────────────────────────────────────────────────────────
-  // No override — inherits GLOBAL_CONFIG.bumpCooldownHours (8 hours)
+  // No override - inherits GLOBAL_CONFIG.bumpCooldownHours (8 hours)
 
   // ── Enabled categories (ordered) ────────────────────────────────────────────
   enabledCategories: [

@@ -13,7 +13,7 @@ function hasShownPhone(post: LeanPost): boolean {
   return (info.extraContacts ?? []).some((c) => c.phone && c.showPhone);
 }
 
-/** Subset of the real User doc this mapper needs — pass a `.populate("ownerId", ...)` result. */
+/** Subset of the real User doc this mapper needs - pass a `.populate("ownerId", ...)` result. */
 export type LeanOwner = {
   _id: unknown;
   userId?: string;
@@ -31,7 +31,7 @@ const COUNTRY_CENTERS: Record<string, { lat: number; lng: number }> = {
   sg: { lat: 1.3521, lng: 103.8198 },
 };
 
-// Best-effort, generic across categories — not the rich per-category field
+// Best-effort, generic across categories - not the rich per-category field
 // set the mock data has (see mock-listing-schema.ts's per-category
 // skeletons). Picks whichever of these are actually present on the post,
 // always including Category/Subcategory (guaranteed present) so the table
@@ -72,7 +72,7 @@ function buildKeyDetails(post: LeanPost): KeyValueRow[] {
   return rows;
 }
 
-// Headline price fields — already shown as the listing's price label.
+// Headline price fields - already shown as the listing's price label.
 const PRICE_KEYS = new Set(["price", "salePrice", "rentPrice", "rent", "rateNightly", "rateMonthly", "salary", "hourlyRate", "budget"]);
 
 /** `post`'s market: how its numbers are grouped and its currency symbol. */
@@ -134,7 +134,7 @@ function buildGoodToKnow(post: LeanPost, sellerName: string, hasForm: boolean): 
     { key: "Ad ID", value: post.adsId || String((post as { _id: unknown })._id) },
   ];
   // A form-driven post already lists these, labelled ("Yes", "Brand New"),
-  // in its details table — repeating the raw codes ("yes", "new") here is noise.
+  // in its details table - repeating the raw codes ("yes", "new") here is noise.
   if (hasForm) return rows;
   if (post.negotiable) rows.push({ key: "Negotiable", value: post.negotiable });
   if (post.condition) rows.push({ key: "Condition", value: post.condition });
@@ -156,13 +156,13 @@ export function mapPostToListing(
   post: LeanPost,
   ownerUser?: LeanOwner | null,
   /**
-   * Seller's real count of other publicly-visible posts — see
+   * Seller's real count of other publicly-visible posts - see
    * lib/postActiveListingsCount.ts's batched lookup. Defaults to 1 (this
    * post alone) only as a safety net for a caller that forgets to pass it;
    * every real call site should compute and pass the true count.
    */
   activeListingsCount: number = 1,
-  /** The post's DB-driven form, when its category is on it — the detail
+  /** The post's DB-driven form, when its category is on it - the detail
    *  table then lists every field that form collected (incl. `attributes`). */
   schema?: PostFormSchemaData | null,
 ): Listing {
@@ -194,12 +194,12 @@ export function mapPostToListing(
     sellerFacts: buildSellerFacts(post),
     coordinates,
     seller: {
-      // Real Mongo User id when the owner is populated — this is what lets
+      // Real Mongo User id when the owner is populated - this is what lets
       // ChitChat (listings/[listingId]/ChitChat.tsx) recognize a real,
       // messageable seller instead of falling back to its "not set up yet"
       // state (it validates seller.id looks like a real ObjectId).
       id: ownerUser ? String(ownerUser._id) : undefined,
-      // Public profile slug (/u/[handle]) — SellerCard.tsx only links the
+      // Public profile slug (/u/[handle]) - SellerCard.tsx only links the
       // avatar/name when this is set. `userId` IS the handle (models/user.ts
       // has no separate `handle` field).
       handle: ownerUser?.userId,

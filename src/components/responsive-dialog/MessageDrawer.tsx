@@ -24,7 +24,7 @@ import {
 
 type Props = {
   sellerName?: string;
-  /** Recipient's real Mongo User `_id` — omit for mock/demo sellers with no
+  /** Recipient's real Mongo User `_id` - omit for mock/demo sellers with no
    *  real backend account (falls back to a simulated success toast). When
    *  present, sending goes through the real in-app chat backend
    *  (POST /api/conversations → POST /api/conversations/{id}/messages), the
@@ -36,7 +36,7 @@ const MAX_CHARS = 500;
 // Conversation.adId is required (models/Conversation.ts) but this dialog
 // isn't tied to any specific listing. "direct" is the sentinel the /chat
 // dashboard already special-cases (shows the person's name instead of an ad
-// title, hides the "View ad" link) — reusing it here instead of inventing a
+// title, hides the "View ad" link) - reusing it here instead of inventing a
 // second one keeps a profile-level "general inquiry" thread distinct from
 // any per-listing chat thread between the same two people, no schema change needed.
 const DIRECT_MESSAGE_AD_ID = "direct";
@@ -54,7 +54,7 @@ export function MessageResponsiveDialog({ sellerName = "Seller", sellerId }: Pro
     const text = subject.trim() ? `${subject.trim()}\n\n${message.trim()}` : message.trim();
 
     if (!sellerId) {
-      // Mock/demo seller — no real account to message.
+      // Mock/demo seller - no real account to message.
       setOpen(false);
       setSubject("");
       setMessage("");

@@ -16,7 +16,7 @@ export default function RichTextEditorPage() {
             Rich Text Editor
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Compose below — the preview updates live.
+            Compose below - the preview updates live.
           </p>
         </div>
 

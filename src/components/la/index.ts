@@ -1,5 +1,5 @@
 /**
- * la design system — barrel export
+ * la design system - barrel export
  * Import everything from "@/components/la"
  */
 

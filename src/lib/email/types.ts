@@ -1,6 +1,6 @@
-// ── Email Engine — Types ──────────────────────────────────────────────────────
+// ── Email Engine - Types ──────────────────────────────────────────────────────
 // Single source of truth for all email event shapes.
-// Every caller uses sendEmail(event: EmailEvent) — TypeScript enforces correct
+// Every caller uses sendEmail(event: EmailEvent) - TypeScript enforces correct
 // data per type at build time. Wrong shape = compile error, not runtime failure.
 
 export type EmailEvent =
@@ -311,7 +311,7 @@ export type EmailEvent =
       to: string;
       data: {
         firstName: string;
-        /** Whole months since last login — always ≥ 6. */
+        /** Whole months since last login - always ≥ 6. */
         monthsAway: number;
       };
     }
@@ -356,12 +356,12 @@ export type EmailEvent =
       };
     };
 
-// Return type for sendEmail() — callers always know if it succeeded or why it failed.
+// Return type for sendEmail() - callers always know if it succeeded or why it failed.
 export type EmailSendResult =
   | { success: true }
   | { success: false; error: string };
 
-// Internal render output — passed from renderer.ts → provider.ts
+// Internal render output - passed from renderer.ts → provider.ts
 export type EmailRenderResult = {
   subject: string;
   html: string;

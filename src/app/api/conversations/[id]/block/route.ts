@@ -1,17 +1,17 @@
 /**
  * app/api/conversations/[id]/block/route.ts
  *
- * POST /api/conversations/[id]/block — toggles the CALLER's block on this
+ * POST /api/conversations/[id]/block - toggles the CALLER's block on this
  * conversation (i.e. "I blocked them" / "I unblocked them"). Symmetric:
  * both participants can independently block; either party's active block
  * disables sending (see the [id]/messages POST route's blockedBy check).
  *
  * Responses:
- *   200 { iBlockedThem: boolean }   — new state after toggling
- *   400 { error }                    — invalid id
- *   401 { error }                    — not signed in
- *   404 { error }                    — not found / not a participant
- *   500 { error }                    — server error
+ *   200 { iBlockedThem: boolean }   - new state after toggling
+ *   400 { error }                    - invalid id
+ *   401 { error }                    - not signed in
+ *   404 { error }                    - not found / not a participant
+ *   500 { error }                    - server error
  */
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";

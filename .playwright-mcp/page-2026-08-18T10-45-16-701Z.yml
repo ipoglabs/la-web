@@ -38,12 +38,12 @@
             - generic [ref=f12e280]:
               - link [ref=f12e281] [cursor=pointer]:
                 - /url: /listings/test-closed-tabcheck
-                - img "TEST — Closed listing (My Ads tab check)" [ref=f12e282]
+                - img "TEST - Closed listing (My Ads tab check)" [ref=f12e282]
               - generic [ref=f12e285]:
                 - generic [ref=f12e286]:
                   - generic [ref=f12e287]: Closed
                   - generic [ref=f12e288]: No longer listed
-                - link "TEST — Closed listing (My Ads tab check)" [ref=f12e289] [cursor=pointer]:
+                - link "TEST - Closed listing (My Ads tab check)" [ref=f12e289] [cursor=pointer]:
                   - /url: /listings/test-closed-tabcheck
                 - generic [ref=f12e290]:
                   - paragraph [ref=f12e291]: ₹850,000

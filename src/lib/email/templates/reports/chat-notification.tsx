@@ -20,7 +20,7 @@ const CONFIG = {
     intro: (d: ChatNotificationData) =>
       `You have a new message about <strong style="${s({ color: "#0f172a" })}">${esc(d.listingTitle)}</strong>.`,
     noteBg: "#eff6ff", noteBorder: "#bfdbfe", noteColor: "#1e40af",
-    note: "Reply quickly — buyers who get fast responses are more likely to complete a deal.",
+    note: "Reply quickly - buyers who get fast responses are more likely to complete a deal.",
     ctaLabel: "Reply Now", ctaBg: "#2563eb",
     preview: (d: ChatNotificationData) => `${d.senderName} sent you a message about "${d.listingTitle}".`,
   },
@@ -30,7 +30,7 @@ const CONFIG = {
     intro: (d: ChatNotificationData) =>
       `You got a reply about <strong style="${s({ color: "#0f172a" })}">${esc(d.listingTitle)}</strong>.`,
     noteBg: "#eff6ff", noteBorder: "#bfdbfe", noteColor: "#1e40af",
-    note: "Keep the conversation going — the deal is just a few messages away.",
+    note: "Keep the conversation going - the deal is just a few messages away.",
     ctaLabel: "View Reply", ctaBg: "#2563eb",
     preview: (d: ChatNotificationData) => `${d.senderName} replied to your message.`,
   },

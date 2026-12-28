@@ -3,10 +3,10 @@
 // Requires MONGODB_URI in your environment.
 //
 // One-off backfill for existing User documents created before the
-// isFullyRegistered field existed (src/models/user.ts) — new/updated docs
+// isFullyRegistered field existed (src/models/user.ts) - new/updated docs
 // already get it set by the pre-validate hook there. Uses an aggregation
 // pipeline update so it runs entirely in Mongo (no documents loaded into
-// Node, no Mongoose validation re-run against legacy docs) — the boolean
+// Node, no Mongoose validation re-run against legacy docs) - the boolean
 // logic here must be kept identical to that hook's.
 
 import dbConnect from "../src/lib/db";

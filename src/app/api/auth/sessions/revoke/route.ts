@@ -1,19 +1,19 @@
 /**
  * app/api/auth/sessions/revoke/route.ts
  *
- * POST /api/auth/sessions/revoke { sessionId } — signs out one device from
+ * POST /api/auth/sessions/revoke { sessionId } - signs out one device from
  * the account-settings Devices list. Revoking the caller's OWN current
  * device also clears its cookies (full local sign-out); revoking another
- * device just marks its Session record revoked — that device's next
+ * device just marks its Session record revoked - that device's next
  * request re-validates against the DB (see lib/userSession.ts) and drops
  * to logged-out.
  *
  * Responses:
  *   200 { data: { revoked: true, signedOutCurrentDevice: boolean } }
- *   400 { error }         — missing sessionId
- *   401 { error }         — not signed in
- *   404 { error }         — session not found / not yours
- *   500 { error }         — server error
+ *   400 { error }         - missing sessionId
+ *   401 { error }         - not signed in
+ *   404 { error }         - session not found / not yours
+ *   500 { error }         - server error
  */
 import { NextResponse } from "next/server";
 import { getSession, clearSession } from "@/lib/auth";

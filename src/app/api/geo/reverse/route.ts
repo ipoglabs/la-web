@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
   const result = (data.results as any[])?.[0];
   const address = result?.formatted_address ?? null;
 
-  // Structured components — used by callers (e.g. LocationPicker's "Current
+  // Structured components - used by callers (e.g. LocationPicker's "Current
   // Location" GPS button) that need a real city/state/country breakdown
   // rather than just a display string, since `formatted_address` is often
   // street-level and not reliably splittable by comma. Shared with

@@ -22,9 +22,9 @@ interface MobileFilterSheetProps {
   onClearAndApply: () => void;
   onApply: () => void;
   activeCount: number;
-  /** Human-readable subcategory name — shown in header when sub is set */
+  /** Human-readable subcategory name - shown in header when sub is set */
   subLabel?: string;
-  /** Subcategory picker — forwarded to FilterContent when cat is set but sub is not */
+  /** Subcategory picker - forwarded to FilterContent when cat is set but sub is not */
   subcategories?: Array<{ key: string; label: string }>;
   currentSub?: string;
   onSubSelect?: (sub: string) => void;
@@ -44,7 +44,7 @@ export default function MobileFilterSheet({
   currentSub,
   onSubSelect,
 }: MobileFilterSheetProps) {
-  // In picker mode the footer (Apply/Clear) is irrelevant — hide it
+  // In picker mode the footer (Apply/Clear) is irrelevant - hide it
   const isSubPickerMode = filters.length === 0 && (subcategories?.length ?? 0) > 0;
 
   function handleApply() {
@@ -69,7 +69,7 @@ export default function MobileFilterSheet({
           <SheetCloseButton />
         </SheetHeader>
 
-        {/* Scrollable filter sections — draft values shown here */}
+        {/* Scrollable filter sections - draft values shown here */}
         <div className="flex-1 min-h-0 overflow-y-auto px-5 pb-4">
           <FilterContent
             filters={filters}
@@ -81,7 +81,7 @@ export default function MobileFilterSheet({
           />
         </div>
 
-        {/* Footer — Clear All + Apply (hidden while subcategory picker is shown) */}
+        {/* Footer - Clear All + Apply (hidden while subcategory picker is shown) */}
         {!isSubPickerMode && (
           <div className="shrink-0 px-5 py-4 border-t border-slate-200 flex gap-2">
             {/* G4: Clear all draft selections, then immediately apply (push empty to URL) */}

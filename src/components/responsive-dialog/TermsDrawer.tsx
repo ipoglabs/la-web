@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
-// URL served from /public — swap this for a real API endpoint when needed
+// URL served from /public - swap this for a real API endpoint when needed
 const TERMS_CONTENT_URL = "/content/terms.html";
 
 // ── Skeleton ──────────────────────────────────────────────────────────────────
@@ -111,7 +111,7 @@ export function TermsResponsiveDialog() {
 
     Promise.all([minDelay, fetchContent])
       .then(([, html]) => dispatch({ type: "LOADED", html }))
-      .catch(() => { /* aborted on close — ignore */ });
+      .catch(() => { /* aborted on close - ignore */ });
 
     return () => controller.abort();
   }, [open]);
@@ -136,7 +136,7 @@ export function TermsResponsiveDialog() {
     return () => clearTimeout(timer);
   }, [htmlContent]);
 
-  // TODO: [API] POST /api/terms/accept — record user acceptance with timestamp
+  // TODO: [API] POST /api/terms/accept - record user acceptance with timestamp
   function handleAccept() {
     dispatch({ type: "CLOSE" });
   }

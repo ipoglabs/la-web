@@ -1,7 +1,7 @@
 /**
  * Turns a raw User-Agent string into a short human label ("Chrome on macOS")
  * for the account-settings Devices list. Deliberately not using a UA-parsing
- * package — this repo's device list only needs a friendly label, not full
+ * package - this repo's device list only needs a friendly label, not full
  * UA capability parsing.
  */
 export function parseDeviceLabel(userAgent: string): string {

@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * VerifyStep — Login Step 2 · OTP / magic-link verification
+ * VerifyStep - Login Step 2 · OTP / magic-link verification
  *
  * Mirrors Register's VerifyStep exactly in structure and OTP handling,
  * but on success calls `resolveIdentity()` instead of always creating a
- * fresh account — see `md/feature-spec-doc/login-journey.md` and
+ * fresh account - see `md/feature-spec-doc/login-journey.md` and
  * `resolveIdentity.ts`.
  */
 

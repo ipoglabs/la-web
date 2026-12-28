@@ -1,5 +1,5 @@
 /**
- * lib/draftLimits.ts — how many post drafts one account may keep in a country.
+ * lib/draftLimits.ts - how many post drafts one account may keep in a country.
  *
  * The back office (lokalads-bo → Countries) sets `maxDrafts` on the country's
  * `postcategorysettings` document; until it does, the defaults in

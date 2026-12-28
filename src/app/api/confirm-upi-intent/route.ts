@@ -19,7 +19,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Missing paymentIntentId' }, { status: 400 })
     }
 
-    // Create a UPI payment method (collect flow — no VPA required upfront)
+    // Create a UPI payment method (collect flow - no VPA required upfront)
     const paymentMethod = await stripe.paymentMethods.create({
       type: 'upi',
     } as any)
@@ -42,7 +42,7 @@ export async function POST(req: Request) {
 
     if (nextAction?.type === 'upi_await_notification') {
       upiLink = nextAction.upi_await_notification?.upi_qr_code ?? null
-      // upi_qr_code is the raw UPI URI (upi://pay?pa=...&am=...) — convert to QR on client
+      // upi_qr_code is the raw UPI URI (upi://pay?pa=...&am=...) - convert to QR on client
     } else if (nextAction?.redirect_to_url?.url) {
       upiLink = nextAction.redirect_to_url.url
     }

@@ -1,6 +1,6 @@
-# State — Zustand Stores
+# State - Zustand Stores
 
-> Every store in `lib/stores/` — shape, actions, persistence, and usage rules.  
+> Every store in `lib/stores/` - shape, actions, persistence, and usage rules.  
 > All stores use Zustand 5.  
 > Last updated: 2026-07-07
 
@@ -52,9 +52,9 @@ interface FavouritesState {
 |---|---|
 | `add(item)` | Appends if not already in list (deduped by `id`) |
 | `remove(id)` | Removes by id |
-| `has(id)` | Returns bool — used to determine filled/unfilled heart icon |
+| `has(id)` | Returns bool - used to determine filled/unfilled heart icon |
 | `syncFromServer(items)` | Server items prepended; local-only items appended after; no duplicates |
-| `clear()` | Empties list — call on logout if desired |
+| `clear()` | Empties list - call on logout if desired |
 
 ### Persistence
 
@@ -109,7 +109,7 @@ interface RecentSearchesState {
 
 | Action | Behaviour |
 |---|---|
-| `add(entry)` | Dedupes by keyword — if keyword already exists, moves it to top. Trims to 8. |
+| `add(entry)` | Dedupes by keyword - if keyword already exists, moves it to top. Trims to 8. |
 | `remove(id)` | Removes single entry |
 | `clear()` | Clears full history |
 
@@ -185,16 +185,16 @@ Stage 3 → Final confirmation ("type DELETE")
 Stage 4 → Goodbye screen (account deleted)
 ```
 
-### ⚠️ Stage auto-progression — do NOT double-advance
+### ⚠️ Stage auto-progression - do NOT double-advance
 
 Two async actions advance the stage automatically inside the store:
 
 | Action called | Stage transition (automatic, inside the store) |
 |---|---|
-| `submitFeedback()` | Always advances to `stage: 3` in the `finally` block — even if the API call fails |
-| `deleteAccount()` | Advances to `stage: 4` only on success — stays on `stage: 3` on error |
+| `submitFeedback()` | Always advances to `stage: 3` in the `finally` block - even if the API call fails |
+| `deleteAccount()` | Advances to `stage: 4` only on success - stays on `stage: 3` on error |
 
-**Do not call `setStage()` after these actions** — the store already transitions. Calling `setStage(3)` after `submitFeedback()` will re-set an already-advanced stage and may skip to stage 3 twice.
+**Do not call `setStage()` after these actions** - the store already transitions. Calling `setStage(3)` after `submitFeedback()` will re-set an already-advanced stage and may skip to stage 3 twice.
 
 ### API placeholders
 
@@ -268,9 +268,9 @@ interface DonationState {
 
 | Missing | What to add |
 |---|---|
-| No `isLoading` field | Add to shape — payment API calls can take 3–10s |
-| No `error` field | Add — card decline, network failure, invalid amount all need surfacing |
-| No `paymentIntentId` / gateway ref | Add after payment intent creation — needed for webhook reconciliation |
+| No `isLoading` field | Add to shape - payment API calls can take 3–10s |
+| No `error` field | Add - card decline, network failure, invalid amount all need surfacing |
+| No `paymentIntentId` / gateway ref | Add after payment intent creation - needed for webhook reconciliation |
 | `confirmPayment()` is mock | Replace with real gateway call (Stripe, Razorpay, etc.) + server-side intent creation |
 
 Do not use this store for real payments without adding these fields.

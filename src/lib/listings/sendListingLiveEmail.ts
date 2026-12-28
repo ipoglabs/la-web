@@ -9,7 +9,7 @@ interface SendListingLiveEmailArgs {
 
 /**
  * Wraps the LISTING_LIVE email event. Sent when the back office approves an
- * ad (pending → active), via api/internal/listing-moderated — never on
+ * ad (pending → active), via api/internal/listing-moderated - never on
  * submit, because new and edited ads wait for review first.
  */
 export async function sendListingLiveEmail({

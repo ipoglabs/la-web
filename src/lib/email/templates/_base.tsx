@@ -1,14 +1,14 @@
-// ── Email Engine — Base Template ─────────────────────────────────────────────
+// ── Email Engine - Base Template ─────────────────────────────────────────────
 // Master layout for ALL LokalAds transactional emails.
 // Every template renders its content as children inside this wrapper.
-// Never build a standalone HTML email outside this base — brand consistency is non-negotiable.
+// Never build a standalone HTML email outside this base - brand consistency is non-negotiable.
 //
 // Design decisions:
-// - White card on light grey background — standard transactional email pattern
-// - Logo: /public/la-logo-symbol-color.png served via NEXT_PUBLIC_APP_URL (absolute URL required for email clients; PNG not SVG — Outlook/many clients don't render SVG <img>)
-// - Max width 600px — universal email safe width
-// - Font stack: system fonts only — web fonts not reliable across email clients
-// - All styles inline — required for email client compatibility
+// - White card on light grey background - standard transactional email pattern
+// - Logo: /public/la-logo-symbol-color.png served via NEXT_PUBLIC_APP_URL (absolute URL required for email clients; PNG not SVG - Outlook/many clients don't render SVG <img>)
+// - Max width 600px - universal email safe width
+// - Font stack: system fonts only - web fonts not reliable across email clients
+// - All styles inline - required for email client compatibility
 // - Plain text version is handled separately in each template
 
 
@@ -18,7 +18,7 @@ export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://lokalads.com"
 // Next.js 16 / Turbopack forbids react-dom/server anywhere in the App Router
 // bundle. Templates now return HTML strings directly. These helpers replace JSX.
 
-/** Unitless CSS properties — do not append px when numeric */
+/** Unitless CSS properties - do not append px when numeric */
 const UNITLESS = new Set([
   "fontWeight", "lineHeight", "opacity", "zIndex", "flex", "flexGrow", "flexShrink",
   "order", "tabSize", "columnCount", "fillOpacity", "animationIterationCount",
@@ -46,13 +46,13 @@ export function esc(str: string): string {
 }
 
 // ── Shared Text Style Tokens ───────────────────────────────────────────────
-// Every template's inline text styles must be built from these — never
+// Every template's inline text styles must be built from these - never
 // hardcode a font-size or text color inline. Enforces the accessibility
 // floor: 14px minimum, slate-500 (#64748b) minimum for readable/hint text.
-// Sign-off: Gopi, 2026-07-17 — floor every text role to 14px, replace
+// Sign-off: Gopi, 2026-07-17 - floor every text role to 14px, replace
 // slate-400 (#94a3b8) with slate-500 (#64748b) wherever text is meant to be read.
 export const emailText = {
-  /** Main H1 heading — 22-24px depending on template, kept as override */
+  /** Main H1 heading - 22-24px depending on template, kept as override */
   h1: { fontSize: 22, fontWeight: 700, color: "#0f172a", lineHeight: 1.3 } as Record<string, string | number>,
   /** Standard intro/body paragraph */
   body: { fontSize: 15, color: "#0f172a", lineHeight: 1.6 } as Record<string, string | number>,
@@ -60,19 +60,19 @@ export const emailText = {
   label: { fontSize: 14, fontWeight: 600, color: "#334155" } as Record<string, string | number>,
   /** Tip/list row text */
   listRow: { fontSize: 14, color: "#475569", lineHeight: 1.5 } as Record<string, string | number>,
-  /** Table label cell, e.g. "Device", "Ticket ID" — was 13px/#94a3b8 */
+  /** Table label cell, e.g. "Device", "Ticket ID" - was 13px/#94a3b8 */
   tableLabel: { fontSize: 14, fontWeight: 600, color: "#64748b" } as Record<string, string | number>,
   /** Table value cell */
   tableValue: { fontSize: 14, color: "#334155", lineHeight: 1.4 } as Record<string, string | number>,
-  /** Uppercase eyebrow label, e.g. "Note", "Reason", "Was"/"Now" — was 12px/#94a3b8 */
+  /** Uppercase eyebrow label, e.g. "Note", "Reason", "Was"/"Now" - was 12px/#94a3b8 */
   eyebrow: { fontSize: 14, fontWeight: 600, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.05em" } as Record<string, string | number>,
-  /** Badge/pill text, e.g. "Weekly Digest" — was 12px */
+  /** Badge/pill text, e.g. "Weekly Digest" - was 12px */
   badge: { fontSize: 14, fontWeight: 600 } as Record<string, string | number>,
-  /** Disclaimer/footnote — the most common role, was 13px (sometimes 11-12px) / #94a3b8 */
+  /** Disclaimer/footnote - the most common role, was 13px (sometimes 11-12px) / #94a3b8 */
   disclaimer: { fontSize: 14, color: "#64748b", lineHeight: 1.5 } as Record<string, string | number>,
-  /** Base shell footer text — was 12px/#94a3b8 */
+  /** Base shell footer text - was 12px/#94a3b8 */
   footer: { fontSize: 14, color: "#334155", lineHeight: 1.5 } as Record<string, string | number>,
-  /** Inline text link — use for every in-copy `<a>` (support page, privacy, etc.) */
+  /** Inline text link - use for every in-copy `<a>` (support page, privacy, etc.) */
   link: { color: "#007AFF", textDecoration: "underline" } as Record<string, string | number>,
 };
 
@@ -85,7 +85,7 @@ export const emailColors = {
 };
 
 /**
- * Standard centered CTA button — every template should call this instead of
+ * Standard centered CTA button - every template should call this instead of
  * hand-rolling `<a>` button HTML. Pass `opts.bg`/`opts.color` only for
  * context-specific buttons (e.g. a green "success" CTA); default is brand blue.
  * Sized to match LaButton's "default" variant (h-9/px-5/text-sm/font-medium/rounded-full).
@@ -110,7 +110,7 @@ export function emailButton(
   return `<a href="${href}" style="${style}">${label}</a>`;
 }
 
-/** Wrap template content in the standard LokalAds email shell — returns full HTML string */
+/** Wrap template content in the standard LokalAds email shell - returns full HTML string */
 export function baseEmail(content: string, preview?: string): string {
   const year = new Date().getFullYear();
   const filler = "\u00A0\u200C".repeat(50);
@@ -133,7 +133,7 @@ export function baseEmail(content: string, preview?: string): string {
   const footerStyle = s({ backgroundColor: "#f5f5f4", padding: "20px 32px 28px", textAlign: "center" });
   const footerTextStyle = s({ ...emailText.footer, margin: "0 0 4px" });
   const footerLinkStyle = s(emailText.link);
-  // Same logo assets as /login's MethodStep.tsx (symbol + wordmark image) — brand consistency
+  // Same logo assets as /login's MethodStep.tsx (symbol + wordmark image) - brand consistency
   const logoUrl = `${APP_URL}/assets/la-logo-symbol-color.png`;
   const wordmarkUrl = `${APP_URL}/assets/la-text-black.svg`;
 

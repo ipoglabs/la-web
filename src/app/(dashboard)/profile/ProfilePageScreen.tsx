@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * /profile — Private Profile dashboard page
+ * /profile - Private Profile dashboard page
  *
  * AUTH GUARD (add when real auth ships):
  *   Convert the default export to an async Server Component:
@@ -12,7 +12,7 @@
  *   Until then, this renders with mock data so the full UX can be validated in POC.
  *
  * File-size note (Golden Rule, 2026-07-14): this route file was ~2,390
- * lines — every self-contained editor/section component has been split
+ * lines - every self-contained editor/section component has been split
  * into co-located sibling files (see imports below). This file now owns
  * only state, handlers, and JSX composition for the page itself.
  */
@@ -92,7 +92,7 @@ import { TwoFactorAuthEditor } from "./TwoFactorAuthEditor";
 
 /**
  * The User model stores phones as 3 flat fields (primaryNumber,
- * secondaryNumber1, secondaryNumber2) — the UI works with a phones[] array.
+ * secondaryNumber1, secondaryNumber2) - the UI works with a phones[] array.
  * These two helpers convert between the two shapes. `visibleToBuyers` has no
  * DB column yet, so it's UI-only state (resets to false on reload).
  */
@@ -161,7 +161,7 @@ export function ProfilePageScreen({
   const [phonePendingDelete, setPhonePendingDelete] = useState<string | null>(null);
   const MAX_PHONES = 3;
 
-  // Devices (Login and Security) — one row per signed-in session, backed by
+  // Devices (Login and Security) - one row per signed-in session, backed by
   // the real Session collection (see models/session.ts). A single email/
   // phone identity can be signed in on several devices at once; each is
   // individually revocable, or all-but-current in one action.
@@ -185,7 +185,7 @@ export function ProfilePageScreen({
   const [twoFactorEditorOpen, setTwoFactorEditorOpen] = useState(false);
   const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
 
-  // Profile data — seeded from the real, DB-backed user record (getCurrentUser()).
+  // Profile data - seeded from the real, DB-backed user record (getCurrentUser()).
   const [handle, setHandle] = useState(user.profileId || user.username || "");
   const [avatarImage, setAvatarImage] = useState(user.image || "");
   const [avatarUploading, setAvatarUploading] = useState(false);
@@ -198,7 +198,7 @@ export function ProfilePageScreen({
       : "Prefer not to say",
   });
   // Roles/intent/specialties/customRole are persisted via updateProfile()
-  // (see RolesEditor's onSave below) — schema fields models/user.ts's
+  // (see RolesEditor's onSave below) - schema fields models/user.ts's
   // `roles`/`roleSpecialties`/`customRole`/`intent`. Seeded from the DB here,
   // filtering out any role id no longer in the canonical config/roles.ts list.
   const [intent, setIntent] = useState<IntentId>(
@@ -229,11 +229,11 @@ export function ProfilePageScreen({
   const primaryLocation = locations.find((l) => l.primary) ?? null;
 
   // Landed here from /post's verification gate (see app/(main)/post/page.tsx)
-  // — surface why, then strip the param so a refresh doesn't re-show it.
+  // - surface why, then strip the param so a refresh doesn't re-show it.
   // Reads window.location directly rather than useSearchParams() so this
   // doesn't require wrapping the page in a Suspense boundary.
   // `shownRef` guards against React StrictMode's dev-only double-invoke of
-  // effects on mount — without it, this toast fired twice on every landing.
+  // effects on mount - without it, this toast fired twice on every landing.
   const verifyToastShown = useRef(false);
   useEffect(() => {
     if (mode !== "account-settings") return;
@@ -244,7 +244,7 @@ export function ProfilePageScreen({
     router.replace("/account-settings");
   }, [mode, router]);
 
-  // Devices list only matters in account-settings mode — skip the fetch
+  // Devices list only matters in account-settings mode - skip the fetch
   // entirely on /profile.
   useEffect(() => {
     if (mode !== "account-settings") return;
@@ -348,7 +348,7 @@ export function ProfilePageScreen({
           { id: newId, number: fullNumber, primary: prev.phones.length === 0, visibleToBuyers: false },
         ],
       }));
-      // Keep the client-persisted auth store in sync — other parts of the app
+      // Keep the client-persisted auth store in sync - other parts of the app
       // (e.g. the post wizard's seller-info auto-fill) read the phone number
       // from useAuthStore, not this component's local `contact` state.
       useAuthStore.getState().updateUser({ [phoneIdToField(newId)]: fullNumber });
@@ -377,7 +377,7 @@ export function ProfilePageScreen({
 
   const removePhone = async (id: string) => {
     // Defense-in-depth: the trash-icon button only renders when there's more
-    // than one number, but this guard stays here too (not just at render) —
+    // than one number, but this guard stays here too (not just at render) -
     // per the standing rule, an account must never end up with zero phones.
     if (contact.phones.length <= 1) return;
     try {
@@ -399,7 +399,7 @@ export function ProfilePageScreen({
   };
 
   const setPrimaryPhone = (id: string) => {
-    // "Primary" here just controls display order/badge — both numbers are
+    // "Primary" here just controls display order/badge - both numbers are
     // already persisted as primaryNumber/secondaryNumberN. Swapping which
     // slot is "primary" would mean swapping the two DB field values; skipped
     // for now since it's a cosmetic reorder, not a data change.
@@ -410,7 +410,7 @@ export function ProfilePageScreen({
   };
 
   const setPhoneVisibility = (id: string, visible: boolean) => {
-    // No visibleToBuyers column on the User model yet — UI-only for now.
+    // No visibleToBuyers column on the User model yet - UI-only for now.
     setContact((prev) => ({
       ...prev,
       phones: prev.phones.map((p) => (p.id === id ? { ...p, visibleToBuyers: visible } : p)),
@@ -433,7 +433,7 @@ export function ProfilePageScreen({
       await updateProfile({ image: url });
       setAvatarImage(url);
       useAuthStore.getState().updateUser({ image: url });
-      // AppHeader keeps its own currentUser state fetched from /api/auth/me —
+      // AppHeader keeps its own currentUser state fetched from /api/auth/me -
       // this is the established pattern (see deleteAccountStore.ts) to tell it
       // to re-fetch and pick up the new avatar.
       if (typeof window !== "undefined") {
@@ -472,7 +472,7 @@ export function ProfilePageScreen({
             <LaCard className="overflow-hidden border-slate-200 bg-white p-0">
               <div className="h-1.5 w-full bg-linear-to-r from-rose-500 to-rose-400" />
               {/* Avatar+name row, then all role badges wrap freely on their own row
-                  below — never truncated or collapsed to a "+N" count. Roles are
+                  below - never truncated or collapsed to a "+N" count. Roles are
                   useful identity info, not clutter to hide. */}
               <div className="flex flex-col gap-3 px-4 py-4">
                 <div className="flex items-center gap-3">
@@ -525,7 +525,7 @@ export function ProfilePageScreen({
                         return (
                           <span
                             key={label}
-                            title={isBase ? `${label} — default when no roles are selected` : label}
+                            title={isBase ? `${label} - default when no roles are selected` : label}
                             className={cn(
                               "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold",
                               isBase
@@ -600,7 +600,7 @@ export function ProfilePageScreen({
             label="Roles"
             actionText="Edit"
             onActionClick={() => setRolesEditorOpen(true)}
-            description="How you use LokalAds — shown as badges on your public profile. If you pick no explicit roles, we show Individual by default."
+            description="How you use LokalAds - shown as badges on your public profile. If you pick no explicit roles, we show Individual by default."
           >
             <div className="flex items-center gap-1.5 border-b border-slate-200 px-4 py-3 text-sm text-slate-600">
               <Lock className="size-3.5 text-slate-400" />
@@ -617,7 +617,7 @@ export function ProfilePageScreen({
                 if (!hasExplicitRoles) {
                   return (
                     <span
-                      title={`${BASE_ROLE.label} — shown until you pick a role`}
+                      title={`${BASE_ROLE.label} - shown until you pick a role`}
                       className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-3 py-1.5 text-sm font-semibold text-slate-600"
                     >
                       <Lock className="size-3.5" />
@@ -692,7 +692,7 @@ export function ProfilePageScreen({
                           </LaBadge>
                         )}
                       </div>
-                      {/* Never truncate — the owner must always be able to fully read their own number */}
+                      {/* Never truncate - the owner must always be able to fully read their own number */}
                       <p className="break-all text-base font-medium text-slate-900">{phone.number}</p>
                     </div>
                   </div>
@@ -722,7 +722,7 @@ export function ProfilePageScreen({
                   </div>
                 </div>
 
-                {/* "Set primary" gets its own full-width row — kept out of the row
+                {/* "Set primary" gets its own full-width row - kept out of the row
                     above so Edit/Trash never have to compete with it for space,
                     which is what was squeezing the phone number into an ellipsis
                     on narrow viewports. */}
@@ -740,7 +740,7 @@ export function ProfilePageScreen({
                   </div>
                 )}
 
-                {/* Per-number visibility consent — default OFF, buyers reach seller via Chat until opted in */}
+                {/* Per-number visibility consent - default OFF, buyers reach seller via Chat until opted in */}
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2 text-sm text-slate-500">
                     {phone.visibleToBuyers ? (
@@ -749,7 +749,7 @@ export function ProfilePageScreen({
                       <EyeOff className="size-4 shrink-0 text-slate-500" strokeWidth={1.75} />
                     )}
                     <span className="truncate">
-                      {phone.visibleToBuyers ? "Visible to buyers" : "Hidden — reachable via Chat only"}
+                      {phone.visibleToBuyers ? "Visible to buyers" : "Hidden - reachable via Chat only"}
                     </span>
                   </div>
                   <LaSwitch
@@ -832,7 +832,7 @@ export function ProfilePageScreen({
           <div className={mode === "account-settings" ? "" : "hidden"}>
           <Section
             label="Login and Security"
-            description={`Signed in as ${contact.email || user.primaryNumber} — here are the devices currently signed in to your account.`}
+            description={`Signed in as ${contact.email || user.primaryNumber} - here are the devices currently signed in to your account.`}
           >
             {devicesLoading ? (
               <div className="divide-y divide-slate-200">
@@ -937,7 +937,7 @@ export function ProfilePageScreen({
               <p className="text-lg font-medium text-slate-900">Danger Zone</p>
             </div>
             <LaCard className="overflow-hidden border-slate-200 bg-white p-0">
-              {/* amber warning stripe — same language as identity card's violet stripe */}
+              {/* amber warning stripe - same language as identity card's violet stripe */}
               <div className="h-1.5 w-full bg-linear-to-r from-amber-400 to-rose-400" />
               <div className="flex items-start gap-3 px-4 pb-3 pt-4">
                 <ShieldAlert

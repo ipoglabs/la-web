@@ -10,7 +10,7 @@ export type NotifyChannelAvailability = {
 
 /**
  * Whether the current user can actually receive alert notifications on
- * each channel — powers the Email/WhatsApp toggle gating in Step 3 of
+ * each channel - powers the Email/WhatsApp toggle gating in Step 3 of
  * CreateAlertJourney. A channel is only "available" once the underlying
  * contact (email / primaryNumber) is verified, since the batch jobs
  * (lib/jobs/*.job.ts) only ever send to a verified address/number.

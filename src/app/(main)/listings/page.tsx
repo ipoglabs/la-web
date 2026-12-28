@@ -25,7 +25,7 @@ import { useVisibleCategories } from "@/components/country/VisibleCategoriesProv
 
 // ── Left filter panel ─────────────────────────────────────────────────────────
 // UC2 (lg–xl):  inline card, bounded max-height, own internal scroll
-// UC3 (xl+):  same panel + sticky top-0 — pins while main content scrolls
+// UC3 (xl+):  same panel + sticky top-0 - pins while main content scrolls
 //
 // max-h-[calc(100vh-11rem)] is the key value for BOTH breakpoints:
 //   • At page top  : panel starts ~172px below viewport top (header stack),
@@ -35,16 +35,16 @@ import { useVisibleCategories } from "@/components/country/VisibleCategoriesProv
 interface FilterPanelProps {
   open: boolean;
   filters: import("@/lib/listing-filters").ListingFilterConfig[];
-  /** Draft values — not committed to URL until Apply is clicked */
+  /** Draft values - not committed to URL until Apply is clicked */
   filterValues: Record<string, string[]>;
-  /** Called per-filter as user toggles — updates draft only */
+  /** Called per-filter as user toggles - updates draft only */
   onDraftChange: (filterId: string, values: string[]) => void;
   /** Commits draft to URL */
   onApply: () => void;
   onClearAll: () => void;
   hasActiveFilters: boolean;
   activeCount: number;
-  /** Subcategory picker — passed through to FilterContent */
+  /** Subcategory picker - passed through to FilterContent */
   subcategories?: Array<{ key: string; label: string }>;
   currentSub?: string;
   onSubSelect?: (sub: string) => void;
@@ -58,15 +58,15 @@ function FilterPanel({ open, filters, filterValues, onDraftChange, onApply, onCl
       className={cn(
         // Shared base
         "w-64 flex-none flex-col bg-white border border-slate-300",
-        // Height bound — works correctly for both UC2 and UC3 (see note above)
+        // Height bound - works correctly for both UC2 and UC3 (see note above)
         "rounded-xl max-h-[calc(100vh-11rem)]",
-        // UC3 — wide desktop (xl+): sticky so panel never scrolls with the page
+        // UC3 - wide desktop (xl+): sticky so panel never scrolls with the page
         "xl:sticky xl:top-0",
         // Visibility: hidden on mobile/tablet, flex column on lg+ when open
         open ? "hidden lg:flex" : "hidden"
       )}
     >
-      {/* Panel header — Clear All link shown only when filters are active */}
+      {/* Panel header - Clear All link shown only when filters are active */}
       <div className="shrink-0 px-4 pt-2 pb-2 flex items-center justify-between border-b border-slate-300">
         <div className="flex items-center gap-2">
           <SolidFilterHorizontal24by24 className="size-5 text-slate-700" />
@@ -83,7 +83,7 @@ function FilterPanel({ open, filters, filterValues, onDraftChange, onApply, onCl
         )}
       </div>
 
-      {/* Scrollable filter content — draft pattern: changes accumulate in draft,
+      {/* Scrollable filter content - draft pattern: changes accumulate in draft,
            committed to URL only when user clicks Apply. Same pattern as mobile sheet. */}
       <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3">
         <FilterContent
@@ -96,7 +96,7 @@ function FilterPanel({ open, filters, filterValues, onDraftChange, onApply, onCl
         />
       </div>
 
-      {/* Footer — Apply commits draft to URL */}
+      {/* Footer - Apply commits draft to URL */}
       {!isSubPickerMode && (
         <div className="shrink-0 px-4 py-2 border-t border-slate-300">
           <LaButton
@@ -114,7 +114,7 @@ function FilterPanel({ open, filters, filterValues, onDraftChange, onApply, onCl
 }
 
 // ── Search bar ────────────────────────────────────────────────────────────────
-// Thin wrapper — keeps the dark bg-slate-800 band, drops LaSearchBar inside.
+// Thin wrapper - keeps the dark bg-slate-800 band, drops LaSearchBar inside.
 // onSearch fires when user submits; the page builds the URL and pushes it.
 interface SearchBarProps {
   scope?: SearchScope | null;
@@ -142,7 +142,7 @@ function SearchBar({ scope, initialKeyword = "", onSearch, country, city }: Sear
 
 // ── Context bar ──────────────────────────────────────────────────────────────
 // Desktop: 📍 location [flex-1]  Sort by: [select]
-// Mobile:  📍 location [flex-1]  [Newest ▾] [funnel icon]  — compact text + icon
+// Mobile:  📍 location [flex-1]  [Newest ▾] [funnel icon]  - compact text + icon
 interface ContextBarProps {
   currentLocation: LocationValue | null;
   onLocationChange: (loc: LocationValue | null) => void;
@@ -180,7 +180,7 @@ function ContextBar({ currentLocation, onLocationChange, activeFilterCount, onOp
     <div className="bg-slate-50 border-b border-slate-200 py-1">
       <div className="container-app h-8 flex items-center gap-2">
 
-        {/* Location — flex-1 so it takes all available space; full label, no truncation cap */}
+        {/* Location - flex-1 so it takes all available space; full label, no truncation cap */}
         <div className="flex-1 min-w-0 flex items-center gap-1.5">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
             className="size-3.5 shrink-0 text-slate-500">
@@ -214,7 +214,7 @@ function ContextBar({ currentLocation, onLocationChange, activeFilterCount, onOp
           )}
         </div>
 
-        {/* Sort by — desktop: labelled select; mobile: bare select styled as text link + funnel icon */}
+        {/* Sort by - desktop: labelled select; mobile: bare select styled as text link + funnel icon */}
         <div className="flex-none flex items-center gap-1.5 text-sm text-slate-600">
 
           {/* Desktop */}
@@ -228,8 +228,8 @@ function ContextBar({ currentLocation, onLocationChange, activeFilterCount, onOp
             {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
 
-          {/* Mobile — text link select (no border/bg) + funnel icon button */}
-          {/* Mobile — visual text + funnel icon; invisible select covers the whole area */}
+          {/* Mobile - text link select (no border/bg) + funnel icon button */}
+          {/* Mobile - visual text + funnel icon; invisible select covers the whole area */}
           <div className="relative flex sm:hidden items-center gap-0.5 cursor-pointer px-2">
             <span className="text-sm font-medium text-blue-600 underline underline-offset-2 pointer-events-none">
               {sortLabel}
@@ -243,7 +243,7 @@ function ContextBar({ currentLocation, onLocationChange, activeFilterCount, onOp
                 {activeFilterCount > 9 ? "9+" : activeFilterCount}
               </span>
             )}
-            {/* Invisible select overlaid on the whole chip — tap anywhere opens native picker */}
+            {/* Invisible select overlaid on the whole chip - tap anywhere opens native picker */}
             <select
               aria-label="Sort by"
               value={sort}
@@ -318,7 +318,7 @@ export default function ListingsPage() {
   const sub  = searchParams.get("sub")  ?? "";
   const page = Math.max(1, parseInt(searchParams.get("page") ?? "1", 10) || 1);
 
-  // ── Filter state — URL-backed ──────────────────────────────────────────────
+  // ── Filter state - URL-backed ──────────────────────────────────────────────
   const {
     filterValues,
     draftValues,
@@ -353,7 +353,7 @@ export default function ListingsPage() {
       loc:    searchParams.get("loc")    ?? "",
     });
 
-  // Subcategory picker — only shown when cat is set but sub has not been chosen yet.
+  // Subcategory picker - only shown when cat is set but sub has not been chosen yet.
   // Passing an empty array when sub is already set ensures FilterContent falls through
   // to either the filter sections or the "No filters available" empty state.
   const router = useRouter();
@@ -364,7 +364,7 @@ export default function ListingsPage() {
     ? (visibleCategories.find((c) => c.id === cat)?.subcategories ?? []).map((s) => ({ key: s.id, label: s.label }))
     : [];
   function handleSubSelect(subKey: string) {
-    // Navigate fresh — no filter params carried over (sub change always starts clean)
+    // Navigate fresh - no filter params carried over (sub change always starts clean)
     router.push(`/listings?cat=${cat}&sub=${subKey}`);
   }
 
@@ -377,7 +377,7 @@ export default function ListingsPage() {
     if (query.scope?.cat)      params.set("cat", query.scope.cat);
     if (query.scope?.sub)      params.set("sub", query.scope.sub);
     if (query.keyword?.trim()) params.set("q",   query.keyword.trim());
-    // Preserve current location context — changing keyword/scope never loses location
+    // Preserve current location context - changing keyword/scope never loses location
     // TODO [INTEGRATION]: ensure location lat/lng/radius are passed to the API
     (["lat", "lng", "radius", "unit", "loc"] as const).forEach(k => {
       const v = searchParams.get(k); if (v) params.set(k, v);
@@ -386,7 +386,7 @@ export default function ListingsPage() {
     const currentSort = searchParams.get("sort");
     if (currentSort) params.set("sort", currentSort);
 
-    // Fire-and-forget popularity log — never blocks navigation, failure is
+    // Fire-and-forget popularity log - never blocks navigation, failure is
     // swallowed (see app/api/search/log/route.ts).
     if (query.keyword?.trim() || query.scope?.cat) {
       fetch("/api/search/log", {
@@ -404,7 +404,7 @@ export default function ListingsPage() {
     router.push(`/listings?${params.toString()}`, { scroll: false });
   }
 
-  // ── Location change — writes to URL, resets page ───────────────────────────────
+  // ── Location change - writes to URL, resets page ───────────────────────────────
   // TODO [INTEGRATION]: persist selected location to user cookie/session for cross-visit memory
   function handleLocationChange(loc: LocationValue | null) {
     setStoredLocation(loc); // keeps the AppHeader's "Beta | <city>" in step
@@ -421,7 +421,7 @@ export default function ListingsPage() {
     router.push(`/listings?${params.toString()}`, { scroll: false });
   }
 
-  // ── Page URL builder — preserves all current params, only changes page ────
+  // ── Page URL builder - preserves all current params, only changes page ────
   function buildPageHref(pageNum: number): string {
     const params = new URLSearchParams(searchParams.toString());
     if (pageNum <= 1) params.delete("page");
@@ -429,7 +429,7 @@ export default function ListingsPage() {
     return `/listings?${params.toString()}`;
   }
 
-  // Draft chip count — uses deriveActiveChips so range filter counts as 1 chip, not 2 values.
+  // Draft chip count - uses deriveActiveChips so range filter counts as 1 chip, not 2 values.
   // Used for Apply button labels on both desktop panel and mobile sheet.
   const draftChipCount        = deriveActiveChips(draftValues, filters).length;
   const draftHasActiveFilters = draftChipCount > 0;
@@ -437,7 +437,7 @@ export default function ListingsPage() {
   // Resolve labels for scope chip + results count
   const catLabel  = cat ? (CATEGORY_LABELS[cat] ?? cat) : undefined;
   const subLabel  = (cat && sub) ? (SUBCATEGORY_LABELS[cat]?.[sub] ?? sub) : undefined;
-  // ScopeChip receives separate cat + sub labels — renders mobile/desktop differently
+  // ScopeChip receives separate cat + sub labels - renders mobile/desktop differently
   const currentScope = cat && catLabel ? { cat, label: catLabel, sub: sub ?? undefined, subLabel: subLabel ?? undefined } : null;
 
   // Reconstruct LocationValue from URL params for the ContextBar
@@ -510,7 +510,7 @@ export default function ListingsPage() {
 
               {/* Result count + sort */}
               <div className="flex items-center mb-4">
-                {/* UC1: mobile / tablet — opens the Sheet */}
+                {/* UC1: mobile / tablet - opens the Sheet */}
                 <button
                   type="button"
                   aria-label="Open filters"
@@ -525,7 +525,7 @@ export default function ListingsPage() {
                   <SolidFilterHorizontal24by24 className="size-6 text-slate-700" />
                 </button>
 
-                {/* UC2 / UC3: desktop — toggles the inline / sticky panel */}
+                {/* UC2 / UC3: desktop - toggles the inline / sticky panel */}
                 <button
                   type="button"
                   aria-label={desktopOpen ? "Hide filters" : "Show filters"}
@@ -556,11 +556,11 @@ export default function ListingsPage() {
                   )}
                 </p>
 
-                {/* Active filter chips strip — driven by URL params */}
+                {/* Active filter chips strip - driven by URL params */}
                 <LaFilterChipStrip filters={activeChips} onRemove={removeChip} />
               </div>
 
-              {/* Grid — shows skeleton with context message while loading */}
+              {/* Grid - shows skeleton with context message while loading */}
               <ListingGrid
                 items={items}
                 desktopFilterOpen={desktopOpen}
@@ -568,7 +568,7 @@ export default function ListingsPage() {
                 loadingContext={loadingContext}
               />
 
-              {/* Pagination — smart windowed display, URL-backed, hidden while loading */}
+              {/* Pagination - smart windowed display, URL-backed, hidden while loading */}
               {!isLoading && (
                 <SmartPagination
                   currentPage={currentPage}

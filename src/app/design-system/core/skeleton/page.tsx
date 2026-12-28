@@ -23,7 +23,7 @@ export default function SkeletonPage() {
           <LaSkeleton shape="circle" className="size-12" />
         </LaTokenRow>
 
-        <LaTokenRow label="composed — card">
+        <LaTokenRow label="composed - card">
           <div className="w-48 overflow-hidden rounded-lg bg-white">
             <LaSkeleton shape="block" className="aspect-4/3 rounded-none" />
             <div className="space-y-2 p-2">
@@ -34,7 +34,7 @@ export default function SkeletonPage() {
           </div>
         </LaTokenRow>
 
-        <LaTokenRow label="composed — list row">
+        <LaTokenRow label="composed - list row">
           <div className="flex w-72 items-center gap-3">
             <LaSkeleton shape="circle" className="size-10 shrink-0" />
             <div className="flex-1 space-y-2">

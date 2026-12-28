@@ -26,7 +26,7 @@ const text = (key: string, label: string, placeholder?: string): FormFieldDef =>
 const itemType = (label: string, entries: [string, string][]): FormFieldDef => select("itemType", label, entries, { required: true, width: "full" });
 const provider = (label = "Business Name"): FormFieldDef => text("providerName", label);
 
-/** Kinds of deal — the Deal Type filter's values. */
+/** Kinds of deal - the Deal Type filter's values. */
 export const DEAL_TYPES: [string, string][] = [
   ["pct_off", "% Off"],
   ["flat_off", "Flat Amount Off"],
@@ -43,14 +43,14 @@ export const DEAL_TYPES: [string, string][] = [
   ["instalments", "0% Instalments"],
 ];
 
-/** Who can use an offer — the Who Can Use It filter's values. */
+/** Who can use an offer - the Who Can Use It filter's values. */
 export const OFFER_FOR: [string, string][] = [
   ["all", "Everyone"],
   ["new", "New customers only"],
   ["members", "Members only"],
 ];
 
-/** The deal itself — the same block on every offer. */
+/** The deal itself - the same block on every offer. */
 const offerSection: FormSection = {
   title: "Offer",
   fields: [

@@ -35,9 +35,9 @@ const text = (key: string, label: string, placeholder?: string): FormFieldDef =>
 const yesNo = (key: string, label: string, extra: Partial<FormFieldDef> = {}): FormFieldDef => ({ key, type: "select", label, options: YES_NO, width: "half", ...extra });
 const itemType = (entries: [string, string][], extra: Partial<FormFieldDef> = {}): FormFieldDef => select("itemType", "Type", entries, { required: true, width: "full", ...extra });
 
-/** Age bands for toys, books and services — the Age filter's values. */
+/** Age bands for toys, books and services - the Age filter's values. */
 export const AGE_BANDS: [string, string][] = [["0_2", "0–2 yrs"], ["3_5", "3–5 yrs"], ["6_9", "6–9 yrs"], ["10plus", "10+ yrs"]];
-/** Clothing ages, as shops size them — the clothing Age filter's values. */
+/** Clothing ages, as shops size them - the clothing Age filter's values. */
 const CLOTHING_AGES: [string, string][] = [["infant", "0–12 months"], ["toddler", "1–3 yrs"], ["young", "4–7 yrs"], ["older", "8–14 yrs"]];
 
 /** Graded condition scale (Carousell / Gumtree style), as the other marketplace categories. */

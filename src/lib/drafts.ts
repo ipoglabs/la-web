@@ -1,10 +1,10 @@
-/** Post drafts — shared constants (safe to import from client and server). */
+/** Post drafts - shared constants (safe to import from client and server). */
 
 /** A draft is kept this long after its last save, then the cleanup job deletes it. */
 export const DRAFT_TTL_DAYS = 30;
 /**
  * Drafts one account can keep PER COUNTRY, until the back office sets its own
- * (postcategorysettings.maxDrafts, one document per country — see
+ * (postcategorysettings.maxDrafts, one document per country - see
  * models/PostCategorySetting.ts and lib/draftLimits.ts). 0 turns drafts off there.
  */
 export const DEFAULT_MAX_DRAFTS: Record<string, number> = { SG: 1, IN: 2, GB: 3 };
@@ -12,7 +12,7 @@ export const DEFAULT_MAX_DRAFTS: Record<string, number> = { SG: 1, IN: 2, GB: 3 
 export const FALLBACK_MAX_DRAFTS = 1;
 /** The back office can't set a limit higher than this. */
 export const MAX_DRAFTS_CEILING = 20;
-/** Biggest form snapshot we store (JSON characters) — a guard, forms are far smaller. */
+/** Biggest form snapshot we store (JSON characters) - a guard, forms are far smaller. */
 export const MAX_DRAFT_JSON_CHARS = 200_000;
 
 export const DAY_MS = 24 * 60 * 60 * 1000;

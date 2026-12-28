@@ -66,7 +66,7 @@ function CategoryCard({ category }: { category: CategoryItem }) {
         ))}
       </ul>
 
-      {/* Footer — expand / collapse + See all */}
+      {/* Footer - expand / collapse + See all */}
       <div className="border-t border-stone-300 bg-stone-50 flex items-stretch divide-x divide-stone-300">
         {hasMore && (
           <button

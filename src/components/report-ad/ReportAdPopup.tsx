@@ -10,8 +10,8 @@
  *      conflicts (no tailwind-merge dedup issues with fixed+transform).
  *   3. useMediaQuery drives STYLES only, not component identity.
  *
- *   Mobile  (<768px): bottom sheet  — slide-up animation
- *   Desktop (≥768px): centred popup — fade animation
+ *   Mobile  (<768px): bottom sheet  - slide-up animation
+ *   Desktop (≥768px): centred popup - fade animation
  */
 
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -69,7 +69,7 @@ export function ReportAdPopup({ open, onOpenChange, target, onSubmit, className,
 
   const handleComplete = () => onOpenChange(false);
 
-  // Inline styles — 100% reliable, no Tailwind class conflict
+  // Inline styles - 100% reliable, no Tailwind class conflict
   const contentStyle: CSSProperties = isDesktop
     ? {
         position:     "fixed",
@@ -105,7 +105,7 @@ export function ReportAdPopup({ open, onOpenChange, target, onSubmit, className,
             className,
           )}
         >
-          {/* Drag handle — mobile only, rose tint on step 3 */}
+          {/* Drag handle - mobile only, rose tint on step 3 */}
           {!isDesktop && (
             <div className={cn(
               "shrink-0 pt-2 pb-1.5 flex justify-center",

@@ -72,7 +72,7 @@ export default function ResponsiveSelectPage() {
       {/* ── 1. Basic States ──────────────────────────────── */}
       <Section title="Basic States">
 
-        <Row label="Default — nothing selected">
+        <Row label="Default - nothing selected">
           <LaSelectResponsive
             value={basic}
             onValueChange={setBasic}
@@ -103,7 +103,7 @@ export default function ResponsiveSelectPage() {
             label="Fruit"
             disabled
           />
-          <p className="mt-1 text-xs text-slate-400">disabled — interaction blocked</p>
+          <p className="mt-1 text-xs text-slate-400">disabled - interaction blocked</p>
         </Row>
 
         <Row label="Status: error">
@@ -153,8 +153,8 @@ export default function ResponsiveSelectPage() {
         <div className="rounded-lg border border-blue-100 bg-blue-50 p-4 text-sm text-blue-800">
           <p className="font-medium mb-1">Resize to see both modes</p>
           <ul className="list-disc pl-4 space-y-1 text-blue-700">
-            <li><strong>Mobile (&lt; md / 768 px)</strong> — tap the field to open a bottom Drawer with a scrollable option list. Selected item gets a blue highlight + check mark.</li>
-            <li><strong>Tablet &amp; above (≥ md)</strong> — renders the standard native <code>&lt;select&gt;</code> via LaSelect. OS handles the dropdown.</li>
+            <li><strong>Mobile (&lt; md / 768 px)</strong> - tap the field to open a bottom Drawer with a scrollable option list. Selected item gets a blue highlight + check mark.</li>
+            <li><strong>Tablet &amp; above (≥ md)</strong> - renders the standard native <code>&lt;select&gt;</code> via LaSelect. OS handles the dropdown.</li>
           </ul>
         </div>
       </Section>
@@ -228,9 +228,9 @@ export default function ResponsiveSelectPage() {
           <div>
             <LaText type="label" as="p" className="mb-1">Tips</LaText>
             <ul className="list-disc pl-4 space-y-1 text-slate-600">
-              <li>Always controlled — pass <code>value</code> + <code>onValueChange</code>.</li>
-              <li>Use <code>options</code> for flat lists, <code>groups</code> for categorised lists — not both.</li>
-              <li>The breakpoint is <code>md</code> (768 px) — Tailwind&apos;s default.</li>
+              <li>Always controlled - pass <code>value</code> + <code>onValueChange</code>.</li>
+              <li>Use <code>options</code> for flat lists, <code>groups</code> for categorised lists - not both.</li>
+              <li>The breakpoint is <code>md</code> (768 px) - Tailwind&apos;s default.</li>
               <li>Both modes are always rendered in the DOM; CSS <code>hidden/block</code> toggles visibility.</li>
             </ul>
           </div>

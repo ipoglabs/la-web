@@ -12,8 +12,8 @@ const CountryContext = createContext<string | null>(null);
  * Country-prefixed URLs (/in/, /uk/, /sg/) are the source of truth for country.
  * Root layout is a server component and does NOT re-render on <Link> soft
  * navigation, so its `country` prop can go stale (e.g. navigating from
- * /in/listings to /uk/listings client-side). Reading the URL here — in a
- * client component that re-renders on every route change — keeps the active
+ * /in/listings to /uk/listings client-side). Reading the URL here - in a
+ * client component that re-renders on every route change - keeps the active
  * country correct without needing a new layout.tsx or a full page reload.
  */
 function getIsoFromUrlSegment(pathname: string): string | null {
@@ -48,7 +48,7 @@ export function useCountry(): string {
   return ctx;
 }
 
-/** useCountry for components also rendered outside CountryProvider (e.g. /snippets demos) — null there. */
+/** useCountry for components also rendered outside CountryProvider (e.g. /snippets demos) - null there. */
 export function useOptionalCountry(): string | null {
   return useContext(CountryContext) ?? null;
 }

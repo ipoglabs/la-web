@@ -1,7 +1,7 @@
 // Code-default post-form schemas for every category × subcategory × country.
 // They seed the `postformschemas` collection (scripts/seed-post-form-schemas.ts)
 // and are the fallback /api/post-form-schema serves when no DB document
-// exists. Once seeded, edit the DB documents — not these files — to change
+// exists. Once seeded, edit the DB documents - not these files - to change
 // the live form.
 //
 // The category/subcategory list comes from config/categories, the same

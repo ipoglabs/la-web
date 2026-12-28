@@ -12,7 +12,7 @@ export interface IAlert extends Document {
   name: string;
   category: string;
   subCategory?: string;
-  /** Market ("in" | "gb" | "sg") — unset on alerts made before it was saved, which match every market */
+  /** Market ("in" | "gb" | "sg") - unset on alerts made before it was saved, which match every market */
   country?: string;
   /** Listing filter values, filter id → selected values (lib/listing-filters.ts's URL contract) */
   filters?: Record<string, string[]>;
@@ -21,7 +21,7 @@ export interface IAlert extends Document {
   priceMin?: number;
   priceMax?: number;
   frequency: "instant" | "daily" | "weekly";
-  notifyVia: string[];                   // subset of ["email", "whatsapp"] — see lib/jobs/*.job.ts for delivery
+  notifyVia: string[];                   // subset of ["email", "whatsapp"] - see lib/jobs/*.job.ts for delivery
   lastNotifiedAt?: Date;
   lastMatchedListingIds: mongoose.Types.ObjectId[];  // pruned to last 500 entries
   noMatchSince?: Date;                   // set when 0 matches found; used by no-match nudge

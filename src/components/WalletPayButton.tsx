@@ -76,13 +76,13 @@ export default function WalletPayButton({
   if (!available) return (
     <div className="rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-800">
       <p className="font-medium mb-1">Wallet pay not available</p>
-      <p className="text-amber-700">Apple Pay requires Safari on iPhone/Mac. Google Pay requires Chrome. Your current browser doesn't support either — please use Card Pay instead.</p>
+      <p className="text-amber-700">Apple Pay requires Safari on iPhone/Mac. Google Pay requires Chrome. Your current browser doesn't support either - please use Card Pay instead.</p>
     </div>
   )
 
   return (
     <div className="w-full">
-      {/* Single button — Stripe auto-shows Apple Pay OR Google Pay based on device */}
+      {/* Single button - Stripe auto-shows Apple Pay OR Google Pay based on device */}
       <PaymentRequestButtonElement
         options={{
           paymentRequest: paymentRequest!,

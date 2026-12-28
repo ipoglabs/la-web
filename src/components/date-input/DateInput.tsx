@@ -16,23 +16,23 @@ export type DateInputProps = {
   defaultValue?: string;
   /** Emits ISO string "YYYY-MM-DD" when complete and valid, null otherwise */
   onChange?: (iso: string | null) => void;
-  /** Fires with how many digits are typed — lets a form tell an empty box
+  /** Fires with how many digits are typed - lets a form tell an empty box
    *  from a half-typed one (onChange sends null for both). */
   onDigitsChange?: (count: number) => void;
-  /** Field order — DMY (default) | MDY | YMD */
+  /** Field order - DMY (default) | MDY | YMD */
   inputFormat?: DateInputFormat;
   /** Separator character between parts */
   separator?: DateSeparator;
   /**
    * How the date is displayed after the user leaves the field.
-   * "none"   — stays as masked input (default)
-   * "long"   — 21 July 2024
-   * "medium" — 21 Jul 2024
-   * "short"  — 21/07/2024
-   * "iso"    — 2024-07-21
+   * "none"   - stays as masked input (default)
+   * "long"   - 21 July 2024
+   * "medium" - 21 Jul 2024
+   * "short"  - 21/07/2024
+   * "iso"    - 2024-07-21
    */
   blurDisplay?: BlurDisplay;
-  /** External error message — overrides internal validation message */
+  /** External error message - overrides internal validation message */
   error?: string;
   placeholder?: string;
   disabled?: boolean;
@@ -66,7 +66,7 @@ function buildPlaceholder(format: DateInputFormat, sep: string): string {
 function applyMask(digits: string, format: DateInputFormat, sep: string): string {
   const s = ` ${sep} `;
   if (format === "YMD") {
-    // YYYY MM DD  — 4 + 2 + 2
+    // YYYY MM DD  - 4 + 2 + 2
     const y = digits.slice(0, 4);
     const m = digits.slice(4, 6);
     const d = digits.slice(6, 8);
@@ -74,7 +74,7 @@ function applyMask(digits: string, format: DateInputFormat, sep: string): string
     if (digits.length <= 6) return `${y}${s}${m}`;
     return `${y}${s}${m}${s}${d}`;
   }
-  // DMY / MDY — 2 + 2 + 4
+  // DMY / MDY - 2 + 2 + 4
   const p1 = digits.slice(0, 2);
   const p2 = digits.slice(2, 4);
   const p3 = digits.slice(4, 8);
@@ -286,7 +286,7 @@ export const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(
           </label>
         )}
 
-        {/* Blur display overlay — shows friendly text when not focused */}
+        {/* Blur display overlay - shows friendly text when not focused */}
         {showBlurDisplay ? (
           <div
             role="button"

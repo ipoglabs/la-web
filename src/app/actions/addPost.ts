@@ -122,17 +122,17 @@ export async function addPost(
     }
 
     // Posting requires a fully-registered account, not just a signed-in
-    // one — a partially-registered sign-up (e.g. Apple, before the
+    // one - a partially-registered sign-up (e.g. Apple, before the
     // separately-collected email in register/apple-email is verified, or
     // anyone who has never added/verified a phone number) can browse and
     // hold a session, but can't publish a listing until both contact
-    // channels are verified — buyers/sellers need a reachable email AND
+    // channels are verified - buyers/sellers need a reachable email AND
     // phone for a live ad.
     const verification = await getVerificationStatus(session.userId);
     if (!verification) {
       return { ok: false, error: "Unauthorized user" };
     }
-    // One verified channel is enough (email OR phone) — the Review page
+    // One verified channel is enough (email OR phone) - the Review page
     // asks for the other one but doesn't block on it.
     if (!verification.hasVerifiedContact) {
       return {
@@ -145,7 +145,7 @@ export async function addPost(
     const ownerEmail = normalizeEmail(session.email);
 
     // Use the client-pre-generated postId as _id so it matches the R2 folder.
-    // Validate strictly — reject anything that isn't a 24-char hex ObjectId.
+    // Validate strictly - reject anything that isn't a 24-char hex ObjectId.
     const rawPostId = pullString(formData.get("postId"));
     const preGenId =
       rawPostId && /^[a-f0-9]{24}$/.test(rawPostId)
@@ -377,9 +377,9 @@ export async function addPost(
     if (contactsError) return { ok: false, error: contactsError };
 
     // Market this post belongs to, from the same country cookie the rest of
-    // the app reads (see lib/country-context.ts) — public listings read
+    // the app reads (see lib/country-context.ts) - public listings read
     // paths scope by this field. A post created without a valid cookie (rare
-    // — the country gate normally sets one before /post is reachable) is
+    // - the country gate normally sets one before /post is reachable) is
     // left without a country rather than guessed, and stays visible in every
     // market's read query (see models/post.ts's `country` field comment).
     //

@@ -20,7 +20,7 @@ export default function ListingTitleBar({ title, location, postedAt }: ListingTi
       {/* Location + Direction (left) · Posted (right) */}
       <div className="mt-0.5 flex items-center justify-between gap-3">
 
-        {/* Location label + Direction button — adjacent */}
+        {/* Location label + Direction button - adjacent */}
         <div className="flex items-center gap-2 min-w-0">
           <Solid_MapPin_20 className="size-4 text-slate-600 shrink-0" />
           <span className="text-slate-700 truncate">{location}</span>
@@ -37,7 +37,7 @@ export default function ListingTitleBar({ title, location, postedAt }: ListingTi
           </LaButton>
         </div>
 
-        {/* Posted date — far right */}
+        {/* Posted date - far right */}
         <span className="text-sm text-slate-500 shrink-0 flex items-center gap-1">
           Posted <LaRelativeDate value={postedAt} />
         </span>

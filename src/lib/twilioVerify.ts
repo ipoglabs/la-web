@@ -2,14 +2,14 @@
  * lib/twilioVerify.ts
  *
  * Thin wrapper around Twilio's Verify API (the same approach la-web/develop
- * uses for phone OTP — see `app/api/sms/{send,verify}-otp` there) rather
+ * uses for phone OTP - see `app/api/sms/{send,verify}-otp` there) rather
  * than raw SMS + our own generated code: Twilio Verify owns code
  * generation, delivery, expiry, and attempt-limiting on their side, so
  * `otpService.ts` only needs to ask "send a code to this number" / "does
- * this code match" — no Mongo-stored code for the phone channel.
+ * this code match" - no Mongo-stored code for the phone channel.
  *
  * Only activates when all three env vars are set (TWILIO_ACCOUNT_SID,
- * TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SID) — see otpService.ts for the
+ * TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SID) - see otpService.ts for the
  * fallback (dev-mode Mongo-generated code) when they're absent.
  */
 import Twilio from "twilio";
@@ -28,7 +28,7 @@ function getVerifyService() {
   const verifySid = process.env.TWILIO_VERIFY_SID;
 
   if (!sid || !token || !verifySid) {
-    throw new Error("Twilio is not configured — set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SID.");
+    throw new Error("Twilio is not configured - set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SID.");
   }
 
   if (!cachedClient) cachedClient = Twilio(sid, token);
@@ -56,7 +56,7 @@ export async function checkVerificationCode(to: string, code: string): Promise<b
     console.error("Twilio verification check error:", err);
     const msg = String((err as { message?: string })?.message || "").toLowerCase();
     if (msg.includes("max check attempts")) throw new Error("Too many attempts. Request a new code.");
-    if (msg.includes("not found") || msg.includes("expired")) throw new Error("This code has expired — request a new one.");
+    if (msg.includes("not found") || msg.includes("expired")) throw new Error("This code has expired - request a new one.");
     throw new Error("Verification failed. Please try again.");
   }
 }

@@ -67,14 +67,14 @@ export async function GET(req: NextRequest) {
     req.headers.get("x-real-ip") ??
     "";
 
-  // Local development — no real IP, let the client fall back to timezone detection
+  // Local development - no real IP, let the client fall back to timezone detection
   const isLocal = !rawIp || rawIp === "::1" || rawIp.startsWith("127.");
   if (isLocal) {
     return NextResponse.json(null, { status: 404 });
   }
 
   try {
-    // Race both providers in parallel — first non-null result wins
+    // Race both providers in parallel - first non-null result wins
     const toRace = (p: Promise<GeoResult | null>) =>
       p.then((r) => r ?? Promise.reject(new Error("no result")));
 

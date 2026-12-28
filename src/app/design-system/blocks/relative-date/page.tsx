@@ -53,9 +53,9 @@ export default function RelativeDateBlockPage() {
           </p>
         </div>
 
-        {/* Use Case 1 — Within first 24 hours */}
+        {/* Use Case 1 - Within first 24 hours */}
         <Section
-          title="Use Case 1 — Within first 24 hours"
+          title="Use Case 1 - Within first 24 hours"
           description="Seconds → minutes → hours. All output relative labels."
         >
           <Row label="Just now (10s)"><LaRelativeDate value={NOW - 10 * S} /></Row>
@@ -70,9 +70,9 @@ export default function RelativeDateBlockPage() {
           <Row label="23 hours"><LaRelativeDate value={NOW - 23 * H} /></Row>
         </Section>
 
-        {/* Use Case 2 — 1d to 6d */}
+        {/* Use Case 2 - 1d to 6d */}
         <Section
-          title="Use Case 2 — Days (1d – 6d)"
+          title="Use Case 2 - Days (1d – 6d)"
           description="Elapsed 1 to 6 days. Switches to weeks at 7 days."
         >
           <Row label="1 day"><LaRelativeDate value={NOW - 1 * D} /></Row>
@@ -83,9 +83,9 @@ export default function RelativeDateBlockPage() {
           <Row label="6 days"><LaRelativeDate value={NOW - 6 * D} /></Row>
         </Section>
 
-        {/* Use Case 3 — 1w to 4w */}
+        {/* Use Case 3 - 1w to 4w */}
         <Section
-          title="Use Case 3 — Weeks (1w – 4w)"
+          title="Use Case 3 - Weeks (1w – 4w)"
           description="7 days to 29 days. Switches to months at 30 days."
         >
           <Row label="1 week (7 days)"><LaRelativeDate value={NOW - 7 * D} /></Row>
@@ -94,9 +94,9 @@ export default function RelativeDateBlockPage() {
           <Row label="4 weeks (28 days)"><LaRelativeDate value={NOW - 28 * D} /></Row>
         </Section>
 
-        {/* Use Case 4 — 1mo to 3mo */}
+        {/* Use Case 4 - 1mo to 3mo */}
         <Section
-          title="Use Case 4 — Months (1mo – 3mo)"
+          title="Use Case 4 - Months (1mo – 3mo)"
           description="30 days to 90 days. Switches to exact date at 91 days."
         >
           <Row label="1 month (30 days)"><LaRelativeDate value={NOW - 30 * D} /></Row>
@@ -104,9 +104,9 @@ export default function RelativeDateBlockPage() {
           <Row label="3 months (90 days)"><LaRelativeDate value={NOW - 90 * D} /></Row>
         </Section>
 
-        {/* Use Case 5 — relativeStyle: short vs long */}
+        {/* Use Case 5 - relativeStyle: short vs long */}
         <Section
-          title="Use Case 5 — relativeStyle: short vs long"
+          title="Use Case 5 - relativeStyle: short vs long"
           description='Pass relativeStyle="long" for spelled-out labels (e.g. reviews, activity feeds). Default is "short" (e.g. thumbnail cards).'
         >
           <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
@@ -146,27 +146,27 @@ export default function RelativeDateBlockPage() {
           </Row>
         </Section>
 
-        {/* Use Case 6 — Exact date & format options */}
+        {/* Use Case 6 - Exact date & format options */}
         <Section
-          title="Use Case 6 — Exact date & format variants"
+          title="Use Case 6 - Exact date & format variants"
           description="Values older than 91 days always show exact date. Pass dateFormatOptions to customise the format."
         >
-          <Row label='Default — { month: &quot;short&quot;, day: &quot;2-digit&quot;, year: &quot;numeric&quot; }'>
+          <Row label='Default - { month: &quot;short&quot;, day: &quot;2-digit&quot;, year: &quot;numeric&quot; }'>
             <LaRelativeDate value={NOW - 120 * D} />
           </Row>
-          <Row label='Long month — { month: &quot;long&quot;, day: &quot;numeric&quot;, year: &quot;numeric&quot; }'>
+          <Row label='Long month - { month: &quot;long&quot;, day: &quot;numeric&quot;, year: &quot;numeric&quot; }'>
             <LaRelativeDate value={NOW - 120 * D} dateFormatOptions={{ month: "long", day: "numeric", year: "numeric" }} />
           </Row>
-          <Row label='Numeric — { month: &quot;2-digit&quot;, day: &quot;2-digit&quot;, year: &quot;numeric&quot; }'>
+          <Row label='Numeric - { month: &quot;2-digit&quot;, day: &quot;2-digit&quot;, year: &quot;numeric&quot; }'>
             <LaRelativeDate value={NOW - 120 * D} dateFormatOptions={{ month: "2-digit", day: "2-digit", year: "numeric" }} />
           </Row>
-          <Row label='Day + month — { day: &quot;numeric&quot;, month: &quot;short&quot; }'>
+          <Row label='Day + month - { day: &quot;numeric&quot;, month: &quot;short&quot; }'>
             <LaRelativeDate value={NOW - 120 * D} dateFormatOptions={{ day: "numeric", month: "short" }} />
           </Row>
-          <Row label='Month + year — { month: &quot;short&quot;, year: &quot;numeric&quot; }'>
+          <Row label='Month + year - { month: &quot;short&quot;, year: &quot;numeric&quot; }'>
             <LaRelativeDate value={NOW - 120 * D} dateFormatOptions={{ month: "short", year: "numeric" }} />
           </Row>
-          <Row label='Full weekday — { weekday: &quot;short&quot;, day: &quot;numeric&quot;, month: &quot;short&quot;, year: &quot;numeric&quot; }'>
+          <Row label='Full weekday - { weekday: &quot;short&quot;, day: &quot;numeric&quot;, month: &quot;short&quot;, year: &quot;numeric&quot; }'>
             <LaRelativeDate value={NOW - 120 * D} dateFormatOptions={{ weekday: "short", day: "numeric", month: "short", year: "numeric" }} />
           </Row>
         </Section>
@@ -180,7 +180,7 @@ export default function RelativeDateBlockPage() {
           <Row label="ISO string"><LaRelativeDate value={new Date(NOW - 4 * D).toISOString()} /></Row>
           <Row label="Date object"><LaRelativeDate value={new Date(NOW - 6 * D)} /></Row>
           <Row label="Future date (edge)"><LaRelativeDate value={NOW + 3 * D} /></Row>
-          <Row label='Invalid input — "not-a-date"'><LaRelativeDate value="not-a-date" /></Row>
+          <Row label='Invalid input - "not-a-date"'><LaRelativeDate value="not-a-date" /></Row>
         </Section>
 
       </div>

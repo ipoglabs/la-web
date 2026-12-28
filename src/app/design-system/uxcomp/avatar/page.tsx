@@ -78,7 +78,7 @@ export default function AvatarDemoPage() {
 
         {/* ── Ring ─────────────────────────────────── */}
         <LaText type="small" as="p" className="text-sm font-semibold uppercase tracking-widest text-slate-400 mt-2">
-          Ring (grey ring + white gap — hero/profile-header use)
+          Ring (grey ring + white gap - hero/profile-header use)
         </LaText>
         <Row>
           <Cell label="ring"><Avatar src="/img/img4.jpg" initials="R" size="xl" ring /></Cell>
@@ -116,7 +116,7 @@ export default function AvatarDemoPage() {
             <span className="text-xs text-slate-400">Long name</span>
           </div>
 
-          {/* Long role line — every role shown, truncated with … */}
+          {/* Long role line - every role shown, truncated with … */}
           <div className="flex flex-col items-center gap-2">
             <AvatarDropdown
               name="Priya Menon"

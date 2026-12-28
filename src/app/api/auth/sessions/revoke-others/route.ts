@@ -1,14 +1,14 @@
 /**
  * app/api/auth/sessions/revoke-others/route.ts
  *
- * POST /api/auth/sessions/revoke-others — "Sign out of all other devices"
+ * POST /api/auth/sessions/revoke-others - "Sign out of all other devices"
  * in account-settings. Revokes every active Session for the caller except
  * the one making this request; leaves the current device's cookie intact.
  *
  * Responses:
  *   200 { data: { revokedCount: number } }
- *   401 { error }         — not signed in
- *   500 { error }         — server error
+ *   401 { error }         - not signed in
+ *   500 { error }         - server error
  */
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";

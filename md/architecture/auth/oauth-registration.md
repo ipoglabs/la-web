@@ -1,7 +1,7 @@
-# Flow 2 — Registration via Google / Apple OAuth
+# Flow 2 - Registration via Google / Apple OAuth
 
 > New user creates a LokalAds account by signing in with Google or Apple.  
-> OAuth provides name + email — DOB and terms must be collected separately.
+> OAuth provides name + email - DOB and terms must be collected separately.
 
 **Routes involved:** `/register` → OAuth provider → `/register/complete` → `/register/success` → `/register/next`
 
@@ -35,7 +35,7 @@ sequenceDiagram
     Next.js->>Next.js: Create partial session (no full access yet)
     Next.js-->>Browser: Redirect /register/complete
 
-    Browser->>User: /register/complete — DOB + Terms (only missing fields)
+    Browser->>User: /register/complete - DOB + Terms (only missing fields)
     User->>Browser: Submit DOB + accept Terms & Conditions
 
     Browser->>Next.js: POST /api/auth/complete-profile
@@ -47,7 +47,7 @@ sequenceDiagram
     Next.js-->>Browser: 200 + Set-Cookie: session (HttpOnly, Secure)
 
     Browser->>User: Redirect /register/success
-    Browser->>User: Redirect /register/next — First Goal screen
+    Browser->>User: Redirect /register/next - First Goal screen
 ```
 
 ---
@@ -62,35 +62,35 @@ sequenceDiagram
     participant OAuth as Google / Apple
     participant DB
 
-    Note over User,DB: Scenario A — User cancels OAuth consent
+    Note over User,DB: Scenario A - User cancels OAuth consent
 
     User->>OAuth: Cancels Google permission screen
     OAuth-->>Browser: Redirect /api/auth/callback/google?error=access_denied
     Browser->>Next.js: GET /api/auth/callback/google?error=access_denied
     Next.js-->>Browser: Redirect /register?error=oauth_cancelled
-    Browser->>User: Join screen — toast "Sign-in cancelled"
+    Browser->>User: Join screen - toast "Sign-in cancelled"
 
-    Note over User,DB: Scenario B — Email already registered (email path)
+    Note over User,DB: Scenario B - Email already registered (email path)
 
     Next.js->>DB: SELECT user WHERE email = ?
-    DB-->>Next.js: Found — status: "active", provider: "email"
+    DB-->>Next.js: Found - status: "active", provider: "email"
     Next.js-->>Browser: Redirect /login?hint=email&email=xxx
-    Browser->>User: Login screen — "Account exists. Sign in instead."
+    Browser->>User: Login screen - "Account exists. Sign in instead."
 
-    Note over User,DB: Scenario C — Under 18 at complete-profile step
+    Note over User,DB: Scenario C - Under 18 at complete-profile step
 
     User->>Browser: Submit DOB = 2010-05-01
     Browser->>Next.js: POST /api/auth/complete-profile { dob: "2010-05-01" }
     Next.js->>Next.js: age = 15 years → FAIL
     Next.js-->>Browser: 400 { error: "AGE_REQUIREMENT" }
-    Browser->>User: Inline error — "Must be at least 18 years old"
+    Browser->>User: Inline error - "Must be at least 18 years old"
 
-    Note over User,DB: Scenario D — Apple name not returned (subsequent logins)
+    Note over User,DB: Scenario D - Apple name not returned (subsequent logins)
 
     Note right of OAuth: Apple returns name ONLY on first authorisation
-    OAuth-->>Next.js: { email } — no name field
+    OAuth-->>Next.js: { email } - no name field
     Next.js->>DB: Check stored name from first auth
-    Note right of Next.js: Use stored name — do not prompt again
+    Note right of Next.js: Use stored name - do not prompt again
 ```
 
 ---
@@ -100,7 +100,7 @@ sequenceDiagram
 > ⚠️ **Critical:** Apple returns the user's `name` **only on the very first authorisation**.  
 > On every subsequent login, the name field is absent from the token.
 
-**You must store the name immediately** on first callback — before responding to the browser.
+**You must store the name immediately** on first callback - before responding to the browser.
 
 ```ts
 // In /api/auth/callback/apple
@@ -156,12 +156,12 @@ await db.upsertUser({
 
 | Requirement | Detail |
 |---|---|
-| OAuth state param | Generate + verify `state` param on every OAuth flow — prevents CSRF |
+| OAuth state param | Generate + verify `state` param on every OAuth flow - prevents CSRF |
 | Token verification | Always verify ID token signature with provider's public key |
 | Email verified check | Only accept `email_verified: true` from Google |
-| Partial session | Partial session grants access to `/register/complete` only — not product routes |
-| Age gate | Server-side validation in `complete-profile` — client check is UX only |
-| Apple name storage | Store name immediately on first callback — never retrievable again from Apple |
+| Partial session | Partial session grants access to `/register/complete` only - not product routes |
+| Age gate | Server-side validation in `complete-profile` - client check is UX only |
+| Apple name storage | Store name immediately on first callback - never retrievable again from Apple |
 
 ---
 

@@ -67,25 +67,25 @@ async function run() {
     } else if (post.salary != null && post.attributes?.salaryPeriod == null) {
       const [period, under] = post.country === "in" ? ["day", 5000] : ["hour", 100];
       if (post.salary < under) $set["attributes.salaryPeriod"] = period;
-      else console.log(`${id}: Pay ${post.salary} has no Pay Period — left as per month`);
+      else console.log(`${id}: Pay ${post.salary} has no Pay Period - left as per month`);
     }
 
     if (post.workingHours && post.attributes?.hoursPerWeek == null) {
       const hours = /^\s*(\d+)\s*(h|hrs?|hours?)?\s*(\/|per)?\s*(week|wk)?\s*$/i.exec(post.workingHours);
       if (hours) $set["attributes.hoursPerWeek"] = Number(hours[1]);
-      else console.log(`${id}: Working Hours "${post.workingHours}" isn't one number — left for the seller to fill Hours per Week`);
+      else console.log(`${id}: Working Hours "${post.workingHours}" isn't one number - left for the seller to fill Hours per Week`);
     }
 
     if (!post.duration) {
       const bucket = durationBucket(post.name ?? "");
       if (bucket) $set.duration = bucket;
-      else console.log(`${id}: no Duration in "${post.name}" — left for the seller to pick`);
+      else console.log(`${id}: no Duration in "${post.name}" - left for the seller to pick`);
     }
 
     if (post.attributes?.jobCategory == null) {
       const category = CATEGORY_BY_WORD.find(([word]) => word.test(post.name ?? ""))?.[1];
       if (category) $set["attributes.jobCategory"] = category;
-      else console.log(`${id}: "${post.name}" has no clear Job Category — left for the seller to pick`);
+      else console.log(`${id}: "${post.name}" has no clear Job Category - left for the seller to pick`);
     }
 
     if (!Object.keys($set).length && !Object.keys($unset).length) continue;

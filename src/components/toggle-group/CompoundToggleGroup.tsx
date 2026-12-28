@@ -24,13 +24,13 @@ interface ToggleButtonGroupProps {
   requireSelection?: boolean;
   /** Pre-select specific values on mount (uncontrolled) */
   defaultValue?: string[];
-  /** Fully controlled — provide alongside onChange to own the state externally */
+  /** Fully controlled - provide alongside onChange to own the state externally */
   value?: string[];
   /** Extra classes on the outer wrapper div */
   className?: string;
   /**
    * Keep buttons on one horizontally-scrollable row instead of wrapping onto
-   * multiple lines — for long option lists (e.g. My Ads' status filters)
+   * multiple lines - for long option lists (e.g. My Ads' status filters)
    * where wrapping pushes content down awkwardly on narrow/mobile widths.
    */
   scrollable?: boolean;
@@ -38,7 +38,7 @@ interface ToggleButtonGroupProps {
 
 /**
  * ToggleButtonGroup
- * Compound toggle group — single or multi-select with optional validation.
+ * Compound toggle group - single or multi-select with optional validation.
  *
  * Modes:
  * - Uncontrolled (default): manages its own state, optionally seeded via `defaultValue`
@@ -91,7 +91,7 @@ export function ToggleButtonGroup({
   return (
     <ToggleGroupContext.Provider value={{ selected, toggle, disabledItems }}>
       <div className={cn("w-full flex flex-col gap-2", className)}>
-        {/* Title and error — only rendered when present */}
+        {/* Title and error - only rendered when present */}
         {(title || (showError && errorMessage)) && (
           <div className="flex flex-col gap-1 mb-2">
             {title && (
@@ -105,7 +105,7 @@ export function ToggleButtonGroup({
             )}
           </div>
         )}
-        {/* Toggle buttons — role="group" groups them for assistive technology */}
+        {/* Toggle buttons - role="group" groups them for assistive technology */}
         <div
           role="group"
           aria-labelledby={title ? titleId : undefined}
@@ -165,7 +165,7 @@ export function ToggleGroupButton({
   const isDisabled = disabled || ctx.disabledItems.includes(value);
 
   // When iconSelected is provided, use a mild blue theme so the check icon
-  // communicates selection — dark stone bg is unnecessary and overwhelming.
+  // communicates selection - dark stone bg is unnecessary and overwhelming.
   const iconMode = iconSelected !== undefined;
   const ActiveIcon = isSelected && iconSelected ? iconSelected : icon;
 

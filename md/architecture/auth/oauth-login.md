@@ -1,7 +1,7 @@
-# Flow 3 — Login via Google / Apple OAuth
+# Flow 3 - Login via Google / Apple OAuth
 
 > Returning user signs in to their existing LokalAds account using Google or Apple.  
-> No password needed — identity is verified by the OAuth provider.
+> No password needed - identity is verified by the OAuth provider.
 
 **Routes involved:** `/login` → OAuth provider → `/api/auth/callback/*` → `/`
 
@@ -18,7 +18,7 @@ sequenceDiagram
     participant DB
 
     User->>Browser: Visit /login
-    Browser->>User: Login screen — Google / Apple / Magic Link / Email options
+    Browser->>User: Login screen - Google / Apple / Magic Link / Email options
 
     User->>Browser: Click "Continue with Google"
     Browser->>OAuth: Redirect → Google OAuth consent screen
@@ -51,33 +51,33 @@ sequenceDiagram
     participant OAuth as Google / Apple
     participant DB
 
-    Note over User,DB: Scenario A — No account found
+    Note over User,DB: Scenario A - No account found
 
     Next.js->>DB: SELECT user WHERE email = ?
     DB-->>Next.js: Not found
     Next.js-->>Browser: Redirect /register?hint=email&email=xxx
-    Browser->>User: Join screen — "No account found. Create one?"
+    Browser->>User: Join screen - "No account found. Create one?"
 
-    Note over User,DB: Scenario B — Account exists but was created with email/password
+    Note over User,DB: Scenario B - Account exists but was created with email/password
 
     Next.js->>DB: SELECT user WHERE email = ?
-    DB-->>Next.js: Found — provider: "email"
+    DB-->>Next.js: Found - provider: "email"
     Next.js-->>Browser: Redirect /login?error=wrong_provider&hint=email
     Browser->>User: "This account uses email + password. Sign in that way."
 
-    Note over User,DB: Scenario C — Account suspended / banned
+    Note over User,DB: Scenario C - Account suspended / banned
 
     Next.js->>DB: SELECT user WHERE email = ?
-    DB-->>Next.js: Found — status: "suspended"
+    DB-->>Next.js: Found - status: "suspended"
     Next.js-->>Browser: Redirect /login?error=account_suspended
-    Browser->>User: Error — "Your account has been suspended. Contact support."
+    Browser->>User: Error - "Your account has been suspended. Contact support."
 
-    Note over User,DB: Scenario D — User cancels OAuth
+    Note over User,DB: Scenario D - User cancels OAuth
 
     User->>OAuth: Cancels consent screen
     OAuth-->>Browser: Redirect /api/auth/callback/google?error=access_denied
     Next.js-->>Browser: Redirect /login?error=oauth_cancelled
-    Browser->>User: Login screen — toast "Sign-in cancelled"
+    Browser->>User: Login screen - toast "Sign-in cancelled"
 ```
 
 ---
@@ -119,7 +119,7 @@ Pass intended destination as a `redirect` query param on the login URL:
 /login?redirect=/favourites
 ```
 
-After successful login, read `redirect` param and navigate there (validate it's an internal path — never redirect to external URLs).
+After successful login, read `redirect` param and navigate there (validate it's an internal path - never redirect to external URLs).
 
 ---
 

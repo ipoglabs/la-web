@@ -33,7 +33,7 @@ export default function SelectLocationPage() {
   const location = usePostFormStore((s) => s.location);
   const setField = usePostFormStore((s) => s.setField);
   const userLocality = useAuthStore((s) => s.user?.locality);
-  // The market this ad is posted in — defaults and suggestions stay inside it,
+  // The market this ad is posted in - defaults and suggestions stay inside it,
   // so an India or UK ad never starts out located in another country.
   const { countryCode } = useCountryConfig();
   const market = countryCode.toUpperCase();
@@ -54,7 +54,7 @@ export default function SelectLocationPage() {
   const [notFoundFor, setNotFoundFor] = useState<string | null>(null);
   const noResults = typedSearch && notFoundFor !== null && notFoundFor === query;
 
-  // "Couldn't find" — read Google's own suggestion list (.pac-container) rather
+  // "Couldn't find" - read Google's own suggestion list (.pac-container) rather
   // than running a second, billed search. Checked shortly after typing stops,
   // and cleared as soon as suggestions show up.
   useEffect(() => {
@@ -225,7 +225,7 @@ export default function SelectLocationPage() {
         setZoomRequest((r) => ({ zoom: CURRENT_LOCATION_ZOOM, key: (r?.key ?? 0) + 1 }));
       },
       async () => {
-        // Permission denied or unavailable — fall back silently
+        // Permission denied or unavailable - fall back silently
         const ok = await fetchIPLocation();
         if (!ok) applyTimezoneDefault();
         setDetecting(false);
@@ -277,7 +277,7 @@ export default function SelectLocationPage() {
   return (
     <main className="min-h-screen flex flex-col bg-gray-50">
 
-      {/* Map Section — the title, search and location buttons sit on the map
+      {/* Map Section - the title, search and location buttons sit on the map
           itself, so there's no blank header above it. The overlay lets map
           drags through; only its own controls take clicks. */}
       <div className="relative w-full flex-1">
@@ -353,7 +353,7 @@ export default function SelectLocationPage() {
             </p>
           )}
 
-          {/* The seller's profile location — one tap to use it */}
+          {/* The seller's profile location - one tap to use it */}
           {userLocality && (
             <div className="pointer-events-auto flex max-w-full">
               <button
@@ -371,7 +371,7 @@ export default function SelectLocationPage() {
           )}
         </div>
 
-        {/* Map — taller now that the controls sit on it */}
+        {/* Map - taller now that the controls sit on it */}
         <div className="w-full h-120">
           {isLoaded ? (
             <LocationPickerMap

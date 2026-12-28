@@ -38,12 +38,12 @@
             - generic [ref=f12e233]:
               - link [ref=f12e234] [cursor=pointer]:
                 - /url: /listings/test-expired-tabcheck
-                - img "TEST — Expired listing (My Ads tab check)" [ref=f12e235]
+                - img "TEST - Expired listing (My Ads tab check)" [ref=f12e235]
               - generic [ref=f12e238]:
                 - generic [ref=f12e239]:
                   - generic [ref=f12e240]: Expired
                   - generic [ref=f12e241]: Renew to make it live
-                - link "TEST — Expired listing (My Ads tab check)" [ref=f12e242] [cursor=pointer]:
+                - link "TEST - Expired listing (My Ads tab check)" [ref=f12e242] [cursor=pointer]:
                   - /url: /listings/test-expired-tabcheck
                 - generic [ref=f12e243]:
                   - paragraph [ref=f12e244]: ₹850,000

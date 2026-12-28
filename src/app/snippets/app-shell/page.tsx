@@ -29,7 +29,7 @@ const SNIPPET_SESSION = `// app/layout.tsx  (Server Component)
 import { getAuthUser } from "@/lib/session";
 
 const user = await getAuthUser(); // AuthUser | null
-// Pass it down — no client context needed
+// Pass it down - no client context needed
 <AppHeader variant="default" user={user} />`;
 
 const SNIPPET_AUTH_WIRE = `// lib/session.ts
@@ -50,14 +50,14 @@ export async function getAuthUser() {
   } satisfies AuthUser;
 }
 
-// Lucia / better-auth — same shape, different source:
+// Lucia / better-auth - same shape, different source:
 export async function getAuthUser() {
   const { user } = await validateRequest();
   if (!user) return null;
   return { id: user.id, name: user.name, initials: "...", role: "member", status: "none" };
 }`;
 
-const SNIPPET_FAV_ADD = `// Any listing card, page, or component — add to favourites:
+const SNIPPET_FAV_ADD = `// Any listing card, page, or component - add to favourites:
 import { useFavouritesStore } from "@/lib/stores/favouritesStore";
 
 const add = useFavouritesStore((s) => s.add);
@@ -74,7 +74,7 @@ add({
   status:        listing.status,        // "active" | "closed" | "off-market"
 });`;
 
-const SNIPPET_FAV_SYNC = `// After login — merge server favourites with local ones:
+const SNIPPET_FAV_SYNC = `// After login - merge server favourites with local ones:
 import { useFavouritesStore } from "@/lib/stores/favouritesStore";
 
 const serverFavs = await fetchUserFavourites(userId); // your API call
@@ -167,7 +167,7 @@ export default function AppShellPage() {
         <p className="text-sm font-mono uppercase tracking-widest text-slate-400">Snippet</p>
         <h1 className="text-2xl font-bold text-slate-800 mt-1">App Shell</h1>
         <p className="mt-2 text-base text-slate-600">
-          AppHeader + AppFooter — all states. Auth is server-driven; favourites are local-first with post-login sync.
+          AppHeader + AppFooter - all states. Auth is server-driven; favourites are local-first with post-login sync.
         </p>
       </div>
 
@@ -193,42 +193,42 @@ export default function AppShellPage() {
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-sm font-semibold text-slate-700">AuthUser type — <code className="font-mono text-violet-700">types/auth.ts</code></p>
+            <p className="text-sm font-semibold text-slate-700">AuthUser type - <code className="font-mono text-violet-700">types/auth.ts</code></p>
             <PropsTable rows={[
-              ["id",        "string",                                        "—",      "Unique user identifier from your auth provider."],
-              ["name",      "string",                                        "—",      "Full display name."],
-              ["initials",  "string",                                        "—",      "1–2 chars for avatar fallback e.g. \"GK\"."],
-              ["avatarUrl", "string",                                        "—",      "Optional avatar image URL."],
-              ["role",      '"member" | "admin"',                            "—",      "Controls subtitle in avatar dropdown."],
-              ["status",    '"online" | "busy" | "offline" | "none"',        "—",      "Status dot colour on avatar."],
+              ["id",        "string",                                        "-",      "Unique user identifier from your auth provider."],
+              ["name",      "string",                                        "-",      "Full display name."],
+              ["initials",  "string",                                        "-",      "1–2 chars for avatar fallback e.g. \"GK\"."],
+              ["avatarUrl", "string",                                        "-",      "Optional avatar image URL."],
+              ["role",      '"member" | "admin"',                            "-",      "Controls subtitle in avatar dropdown."],
+              ["status",    '"online" | "busy" | "offline" | "none"',        "-",      "Status dot colour on avatar."],
             ]} />
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-sm font-semibold text-slate-700">Step 1 — Wire getAuthUser() in layout.tsx</p>
+            <p className="text-sm font-semibold text-slate-700">Step 1 - Wire getAuthUser() in layout.tsx</p>
             <CodeBlock code={SNIPPET_SESSION} />
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-sm font-semibold text-slate-700">Step 2 — Replace the stub in lib/session.ts</p>
+            <p className="text-sm font-semibold text-slate-700">Step 2 - Replace the stub in lib/session.ts</p>
             <CodeBlock code={SNIPPET_AUTH_WIRE} />
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-sm font-semibold text-slate-700">Favourites — add from any listing card</p>
+            <p className="text-sm font-semibold text-slate-700">Favourites - add from any listing card</p>
             <p className="text-sm text-slate-500">Stored in localStorage. Works for all users, logged in or not.</p>
             <CodeBlock code={SNIPPET_FAV_ADD} />
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-sm font-semibold text-slate-700">Favourites — sync after login</p>
+            <p className="text-sm font-semibold text-slate-700">Favourites - sync after login</p>
             <CodeBlock code={SNIPPET_FAV_SYNC} />
           </div>
         </div>
       </div>
 
       {/* ── AppHeader states ─────────────────────────────────────────────── */}
-      <SectionTitle>AppHeader — all states</SectionTitle>
+      <SectionTitle>AppHeader - all states</SectionTitle>
 
       <CountryProvider country="IN">
         <StateLabel
@@ -238,41 +238,41 @@ export default function AppShellPage() {
         <AppHeader variant="default" user={null} />
 
         <StateLabel
-          title="Authenticated — member · online"
+          title="Authenticated - member · online"
           code={`<AppHeader variant="default" user={user} />  // user.role = "member", user.status = "online"`}
         />
         <AppHeader variant="default" user={MOCK_MEMBER} />
 
         <StateLabel
-          title="Authenticated — admin · busy"
+          title="Authenticated - admin · busy"
           code={`<AppHeader variant="default" user={user} />  // user.role = "admin", user.status = "busy"`}
         />
         <AppHeader variant="default" user={MOCK_ADMIN} />
 
         <StateLabel
-          title="Simple — unauthenticated"
+          title="Simple - unauthenticated"
           code={`<AppHeader variant="simple" user={null} />`}
         />
         <AppHeader variant="simple" user={null} />
 
         <StateLabel
-          title="Simple — authenticated member"
+          title="Simple - authenticated member"
           code={`<AppHeader variant="simple" user={user} />`}
         />
         <AppHeader variant="simple" user={MOCK_MEMBER} />
       </CountryProvider>
 
       {/* ── AppFooter states ─────────────────────────────────────────────── */}
-      <SectionTitle>AppFooter — all states</SectionTitle>
+      <SectionTitle>AppFooter - all states</SectionTitle>
 
       <StateLabel
-        title='variant="default" — India'
+        title='variant="default" - India'
         code={`<AppFooter countryCode="in" countryLabel="India" popularCategories={[...]} topLocations={[...]} />`}
       />
       <AppFooter countryCode="in" countryLabel="India" popularCategories={indiaCategories} topLocations={indiaLocations} />
 
       <StateLabel
-        title='variant="simple" — UK'
+        title='variant="simple" - UK'
         code={`<AppFooter countryCode="gb" countryLabel="UK" variant="simple" popularCategories={[...]} topLocations={[...]} />`}
       />
       <AppFooter countryCode="gb" countryLabel="UK" variant="simple" popularCategories={ukCategories} topLocations={ukLocations} />

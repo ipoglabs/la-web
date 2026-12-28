@@ -56,7 +56,7 @@ async function run() {
     if (post.experience && !LEVELS.includes(post.experience)) {
       const level = levelForYears(post.experience);
       if (level) $set.experience = level;
-      else console.log(`${id}: Experience "${post.experience}" isn't a level — left for the seller to re-pick`);
+      else console.log(`${id}: Experience "${post.experience}" isn't a level - left for the seller to re-pick`);
     }
 
     if (post.salary != null) {

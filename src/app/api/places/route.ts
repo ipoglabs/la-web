@@ -1,10 +1,10 @@
 /**
- * /api/places — Google Places Autocomplete proxy
+ * /api/places - Google Places Autocomplete proxy
  *
  * Keeps the Google API key server-side only (never exposed to the browser).
  *
  * SETUP:
- *   1. Uses the same key as GOOGLE_MAPS_API_KEY (geo/reverse, geo/forward routes) —
+ *   1. Uses the same key as GOOGLE_MAPS_API_KEY (geo/reverse, geo/forward routes) -
  *      just make sure Places API is enabled for it in Google Cloud Console,
  *      alongside Geocoding API.
  *   2. This route accepts: GET /api/places?input=<query>
@@ -22,7 +22,7 @@ import { checkRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit
 
 const GOOGLE_API_KEY = process.env.GOOGLE_MAPS_API_KEY;
 
-// Tighter than the other public routes — each request forwards to a paid
+// Tighter than the other public routes - each request forwards to a paid
 // external API, so abuse here has a direct cost, not just a load concern.
 const RATE_LIMIT = 15;
 const RATE_WINDOW_MS = 60_000;
@@ -61,7 +61,7 @@ export async function GET(req: NextRequest) {
   if (countries.length) {
     url.searchParams.set("components", countries.map((c) => `country:${c}`).join("|"));
   }
-  // No "types" restriction — neighborhood/sublocality-level results (e.g. a
+  // No "types" restriction - neighborhood/sublocality-level results (e.g. a
   // specific residential area) are just as valid a location pick as a city,
   // and restricting to "(cities)" was hiding them from suggestions entirely.
 
@@ -81,7 +81,7 @@ export async function GET(req: NextRequest) {
     label: p.structured_formatting.main_text,
     sublabel: p.structured_formatting.secondary_text,
     placeId: p.place_id,
-    // lat/lng not available from autocomplete — fetch via Place Details if needed:
+    // lat/lng not available from autocomplete - fetch via Place Details if needed:
     // GET /api/places/details?placeId=<id>
   }));
 

@@ -1,7 +1,7 @@
 import type { FilterConfig, MainCategory } from "../types";
 import { field as sharedField, experience, workArrangement } from "./shared";
 
-// The Jobs post forms' Job Category list (posting/form-schema/defaults/jobs.ts) — wider than Business's Field.
+// The Jobs post forms' Job Category list (posting/form-schema/defaults/jobs.ts) - wider than Business's Field.
 const field: FilterConfig = {
   ...sharedField,
   options: [

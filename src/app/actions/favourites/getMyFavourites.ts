@@ -5,7 +5,7 @@ import Favourite from "@/models/Favourite";
 import { getSession } from "@/lib/auth";
 import type { FavItem } from "@/lib/stores/favouritesStore";
 
-/** The signed-in user's DB-persisted favourites — feeds store.syncFromServer() on login. */
+/** The signed-in user's DB-persisted favourites - feeds store.syncFromServer() on login. */
 export async function getMyFavourites(): Promise<FavItem[]> {
   const session = await getSession();
   if (!session?.userId) return [];

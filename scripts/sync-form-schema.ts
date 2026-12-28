@@ -7,7 +7,7 @@
 // Replaces ONE subcategory's whole form in `postformschemas`, for every
 // country, with the code default (src/posting/form-schema/defaults). Use it
 // after reworking a form in code; any hand edits made in the DB to those
-// documents are lost (sync-form-field.ts replaces a single field instead) —
+// documents are lost (sync-form-field.ts replaces a single field instead) -
 // except dropdown options the admin added from /admin → Option requests,
 // which are put back.
 // Prints each document's field keys before and after.

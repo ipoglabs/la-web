@@ -1,25 +1,25 @@
 /**
  * app/api/conversations/route.ts
  *
- * GET  /api/conversations — list the caller's conversations (chat/page.tsx's
+ * GET  /api/conversations - list the caller's conversations (chat/page.tsx's
  *   left-hand list). Excludes conversations the caller has soft-deleted.
  * POST /api/conversations { otherUserId, adId, adTitle?, adPrice?, adImage? }
- *   — find-or-create the conversation about a given ad between the caller
+ *   - find-or-create the conversation about a given ad between the caller
  *   and otherUserId. Used by "message seller" entry points (e.g. ChitChat,
- *   once that's wired to real data — currently still mock).
+ *   once that's wired to real data - currently still mock).
  *
  * REST-only port (no realtime): unlike la-web/develop, this does not emit
- * socket events — la-staging isn't running the standalone ws-server, so
+ * socket events - la-staging isn't running the standalone ws-server, so
  * chat/page.tsx's socket listeners simply never fire and the UI relies on
  * its own polling/refresh instead of push updates. See models/Conversation.ts
  * and models/Message.ts for the schema this reads/writes.
  *
  * Responses:
- *   200 { conversations: [...] }               — GET
- *   200 { conversationId }                      — POST, found or created
- *   400 { error }                                — validation error
- *   401 { error }                                — not signed in
- *   500 { error }                                — server error
+ *   200 { conversations: [...] }               - GET
+ *   200 { conversationId }                      - POST, found or created
+ *   400 { error }                                - validation error
+ *   401 { error }                                - not signed in
+ *   500 { error }                                - server error
  */
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid otherUserId" }, { status: 400 });
     }
 
-    // Starting a conversation needs a verified email OR phone — same rule as
+    // Starting a conversation needs a verified email OR phone - same rule as
     // posting an ad (see addPost.ts / post/page.tsx).
     const verification = await getVerificationStatus(session.userId);
     if (!verification?.hasVerifiedContact) {

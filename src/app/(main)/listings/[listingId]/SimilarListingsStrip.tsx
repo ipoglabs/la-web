@@ -1,4 +1,4 @@
-// UNUSED — replaced by FeaturedListings (single-row strip, same as landing page).
+// UNUSED - replaced by FeaturedListings (single-row strip, same as landing page).
 // Safe to delete once confirmed no other consumer exists.
 // See: app/(main)/listings/[listingId]/page.tsx → SimilarListingsRow
 "use client";

@@ -1,6 +1,6 @@
 /**
- * LaSkeleton — la design system loading placeholder
- * Pure visual primitive — no Radix dependency.
+ * LaSkeleton - la design system loading placeholder
+ * Pure visual primitive - no Radix dependency.
  *
  * Props:
  *   - shape → "block" (default, rounded-lg) | "text" (rounded, h-4) | "circle" (rounded-full)

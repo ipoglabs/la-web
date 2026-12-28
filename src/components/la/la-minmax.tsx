@@ -1,5 +1,5 @@
 /**
- * LaMinMax — composite min / max amount input pair
+ * LaMinMax - composite min / max amount input pair
  */
 "use client";
 

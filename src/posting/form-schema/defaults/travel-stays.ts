@@ -33,7 +33,7 @@ const text = (key: string, label: string, placeholder?: string): FormFieldDef =>
 const number = (key: string, label: string, extra: Partial<FormFieldDef> = {}): FormFieldDef => ({ key, type: "number", label, min: 1, width: "half", ...extra });
 const provider = (label: string, required = false): FormFieldDef => ({ key: "providerName", type: "text", label, required, width: "half" });
 
-/** What a stay offers — the Must Have filter's values. */
+/** What a stay offers - the Must Have filter's values. */
 const AMENITIES: [string, string][] = [
   ["wifi", "Wi-Fi"], ["ac", "Air Conditioning"], ["parking", "Parking"], ["kitchen", "Kitchen"], ["pool", "Pool"],
   ["hot_tub", "Hot Tub"], ["washer", "Washing Machine"], ["breakfast", "Breakfast"], ["pets", "Pet Friendly"],
@@ -51,7 +51,7 @@ const travelLicence = (country: string): FormFieldDef => {
   return { key: "travelLicence", type: "text", label, hint, width: "half" };
 };
 
-/** Where each market's travellers need visas — the Countries Covered example. */
+/** Where each market's travellers need visas - the Countries Covered example. */
 const COUNTRIES_EXAMPLE: Record<string, string> = {
   IN: "e.g. Schengen, US, UK",
   GB: "e.g. US ESTA, Canada, India",

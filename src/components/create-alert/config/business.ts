@@ -4,7 +4,7 @@ import { field, workArrangement, conditionFull, experience, serviceMode } from "
 
 // Values are what the Business post forms save (posting/form-schema/defaults/
 // business.ts); lib/postFilterQuery.ts BUSINESS_FORM_FILTERS maps each filter.
-// Money bands come in each market's scale (IN in Lakh / Crore) —
+// Money bands come in each market's scale (IN in Lakh / Crore) -
 // lib/listing-filters.ts shows only that market's bands.
 
 const industry: FilterConfig = {

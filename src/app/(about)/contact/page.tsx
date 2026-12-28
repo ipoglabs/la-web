@@ -80,7 +80,7 @@ export default function ContactPage() {
           Let&apos;s talk.
         </h1>
         <p className="mt-3 text-lg text-slate-700 leading-relaxed">
-          We&apos;re a small, distributed team — real people who read every message.
+          We&apos;re a small, distributed team - real people who read every message.
           Whether you&apos;re a journalist, a potential partner, or just curious about LokalAds,
           the right inbox is below.
         </p>
@@ -97,7 +97,7 @@ export default function ContactPage() {
           <div>
             <p className="text-base font-semibold text-slate-900">Got a product issue?</p>
             <p className="text-sm text-slate-700 mt-0.5">
-              For help with listings, your account, or reporting a scam —{" "}
+              For help with listings, your account, or reporting a scam -{" "}
               <Link href="/support" className="font-semibold text-blue-700 hover:underline underline-offset-2">
                 visit our Support page
               </Link>
@@ -146,7 +146,7 @@ export default function ContactPage() {
             Where we are
           </h2>
           <p className="text-base text-slate-700 mb-6">
-            LokalAds is a distributed team — no single HQ. We work across three countries,
+            LokalAds is a distributed team - no single HQ. We work across three countries,
             in the time zones of the communities we serve.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

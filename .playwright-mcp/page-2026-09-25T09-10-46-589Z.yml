@@ -108,7 +108,7 @@
                         - button "Remove St. John's Wood" [ref=f3e275]
                       - textbox "Add another…" [active] [ref=f3e174]
                     - generic [ref=f3e175]:
-                      - paragraph [ref=f3e176]: Type an area and press Enter — add up to 5
+                      - paragraph [ref=f3e176]: Type an area and press Enter - add up to 5
                       - paragraph [ref=f3e177]: 2/5
             - region [ref=f3e178]:
               - heading "Features" [level=2] [ref=f3e179]

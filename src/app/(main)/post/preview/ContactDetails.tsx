@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * ContactDetails — the Review page's contact block (up to 3 contacts).
+ * ContactDetails - the Review page's contact block (up to 3 contacts).
  *
  * Contact 1 is the seller: name and email from the profile, the phone picked
  * from the account's verified numbers. Contacts 2 and 3 ("Add another
@@ -12,11 +12,11 @@
  * Sellers who registered with only an email or only a phone can still post.
  * A notice at the top asks them to add what's missing, and "Add email" /
  * "Add a phone number" open the same popups as Account Settings
- * (AddContactDialogs) — the email / number is verified by code and saved on
+ * (AddContactDialogs) - the email / number is verified by code and saved on
  * the account (up to 3 numbers), without leaving this page.
  *
  * Saved on the ad as seller_info (contact 1) and seller_info.extraContacts
- * (the others) — lib/adContactsServer.ts checks them again on the server.
+ * (the others) - lib/adContactsServer.ts checks them again on the server.
  */
 
 import { useState } from "react";
@@ -83,7 +83,7 @@ export function ContactDetails({
   const needsEmail = !account.email || !account.isEmailVerified;
   const needsPhone = accountNumbers.length === 0;
 
-  /** "Contact 1 (Primary number)" … — the account's numbers in order, as in the Review design. */
+  /** "Contact 1 (Primary number)" … - the account's numbers in order, as in the Review design. */
   const describeNumber = (phone: string) => {
     const i = accountNumbers.findIndex((n) => normalizePhoneDigits(n) === normalizePhoneDigits(phone));
     if (i < 0) return "";
@@ -99,12 +99,12 @@ export function ContactDetails({
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Contact 1 — the seller: name, then either "add a phone number" or the
+      {/* Contact 1 - the seller: name, then either "add a phone number" or the
           show-the-number question with the numbers table */}
       <div className="flex flex-col gap-4">
         <p className="text-sm text-slate-700">
           <span className="font-semibold text-slate-800">Name: </span>
-          {main.name || "—"}
+          {main.name || "-"}
         </p>
         <FieldError message={errors.name} />
 
@@ -129,7 +129,7 @@ export function ContactDetails({
         {needsPhone ? (
           <div className="flex flex-col items-start gap-1.5">
             <p className="text-sm text-slate-700">
-              No phone number yet — add one so buyers can call you. Without it they can only reach you by Chat.
+              No phone number yet - add one so buyers can call you. Without it they can only reach you by Chat.
             </p>
             <button
               type="button"
@@ -155,7 +155,7 @@ export function ContactDetails({
             <FieldError message={errors.showPhone} />
             {/* The numbers always show; only an explicit No hides them. */}
             {main.showPhone === false ? (
-              <p className="text-sm text-slate-700">Hidden — buyers use Chat.</p>
+              <p className="text-sm text-slate-700">Hidden - buyers use Chat.</p>
             ) : (
               <PhoneSlots
                 account={account}
@@ -281,11 +281,11 @@ function ContactCard({
             <ToggleGroupButton value="no">No</ToggleGroupButton>
           </ToggleButtonGroup>
           <p className="text-sm text-slate-700">
-            {show ? "Buyers see the name and number." : "Hidden — buyers use Chat."}
+            {show ? "Buyers see the name and number." : "Hidden - buyers use Chat."}
           </p>
         </div>
       ) : (
-        <p className="text-sm text-slate-700">No phone number — buyers use Chat.</p>
+        <p className="text-sm text-slate-700">No phone number - buyers use Chat.</p>
       )}
 
       <FieldError message={errors?.phone} />

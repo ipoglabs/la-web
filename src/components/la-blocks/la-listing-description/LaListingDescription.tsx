@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LaListingDescription — renders rich HTML description content from the API.
+ * LaListingDescription - renders rich HTML description content from the API.
  *
  * Accepts a plain HTML string (p, ul, ol, strong, em, u, s, a, br, h3, h4).
  * - <ul> items get the green tick circle icon (matching the rest of the design system)
@@ -23,7 +23,7 @@ export interface LaListingDescriptionProps {
   className?: string;
 }
 
-// ─── Tick icon — matches the green circle-check used throughout the design system ──
+// ─── Tick icon - matches the green circle-check used throughout the design system ──
 function TickIcon() {
   return (
     <svg

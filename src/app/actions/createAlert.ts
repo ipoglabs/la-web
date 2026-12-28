@@ -43,14 +43,14 @@ export type CreateAlertResult =
  * Persists a saved-search alert from the Create Alert wizard
  * (components/create-alert/CreateAlertJourney.tsx). Matched against real
  * Posts by lib/jobs/alert-match.job.ts (instant) and alert-digest.job.ts
- * (daily/weekly) — see findAlertMatches in lib/jobs/_utils.ts.
+ * (daily/weekly) - see findAlertMatches in lib/jobs/_utils.ts.
  *
  * The alert is saved in the viewer's market (the country cookie, as
  * addPost.ts saves a post's) with its filter values, which the match jobs
  * run through the listings page's own filter query. Only filters and
  * options the market's listings page offers (resolveFilters) are kept, and
  * price bounds must be whole numbers. `frequency` isn't collected by any step
- * in the wizard today — defaults to the schema's "instant".
+ * in the wizard today - defaults to the schema's "instant".
  */
 export async function createAlert(payload: AlertPayload): Promise<CreateAlertResult> {
   const session = await getSession();
@@ -99,7 +99,7 @@ export async function createAlert(payload: AlertPayload): Promise<CreateAlertRes
     category: payload.mainCategory.id,
   });
 
-  // Confirmation email — fresh DB read rather than the (possibly stale,
+  // Confirmation email - fresh DB read rather than the (possibly stale,
   // up-to-7-day-old) session JWT email claim. Best-effort: a failed send
   // here shouldn't fail alert creation, which already succeeded above.
   const user = await User.findById(session.userId).select("email").lean<{ email?: string } | null>();
