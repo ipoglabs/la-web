@@ -585,13 +585,13 @@ export const vehicles: MainCategory = {
         },
         {
           id: "origin",
-          label: "Genuine or Aftermarket",
+          label: "Original or Others",
           type: "toggle",
           singleSelect: true,
           options: [
             { label: "Any",           value: "any"         },
-            { label: "Genuine (OEM)", value: "genuine"     },
-            { label: "Aftermarket",   value: "aftermarket" },
+            { label: "Original",      value: "genuine"     },
+            { label: "Others",        value: "aftermarket" },
           ],
         },
         {

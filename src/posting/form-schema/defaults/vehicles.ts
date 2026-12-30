@@ -439,9 +439,8 @@ const partsSections: FormSection[] = [
       { key: "tyreSize", type: "text", label: "Tyre Size", placeholder: "e.g. 205/55 R16", width: "half", showWhen: { field: "partsCategory", in: ["tyres"] } },
       { key: "brand", type: "text", label: "Brand", width: "half" },
       { key: "partNumber", type: "text", label: "Part Number", width: "half" },
-      { key: "partOrigin", type: "select", label: "Genuine or Aftermarket", options: pairs([["genuine", "Genuine (OEM)"], ["aftermarket", "Aftermarket"]]) },
+      { key: "partOrigin", type: "select", label: "Original or Others", options: pairs([["genuine", "Original"], ["aftermarket", "Others"]]) },
       { key: "condition", type: "select", label: "Condition", options: vehicleCondition },
-      { key: "compatibility", type: "tags", label: "Compatible With", placeholder: "Type a make/model and press Enter" },
       { key: "quantity", type: "number", label: "Quantity", min: 1, width: "half" },
       // Same field as Marketplace; small parts are often posted.
       { key: "dealMethod", type: "multiselect", label: "Deal Method", options: pairs([["meetup", "Meet-up / Collection"], ["delivery", "Delivery / Courier"]]) },
