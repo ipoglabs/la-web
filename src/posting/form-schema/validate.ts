@@ -14,6 +14,12 @@ function plainText(value: string): string {
     .trim();
 }
 
+/** Visible text for a minimum length: the editor's &nbsp; counts as a space, and
+ *  a run of spaces as one, so blanks can't pad a short value. */
+function paddingFree(value: string): string {
+  return plainText(value.replace(/&nbsp;|&#160;/gi, " ")).replace(/\s+/g, " ");
+}
+
 function isEmpty(value: unknown) {
   if (value === null || value === undefined) return true;
   // Rich text: "<p><br></p>" etc. counts as empty.
@@ -54,6 +60,10 @@ export interface ValidateOptions {
 
 /** Number fields that hold a calendar year, so no fractions. */
 const YEAR_KEYS = new Set(["year", "minYear"]);
+
+/** Shortest Adv Title and Adv Details that say anything. Set here rather than in
+ *  the form, so every category has them without a database sync. */
+const MIN_LENGTH: Record<string, number> = { name: 5, description: 20 };
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
@@ -114,6 +124,10 @@ function validateField(
   }
 
   if ((field.type === "text" || field.type === "textarea" || field.type === "richtext") && typeof value === "string") {
+    const minLength = MIN_LENGTH[field.key];
+    if (minLength !== undefined && paddingFree(value).length < minLength) {
+      return `${field.label} must be at least ${minLength} characters.`;
+    }
     if (field.maxLength !== undefined && plainText(value).length > field.maxLength) {
       return `${field.label} must be ${fmt(field.maxLength)} characters or fewer.`;
     }
@@ -176,6 +190,12 @@ function validateField(
     if (YEAR_KEYS.has(field.key) && !Number.isInteger(n)) return `${field.label} must be a whole year, e.g. 2020.`;
     if (field.min !== undefined && n < field.min) {
       return field.min === 0 ? `${field.label} must be 0 or more.` : `${field.label} must be at least ${fmt(field.min)}.`;
+    }
+    // Next year's models are already on sale; anything later is a typo. Worked out
+    // here because a max saved in the form would go stale every January.
+    const latestYear = new Date().getFullYear() + 1;
+    if (YEAR_KEYS.has(field.key) && n > latestYear) {
+      return `${field.label} can't be later than ${latestYear}.`;
     }
     if (field.max !== undefined && n > field.max) {
       return `${field.label} must be ${fmt(field.max)} or less.`;

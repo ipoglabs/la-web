@@ -55,6 +55,9 @@ export function goodToKnowLimits(field?: Pick<FormFieldDef, "maxItems" | "maxLen
   };
 }
 
+/** Shortest point; the field itself stays optional. */
+const GOOD_TO_KNOW_POINT_MIN = 5;
+
 /** Error message for an invalid value, or null. */
 export function goodToKnowError(value: GoodToKnowValue, field?: FormFieldDef): string | null {
   const { maxPoints, textMax, adTitleChars } = goodToKnowLimits(field);
@@ -62,6 +65,10 @@ export function goodToKnowError(value: GoodToKnowValue, field?: FormFieldDef): s
   if (value.points.length > maxPoints) return `Good To Know allows up to ${maxPoints} points.`;
   for (const p of value.points) {
     const text = goodToKnowPointText(p);
+    // Older label + value pairs are left as they were saved.
+    if (!p.value && text.trim().length < GOOD_TO_KNOW_POINT_MIN) {
+      return `Each Good To Know point needs at least ${GOOD_TO_KNOW_POINT_MIN} characters.`;
+    }
     if (text.length > textMax) {
       return `Each Good To Know point is limited to ${textMax} characters.`;
     }
