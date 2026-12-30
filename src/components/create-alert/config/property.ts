@@ -295,18 +295,17 @@ export const property: MainCategory = {
       filters: [
         {
           id: "wanted_type",
-          label: "Looking For",
+          label: "Want To",
           type: "toggle",
           singleSelect: true,
           options: [
-            { label: "To Rent",     value: "rent"       },
             { label: "To Buy",      value: "buy"        },
-            { label: "Room Rental", value: "room"       },
-            { label: "Commercial",  value: "commercial" },
-            { label: "Land",        value: "land"       },
+            { label: "To Sell",     value: "sell"       },
+            { label: "To Lease",    value: "rent"       },
+            { label: "Others",      value: "other"      },
           ],
         },
-        formFilter("prop_type", "Property Type", "Wanted", "propertyType"),
+        formFilter("prop_type", "Wanted In", "Wanted", "propertyType"),
       ],
     },
   ],

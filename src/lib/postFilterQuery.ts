@@ -129,14 +129,17 @@ const COMPLETION: Record<string, () => Record<string, unknown>> = {
   "2yup": () => possessionIn(["2y", "3y"]),
 };
 
-// Wanted: buy / rent come from Want To; room / commercial / land from the
-// Looking For type (config/property wanted.propertyTypes).
+// Wanted: the Want To choice. Wanted In is matched by prop_type; room /
+// commercial / land are only here for alerts saved before that.
 const WANTED_TYPE: Record<string, () => Record<string, unknown>> = {
-  rent: () => ({ "attributes.wantTo": "Rent" }),
+  // "rent" stays as the URL value so saved alerts keep working.
+  rent: () => ({ "attributes.wantTo": { $in: ["Lease", "Rent"] } }),
   buy: () => ({ "attributes.wantTo": "Buy" }),
-  room: () => ({ propertyType: { $in: ["RoomPG", "Room"] } }),
+  sell: () => ({ "attributes.wantTo": "Sell" }),
+  other: () => ({ "attributes.wantTo": "Others" }),
+  room: () => ({ propertyType: "Room Rental" }),
   commercial: () => ({ propertyType: "Commercial" }),
-  land: () => ({ propertyType: "Plot" }),
+  land: () => ({ propertyType: "Land for Sale / Lease" }),
 };
 
 // To Buy: New or Resale and Chain Free (UK); To Rent: No brokerage (India),

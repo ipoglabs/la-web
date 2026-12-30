@@ -144,13 +144,13 @@ const DETAILS: Record<string, SeedDetails> = {
   },
 
   // ── Wanted: the budget the form asks ──
-  "prop-in-want-01": { fill: { wantTo: "Buy", maxBudget: 90 * LAKH }, set: { propertyType: "Apartment" }, unset: ["salePrice"] },
-  "prop-in-want-02": { fill: { wantTo: "Rent", maxRentBudget: 100000 }, set: { propertyType: "Commercial" }, unset: ["salePrice"] },
-  "prop-want-01": { fill: { wantTo: "Buy", maxBudget: 500000 }, set: { propertyType: "Flat" }, unset: ["salePrice"] },
-  "prop-want-02": { fill: { wantTo: "Buy", maxBudget: 800000 }, set: { propertyType: "Detached" }, unset: ["salePrice"] },
-  "prop-want-03": { fill: { wantTo: "Buy", maxBudget: 400000 }, set: { propertyType: "Other" }, unset: ["salePrice"] },
-  "prop-sg-want-01": { fill: { wantTo: "Buy", maxBudget: 550000 }, set: { propertyType: "HDB" }, unset: ["salePrice"] },
-  "prop-sg-want-02": { fill: { wantTo: "Rent", maxRentBudget: 9000 }, set: { propertyType: "Commercial" }, unset: ["salePrice"] },
+  "prop-in-want-01": { fill: { wantTo: "Buy", maxBudget: 90 * LAKH }, set: { propertyType: "To Buy" }, unset: ["salePrice"] },
+  "prop-in-want-02": { fill: { wantTo: "Lease", maxRentBudget: 100000 }, set: { propertyType: "Commercial" }, unset: ["salePrice"] },
+  "prop-want-01": { fill: { wantTo: "Buy", maxBudget: 500000 }, set: { propertyType: "To Buy" }, unset: ["salePrice"] },
+  "prop-want-02": { fill: { wantTo: "Buy", maxBudget: 800000 }, set: { propertyType: "To Buy" }, unset: ["salePrice"] },
+  "prop-want-03": { fill: { wantTo: "Buy", maxBudget: 400000 }, set: { propertyType: "To Buy" }, unset: ["salePrice"] },
+  "prop-sg-want-01": { fill: { wantTo: "Buy", maxBudget: 550000 }, set: { propertyType: "To Buy" }, unset: ["salePrice"] },
+  "prop-sg-want-02": { fill: { wantTo: "Lease", maxRentBudget: 9000 }, set: { propertyType: "Commercial" }, unset: ["salePrice"] },
 };
 
 const isEmpty = (v: unknown) => v == null || v === "" || (Array.isArray(v) && v.length === 0);

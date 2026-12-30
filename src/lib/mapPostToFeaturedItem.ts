@@ -190,7 +190,7 @@ export function resolvePrice(raw: LeanPost): { priceLabel: string; priceSuffix?:
   if (post.category === "vehicles" && post.subcategory === "wanted") {
     return post.maxBudget != null ? { priceLabel: `Up to ${fmt(post.maxBudget)}` } : { priceLabel: "Wanted" };
   }
-  // Property › Wanted: the buyer's Max Budget, or a renter's monthly one (saved in attributes).
+  // Property › Wanted: the buyer's Max Budget, or a monthly one for a lease (saved in attributes).
   if (post.category === "property" && post.subcategory === "wanted") {
     const rent = Number(post.attributes?.maxRentBudget);
     if (rent > 0) return { priceLabel: `Up to ${fmt(rent)}`, priceSuffix: "/ mo" };

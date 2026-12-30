@@ -282,12 +282,6 @@ const PROJECT_EXAMPLES: Record<string, string> = {
 };
 
 // ── Wanted ──────────────────────────────────────────────────────────────────
-/** Which config/property wanted.propertyTypes values are rooms, plots and commercial units. */
-const WANTED_TYPE_GROUPS: Record<string, { room: string[]; plot: string[]; commercial: string[] }> = {
-  IN: { room: ["RoomPG"], plot: ["Plot"], commercial: ["Commercial"] },
-  GB: { room: ["Room"], plot: [], commercial: ["Commercial"] },
-  SG: { room: ["Room"], plot: [], commercial: ["Commercial"] },
-};
 const wantedFurnishing = (country: string): FormFieldOption[] => [
   { value: "Any", label: "Any" },
   { value: "Furnished", label: "Furnished" },
@@ -926,19 +920,26 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
 
     case "Wanted": {
       const toBuy = { field: "wantTo", in: ["Buy"] };
-      const toRent = { field: "wantTo", in: ["Rent"] };
-      const types = WANTED_TYPE_GROUPS[country] ?? { room: [], plot: [], commercial: [] };
+      const toLease = { field: "wantTo", in: ["Lease"] };
+      const forLand = { field: "propertyType", in: ["Land for Sale / Lease"] };
       return [
         basics,
         {
           title: "Looking For",
           fields: [
-            { key: "wantTo", type: "select", label: "Want To", required: true, options: opts(["Buy", "Rent"]) },
-            { key: "propertyType", type: "select", label: "Looking For", required: true, options: c.wanted.propertyTypes },
-            // Rent budgets are monthly, so they get their own (labelled) fields.
+            { key: "wantTo", type: "select", label: "Want To", required: true, options: opts(["Buy", "Sell", "Lease", "Others"]) },
+            { key: "wantToOther", type: "text", label: "Tell Us What You Want", required: true, showWhen: { field: "wantTo", in: ["Others"] } },
+            {
+              key: "propertyType",
+              type: "select",
+              label: "Wanted In",
+              required: true,
+              options: opts(PROPERTY_SUBCATEGORIES.filter((s) => s !== "Wanted")),
+            },
+            // Lease budgets are monthly, so they get their own (labelled) fields.
             { key: "minBudget", type: "currency", label: "Min Budget", min: 1, width: "half", showWhen: toBuy },
             { key: "maxBudget", type: "currency", label: "Max Budget", required: true, min: 1, gteField: "minBudget", width: "half", showWhen: toBuy },
-            { key: "minRentBudget", type: "currency", label: "Min Budget (per month)", min: 1, width: "half", showWhen: toRent },
+            { key: "minRentBudget", type: "currency", label: "Min Budget (per month)", min: 1, width: "half", showWhen: toLease },
             {
               key: "maxRentBudget",
               type: "currency",
@@ -947,22 +948,11 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
               min: 1,
               gteField: "minRentBudget",
               width: "half",
-              showWhen: toRent,
+              showWhen: toLease,
             },
-            ...(types.plot.length
-              ? ([
-                  { key: "minPlotArea", type: "number", label: "Min Plot Area", min: 0.01, width: "half", showWhen: { field: "propertyType", in: types.plot } },
-                  {
-                    key: "plotAreaUnit",
-                    type: "select",
-                    label: "Area Unit",
-                    options: LAND_AREA_UNITS[country] ?? [],
-                    width: "half",
-                    showWhen: { field: "propertyType", in: types.plot },
-                  },
-                ] satisfies FormFieldDef[])
-              : []),
-            { key: "furnishing", type: "select", label: "Furnishing", options: wantedFurnishing(country), showWhen: toRent },
+            { key: "minPlotArea", type: "number", label: "Min Plot Area", min: 0.01, width: "half", showWhen: forLand },
+            { key: "plotAreaUnit", type: "select", label: "Area Unit", options: LAND_AREA_UNITS[country] ?? [], width: "half", showWhen: forLand },
+            { key: "furnishing", type: "select", label: "Furnishing", options: wantedFurnishing(country), showWhen: toLease },
             ...(country === "GB"
               ? []
               : ([
@@ -977,7 +967,7 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
                       { value: "Student", label: "Student" },
                       { value: "Couple", label: "Couple" },
                     ],
-                    showWhen: toRent,
+                    showWhen: toLease,
                   },
                 ] satisfies FormFieldDef[])),
             {
@@ -988,7 +978,7 @@ function buildSections(subcategory: string, country: string): FormSection[] | nu
                 { value: "None", label: "No pets" },
                 { value: "Have", label: "Have pets" },
               ],
-              showWhen: toRent,
+              showWhen: toLease,
             },
             {
               key: "preferred_locations",
