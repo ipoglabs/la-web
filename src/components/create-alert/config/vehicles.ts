@@ -340,7 +340,7 @@ export const vehicles: MainCategory = {
     },
     {
       id: "truck",
-      label: "Truck",
+      label: "Truck / Lorry",
       icon: "truck",
       // Per market: km / miles, wheels and permit in IN, BS (IN) or Euro
       // emission standards, CNG outside GB, COE in SG.
