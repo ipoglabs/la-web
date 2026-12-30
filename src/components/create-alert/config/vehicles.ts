@@ -488,19 +488,6 @@ export const vehicles: MainCategory = {
           ],
         },
         {
-          id: "max_engine_hours",
-          label: "Engine Hours",
-          type: "toggle",
-          singleSelect: true,
-          options: [
-            { label: "Any",             value: "any"  },
-            { label: "Up to 250 hrs",   value: "250"  },
-            { label: "Up to 500 hrs",   value: "500"  },
-            { label: "Up to 1,000 hrs", value: "1000" },
-            { label: "Up to 2,000 hrs", value: "2000" },
-          ],
-        },
-        {
           id: "hull",
           label: "Hull Material",
           type: "toggle",
@@ -532,29 +519,6 @@ export const vehicles: MainCategory = {
             { label: "Petrol",   value: "petrol"   },
             { label: "Diesel",   value: "diesel"   },
             { label: "Electric", value: "electric", icon: "zap" },
-          ],
-        },
-        {
-          id: "berths_min",
-          label: "Berths",
-          type: "toggle",
-          singleSelect: true,
-          options: [
-            { label: "Any", value: "any" },
-            { label: "1+",  value: "1"   },
-            { label: "2+",  value: "2"   },
-            { label: "4+",  value: "4"   },
-            { label: "6+",  value: "6"   },
-          ],
-        },
-        {
-          id: "trailer",
-          label: "Trailer",
-          type: "toggle",
-          singleSelect: true,
-          options: [
-            { label: "Any",              value: "any" },
-            { label: "Trailer included", value: "yes" },
           ],
         },
         {

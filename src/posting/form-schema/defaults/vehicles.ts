@@ -316,13 +316,12 @@ function truckSections(country: string, c: VehicleFormConfig): FormSection[] {
         { key: "year", type: "number", label: "Year", width: "half" },
         distance(country),
         { key: "bodyType", type: "select", label: "Body Type", options: TRUCK_BODY_TYPES },
-        // Indian buyers search by wheels ("10 wheeler"), not axle config.
+        // Indian buyers search by wheels ("10 wheeler").
         ...(india
           ? ([
               { key: "wheels", type: "select", label: "Number of Wheels", required: true, options: opts(["4", "6", "10", "12", "14", "16", "18", "22"]) },
             ] satisfies FormFieldDef[])
           : []),
-        { key: "axleConfig", type: "select", label: "Axle Config", options: opts(["4x2", "6x2", "6x4", "8x2", "8x4"]) },
         { key: "payloadCapacity", type: "number", label: "Payload", unit: "tonnes", min: 0, max: 100, width: "half" },
         // Same `gvwr` key everywhere, in tonnes; GB picks its weight class.
         gb
@@ -395,11 +394,8 @@ function boatsSections(country: string): FormSection[] {
         { key: "engineType", type: "select", label: "Engine Type", options: pairs([["inboard", "Inboard"], ["outboard", "Outboard"], ["sterndrive", "Sterndrive"], ["jet", "Jet"], ["none", "None"]]) },
         { key: "fuelType", type: "select", label: "Fuel Type", options: pairs([["petrol", "Petrol"], ["diesel", "Diesel"], ["electric", "Electric"], ["none", "None"]]) },
         // A used boat's main wear figure, as mileage is for a car.
-        { key: "engineHours", type: "number", label: "Engine Hours", unit: "hrs", min: 0, max: 100_000, width: "half" },
         { key: "enginePower", type: "number", label: "Engine Power", unit: "hp", min: 0, max: 10_000, width: "half" },
-        { key: "berths", type: "number", label: "Berths", min: 0, max: 50, width: "half" },
         { key: "maxPassengers", type: "number", label: "Max Passengers", min: 1, max: 500, width: "half" },
-        { key: "trailerIncluded", type: "select", label: "Trailer Included", options: YES_NO_TEXT },
         // A transferable mooring adds real value; GB and SG boats are often sold with one.
         ...(country === "IN" ? [] : ([{ key: "mooringIncluded", type: "select", label: "Mooring Included", options: YES_NO_TEXT }] satisfies FormFieldDef[])),
         { ...price, width: "half" },

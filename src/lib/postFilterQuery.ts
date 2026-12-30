@@ -1128,10 +1128,6 @@ function buildVehicleQuery(sub: string, fv: Record<string, string[]>): Record<st
 
   const lengths = picked("length_ft").map(bucketRange).filter((r): r is Record<string, number> => r !== null);
   if (lengths.length) clauses.push({ $or: lengths.map((r) => ({ "attributes.lengthFt": r })) });
-  const maxEngineHours = Number(first("max_engine_hours"));
-  if (maxEngineHours) clauses.push({ "attributes.engineHours": { $lte: maxEngineHours } });
-  const berthsMin = Number(first("berths_min"));
-  if (berthsMin) clauses.push({ "attributes.berths": { $gte: berthsMin } });
   // Parts: a vehicle type also finds Universal parts; "body" was the old Body & Exterior value.
   const forVehicle = picked("for_vehicle");
   if (forVehicle.length) clauses.push({ "attributes.forVehicle": { $in: [...forVehicle, "universal"] } });
@@ -1152,7 +1148,6 @@ function buildVehicleQuery(sub: string, fv: Record<string, string[]>): Record<st
   if (first("dc_fast") === "yes") clauses.push({ "attributes.dcFastCharging": "Yes" });
   if (first("charger") === "yes") clauses.push({ "attributes.chargerIncluded": "Yes" });
 
-  if (first("trailer") === "yes") clauses.push({ "attributes.trailerIncluded": "Yes" });
   if (first("mooring") === "yes") clauses.push({ "attributes.mooringIncluded": "Yes" });
 
   const payloadTonnes = Number(first("payload_tonnes"));
