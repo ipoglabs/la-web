@@ -89,8 +89,8 @@ export default function DetailsPage() {
   return (
     <>
 
-      <main className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-8">
-        <h1 className="w-full max-w-xl mb-4 text-center text-3xl font-normal text-gray-900">Advertisement Details</h1>
+      <main className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-6">
+        <h1 className="w-full max-w-xl mb-4 text-center text-2xl font-normal text-gray-900">Advertisement Details</h1>
 
         {/* Chosen category - full-width section directly above the form's
             first card (Adv Title), with a link back to change it. */}
