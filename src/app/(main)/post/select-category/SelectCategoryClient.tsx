@@ -245,7 +245,7 @@ export default function SelectCategoryClient({ categories }: { categories: Categ
                   <div className="w-full flex flex-wrap justify-center gap-2.5">
                     {currentCategory.subcategories.map((s) => (
                       <ToggleGroupButton key={s.id} value={s.label} size="default">
-                        {s.label}
+                        {s.displayLabel ?? s.label}
                       </ToggleGroupButton>
                     ))}
                   </div>

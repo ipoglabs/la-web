@@ -13,7 +13,7 @@ export const vehicles: CategoryItem = {
   { id: "truck", label: "Truck" },
   { id: "boats", label: "Boats" },
   { id: "parts_accessories", label: "Parts & Accessories" },
-  { id: "electric_vehicles", label: "Electric Vehicles" },
+  { id: "electric_vehicles", label: "Electric Vehicles", displayLabel: "Electric Vehicle / EV" },
   { id: "wanted", label: "Wanted" },
   ],
 };

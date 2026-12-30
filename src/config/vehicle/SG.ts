@@ -5,13 +5,11 @@ export const SGVehicleConfig: VehicleFormConfig = {
     { value: "petrol",   label: "Petrol" },
     { value: "diesel",   label: "Diesel" },
     { value: "electric", label: "Electric" },
-    { value: "hybrid",   label: "Hybrid" },
     { value: "cng",      label: "CNG" },
   ],
   motorcycleFuelTypes: [
     { value: "petrol",   label: "Petrol" },
     { value: "electric", label: "Electric" },
-    { value: "hybrid",   label: "Hybrid" },
   ],
   carMakes: [
     "Aion", "Alfa Romeo", "Aston Martin", "Audi", "Bentley", "BMW", "BYD", "Chery",

@@ -6,7 +6,6 @@ export const INVehicleConfig: VehicleFormConfig = {
     { value: "diesel",   label: "Diesel" },
     { value: "cng",      label: "CNG" },
     { value: "electric", label: "Electric" },
-    { value: "hybrid",   label: "Hybrid" },
   ],
   motorcycleFuelTypes: [
     { value: "petrol",   label: "Petrol" },

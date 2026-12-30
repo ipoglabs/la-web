@@ -16,6 +16,8 @@
 export type SubCategoryItem = {
   readonly id: string;
   readonly label: string;
+  /** Name shown to people when it differs from label, which saved posts and forms use. */
+  readonly displayLabel?: string;
 };
 
 export type CategoryItem = {

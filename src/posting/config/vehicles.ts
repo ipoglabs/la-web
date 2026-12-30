@@ -8,8 +8,8 @@ const generic: FieldSpec[] = [
 const base: FieldSpec[] = [
   ...generic,
   { key: "make", type: "string", label: "Make", required: true },
-  { key: "model", type: "string", label: "Model", required: true },
-  { key: "year", type: "number", label: "Year", required: true },
+  { key: "model", type: "string", label: "Model" },
+  { key: "year", type: "number", label: "Year" },
   { key: "kms", type: "number", label: "KMs Driven", unit: "km", required: true },
   { key: "fuelType", type: "string", label: "Fuel Type" },
   { key: "transmission", type: "string", label: "Transmission", required: true },
@@ -24,7 +24,7 @@ const base: FieldSpec[] = [
 export const vehiclesConfig: Record<string, FieldSpec[]> = {
   car: [
     ...base,
-    { key: "bodyType", type: "string", label: "Body Type" },
+    { key: "bodyType", type: "string", label: "Car Type" },
     { key: "color", type: "string", label: "Color" },
     { key: "seatingCapacity", type: "number", label: "Seating Capacity" },
     { key: "engineCapacity", type: "number", label: "Engine Capacity", unit: "cc" },

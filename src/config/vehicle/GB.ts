@@ -5,13 +5,11 @@ export const GBVehicleConfig: VehicleFormConfig = {
     { value: "petrol",   label: "Petrol" },
     { value: "diesel",   label: "Diesel" },
     { value: "electric", label: "Electric" },
-    { value: "hybrid",   label: "Hybrid" },
     { value: "lpg",      label: "LPG" },
   ],
   motorcycleFuelTypes: [
     { value: "petrol",   label: "Petrol" },
     { value: "electric", label: "Electric" },
-    { value: "hybrid",   label: "Hybrid" },
   ],
   carMakes: [
     "Abarth", "Alfa Romeo", "Alpine", "Aston Martin", "Audi", "Bentley", "BMW", "BYD",

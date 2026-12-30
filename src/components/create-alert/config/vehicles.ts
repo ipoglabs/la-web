@@ -124,8 +124,6 @@ export const vehicles: MainCategory = {
           options: [
             { label: "Petrol",         value: "petrol"   },
             { label: "Diesel",         value: "diesel"   },
-            { label: "Hybrid",         value: "hybrid"   },
-            { label: "Plug-in Hybrid", value: "phev"     },
             { label: "Electric",       value: "electric", icon: "zap" },
             { label: "CNG",            value: "cng"      },
             { label: "LPG",            value: "lpg"      },
@@ -140,12 +138,11 @@ export const vehicles: MainCategory = {
             { label: "Any",       value: "any"       },
             { label: "Manual",    value: "manual"    },
             { label: "Automatic", value: "automatic" },
-            { label: "AMT",       value: "amt"       },
           ],
         },
         {
           id: "body_type",
-          label: "Body Type",
+          label: "Car Type",
           type: "toggle",
           options: [
             { label: "SUV",         value: "suv"         },
@@ -258,7 +255,7 @@ export const vehicles: MainCategory = {
       id: "van",
       label: "Van",
       icon: "truck",
-      // Per market: km / miles, AMT in IN, Wheelbase and Roof Height in GB, COE in SG.
+      // Per market: km / miles, Wheelbase and Roof Height in GB, COE in SG.
       filters: [
         listedBy,
         {
@@ -332,7 +329,6 @@ export const vehicles: MainCategory = {
           options: [
             { label: "Petrol",   value: "petrol"   },
             { label: "Diesel",   value: "diesel"   },
-            { label: "Hybrid",   value: "hybrid"   },
             { label: "Electric", value: "electric", icon: "zap" },
             { label: "CNG",      value: "cng"      },
             { label: "LPG",      value: "lpg"      },
@@ -347,7 +343,6 @@ export const vehicles: MainCategory = {
             { label: "Any",       value: "any"       },
             { label: "Manual",    value: "manual"    },
             { label: "Automatic", value: "automatic" },
-            { label: "AMT",       value: "amt"       },
           ],
         },
         owners,
@@ -668,7 +663,7 @@ export const vehicles: MainCategory = {
     },
     {
       id: "electric_vehicles",
-      label: "Electric Vehicles",
+      label: "Electric Vehicle / EV",
       icon: "zap",
       // Per market: km / miles, Three-wheeler and the Bharat port in IN,
       // CHAdeMO outside IN, COE in SG.

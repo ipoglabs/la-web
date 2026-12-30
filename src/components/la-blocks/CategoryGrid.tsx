@@ -56,7 +56,7 @@ function CategoryCard({ category }: { category: CategoryItem }) {
               href={`/${countryCode}/listings?cat=${category.id}&sub=${sub.id}`}
               className="flex items-center justify-between px-3 py-1 text-sm text-slate-900 hover:font-semibold hover:text-emerald-800 hover:bg-emerald-100 transition-colors group rounded-md"
             >
-              <span className="truncate">{sub.label}</span>
+              <span className="truncate">{sub.displayLabel ?? sub.label}</span>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
                 className="size-3 shrink-0 text-slate-400 group-hover:text-slate-600 transition-colors ml-1 flex-none">
                 <path fillRule="evenodd" d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" />

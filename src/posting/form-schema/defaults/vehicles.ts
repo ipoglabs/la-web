@@ -13,7 +13,6 @@ const vehicleCondition = pairs([
 const transmission = pairs([
   ["manual", "Manual"],
   ["automatic", "Automatic"],
-  ["amt", "AMT"],
 ]);
 const serviceHistory = pairs([
   ["full", "Full"],
@@ -42,7 +41,7 @@ const negotiable: FormFieldDef = { key: "negotiable", type: "select", label: "Ne
 /** Make from the market's list (or typed, if we don't list it), then Model as text. */
 const makeModelPicked = (makes: string[]): FormFieldDef[] => [
   { key: "make", type: "select", display: "dropdown", allowCustom: true, label: "Make", required: true, options: opts(makes), width: "half" },
-  { key: "model", type: "text", label: "Model", required: true, width: "half" },
+  { key: "model", type: "text", label: "Model", width: "half" },
 ];
 
 /** KMs Driven, or Mileage in miles in GB - same `kms` key. */
@@ -62,20 +61,16 @@ const WRITE_OFF = pairs([
 ]);
 /** Indian policies: CarDekho and Cars24 show the cover beside its validity. */
 const INSURANCE_TYPE = pairs([
-  ["comprehensive", "Comprehensive"],
-  ["zero_dep", "Zero Depreciation"],
-  ["third_party", "Third Party"],
+  ["active", "Active"],
   ["expired", "Expired"],
 ]);
-/** Taking the buyer's old vehicle in part payment, in each market's words. */
-const PART_EXCHANGE_LABEL: Record<string, string> = { IN: "Exchange Accepted", GB: "Part Exchange Considered", SG: "Trade-in Considered" };
 
 /**
  * The History section per market. GB keeps the plate (buyers run a history
  * check) and adds MOT Expiry; SG drops the plate for COE Expiry; IN asks
  * the registering state instead of the plate. `extra` goes before Service
  * History (Cars: ULEZ in GB, registration date and depreciation in SG).
- * Every market ends with Part Exchange; GB asks the write-off category and
+ * GB asks the write-off category and
  * IN the insurance cover.
  */
 function historyFields(
@@ -83,13 +78,6 @@ function historyFields(
   extra: { GB?: FormFieldDef[]; SG?: FormFieldDef[]; motLabel?: string } = {},
 ): FormFieldDef[] {
   const serviceHistoryField: FormFieldDef = { key: "serviceHistory", type: "select", label: "Service History", options: serviceHistory };
-  const partExchange: FormFieldDef = {
-    key: "partExchange",
-    type: "select",
-    label: PART_EXCHANGE_LABEL[country] ?? PART_EXCHANGE_LABEL.IN,
-    options: YES_NO_TEXT,
-    width: "half",
-  };
   if (country === "GB") {
     return [
       { key: "ownerType", type: "select", label: "Previous Owners", options: opts(["1", "2", "3", "4+"]), showWhen: notNew },
@@ -98,7 +86,6 @@ function historyFields(
       { key: "writeOff", type: "select", label: "Write-off Category", options: WRITE_OFF, hint: "Shown on the vehicle's insurance history check." },
       ...(extra.GB ?? []),
       serviceHistoryField,
-      partExchange,
     ];
   }
   if (country === "SG") {
@@ -107,7 +94,6 @@ function historyFields(
       { key: "coeExpiry", type: "date", label: "COE Expiry", required: true, width: "half", dateLimit: "notPast" },
       ...(extra.SG ?? []),
       serviceHistoryField,
-      partExchange,
     ];
   }
   return [
@@ -116,7 +102,6 @@ function historyFields(
     { key: "insuranceValidTill", type: "date", label: "Insurance Valid Till", width: "half" },
     { key: "insuranceType", type: "select", label: "Insurance Type", options: INSURANCE_TYPE, width: "half" },
     serviceHistoryField,
-    partExchange,
   ];
 }
 // Saved as a number (8 = "8+").
@@ -133,7 +118,6 @@ const carBodyTypes = (country: string) =>
 
 function carsSections(country: string, c: VehicleFormConfig): FormSection[] {
   const gb = country === "GB";
-  const india = country === "IN";
 
   const bodyType = carBodyTypes(country);
 
@@ -145,15 +129,14 @@ function carsSections(country: string, c: VehicleFormConfig): FormSection[] {
         listedBy,
         { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
         ...makeModelPicked(c.carMakes),
-        { key: "year", type: "number", label: "Year", required: true, width: "half" },
-        distance(country),
+        { key: "year", type: "number", label: "Year", width: "third" },
+        { ...distance(country), width: "third" },
         gb
-          ? { key: "engineCapacity", type: "number", label: "Engine Size", unit: "litres", min: 0.5, width: "half" }
-          : { key: "engineCapacity", type: "number", label: "Engine Size", unit: "cc", min: 50, width: "half" },
-        { key: "fuelType", type: "select", label: "Fuel Type", options: [...c.carFuelTypes, { value: "phev", label: "Plug-in Hybrid" }] },
-        // AMT (automated manual) is an Indian term.
-        { key: "transmission", type: "select", label: "Transmission", options: india ? transmission : transmission.slice(0, 2) },
-        { key: "bodyType", type: "select", label: "Body Type", options: bodyType },
+          ? { key: "engineCapacity", type: "number", label: "Engine Size", unit: "litres", min: 0.5, width: "third" }
+          : { key: "engineCapacity", type: "number", label: "Engine Size", unit: "cc", min: 50, width: "third" },
+        { key: "fuelType", type: "select", label: "Fuel Type", options: c.carFuelTypes },
+        { key: "transmission", type: "select", label: "Transmission", options: transmission },
+        { key: "bodyType", type: "select", label: "Car Type", options: bodyType },
         { key: "color", type: "select", label: "Color", options: VEHICLE_COLORS },
         { key: "seatingCapacity", type: "select", label: "Seats", options: CAR_SEATS },
         { ...price, width: "half" },
@@ -194,9 +177,9 @@ function motorcycleSections(country: string, c: VehicleFormConfig): FormSection[
         { key: "bikeType", type: "select", label: "Bike Type", required: true, options: BIKE_TYPES },
         { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
         ...makeModelPicked(c.motorcycleMakes),
-        { key: "year", type: "number", label: "Year", required: true, width: "half" },
-        distance(country),
-        { key: "engineCapacity", type: "number", label: "Engine Capacity", unit: "cc", min: 1, width: "half" },
+        { key: "year", type: "number", label: "Year", width: "third" },
+        { ...distance(country), width: "third" },
+        { key: "engineCapacity", type: "number", label: "Engine Capacity", unit: "cc", min: 1, width: "third" },
         // Hybrid motorbikes are almost unknown - the option invited mistakes.
         { key: "fuelType", type: "select", label: "Fuel Type", options: pairs([["petrol", "Petrol"], ["electric", "Electric"]]) },
         // Indian buyers say geared / gearless; same stored values.
@@ -204,7 +187,7 @@ function motorcycleSections(country: string, c: VehicleFormConfig): FormSection[
           key: "transmission",
           type: "select",
           label: "Transmission",
-          options: country === "IN" ? pairs([["manual", "Geared"], ["automatic", "Gearless (scooter)"]]) : transmission.slice(0, 2),
+          options: country === "IN" ? pairs([["manual", "Geared"], ["automatic", "Gearless (scooter)"]]) : transmission,
         },
         { key: "color", type: "select", label: "Color", options: VEHICLE_COLORS },
         { ...price, width: "half" },
@@ -242,7 +225,7 @@ function vanSections(country: string, c: VehicleFormConfig): FormSection[] {
         { key: "vanType", type: "select", label: "Van Type", required: true, options: VAN_TYPES },
         { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
         ...makeModelPicked(c.vanMakes),
-        { key: "year", type: "number", label: "Year", required: true, width: "half" },
+        { key: "year", type: "number", label: "Year", width: "half" },
         distance(country),
         { key: "payload", type: "number", label: "Payload", unit: "kg", min: 0, max: 50_000, width: "half" },
         { key: "seatingCapacity", type: "select", label: "Seats", options: VAN_SEATS },
@@ -254,8 +237,7 @@ function vanSections(country: string, c: VehicleFormConfig): FormSection[] {
             ] satisfies FormFieldDef[])
           : []),
         { key: "fuelType", type: "select", label: "Fuel Type", options: c.carFuelTypes },
-        // AMT (automated manual) is an Indian term.
-        { key: "transmission", type: "select", label: "Transmission", options: country === "IN" ? transmission : transmission.slice(0, 2) },
+        { key: "transmission", type: "select", label: "Transmission", options: country === "IN" ? transmission : transmission },
         { key: "color", type: "select", label: "Color", options: VEHICLE_COLORS },
         { ...price, width: "half" },
         negotiable,
@@ -297,7 +279,7 @@ function truckSections(country: string, c: VehicleFormConfig): FormSection[] {
         listedBy,
         { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
         ...makeModelPicked(c.truckMakes),
-        { key: "year", type: "number", label: "Year", required: true, width: "half" },
+        { key: "year", type: "number", label: "Year", width: "half" },
         distance(country),
         { key: "bodyType", type: "select", label: "Body Type", options: TRUCK_BODY_TYPES },
         // Indian buyers search by wheels ("10 wheeler"), not axle config.
@@ -468,7 +450,7 @@ function evSections(country: string, c: VehicleFormConfig): FormSection[] {
         },
         { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
         ...makeModelPicked(c.evMakes),
-        { key: "year", type: "number", label: "Year", required: true, width: "half", showWhen: notBicycle },
+        { key: "year", type: "number", label: "Year", width: "half", showWhen: notBicycle },
         distance(country),
         { key: "batteryCapacity", type: "number", label: "Battery Capacity", unit: "kWh", min: 0, max: 1000, width: "half" },
         { key: "rangeKm", type: "number", label: "Range", unit: gb ? "miles" : "km", min: 0, max: 5000, width: "half" },
@@ -547,9 +529,9 @@ function wantedSections(country: string, c: VehicleFormConfig): FormSection[] {
           showWhen: lookingFor(["car", "motorcycle", "van", "truck", "electric"]),
         },
         { key: "maxBudget", type: "currency", label: "Max Budget", required: true, min: 1, width: "half" },
-        { key: "bodyType", type: "select", label: "Body Type", options: carBodyTypes(country), showWhen: lookingFor(["car"]) },
+        { key: "bodyType", type: "select", label: "Car Type", options: carBodyTypes(country), showWhen: lookingFor(["car"]) },
         { key: "fuelType", type: "select", label: "Fuel Type", options: c.carFuelTypes, showWhen: lookingFor(["car", "motorcycle", "van", "truck"]) },
-        { key: "transmission", type: "select", label: "Transmission", options: transmission.slice(0, 2), showWhen: lookingFor(["car", "van", "truck"]) },
+        { key: "transmission", type: "select", label: "Transmission", options: transmission, showWhen: lookingFor(["car", "van", "truck"]) },
         { key: "condition", type: "select", label: "Condition", options: pairs([["new", "New"], ["used", "Used"], ["any", "Any"]]) },
         { key: "buyingFrom", type: "select", label: "Buying From", options: pairs([["owner", "Owner"], ["dealer", "Dealer"], ["any", "Any"]]) },
         { key: "neededBy", type: "select", label: "Needed By", options: pairs([["asap", "As soon as possible"], ["month", "Within a month"], ["looking", "Just looking"]]) },

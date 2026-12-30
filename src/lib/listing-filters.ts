@@ -369,12 +369,11 @@ const BY_MARKET: Record<string, Record<string, MarketTweaks>> = {
     in: { fuel_type: { drop: ["lpg"] }, owners: OWNERS_IN, max_mileage: { suffix: " km" }, ulez: null, coe_left: null, write_off: null },
     gb: {
       fuel_type: { drop: ["cng"] },
-      transmission: { drop: ["amt"] },
       body_type: { drop: ["muv"], relabel: { sedan: "Saloon" } },
       max_mileage: { suffix: " miles" },
       coe_left: null,
     },
-    sg: { fuel_type: { drop: ["lpg"] }, transmission: { drop: ["amt"] }, body_type: { drop: ["muv"] }, max_mileage: { suffix: " km" }, ulez: null, write_off: null },
+    sg: { fuel_type: { drop: ["lpg"] }, body_type: { drop: ["muv"] }, max_mileage: { suffix: " km" }, ulez: null, write_off: null },
   },
   "vehicles/motorcycle": {
     in: {
@@ -390,8 +389,8 @@ const BY_MARKET: Record<string, Record<string, MarketTweaks>> = {
   },
   "vehicles/van": {
     in: { fuel_type: { drop: ["lpg"] }, owners: OWNERS_IN, max_mileage: { suffix: " km" }, wheelbase: null, roof_height: null, coe_left: null, write_off: null },
-    gb: { fuel_type: { drop: ["cng"] }, transmission: { drop: ["amt"] }, max_mileage: { suffix: " miles" }, coe_left: null },
-    sg: { fuel_type: { drop: ["lpg"] }, transmission: { drop: ["amt"] }, max_mileage: { suffix: " km" }, wheelbase: null, roof_height: null, write_off: null },
+    gb: { fuel_type: { drop: ["cng"] }, max_mileage: { suffix: " miles" }, coe_left: null },
+    sg: { fuel_type: { drop: ["lpg"] }, max_mileage: { suffix: " km" }, wheelbase: null, roof_height: null, write_off: null },
   },
   "vehicles/truck": {
     in: { emission: { drop: ["euro4", "euro5", "euro6"] }, owners: OWNERS_IN, max_mileage: { suffix: " km" }, coe_left: null },

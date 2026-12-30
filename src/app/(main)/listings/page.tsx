@@ -361,7 +361,7 @@ export default function ListingsPage() {
   // Only the subcategories shown in this country (config + back-office ticks).
   const visibleCategories = useVisibleCategories();
   const subcategoryList = (cat && !sub)
-    ? (visibleCategories.find((c) => c.id === cat)?.subcategories ?? []).map((s) => ({ key: s.id, label: s.label }))
+    ? (visibleCategories.find((c) => c.id === cat)?.subcategories ?? []).map((s) => ({ key: s.id, label: s.displayLabel ?? s.label }))
     : [];
   function handleSubSelect(subKey: string) {
     // Navigate fresh - no filter params carried over (sub change always starts clean)
