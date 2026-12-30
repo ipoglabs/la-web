@@ -154,6 +154,7 @@ export const vehicles: MainCategory = {
             { label: "Estate",      value: "estate"      },
             { label: "Convertible", value: "convertible" },
             { label: "Pickup",      value: "pickup"      },
+            { label: "Others",      value: "others"      },
           ],
         },
         owners,

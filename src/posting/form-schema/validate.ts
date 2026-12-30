@@ -1,4 +1,4 @@
-import { CUSTOM_OPTION, PLACE_TAG, acceptsCustomOption, isFieldVisible, type FormFieldDef, type PostFormSchemaData } from "./types";
+import { CUSTOM_OPTION, LETTERS_DISALLOWED, PLACE_TAG, acceptsCustomOption, isFieldVisible, type FormFieldDef, type PostFormSchemaData } from "./types";
 import { goodToKnowError, normalizeGoodToKnow } from "./goodToKnow";
 
 // Mirrors sanitizeAdTitle (posting/validation/sanitizeAdTitle.ts): the form
@@ -119,6 +119,10 @@ function validateField(
     }
     if (field.format === "adTitle" && AD_TITLE_DISALLOWED.test(value)) {
       return `${field.label} can only contain letters, numbers, spaces and . , - & ' ( ) / +`;
+    }
+    // search() ignores the g flag's lastIndex, unlike test().
+    if (field.format === "letters" && value.search(LETTERS_DISALLOWED) !== -1) {
+      return `${field.label} can only contain letters and spaces.`;
     }
     if (field.format === "url" && !isWebLink(value)) {
       return `${field.label} must be a web link, e.g. https://example.com`;

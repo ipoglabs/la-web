@@ -59,7 +59,7 @@ const FieldSchema = new Schema<FormFieldDef>(
     lteField: String,
     ltField: String,
     maxLength: Number,
-    format: { type: String, enum: ["adTitle", "place", "url"] },
+    format: { type: String, enum: ["adTitle", "place", "url", "letters"] },
     maxItems: Number,
     examples: { type: [String], default: undefined },
     display: { type: String, enum: ["chips", "dropdown"] },

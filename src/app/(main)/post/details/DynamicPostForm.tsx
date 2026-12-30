@@ -15,7 +15,7 @@ import { usePostFormStore } from "../store/postFormStore";
 import { sanitizeAdTitle } from "@/posting/validation/sanitizeAdTitle";
 import { DATE_FORMAT_ERROR, normalizeWebLink } from "@/posting/form-schema/validate";
 import { goodToKnowExamples, goodToKnowHint, goodToKnowLimits, goodToKnowPointText } from "@/posting/form-schema/goodToKnow";
-import { CUSTOM_OPTION, GOOD_TO_KNOW, PLACE_TAG, acceptsCustomOption, isFieldVisible, type FormFieldDef, type GoodToKnowValue, type PostFormSchemaData } from "@/posting/form-schema/types";
+import { CUSTOM_OPTION, GOOD_TO_KNOW, LETTERS_DISALLOWED, PLACE_TAG, acceptsCustomOption, isFieldVisible, type FormFieldDef, type GoodToKnowValue, type PostFormSchemaData } from "@/posting/form-schema/types";
 import { cn } from "@/lib/utils";
 
 interface DynamicPostFormProps {
@@ -422,6 +422,7 @@ function DynamicField({ field, currencySymbol, error, onFieldChange, hideLabel }
           maxLength={field.type === "text" ? field.maxLength : undefined}
           value={typeof value === "string" ? value : value == null ? "" : String(value)}
           onChange={(e) => {
+            if (field.format === "letters") return set(e.target.value.replace(LETTERS_DISALLOWED, ""));
             if (field.format !== "adTitle") return set(e.target.value);
             const clean = sanitizeAdTitle(e.target.value);
             setTitleStripped(clean !== e.target.value);

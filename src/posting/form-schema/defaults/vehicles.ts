@@ -1,7 +1,6 @@
 // Default "Vehicles" post-form schemas.
 
 import { getVehicleConfig, type VehicleFormConfig } from "@/config/vehicle";
-import { IN_REGISTRATION_STATES } from "@/config/vehicle/IN";
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, opts, pairs } from "./shared";
 
@@ -67,8 +66,8 @@ const INSURANCE_TYPE = pairs([
 
 /**
  * The History section per market. GB keeps the plate (buyers run a history
- * check) and adds MOT Expiry; SG drops the plate for COE Expiry; IN asks
- * the registering state instead of the plate. `extra` goes before Service
+ * check) and adds MOT Expiry; SG drops the plate for COE Expiry; IN drops
+ * the plate. `extra` goes before Service
  * History (Cars: ULEZ in GB, registration date and depreciation in SG).
  * GB asks the write-off category and
  * IN the insurance cover.
@@ -98,8 +97,6 @@ function historyFields(
   }
   return [
     { key: "ownerType", type: "select", label: "Owner Type", options: opts(["First Owner", "Second Owner", "Third Owner or more"]), showWhen: notNew },
-    { key: "registrationState", type: "select", display: "dropdown", label: "Registration State (RTO)", options: opts(IN_REGISTRATION_STATES), width: "half" },
-    { key: "insuranceValidTill", type: "date", label: "Insurance Valid Till", width: "half" },
     { key: "insuranceType", type: "select", label: "Insurance Type", options: INSURANCE_TYPE, width: "half" },
     serviceHistoryField,
   ];
@@ -112,9 +109,21 @@ const CAR_SEATS = [
 
 /** Cars body types; GB says Saloon (stored as Sedan everywhere), MUV is Indian. */
 const carBodyTypes = (country: string) =>
-  opts(["SUV", "Sedan", "Hatchback", ...(country === "IN" ? ["MUV"] : []), "Coupe", "MPV", "Estate", "Convertible", "Pickup"]).map((o) =>
+  opts(["SUV", "Sedan", "Hatchback", ...(country === "IN" ? ["MUV"] : []), "Coupe", "MPV", "Estate", "Convertible", "Pickup", "Others"]).map((o) =>
     country === "GB" && o.value === "Sedan" ? { ...o, label: "Saloon" } : o,
   );
+
+/** The typed car type, asked when "Others" is picked. */
+const carTypeOther = (required: boolean): FormFieldDef => ({
+  key: "bodyTypeOther",
+  type: "text",
+  label: "Tell Us The Car Type",
+  required,
+  format: "letters",
+  maxLength: 40,
+  hint: "Letters only.",
+  showWhen: { field: "bodyType", in: ["Others"] },
+});
 
 function carsSections(country: string, c: VehicleFormConfig): FormSection[] {
   const gb = country === "GB";
@@ -137,6 +146,7 @@ function carsSections(country: string, c: VehicleFormConfig): FormSection[] {
         { key: "fuelType", type: "select", label: "Fuel Type", options: c.carFuelTypes },
         { key: "transmission", type: "select", label: "Transmission", options: transmission },
         { key: "bodyType", type: "select", label: "Car Type", options: bodyType },
+        carTypeOther(true),
         { key: "color", type: "select", label: "Color", options: VEHICLE_COLORS },
         { key: "seatingCapacity", type: "select", label: "Seats", options: CAR_SEATS },
         { ...price, width: "half" },
@@ -530,6 +540,8 @@ function wantedSections(country: string, c: VehicleFormConfig): FormSection[] {
         },
         { key: "maxBudget", type: "currency", label: "Max Budget", required: true, min: 1, width: "half" },
         { key: "bodyType", type: "select", label: "Car Type", options: carBodyTypes(country), showWhen: lookingFor(["car"]) },
+        // Optional here: it stays on screen if the buyer then switches vehicle type.
+        carTypeOther(false),
         { key: "fuelType", type: "select", label: "Fuel Type", options: c.carFuelTypes, showWhen: lookingFor(["car", "motorcycle", "van", "truck"]) },
         { key: "transmission", type: "select", label: "Transmission", options: transmission, showWhen: lookingFor(["car", "van", "truck"]) },
         { key: "condition", type: "select", label: "Condition", options: pairs([["new", "New"], ["used", "Used"], ["any", "Any"]]) },

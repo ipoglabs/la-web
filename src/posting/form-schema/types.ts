@@ -38,6 +38,9 @@ export const GOOD_TO_KNOW = {
 /** Allowed characters and length for a "place" tag - shared by the form and the server. */
 export const PLACE_TAG = { pattern: /^[a-zA-Z0-9 .'&-]*$/, maxLength: 40 } as const;
 
+/** Anything a "letters" text field doesn't take: all but letters (any script) and spaces. */
+export const LETTERS_DISALLOWED = /[^\p{L}\p{M} ]/gu;
+
 /** A value typed into a dropdown that isn't one of its options (e.g. a car
  *  make we don't list). Saved on the post as typed and queued for the admin
  *  to add to the form (models/OptionRequest.ts). Shared by the form and the server. */
@@ -81,8 +84,9 @@ export interface FormFieldDef {
    *  (stripped while typing, rejected by the server).
    *  Tags rules: "place" = each tag is a place name - letters, digits,
    *  spaces and . ' & - (e.g. "Stoke-on-Trent", "St. John's Wood").
-   *  Text rules: "url" = a web link starting with http:// or https://. */
-  format?: "adTitle" | "place" | "url";
+   *  Text rules: "url" = a web link starting with http:// or https://.
+   *  "letters" = letters and spaces only (stripped while typing, rejected by the server). */
+  format?: "adTitle" | "place" | "url" | "letters";
   /** Tags / multiselect: most entries allowed (shows an "n/max" counter on tags).
    *  Good To Know: most points. */
   maxItems?: number;
