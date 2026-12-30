@@ -8,6 +8,7 @@
 
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, pairs, YES_NO } from "./shared";
+import { CONDITIONS } from "@/lib/conditions";
 
 const salePrice = (label = "Price", required = false): FormFieldDef => ({
   key: "salePrice",
@@ -380,7 +381,7 @@ export function businessSections(subcategory: string, country: string): FormSect
               key: "condition",
               type: "select",
               label: "Condition",
-              options: pairs([["new", "New"], ["like_new", "Like New"], ["used", "Used"], ["refurbished", "Refurbished"], ["for_parts", "For Parts"]]),
+              options: pairs(CONDITIONS),
             },
             { key: "brand", type: "text", label: "Brand", width: "half" },
             { key: "model", type: "text", label: "Model", width: "half" },

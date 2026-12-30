@@ -238,14 +238,7 @@ export const business: MainCategory = {
             { label: "Other",         value: "other"        },
           ],
         },
-        {
-          ...conditionFull,
-          options: [
-            ...conditionFull.options.filter((o) => o.value !== "for_parts"),
-            { label: "Refurbished", value: "refurbished" },
-            ...conditionFull.options.filter((o) => o.value === "for_parts"),
-          ],
-        },
+        conditionFull,
       ],
     },
     {

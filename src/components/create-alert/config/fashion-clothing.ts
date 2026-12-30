@@ -1,22 +1,17 @@
 import type { FilterConfig, FilterOption, MainCategory } from "../types";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 // Option values are what the Fashion & Clothing forms save
 // (posting/form-schema/defaults/fashion.ts). Market-specific options
 // (Traditional wear, Shoe Size) carry every market's here and are trimmed per
 // market in lib/listing-filters.ts.
 
-/** The item Condition scale the marketplace forms save; fashion says "New with Tags". */
+/** The item Condition scale the marketplace forms save. */
 const condition: FilterConfig = {
   id: "condition",
   label: "Condition",
   type: "toggle",
-  options: [
-    { label: "New with Tags", value: "new"          },
-    { label: "Like New",      value: "like-new"     },
-    { label: "Lightly Used",  value: "lightly-used" },
-    { label: "Well Used",     value: "used"         },
-    { label: "Heavily Used",  value: "heavily-used" },
-  ],
+  options: CONDITION_FILTER_OPTIONS,
 };
 
 const toggle = (id: string, label: string, options: FilterOption[]): FilterConfig => ({ id, label, type: "toggle", options });

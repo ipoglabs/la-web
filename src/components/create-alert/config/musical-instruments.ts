@@ -1,5 +1,6 @@
 import type { FilterConfig, FilterOption, MainCategory } from "../types";
 import { GUITAR_BRANDS } from "@/config/brands";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 // Option values are the Musical Instruments forms' (posting/form-schema/defaults/musical-instruments.ts):
 // each sub's Type is `itemType`; guitars also save a `brand` from a list
@@ -11,7 +12,7 @@ const condition: FilterConfig = {
   id: "condition",
   label: "Condition",
   type: "toggle",
-  options: opts([["new", "Brand New"], ["like-new", "Like New"], ["lightly-used", "Lightly Used"], ["used", "Well Used"], ["heavily-used", "Heavily Used"], ["for-parts", "For Parts / Not Working"]]),
+  options: CONDITION_FILTER_OPTIONS,
 };
 
 const delivery: FilterConfig = {

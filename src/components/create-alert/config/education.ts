@@ -1,5 +1,6 @@
 import type { FilterConfig, MainCategory } from "../types";
 import { serviceMode } from "./shared";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 // Option values are what the Education forms save
 // (posting/form-schema/defaults/education.ts). Market-specific lists
@@ -11,13 +12,7 @@ const itemCondition: FilterConfig = {
   id: "condition",
   label: "Condition",
   type: "toggle",
-  options: [
-    { label: "Brand New",    value: "new"          },
-    { label: "Like New",     value: "like-new"     },
-    { label: "Lightly Used", value: "lightly-used" },
-    { label: "Well Used",    value: "used"         },
-    { label: "Heavily Used", value: "heavily-used" },
-  ],
+  options: CONDITION_FILTER_OPTIONS,
 };
 
 const format: FilterConfig = {

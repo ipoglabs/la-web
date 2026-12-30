@@ -3,6 +3,7 @@
  * Import only what you need in each category file.
  */
 import type { FilterConfig } from "../types";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 export const listingType: FilterConfig = {
   id: "listing_type",
@@ -21,13 +22,7 @@ export const conditionFull: FilterConfig = {
   label: "Condition",
   type: "toggle",
   singleSelect: true,
-  options: [
-    { label: "Any",       value: "any"       },
-    { label: "New",       value: "new",       icon: "sparkles" },
-    { label: "Like New",  value: "like_new"  },
-    { label: "Used",      value: "used",      icon: "recycle"  },
-    { label: "For Parts", value: "for_parts" },
-  ],
+  options: [{ label: "Any", value: "any" }, ...CONDITION_FILTER_OPTIONS],
 };
 
 export const fuelType: FilterConfig = {

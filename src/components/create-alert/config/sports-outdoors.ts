@@ -1,4 +1,5 @@
 import type { FilterConfig, FilterOption, MainCategory } from "../types";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 // Option values are the Sports & Outdoors forms' (posting/form-schema/defaults/sports-outdoors.ts):
 // each sub's Type is `itemType`; Team Sports also saves `sport`, Outdoor and
@@ -11,7 +12,7 @@ const condition: FilterConfig = {
   id: "condition",
   label: "Condition",
   type: "toggle",
-  options: opts([["new", "Brand New"], ["like-new", "Like New"], ["lightly-used", "Lightly Used"], ["used", "Well Used"], ["heavily-used", "Heavily Used"]]),
+  options: CONDITION_FILTER_OPTIONS,
 };
 
 const delivery: FilterConfig = {

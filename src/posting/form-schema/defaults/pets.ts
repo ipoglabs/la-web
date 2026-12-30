@@ -7,6 +7,7 @@
 
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, pairs, YES_NO } from "./shared";
+import { CONDITIONS } from "@/lib/conditions";
 
 /** Pet types, matching the Animal / For Animal filters. */
 const PET_TYPES = pairs([
@@ -193,7 +194,7 @@ export function petsSections(subcategory: string, country: string): FormSection[
             { key: "forAnimals", type: "multiselect", label: "For Animal", required: true, options: PET_TYPES },
             { key: "brand", type: "text", label: "Brand", width: "half" },
             { key: "size", type: "select", label: "Size", options: [...SIZES, { value: "xl", label: "Extra Large" }] },
-            { key: "condition", type: "select", label: "Condition", options: pairs([["new", "New"], ["like_new", "Like New"], ["used", "Used"]]) },
+            { key: "condition", type: "select", label: "Condition", options: pairs(CONDITIONS) },
             listedBy([["individual", "Individual"], ["shop", "Pet Shop"]], false),
             salePrice("Price", true),
           ],

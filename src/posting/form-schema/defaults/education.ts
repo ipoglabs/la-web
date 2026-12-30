@@ -9,6 +9,7 @@
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, pairs, YES_NO } from "./shared";
 import { CURRICULA, howServiceMode, TUTORING_LEVELS, TUTORING_SUBJECTS } from "./services";
+import { CONDITIONS } from "@/lib/conditions";
 
 const fee = (label = "Fee", required = true): FormFieldDef => ({
   key: "salePrice",
@@ -172,7 +173,7 @@ export function educationSections(subcategory: string, country: string): FormSec
               type: "select",
               label: "Condition",
               required: true,
-              options: pairs([["new", "Brand New"], ["like-new", "Like New"], ["lightly-used", "Lightly Used"], ["used", "Well Used"], ["heavily-used", "Heavily Used"]]),
+              options: pairs(CONDITIONS),
             },
             { key: "quantity", type: "number", label: "Number of Items", min: 1, width: "half" },
             { key: "soldAs", type: "select", label: "Sold As", options: pairs([["bundle", "Bundle only"], ["split", "Can split"]]), width: "half" },

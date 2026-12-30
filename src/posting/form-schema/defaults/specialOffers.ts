@@ -12,6 +12,7 @@
 
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, pairs } from "./shared";
+import { CONDITIONS } from "@/lib/conditions";
 
 const select = (key: string, label: string, entries: [string, string][], extra: Partial<FormFieldDef> = {}): FormFieldDef => ({
   key,
@@ -147,7 +148,7 @@ export function specialOffersSections(subcategory: string, country: string): For
         itemType("Product", [["phone", "Phone"], ["laptop", "Laptop"], ["tv", "TV"], ["camera", "Camera"], ["gaming", "Gaming"], ["smart_home", "Smart Home"], ["audio", "Audio"], ["wearable", "Wearable"], ["other", "Other"]]),
         provider("Store / Brand"),
         text("brand", "Brand"),
-        select("condition", "Condition", [["new", "New"], ["refurbished", "Refurbished"], ["used", "Used"]]),
+        select("condition", "Condition", CONDITIONS),
         text("warranty", "Warranty", "e.g. 1 year"),
       ]);
 

@@ -189,7 +189,7 @@ export const pets: MainCategory = {
           ],
         },
         // The Accessories form has no For Parts condition.
-        { ...conditionFull, options: conditionFull.options.filter((o) => o.value !== "for_parts") },
+        conditionFull,
         {
           id: "acc_category",
           label: "Category",

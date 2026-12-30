@@ -1,5 +1,6 @@
 import type { FilterConfig, FilterOption, MainCategory } from "../types";
 import { CAMERA_BRANDS, LAPTOP_COMPUTER_BRANDS, PHONE_TABLET_BRANDS } from "@/config/brands";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 // Option values are the Electronics & Tech forms' (posting/form-schema/defaults/electronics-tech.ts):
 // each sub's Type is `itemType`; phones, laptops and cameras also save a
@@ -11,7 +12,7 @@ const condition: FilterConfig = {
   id: "condition",
   label: "Condition",
   type: "toggle",
-  options: opts([["new", "Brand New"], ["like-new", "Like New"], ["lightly-used", "Lightly Used"], ["used", "Well Used"], ["heavily-used", "Heavily Used"], ["for-parts", "For Parts / Not Working"]]),
+  options: CONDITION_FILTER_OPTIONS,
 };
 
 const delivery: FilterConfig = {

@@ -1,4 +1,5 @@
 import type { FilterConfig, MainCategory } from "../types";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -21,11 +22,7 @@ const conditionNewUsed: FilterConfig = {
   label: "Condition",
   type: "toggle",
   singleSelect: true,
-  options: [
-    { label: "Any",  value: "any"  },
-    { label: "New",  value: "new",  icon: "sparkles" },
-    { label: "Used", value: "used", icon: "recycle"  },
-  ],
+  options: [{ label: "Any", value: "any" }, ...CONDITION_FILTER_OPTIONS],
 };
 
 const yearFrom: FilterConfig = {
@@ -203,9 +200,10 @@ export const vehicles: MainCategory = {
             { label: "Commuter",            value: "commuter"  },
             { label: "Sports",              value: "sports"    },
             { label: "Cruiser",             value: "cruiser"   },
-            { label: "Adventure / Touring", value: "adventure" },
+            { label: "Touring",             value: "adventure" },
             { label: "Off-road",            value: "offroad"   },
             { label: "Moped",               value: "moped"     },
+            { label: "Others",              value: "others"    },
           ],
         },
         conditionNewUsed,
@@ -271,24 +269,12 @@ export const vehicles: MainCategory = {
             { label: "Pickup",            value: "pickup"       },
             { label: "Refrigerated",      value: "refrigerated" },
             { label: "Camper",            value: "camper"       },
+            { label: "Others",            value: "others"       },
           ],
         },
         conditionNewUsed,
         yearFrom,
         maxMileage,
-        {
-          id: "payload_min",
-          label: "Payload",
-          type: "toggle",
-          singleSelect: true,
-          options: [
-            { label: "Any",       value: "any"  },
-            { label: "500 kg+",   value: "500"  },
-            { label: "1,000 kg+", value: "1000" },
-            { label: "1,500 kg+", value: "1500" },
-            { label: "2,000 kg+", value: "2000" },
-          ],
-        },
         {
           id: "seats",
           label: "Seats",
@@ -631,13 +617,7 @@ export const vehicles: MainCategory = {
           label: "Condition",
           type: "toggle",
           singleSelect: true,
-          options: [
-            { label: "Any",                     value: "any"         },
-            { label: "New",                     value: "new",         icon: "sparkles" },
-            { label: "Used",                    value: "used",        icon: "recycle"  },
-            { label: "Refurbished",             value: "refurbished" },
-            { label: "For Parts / Not Working", value: "for_parts"   },
-          ],
+          options: [{ label: "Any", value: "any" }, ...CONDITION_FILTER_OPTIONS],
         },
         {
           id: "origin",

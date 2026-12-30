@@ -1126,8 +1126,6 @@ function buildVehicleQuery(sub: string, fv: Record<string, string[]>): Record<st
   const owners = picked("owners").flatMap((v) => CAR_OWNERS[v] ?? []);
   if (owners.length) clauses.push({ ownerType: { $in: owners } });
 
-  const payloadMin = Number(first("payload_min"));
-  if (payloadMin) clauses.push({ "attributes.payload": { $gte: payloadMin } });
   const lengths = picked("length_ft").map(bucketRange).filter((r): r is Record<string, number> => r !== null);
   if (lengths.length) clauses.push({ $or: lengths.map((r) => ({ "attributes.lengthFt": r })) });
   const maxEngineHours = Number(first("max_engine_hours"));

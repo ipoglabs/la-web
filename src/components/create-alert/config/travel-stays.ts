@@ -1,4 +1,5 @@
 import type { FilterConfig, FilterOption, MainCategory } from "../types";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 // Option values are the Travel & Stays forms' (posting/form-schema/defaults/travel-stays.ts):
 // each sub's Type is `itemType` (Holiday Rentals: `stayType`; Travel Services:
@@ -157,7 +158,7 @@ export const travelStays: MainCategory = {
           id: "condition",
           label: "Condition",
           type: "toggle",
-          options: opts([["new", "Brand New"], ["like-new", "Like New"], ["lightly-used", "Lightly Used"], ["used", "Well Used"], ["heavily-used", "Heavily Used"]]),
+          options: CONDITION_FILTER_OPTIONS,
         },
         {
           id: "cabin_size",

@@ -13,6 +13,7 @@
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, pairs, YES_NO } from "./shared";
 import { CAMERA_BRANDS, LAPTOP_COMPUTER_BRANDS, PHONE_TABLET_BRANDS } from "@/config/brands";
+import { CONDITIONS } from "@/lib/conditions";
 
 const select = (key: string, label: string, entries: [string, string][], extra: Partial<FormFieldDef> = {}): FormFieldDef => ({
   key,
@@ -35,14 +36,7 @@ const itemType = (entries: [string, string][], extra: Partial<FormFieldDef> = {}
 
 /** Graded condition scale (Carousell / Gumtree style), as the other marketplace
  *  categories, plus For Parts for faulty kit. */
-const CONDITION_SCALE: [string, string][] = [
-  ["new", "Brand New"],
-  ["like-new", "Like New"],
-  ["lightly-used", "Lightly Used"],
-  ["used", "Well Used"],
-  ["heavily-used", "Heavily Used"],
-  ["for-parts", "For Parts / Not Working"],
-];
+const CONDITION_SCALE = CONDITIONS;
 const condition = select("condition", "Condition", CONDITION_SCALE, { required: true });
 const brand = text("brand", "Brand");
 const model = text("model", "Model");

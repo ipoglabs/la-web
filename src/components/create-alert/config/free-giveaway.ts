@@ -1,4 +1,5 @@
 import type { FilterConfig, MainCategory } from "../types";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 // Option values are what the Free & Giveaway forms save
 // (posting/form-schema/defaults/free-giveaway.ts). Market-specific labels
@@ -9,13 +10,7 @@ const condition: FilterConfig = {
   id: "condition",
   label: "Condition",
   type: "toggle",
-  options: [
-    { label: "Brand New",    value: "new"          },
-    { label: "Like New",     value: "like-new"     },
-    { label: "Lightly Used", value: "lightly-used" },
-    { label: "Well Used",    value: "used"         },
-    { label: "Heavily Used", value: "heavily-used" },
-  ],
+  options: CONDITION_FILTER_OPTIONS,
 };
 
 /** How the item is handed over (every sub's `collectionMethod`). */

@@ -15,6 +15,7 @@
 
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, pairs, YES_NO } from "./shared";
+import { CONDITIONS } from "@/lib/conditions";
 
 const select = (key: string, label: string, entries: [string, string][], extra: Partial<FormFieldDef> = {}): FormFieldDef => ({
   key,
@@ -41,13 +42,7 @@ export const AGE_BANDS: [string, string][] = [["0_2", "0–2 yrs"], ["3_5", "3�
 const CLOTHING_AGES: [string, string][] = [["infant", "0–12 months"], ["toddler", "1–3 yrs"], ["young", "4–7 yrs"], ["older", "8–14 yrs"]];
 
 /** Graded condition scale (Carousell / Gumtree style), as the other marketplace categories. */
-const CONDITION_SCALE: [string, string][] = [
-  ["new", "Brand New"],
-  ["like-new", "Like New"],
-  ["lightly-used", "Lightly Used"],
-  ["used", "Well Used"],
-  ["heavily-used", "Heavily Used"],
-];
+const CONDITION_SCALE = CONDITIONS;
 const condition = select("condition", "Condition", CONDITION_SCALE, { required: true });
 const brand = text("brand", "Brand");
 

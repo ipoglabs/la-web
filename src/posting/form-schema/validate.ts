@@ -136,7 +136,7 @@ function validateField(
     }
     // search() ignores the g flag's lastIndex, unlike test().
     if (field.format === "letters" && value.search(LETTERS_DISALLOWED) !== -1) {
-      return `${field.label} can only contain letters and spaces.`;
+      return `${field.label} can only contain letters, numbers and spaces.`;
     }
     if (field.format === "url" && !isWebLink(value)) {
       return `${field.label} must be a web link, e.g. https://example.com`;

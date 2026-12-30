@@ -7,15 +7,10 @@
 
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, pairs, YES_NO } from "./shared";
+import { CONDITIONS } from "@/lib/conditions";
 
 /** The graded condition scale the marketplace categories share. */
-const CONDITION_SCALE: [string, string][] = [
-  ["new", "Brand New"],
-  ["like-new", "Like New"],
-  ["lightly-used", "Lightly Used"],
-  ["used", "Well Used"],
-  ["heavily-used", "Heavily Used"],
-];
+const CONDITION_SCALE = CONDITIONS;
 
 const select = (key: string, label: string, entries: [string, string][], extra: Partial<FormFieldDef> = {}): FormFieldDef => ({
   key,

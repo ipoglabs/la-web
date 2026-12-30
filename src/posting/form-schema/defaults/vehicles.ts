@@ -3,12 +3,9 @@
 import { getVehicleConfig, type VehicleFormConfig } from "@/config/vehicle";
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, opts, pairs } from "./shared";
+import { CONDITIONS } from "@/lib/conditions";
 
-const vehicleCondition = pairs([
-  ["new", "New"],
-  ["used", "Used"],
-  ["refurbished", "Refurbished"],
-]);
+const vehicleCondition = pairs(CONDITIONS);
 const transmission = pairs([
   ["manual", "Manual"],
   ["automatic", "Automatic"],
@@ -121,7 +118,7 @@ const carTypeOther = (required: boolean): FormFieldDef => ({
   required,
   format: "letters",
   maxLength: 40,
-  hint: "Letters only.",
+  hint: "Letters and numbers only.",
   showWhen: { field: "bodyType", in: ["Others"] },
 });
 
@@ -136,7 +133,7 @@ function carsSections(country: string, c: VehicleFormConfig): FormSection[] {
       title: "Vehicle",
       fields: [
         listedBy,
-        { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
+        { key: "condition", type: "select", label: "Condition", options: vehicleCondition },
         ...makeModelPicked(c.carMakes),
         { key: "year", type: "number", label: "Year", width: "third" },
         { ...distance(country), width: "third" },
@@ -172,10 +169,23 @@ const BIKE_TYPES = pairs([
   ["commuter", "Commuter"],
   ["sports", "Sports"],
   ["cruiser", "Cruiser"],
-  ["adventure", "Adventure / Touring"],
+  ["adventure", "Touring"],
   ["offroad", "Off-road"],
   ["moped", "Moped"],
+  ["others", "Others"],
 ]);
+
+/** The typed bike type, asked when "Others" is picked. */
+const bikeTypeOther: FormFieldDef = {
+  key: "bikeTypeOther",
+  type: "text",
+  label: "Tell Us The Bike Type",
+  required: true,
+  format: "letters",
+  maxLength: 40,
+  hint: "Letters and numbers only.",
+  showWhen: { field: "bikeType", in: ["others"] },
+};
 
 function motorcycleSections(country: string, c: VehicleFormConfig): FormSection[] {
   return [
@@ -184,8 +194,9 @@ function motorcycleSections(country: string, c: VehicleFormConfig): FormSection[
       title: "Vehicle",
       fields: [
         listedBy,
-        { key: "bikeType", type: "select", label: "Bike Type", required: true, options: BIKE_TYPES },
-        { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
+        { key: "bikeType", type: "select", label: "Bike Type", options: BIKE_TYPES },
+        bikeTypeOther,
+        { key: "condition", type: "select", label: "Condition", options: vehicleCondition },
         ...makeModelPicked(c.motorcycleMakes),
         { key: "year", type: "number", label: "Year", width: "third" },
         { ...distance(country), width: "third" },
@@ -217,7 +228,20 @@ const VAN_TYPES = pairs([
   ["pickup", "Pickup"],
   ["refrigerated", "Refrigerated"],
   ["camper", "Camper"],
+  ["others", "Others"],
 ]);
+
+/** The typed van type, asked when "Others" is picked. */
+const vanTypeOther: FormFieldDef = {
+  key: "vanTypeOther",
+  type: "text",
+  label: "Tell Us The Van Type",
+  required: true,
+  format: "letters",
+  maxLength: 40,
+  hint: "Letters and numbers only.",
+  showWhen: { field: "vanType", in: ["others"] },
+};
 // Saved as a number (9 = "9+").
 const VAN_SEATS = [
   ...["2", "3", "5", "6", "7", "8"].map((v) => ({ value: v, label: v })),
@@ -232,12 +256,12 @@ function vanSections(country: string, c: VehicleFormConfig): FormSection[] {
       title: "Vehicle",
       fields: [
         listedBy,
-        { key: "vanType", type: "select", label: "Van Type", required: true, options: VAN_TYPES },
-        { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
+        { key: "vanType", type: "select", label: "Van Type", options: VAN_TYPES },
+        vanTypeOther,
+        { key: "condition", type: "select", label: "Condition", options: vehicleCondition },
         ...makeModelPicked(c.vanMakes),
         { key: "year", type: "number", label: "Year", width: "half" },
         distance(country),
-        { key: "payload", type: "number", label: "Payload", unit: "kg", min: 0, max: 50_000, width: "half" },
         { key: "seatingCapacity", type: "select", label: "Seats", options: VAN_SEATS },
         // Standard GB van sizes.
         ...(gb
@@ -287,7 +311,7 @@ function truckSections(country: string, c: VehicleFormConfig): FormSection[] {
       title: "Vehicle",
       fields: [
         listedBy,
-        { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
+        { key: "condition", type: "select", label: "Condition", options: vehicleCondition },
         ...makeModelPicked(c.truckMakes),
         { key: "year", type: "number", label: "Year", width: "half" },
         distance(country),
@@ -363,7 +387,7 @@ function boatsSections(country: string): FormSection[] {
             ["other", "Other"],
           ]),
         },
-        { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
+        { key: "condition", type: "select", label: "Condition", options: vehicleCondition },
         ...makeModel(false),
         { key: "year", type: "number", label: "Year", width: "half" },
         { key: "lengthFt", type: "number", label: "Length", unit: "ft", min: 1, max: 1000, width: "half" },
@@ -420,7 +444,7 @@ const partsSections: FormSection[] = [
       { key: "brand", type: "text", label: "Brand", width: "half" },
       { key: "partNumber", type: "text", label: "Part Number", width: "half" },
       { key: "partOrigin", type: "select", label: "Genuine or Aftermarket", options: pairs([["genuine", "Genuine (OEM)"], ["aftermarket", "Aftermarket"]]) },
-      { key: "condition", type: "select", label: "Condition", options: [...vehicleCondition, { value: "for_parts", label: "For Parts / Not Working" }] },
+      { key: "condition", type: "select", label: "Condition", options: vehicleCondition },
       { key: "compatibility", type: "tags", label: "Compatible With", placeholder: "Type a make/model and press Enter" },
       { key: "quantity", type: "number", label: "Quantity", min: 1, width: "half" },
       // Same field as Marketplace; small parts are often posted.
@@ -458,7 +482,7 @@ function evSections(country: string, c: VehicleFormConfig): FormSection[] {
             ["other", "Other"],
           ]),
         },
-        { key: "condition", type: "select", label: "Condition", options: vehicleCondition.slice(0, 2) },
+        { key: "condition", type: "select", label: "Condition", options: vehicleCondition },
         ...makeModelPicked(c.evMakes),
         { key: "year", type: "number", label: "Year", width: "half", showWhen: notBicycle },
         distance(country),
@@ -544,7 +568,7 @@ function wantedSections(country: string, c: VehicleFormConfig): FormSection[] {
         carTypeOther(false),
         { key: "fuelType", type: "select", label: "Fuel Type", options: c.carFuelTypes, showWhen: lookingFor(["car", "motorcycle", "van", "truck"]) },
         { key: "transmission", type: "select", label: "Transmission", options: transmission, showWhen: lookingFor(["car", "van", "truck"]) },
-        { key: "condition", type: "select", label: "Condition", options: pairs([["new", "New"], ["used", "Used"], ["any", "Any"]]) },
+        { key: "condition", type: "select", label: "Condition", options: [...vehicleCondition, { value: "any", label: "Any" }] },
         { key: "buyingFrom", type: "select", label: "Buying From", options: pairs([["owner", "Owner"], ["dealer", "Dealer"], ["any", "Any"]]) },
         { key: "neededBy", type: "select", label: "Needed By", options: pairs([["asap", "As soon as possible"], ["month", "Within a month"], ["looking", "Just looking"]]) },
       ],

@@ -12,6 +12,7 @@
 
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, pairs, YES_NO } from "./shared";
+import { CONDITIONS } from "@/lib/conditions";
 
 const select = (key: string, label: string, entries: [string, string][], extra: Partial<FormFieldDef> = {}): FormFieldDef => ({
   key,
@@ -62,12 +63,7 @@ const service = (country: string, fields: FormFieldDef[], units: [string, string
 ];
 
 /** Beauty products are mostly sold sealed or barely opened. */
-const PRODUCT_CONDITION: [string, string][] = [
-  ["new", "New, Sealed"],
-  ["like-new", "Opened, Unused"],
-  ["lightly-used", "Lightly Used"],
-  ["used", "Well Used"],
-];
+const PRODUCT_CONDITION = CONDITIONS;
 
 export function healthBeautySections(subcategory: string, country: string): FormSection[] | null {
   switch (subcategory) {

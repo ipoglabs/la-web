@@ -1,4 +1,5 @@
 import type { FilterConfig, FilterOption, MainCategory } from "../types";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 // Option values are what the Home & Furniture forms save
 // (posting/form-schema/defaults/home-furniture.ts). Market-specific options
@@ -10,13 +11,7 @@ const condition: FilterConfig = {
   id: "condition",
   label: "Condition",
   type: "toggle",
-  options: [
-    { label: "Brand New",    value: "new"          },
-    { label: "Like New",     value: "like-new"     },
-    { label: "Lightly Used", value: "lightly-used" },
-    { label: "Well Used",    value: "used"         },
-    { label: "Heavily Used", value: "heavily-used" },
-  ],
+  options: CONDITION_FILTER_OPTIONS,
 };
 
 const type = (options: FilterOption[], id = "type", label = "Type"): FilterConfig => ({ id, label, type: "toggle", options });

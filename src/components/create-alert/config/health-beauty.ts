@@ -1,4 +1,5 @@
 import type { FilterConfig, FilterOption, MainCategory } from "../types";
+import { CONDITION_FILTER_OPTIONS } from "@/lib/conditions";
 
 // Option values are the Health & Beauty forms' (posting/form-schema/defaults/health-beauty.ts):
 // each sub's Type is `itemType` (Salons & Spas: the `services` list), Mode is
@@ -122,7 +123,7 @@ export const healthBeauty: MainCategory = {
           id: "condition",
           label: "Condition",
           type: "toggle",
-          options: opts([["new", "New, Sealed"], ["like-new", "Opened, Unused"], ["lightly-used", "Lightly Used"], ["used", "Well Used"]]),
+          options: CONDITION_FILTER_OPTIONS,
         },
         {
           id: "delivery",
