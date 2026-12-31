@@ -225,8 +225,9 @@ export function jobsSections(subcategory: string, country: string): FormSection[
         {
           title: "Internship",
           fields: [
-            { ...jobCategory, width: "half" },
-            company,
+            jobCategory,
+            listedBy(country),
+            employerCompany,
             workMode,
             { key: "hours", type: "select", label: "Hours", options: pairs([["full-time", "Full-time"], ["part-time", "Part-time"]]) },
             // A choice, not free text, so the Internship search's Duration filter can match it.
@@ -365,6 +366,8 @@ export function jobsSections(subcategory: string, country: string): FormSection[
           title: "About You",
           fields: [
             // No name field: the ad already shows the poster's profile name
+            // Job seekers post here; a consultancy may post for a candidate
+            { ...listedBy(country), options: listedBy(country).options!.filter((o) => o.value !== "Employer") },
             jobCategory,
             // Values match the Wanted search's Looking For filter (lib/postFilterQuery.ts maps them)
             {
