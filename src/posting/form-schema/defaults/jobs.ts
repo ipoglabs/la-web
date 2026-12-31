@@ -4,7 +4,6 @@ import { getJobConfig } from "@/config/job";
 import type { FormFieldDef, FormSection } from "../types";
 import { basics, opts, pairs, YES_NO } from "./shared";
 
-const SHIFTS = opts(["Morning", "Afternoon", "Evening", "Night", "Rotational"]);
 
 const workMode: FormFieldDef = {
   key: "workMode",
@@ -17,7 +16,15 @@ const workMode: FormFieldDef = {
   ]),
 };
 
-const company: FormFieldDef = { key: "company", type: "text", label: "Company", required: true };
+const company: FormFieldDef = { key: "company", type: "text", label: "Company Name", width: "half" };
+/** Asked in India only. */
+const minEducation = (country: string): FormFieldDef[] =>
+  country === "IN"
+    ? [{ key: "minEducation", type: "select", label: "Minimum Education",
+        options: pairs([["School", "School"], ["Diploma / ITI", "Diploma / ITI"], ["Graduate", "Graduate / Degree"], ["Post Graduate", "Post Graduate / Masters"], ["Any", "Any"]]) }]
+    : [];
+/** Shown under Listed By once Employer or Consultancy is picked (stored as "Agency"). */
+const employerCompany: FormFieldDef = { key: "company", type: "text", label: "Company Name", showWhen: { field: "listedBy", in: ["Employer", "Agency"] } };
 /** Posters type their own skills. */
 const skillTags: FormFieldDef = {
   key: "skills",
@@ -75,6 +82,7 @@ const listedBy = (country: string): FormFieldDef => ({
   required: true,
   options: pairs([
     ["Employer", "Employer"],
+    ["Individual", "Individual"],
     ["Agency", country === "IN" ? "Consultancy" : "Recruitment Agency"],
   ]),
 });
@@ -102,7 +110,13 @@ const payPeriod = (country: string, periods: string[], usual = country === "GB" 
   };
 };
 
-export const JOBS_SUBCATEGORIES = ["Full Time", "Part Time", "Freelance", "Internship", "Temporary / Seasonal", "Wanted"];
+/** A chip list ending in Others, with a text box for what Others is. Used by Skilled Worker and Helper / Maid. */
+const roleWithOther = (key: string, label: string, otherLabel: string, options: [string, string][]): FormFieldDef[] => [
+  { key, type: "select", label, required: true, options: pairs([...options, ["others", "Others"]]) },
+  { key: `${key}Other`, type: "text", label: otherLabel, required: true, format: "letters", hint: "Letters and numbers only.", showWhen: { field: key, in: ["others"] } },
+];
+
+export const JOBS_SUBCATEGORIES = ["Full Time", "Part Time", "Freelance", "Internship", "Temporary / Seasonal", "Skilled Worker", "Helper / Maid", "Wanted"];
 
 export function jobsSections(subcategory: string, country: string): FormSection[] | null {
   const c = getJobConfig(country);
@@ -115,29 +129,20 @@ export function jobsSections(subcategory: string, country: string): FormSection[
           title: "Job",
           fields: [
             listedBy(country),
-            company,
             jobCategory,
+            employerCompany,
             // Salary From stays `salary`, so search and the listing price keep reading it
             { key: "salary", type: "currency", label: "Salary From", min: 1, width: "third" },
             { key: "salaryMax", type: "currency", label: "Salary To", min: 1, gteField: "salary", width: "third" },
             { ...payPeriod(country, ["hour", "month", "year"]), width: "third" },
             experienceLevel(country),
             workMode,
-            { key: "openings", type: "number", label: "Openings", min: 1, max: 999, width: "half" },
             startDate,
-            ...(country === "IN"
-              ? [{
-                  key: "minEducation",
-                  type: "select",
-                  label: "Minimum Education",
-                  options: opts(["10th Pass", "12th Pass", "Diploma / ITI", "Graduate", "Post Graduate", "Any"]),
-                } satisfies FormFieldDef]
-              : []),
+            ...minEducation(country),
             ...(country === "GB"
               ? [{ key: "visaSponsorship", type: "select", label: "Visa Sponsorship", options: YES_NO } satisfies FormFieldDef]
               : []),
             skillTags,
-            { key: "benefits", type: "multiselect", label: "Benefits", options: opts(c.benefits) },
             { key: "deadline", type: "date", label: "Application Deadline", width: "half", dateLimit: "notPast" },
             { ...applyLink, format: "url" },
           ],
@@ -151,22 +156,20 @@ export function jobsSections(subcategory: string, country: string): FormSection[
           title: "Job",
           fields: [
             listedBy(country),
-            company,
             jobCategory,
+            employerCompany,
             // India quotes part-time pay mostly per month; search turns it into an hourly rate
             ...(country === "IN"
               ? [
-                  { key: "salary", type: "currency", label: "Pay", min: 1, width: "half" } satisfies FormFieldDef,
-                  payPeriod(country, ["hour", "day", "month"]),
+                  { key: "salary", type: "currency", label: "Pay", min: 1, width: "third" } satisfies FormFieldDef,
+                  { ...payPeriod(country, ["hour", "day", "month"]), width: "two-thirds" } satisfies FormFieldDef,
                 ]
               : [{ key: "hourlyRate", type: "currency", label: "Hourly Rate", min: 1, width: "half" } satisfies FormFieldDef]),
-            { key: "hoursPerWeek", type: "number", label: "Hours per Week", unit: "hrs", min: 1, max: 48, width: "half" },
             experienceLevel(country),
             workMode,
-            { key: "workDays", type: "multiselect", label: "Days", options: opts(["Weekdays", "Weekends", "Flexible"]) },
-            { key: "shifts", type: "multiselect", label: "Shifts", options: SHIFTS },
             startDate,
             { key: "studentFriendly", type: "select", label: "Student Friendly", options: YES_NO, width: "half" },
+            ...minEducation(country),
             skillTags,
             { key: "deadline", type: "date", label: "Application Deadline", width: "half", dateLimit: "notPast" },
             { ...applyLink, format: "url" },
@@ -188,8 +191,8 @@ export function jobsSections(subcategory: string, country: string): FormSection[
               required: true,
               options: pairs([["Business", "Business"], ["Individual", "Individual"]]),
             },
-            { ...company, label: "Client / Company", required: false },
-            jobCategory,
+            { ...jobCategory, width: "half" },
+            { ...company, label: "Client / Company" },
             // Same choices as the Freelance search's Engagement filter
             {
               key: "engagement",
@@ -205,10 +208,11 @@ export function jobsSections(subcategory: string, country: string): FormSection[
               key: "contractDuration",
               type: "select",
               label: "Contract Duration",
-              options: pairs([["under-1w", "Under 1 week"], ["1-4w", "1–4 weeks"], ["1-3m", "1–3 months"], ["3-6m", "3–6 months"], ["6m-plus", "6+ months"]]),
+              options: pairs([["under-1w", "Under 1 week"], ["1-4w", "1–4 weeks"], ["1-3m", "1–3 mo"], ["3-6m", "3–6 mo"], ["6m-plus", "6+ mo"]]),
             },
             startDate,
             { key: "deadline", type: "date", label: "Application Deadline", width: "half", dateLimit: "notPast" },
+            ...minEducation(country),
             skillTags,
             { ...applyLink, format: "url" },
           ],
@@ -221,8 +225,8 @@ export function jobsSections(subcategory: string, country: string): FormSection[
         {
           title: "Internship",
           fields: [
+            { ...jobCategory, width: "half" },
             company,
-            jobCategory,
             workMode,
             { key: "hours", type: "select", label: "Hours", options: pairs([["full-time", "Full-time"], ["part-time", "Part-time"]]) },
             // A choice, not free text, so the Internship search's Duration filter can match it.
@@ -231,7 +235,7 @@ export function jobsSections(subcategory: string, country: string): FormSection[
               key: "duration",
               type: "select",
               label: "Duration",
-              options: pairs([["1", "1 month"], ["2", "2 months"], ["3", "3 months"], ["6", "6 months"], ["12", "12 months"]]),
+              options: pairs([["1", "1 mo"], ["2", "2 mo"], ["3", "3 mo"], ["6", "6 mo"], ["12", "12 mo"]]),
               width: "half",
             },
             { ...startDate, width: "half" },
@@ -269,6 +273,7 @@ export function jobsSections(subcategory: string, country: string): FormSection[
               width: "half",
             },
             { key: "deadline", type: "date", label: "Application Deadline", width: "half", dateLimit: "notPast" },
+            ...minEducation(country),
             skillTags,
             { ...applyLink, format: "url" },
           ],
@@ -282,26 +287,73 @@ export function jobsSections(subcategory: string, country: string): FormSection[
           title: "Job",
           fields: [
             listedBy(country),
-            company,
-            jobCategory,
+            { key: "seasonalWork", type: "multiselect", label: "Seasonal Work Category", options: pairs([
+              ["festival-sales", "Festival Sales"], ["event-staff", "Event Staff"], ["promoter", "Promoter"], ["packing", "Packing"],
+              ["delivery", "Delivery"], ["warehouse", "Warehouse"], ["catering", "Catering Helper"], ["security", "Security"],
+              ["farm", "Farm / Harvest"], ["data-entry", "Data Entry"], ["others", "Others"],
+            ]) },
+            { key: "seasonalWorkOther", type: "text", label: "Other Work", format: "letters", hint: "Letters and numbers only.", showWhen: { field: "seasonalWork", in: ["others"] } },
+            skillTags,
+            employerCompany,
             workMode,
             // Same buckets as the Temporary / Seasonal search's Duration filter
             {
               key: "duration",
               type: "select",
               label: "Duration",
-              options: pairs([["1m", "Under 1 month"], ["3m", "1–3 months"], ["6m", "3–6 months"], ["12m", "6–12 months"]]),
+              options: pairs([["1m", "Under 1 mo"], ["3m", "1–3 mo"], ["6m", "3–6 mo"], ["12m", "6–12 mo"]]),
             },
             { ...startDate, width: "half" },
             { key: "endDate", type: "date", label: "End Date", width: "half", dateLimit: "notPast", gteField: "startDate" },
             { key: "hoursPerWeek", type: "number", label: "Hours per Week", unit: "hrs", min: 1, max: 60, width: "half" },
-            { key: "openings", type: "number", label: "Openings", min: 1, max: 999, width: "half" },
             // Temp pay is quoted per day in India, per hour in the UK and Singapore
-            { key: "salary", type: "currency", label: "Pay", min: 1, width: "half" },
-            payPeriod(country, ["hour", "day", "week", "month"], country === "IN" ? "day" : "hour"),
+            { key: "salary", type: "currency", label: "Pay", min: 1, width: "third" },
+            { ...payPeriod(country, ["hour", "day", "week", "month"], country === "IN" ? "day" : "hour"), width: "two-thirds" },
             { key: "deadline", type: "date", label: "Application Deadline", width: "half", dateLimit: "notPast" },
-            skillTags,
+            ...minEducation(country),
             { ...applyLink, format: "url" },
+          ],
+        },
+      ];
+
+    case "Skilled Worker":
+      return [
+        basics,
+        {
+          title: "Job",
+          fields: [
+            listedBy(country),
+            employerCompany,
+            ...roleWithOther("trade", "Trade", "Other Trade", [
+              ["electrician", "Electrician"], ["plumber", "Plumber"], ["welder", "Welder"], ["painter", "Painter"],
+              ["carpenter", "Carpenter"], ["mason", "Mason"], ["ac-technician", "AC / Appliance Technician"],
+              ["mechanic", "Mechanic"], ["fitter", "Fitter"],
+            ]),
+            { key: "salary", type: "currency", label: "Pay", min: 1, width: "third" },
+            { ...payPeriod(country, ["hour", "day", "month"]), width: "two-thirds" },
+            { key: "experience", type: "select", label: "Experience", options: pairs([["entry", "Fresher"], ["mid", "1 - 5 years"], ["senior", "5+ years"]]) },
+            startDate,
+          ],
+        },
+      ];
+
+    case "Helper / Maid":
+      return [
+        basics,
+        {
+          title: "Job",
+          fields: [
+            // Households and agencies hire here; only an agency has a company name
+            { ...listedBy(country), options: listedBy(country).options!.filter((o) => o.value !== "Employer") },
+            employerCompany,
+            ...roleWithOther("helpRole", "Help Needed", "Other Help", [
+              ["maid", "Maid"], ["cook", "Cook"], ["nanny", "Nanny"], ["caretaker", "Caretaker / Elder Care"],
+              ["driver", "Driver"], ["gardener", "Gardener"],
+            ]),
+            { key: "workType", type: "select", label: "Work Type", options: pairs([["live-in", "Live-in"], ["full-day", "Full Day"], ["few-hours", "Few Hours"]]) },
+            { key: "salary", type: "currency", label: "Pay", min: 1, width: "third" },
+            { ...payPeriod(country, ["hour", "day", "month"]), width: "two-thirds" },
+            startDate,
           ],
         },
       ];
@@ -329,15 +381,15 @@ export function jobsSections(subcategory: string, country: string): FormSection[
               label: "Preferred Work Mode",
               options: workMode.options,
             },
-            { key: "salary", type: "currency", label: "Expected Salary", min: 1, width: "half" },
-            payPeriod(country, ["hour", "month", "year"]),
+            { key: "salary", type: "currency", label: "Expected Salary", min: 1, width: "third" },
+            { ...payPeriod(country, ["hour", "month", "year"]), width: "two-thirds" },
             { key: "available_from", type: "date", label: "Available From", immediateOption: "Immediately", width: "half", dateLimit: "notPast" },
             ...(country === "IN"
               ? [{
                   key: "education",
                   type: "select",
                   label: "Highest Education",
-                  options: opts(["10th Pass", "12th Pass", "Diploma / ITI", "Graduate", "Post Graduate"]),
+                  options: pairs([["School", "School"], ["Diploma / ITI", "Diploma / ITI"], ["Graduate", "Graduate / Degree"], ["Post Graduate", "Post Graduate / Masters"]]),
                 } satisfies FormFieldDef]
               : []),
             ...(country === "GB"

@@ -101,8 +101,8 @@ export interface FormFieldDef {
    *  CUSTOM_OPTION) - for open-ended lists like makes and brands, not for
    *  fixed ones that search filters match on (job category, deal type). */
   allowCustom?: boolean;
-  /** Grid width from sm/md up (half from md, third from sm); full width on phones. */
-  width?: "full" | "half" | "third";
+  /** Grid width from sm/md up (half from md, third and two-thirds from sm); full width on phones. */
+  width?: "full" | "half" | "third" | "two-thirds";
   /** Width on phones only, overriding full: half 50%, wide 60%, narrow 40%.
    *  A part-width field fills the first gap in the rows above, so
    *  "Rent (wide) · Deposit · Maintenance (narrow)" shows on phones as

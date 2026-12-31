@@ -201,6 +201,8 @@ export const CATEGORY_MAP: Record<string, Record<string, MockListing[]>> = {
     freelance:    JOBS_FREELANCE,
     internship:   JOBS_INTERNSHIP,
     temp_seasonal:JOBS_TEMP_SEASONAL,
+    skilled_worker: [],
+    domestic_help:  [],
     wanted:       JOBS_WANTED,
   },
   services: {

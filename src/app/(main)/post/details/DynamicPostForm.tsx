@@ -32,6 +32,7 @@ const WIDTH_CLASS: Record<NonNullable<FormFieldDef["width"]>, string> = {
   full: "sm:col-span-6",
   half: "sm:col-span-6 md:col-span-3",
   third: "sm:col-span-2",
+  "two-thirds": "sm:col-span-4",
 };
 const PHONE_WIDTH_CLASS: Record<NonNullable<FormFieldDef["phoneWidth"]>, string> = {
   full: "col-span-10",

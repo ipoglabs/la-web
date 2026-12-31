@@ -105,7 +105,24 @@ export const jobs: MainCategory = {
       label: "Temporary / Seasonal",
       icon: "calendar",
       filters: [
-        field,
+        {
+          id: "seasonal_work",
+          label: "Seasonal Work Category",
+          type: "toggle",
+          options: [
+            { label: "Festival Sales", value: "festival-sales" },
+            { label: "Event Staff", value: "event-staff" },
+            { label: "Promoter", value: "promoter" },
+            { label: "Packing", value: "packing" },
+            { label: "Delivery", value: "delivery" },
+            { label: "Warehouse", value: "warehouse" },
+            { label: "Catering Helper", value: "catering" },
+            { label: "Security", value: "security" },
+            { label: "Farm / Harvest", value: "farm" },
+            { label: "Data Entry", value: "data-entry" },
+            { label: "Others", value: "others" },
+          ],
+        },
         {
           id: "duration",
           label: "Duration",
@@ -120,6 +137,71 @@ export const jobs: MainCategory = {
           ],
         },
         workArrangement,
+      ],
+    },
+    {
+      id: "skilled_worker",
+      label: "Skilled Worker",
+      icon: "hammer",
+      filters: [
+        {
+          id: "trade",
+          label: "Trade",
+          type: "toggle",
+          options: [
+            { label: "Electrician", value: "electrician" },
+            { label: "Plumber", value: "plumber" },
+            { label: "Welder", value: "welder" },
+            { label: "Painter", value: "painter" },
+            { label: "Carpenter", value: "carpenter" },
+            { label: "Mason", value: "mason" },
+            { label: "AC / Appliance Technician", value: "ac-technician" },
+            { label: "Mechanic", value: "mechanic" },
+            { label: "Fitter", value: "fitter" },
+            { label: "Others", value: "others" },
+          ],
+        },
+        {
+          id: "experience",
+          label: "Experience",
+          type: "toggle",
+          options: [
+            { label: "Fresher", value: "entry" },
+            { label: "1 - 5 years", value: "mid" },
+            { label: "5+ years", value: "senior" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "domestic_help",
+      label: "Helper / Maid",
+      icon: "home",
+      filters: [
+        {
+          id: "help_role",
+          label: "Help Needed",
+          type: "toggle",
+          options: [
+            { label: "Maid", value: "maid" },
+            { label: "Cook", value: "cook" },
+            { label: "Nanny", value: "nanny" },
+            { label: "Caretaker / Elder Care", value: "caretaker" },
+            { label: "Driver", value: "driver" },
+            { label: "Gardener", value: "gardener" },
+            { label: "Others", value: "others" },
+          ],
+        },
+        {
+          id: "work_type",
+          label: "Work Type",
+          type: "toggle",
+          options: [
+            { label: "Live-in", value: "live-in" },
+            { label: "Full Day", value: "full-day" },
+            { label: "Few Hours", value: "few-hours" },
+          ],
+        },
       ],
     },
     {

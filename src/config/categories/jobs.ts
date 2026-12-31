@@ -12,6 +12,8 @@ export const jobs: CategoryItem = {
   { id: "freelance", label: "Freelance" },
   { id: "internship", label: "Internship" },
   { id: "temp_seasonal", label: "Temporary / Seasonal" },
+  { id: "skilled_worker", label: "Skilled Worker" },
+  { id: "domestic_help", label: "Helper / Maid" },
   { id: "wanted", label: "Wanted" },
   ],
 };
